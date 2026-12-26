@@ -1,8 +1,8 @@
 # What is not proven
 
-- No recording of a section on one note exists. How far eight players lie apart, and so how they beat, comes from published figures. The basses follow the low cello.
-- High violins are held to recordings of single violins. Their second partial is 4 to 5 dB stronger than there and their fourth 6 to 7 dB weaker.
-- Short bows are lean from 500 Hz to 1 kHz by figures alone.
+- Violins, violas and cellos, drawn long and short, are held to free recordings of one real section, one hall and one day. The basses follow the low cello.
+- Its short notes there were let fly off the string. Short bows ring on after the stroke as those do. A stroke that ends with the hair on the string would be drier.
+- How far eight players lie apart, and so how they beat, comes from published figures.
 - At full bow, a bow for each note and Tremolo bring single notes to the ceiling.
 - By its print it lies 3 to 4 dB from the three older string instruments, not 6.
 

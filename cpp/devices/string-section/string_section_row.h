@@ -53,7 +53,7 @@ class Row {
   void clear() {
     strings_.silence();
     wood_.silence();
-    round_ = was_ = hair_ = hoarse_ = four(0.0f);
+    round_ = was_ = hair_ = hoarse_ = thin_ = low_ = lower_ = four(0.0f);
     gain_ = sharp_ = rasp_ = gain_to_ = sharp_to_ = rasp_to_ = four(0.0f);
     re_ = im_ = last_re_ = last_im_ = four(0.0f);
     phase_re_ = four(1.0f);
@@ -112,8 +112,11 @@ class Row {
       turn_re_[p] = std::cos(w);
       turn_im_[p] = -std::sin(w);
       round_a_[p] = std::exp(-kTwoPi * players[p].round_hz(ask.harmonics) / rate_);
-      // Drawn hair is hoarse rather than sharp; a pluck or a landing bow is left as it is.
-      const float hoarse = players[p].rests() ? 1.0f : 1.0f - std::exp(-kTwoPi * 1100.0f / rate_);
+      // Drawn hair is hoarse rather than sharp, and nothing of it is heard under the note; a
+      // pluck or a landing bow is left as it is.
+      const float hoarse = players[p].rests() ? 1.0f : kTwoPi * kRub / (rate_ + kTwoPi * kRub);
+      const float thin = players[p].rests() ? 0.0f : kTwoPi * players[p].hz / (rate_ + kTwoPi * players[p].hz);
+      thin_[p] += (thin - thin_[p]) * (still ? 1.0f : 0.35f);
       hoarse_[p] += (hoarse - hoarse_[p]) * (still ? 1.0f : 0.35f);
       fade_[p] = std::exp(-static_cast<float>(kEar) * players[p].hz / (3.0f * rate_));
     }
@@ -139,11 +142,15 @@ class Row {
       re_ = wave_[i] * phase_re_ + re_ * fade_;
       im_ = wave_[i] * phase_im_ + im_ * fade_;
     }
-    Four round = round_, gain = gain_, sharp = sharp_, rasp = rasp_, was = was_, hair = hair_;
+    Four round = round_, gain = gain_, sharp = sharp_, rasp = rasp_, was = was_, hair = hair_, low = low_, lower = lower_;
     const Four air = four(kKinds[group_].air);
     for (int i = 0; i < n; ++i) {
       hair += (hiss_[i] - hair) * hoarse_;
-      const Four x = wave_[i] + rasp * hair;
+      const Four over = hair - low;
+      low += over * thin_;
+      const Four well_over = over - lower;
+      lower += well_over * thin_;
+      const Four x = wave_[i] + rasp * well_over;
       round = x + (round - x) * round_a_;
       const Four y = gain * (x + sharp * (x - round));
       wave_[i] = y;
@@ -155,6 +162,8 @@ class Row {
     }
     round_ = round;
     hair_ = hair;
+    low_ = low;
+    lower_ = lower;
     was_ = was;
     gain_ = gain;
     sharp_ = sharp;
@@ -260,7 +269,7 @@ class Row {
     }
     for (int k = 0; k < kWoodRows; ++k) {
       const float hz = woods_[0].stands[k][p];
-      woods_[2].plain[k][p] = woods_[0].plain[k][p] * db_to_gain(outline(kLeanAt, kLean, hz));
+      woods_[2].plain[k][p] = woods_[0].plain[k][p] * db_to_gain(outline(kLeanAt, kLean[group_], hz));
       woods_[2].veiled[k][p] = woods_[0].veiled[k][p];
       woods_[2].stands[k][p] = hz;
       woods_[2].narrow[k][p] = woods_[0].narrow[k][p];
@@ -323,7 +332,7 @@ class Row {
   Chance chance_;
   int turn_at_ = 0;
   Four wave_[kStretch] = {}, hiss_[kStretch] = {}, sound_[kStretch] = {};
-  Four round_ = {}, was_ = {}, hair_ = {}, hoarse_ = {}, round_a_ = {}, gain_ = {}, gain_to_ = {}, gain_step_ = {}, sharp_ = {}, sharp_to_ = {}, sharp_step_ = {}, rasp_ = {}, rasp_to_ = {}, rasp_step_ = {};
+  Four round_ = {}, was_ = {}, hair_ = {}, hoarse_ = {}, thin_ = {}, low_ = {}, lower_ = {}, round_a_ = {}, gain_ = {}, gain_to_ = {}, gain_step_ = {}, sharp_ = {}, sharp_to_ = {}, sharp_step_ = {}, rasp_ = {}, rasp_to_ = {}, rasp_step_ = {};
   Four re_ = {}, im_ = {}, last_re_ = {}, last_im_ = {}, phase_re_ = {1, 1, 1, 1}, phase_im_ = {}, turn_re_ = {}, turn_im_ = {}, fade_ = {};
   float listened_[4] = {};
   int heard_[4] = {};
