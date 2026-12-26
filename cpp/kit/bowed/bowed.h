@@ -211,6 +211,7 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
   float dull_a_[kStrings] = {};
   float scrape_ = 0.0f, scrape_a_ = 0.4f, grit_ = 1.0f;
   float uneven_ = 1.0f;  // how much of the hair's unevenness the note feels
+  float leans_ = 0.0f, still_leans_ = 0.0f, leans_a_ = 0.0f, leans_hz_ = 0.0f;  // how far the bow pulls the bridge aside, which nobody hears
   float under_ = 0.0f, lower_ = 0.0f, under_a_ = 0.02f;  // what the hair's noise has too low for the note
   float rumble_ = 0.0f, rumble_a_ = 0.03f;
   float breath_ = 0.0f, breath_a_ = 0.03f;

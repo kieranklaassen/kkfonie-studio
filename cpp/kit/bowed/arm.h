@@ -320,7 +320,7 @@ class RightArm {
     }
 
     // From whatever the bow was doing to what is asked of it now.
-    speed_ = full * draw * (1.0f + waver_speed_ + (walk_[0] > 0.0f && springs_ ? 0.1f : 0.2f) * walk_[0] + kFlutter * ask.patchy * patch_) * (1.0f - 0.08f * easing);
+    speed_ = full * draw * (1.0f + waver_speed_ + (walk_[0] > 0.0f && springs_ ? 0.16f : 0.26f) * walk_[0] + kFlutter * ask.patchy * patch_) * (1.0f - 0.08f * easing);
 
     // Under some two centimetres a second the rosin does not warm, and the string is dragged
     // and does not sing. Whoever means it softer still draws so fast, and lets the hair float.
@@ -379,8 +379,13 @@ class RightArm {
         lost_ = kPush + kListen;
         firm_ = tries_ == 0 ? 0.3f : (tries_ == 1 ? 0.5f : -0.4f);
         tries_ = (tries_ + 1) % 3;
+      } else if (lost_ <= 0.0f && slips_ < 0.3f && since_ > 0.08f + 6.0f * period && stroke_ == kLong) {
+        // The hair only brushes by and the note is gone: it is taken hold of again.
+        lost_ = kPush + kListen;
+        firm_ = tries_ == 0 ? 0.9f : 1.5f;
+        tries_ = tries_ == 0 ? 1 : 2;
       }
-      if (slips_ < 1.1f && lost_ <= 0.0f) tries_ = 0;
+      if (slips_ < 1.1f && slips_ > 0.6f && lost_ <= 0.0f) tries_ = 0;
       lean_ += ((lost_ > kListen ? firm_ : 0.0f) - lean_) * min(1.0f, 0.7f * periods);
     }
     // Under some half a newton, more on a heavier string, hair does not catch.
@@ -443,7 +448,7 @@ class RightArm {
     // Behind the goal of a line the bow is let run out: some notes die under it.
     dies_ = rng.uniform() < 0.14f * min(loose, 1.0f) * (1.0f - 1.6f * lean) ? 1.2f + 2.6f * rng.uniform() : 0.3f * loose * rng.uniform();
     // And under it all the arm breathes once or twice over a long note.
-    breath_db_ = 1.5f * loose * (0.4f + 0.6f * rng.uniform());
+    breath_db_ = 2.1f * loose * (0.4f + 0.6f * rng.uniform());
     breath_ = rng.uniform();
     breath_step_ = 0.32f + 0.4f * rng.uniform();
   }

@@ -48,7 +48,7 @@ constexpr Kind kKinds[kGroups] = {
      {98.0f, 174.0f, 206.0f, 285.0f}, {-2.0f, 0.0f, 0.0f, 0.0f}, 0.32f,
      {370.0f, 800.0f, 1500.0f, 2300.0f, 4800.0f}, {-1.0f, -2.0f, 1.0f, 4.0f, -4.0f}},
     // Violas.
-    {{48.0f, 55.0f, 62.0f, 69.0f}, {0.52f, 0.41f, 0.32f, 0.26f}, {2900.0f, 3900.0f, 5000.0f, 6000.0f}, 330.0f, 4.0e-5f, 0.18f, 1.7f, 5.4f, 0.183f,
+    {{48.0f, 55.0f, 62.0f, 69.0f}, {0.52f, 0.41f, 0.32f, 0.26f}, {2900.0f, 3900.0f, 5000.0f, 6000.0f}, 330.0f, 4.0e-5f, 0.18f, 1.7f, 5.4f, 0.155f,
      53.0f, 70.0f, 48.0f, 86.0f, 2.0f, 0.12f, 0.30f, 0.45f,
      {222.0f, 352.0f, 408.0f, 505.0f}, {0.0f, 0.0f, 1.0f, -1.0f}, 0.5f,
      {640.0f, 1000.0f, 1700.0f, 2500.0f, 5900.0f}, {-1.5f, -1.5f, 0.0f, 1.0f, -3.0f}},
@@ -112,7 +112,11 @@ constexpr float kLightRounder[kGroups] = {50.0f, 63.0f, 63.0f, 65.0f, 65.0f};
 constexpr float kLightRound[kGroups] = {330.0f, 600.0f, 850.0f, 1100.0f, 1200.0f};
 constexpr float kTrembles[kGroups][2] = {{2.5f, -1.0f}, {4.0f, -3.0f}, {3.6f, 3.3f}, {1.9f, 2.0f}, {1.9f, 2.0f}};
 // What keeps the five groups level with each other, in dB: drawn, short and thrown.
-constexpr float kEvens[kGroups][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, -6.5f, -6.0f}, {0.5f, 2.5f, -5.5f}, {1.5f, 0.0f, -5.0f}, {3.0f, -1.5f, -4.5f}};
+constexpr float kEvens[kGroups][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, -6.5f, -6.0f}, {0.5f, 2.5f, -3.0f}, {1.5f, 0.0f, -3.4f}, {3.0f, -1.5f, -3.0f}};
+
+// Which of its three woods a thrown bow is heard through: the plain one of a plucked string,
+// or that of a short stroke, without which thin strings lose their edge.
+constexpr int kThrownWood[kGroups] = {0, 0, 2, 2, 2};
 
 // What a player has learnt of the instrument: how many dB more or less a note wants, every
 // two semitones from the lowest string up, drawn and short.

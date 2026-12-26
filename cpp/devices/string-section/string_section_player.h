@@ -181,6 +181,7 @@ class Player {
   bool rests() const { return way_kind_ == kThrown || way_kind_ == kPlucked; }  // left to ring by itself
   bool brief() const { return way_kind_ == kShort || way_kind_ == kThrown; }
   bool is_short() const { return way_kind_ == kShort; }
+  bool is_thrown() const { return way_kind_ == kThrown; }
   bool slides() const { return travel_ < 1.0f && slid_; }  // and not the time a finger takes to fall
   Rng& rng() { return rng_; }
 

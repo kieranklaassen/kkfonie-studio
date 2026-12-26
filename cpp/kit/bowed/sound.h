@@ -176,6 +176,7 @@ inline void Bowed<Of>::wake() {
     voice.level = voice.seen = voice.bowed = voice.ear_time = 0.0f;
     voice.place = 0.1f;
     voice.speed = voice.speed_step = voice.weight = voice.weight_step = 0.0f;
+    leans_ = still_leans_ = leans_a_ = 0.0f;
     rough_ = scrape_ = under_ = lower_ = rumble_ = breath_ = 0.0f;
     voice.rasp = voice.rasp_step = voice.settling = 0.0f;
     voice.sharp = voice.sharp_step = voice.dull = voice.thin = 0.0f;
@@ -201,10 +202,18 @@ inline void Bowed<Of>::control() {
     ask_.among += (share_of(under) - ask_.among) * kit::min(1.0f, dt_ * 30.0f);
   }
   bool alive = false;
+  leans_hz_ = 0.0f;
   for (int v = 0; v < kStrings; ++v) {
     step_voice(v);
     const Voice& voice = voices_[v];
     alive = alive || voice.key >= 0 || voice.arm.on() || voice.level > kStill || voice.pull.left > 0;
+  }
+  if (sustains() && leans_hz_ > 0.0f) {
+    leans_a_ += (kit::min(0.1f, kit::kTwoPi * 0.3f * leans_hz_ / inner_rate_) - leans_a_) * 0.1f;
+  } else {
+    leans_a_ = 0.0f;
+    leans_ *= 0.9f;
+    still_leans_ *= 0.9f;
   }
   if (body_.turns(sample_rate())) {
     bridge_.set_box(body_.smaller());
@@ -352,7 +361,7 @@ inline void Bowed<Of>::step_voice(int v) {
       voice.bowed = 1.0f;  // the finger knows already what this bow takes off the pitch
     }
   } else if (voice.comes < 1.0f) {
-    voice.comes = kit::min(1.0f, voice.comes + dt_ * 125.0f);
+    voice.comes = kit::min(1.0f, voice.comes + dt_ * (sustains() ? 70.0f : 125.0f));
   }
   voice.speed_step = (voice.arm.speed() - voice.speed) * n;
   voice.weight_step = (voice.arm.weight() - voice.weight) * n;
@@ -408,7 +417,10 @@ inline void Bowed<Of>::step_voice(int v) {
   // An open string gives itself away: it is louder, and the bow goes easier on it.
   const float eased = (open ? 1.0f - 0.23f * voice.bowed : 1.0f) * (1.0f - 0.3f * voice.light);
   const float gain = balance * evened * eased * (plucked ? 1.0f : voice.arm.quiet()) / std::pow(make.impedance, Of::kIs.evens);
-  voice.gain_step = (gain * voice.comes - voice.gain) * n;
+  voice.gain_step = (gain * smooth_step(voice.comes) - voice.gain) * n;
+  // A bow that goes over to another string pulls there and no longer here. The box is not to
+  // answer to that with a thump under the new note.
+  if (!voice.free && voice.level > 1.0e-3f) leans_hz_ = leans_hz_ > 0.0f ? kit::min(leans_hz_, hz) : hz;
   // Near the bridge the short end of the string is stiff and hands the box the
   // hair's own scratch; over the board, on a thick string or high up on it, the
   // corner that runs along the string is round and little of it is left.
@@ -475,6 +487,9 @@ inline void Bowed<Of>::process(int frames) {
           out += voice.gain * voice.hang * (wave + voice.sharp * (wave - voice.dull) - voice.thin * voice.dull);
         }
         const float speed = bridge_.move(pull, load);
+        leans_ += (out - leans_) * leans_a_;
+        still_leans_ += (out - leans_ - still_leans_) * leans_a_;
+        out -= leans_ + still_leans_;
         const float grain = hair_.bipolar();
         float rasp = 0.0f, breath = 0.0f;
         rough_ += (grain - rough_) * rough_a_;

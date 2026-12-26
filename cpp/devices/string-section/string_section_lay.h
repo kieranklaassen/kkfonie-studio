@@ -35,12 +35,16 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
   const float knob = knob_;
   float place = plucked ? 0.4f * std::pow(0.16f, knob) : 0.21f * std::pow(0.17f, knob);
   if (ask.harmonics) place *= 1.25f;
+  // Nearer the bridge, where a bow that is thrown at a thin string finds its bite: farther
+  // out the note is nearly all fundamental, and a flute.
+  const bool bites = way_kind_ == kThrown && group_ >= 3;
+  if (bites) place *= 0.8f;
   place = min(place * shorter, plucked ? 0.46f : 0.3f);
   place_ += (place - place_) * (still || since_ == 0.0f ? 1.0f : 0.07f);
 
   // High up a string that is left alone is not over at once: the wood holds it.
   float ring = kind.ring / hz * (brief() ? lerp(kSings[group_][0], kSings[group_][1], height()) : 1.0f);
-  if (way_kind_ == kThrown) ring *= 0.8f;  // the finger is up again before the string has done
+  if (way_kind_ == kThrown) ring *= 0.8f * lerp(0.4f, 1.0f, smooth_step(3.0f * plan_.pace - 0.2f));  // the finger is up again before the string has done
   if (plucked) ring *= (group_ == 1 ? 0.52f : (group_ == 2 ? 0.65f : 0.8f)) * held_;
   // A thrown bow leaves the finger where it is: the string rings on until the key is up.
   if (!on_ && way_kind_ == kThrown && hushed_) ring = min(ring, 0.8f + 2.0f * ask.release);  // and the next stroke stops it
@@ -148,7 +152,7 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
   // more than one over the board, and a player draws it less far there.
   float level = plucked ? 1.8f * (1.0f + 0.4f * slaps_) : std::pow(place_ * 10.0f, 1.2f) * fade_;
   if (way_kind_ == kShort) level *= 2.1f;
-  if (way_kind_ == kThrown) level *= 1.3f;
+  if (way_kind_ == kThrown) level *= bites ? 1.6f : 1.3f;
   if (ask.harmonics) level *= 1.3f;
   gain_ = level * std::pow(z, 0.45f);
   // Over the board next to nothing is left but the first few partials; at the bridge
@@ -169,7 +173,7 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
   gain_ *= db_to_gain(kind.loud + (lightly() ? 0.0f : kEvens[group_][way_kind_ == kShort ? 1 : way_kind_ == kThrown ? 2 : 0]) + even_db_ + knows() + 2.0f * board + 0.6f * clamp(above - 2.0f, 0.0f, 16.0f) - (trembles_ ? 13.0f : 10.0f) * glass_);
   if (rests()) {
     sharp_ = plain - 1.0f;
-    hair += 4.0f * faint;
+    hair += 4.0f * faint + (bites ? 0.7f : 0.0f);
   } else {
     // Drawn, it keeps its colour from soft to loud and from low to high, and is as loud to
     // the ear as if it had not.

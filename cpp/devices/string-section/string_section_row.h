@@ -88,7 +88,7 @@ class Row {
       const Key* key = held >= 0 ? &keys[held] : nullptr;
       player.step(ask, key ? &key->felt : nullptr, key ? key->gain : 0.7f, dt);
       busy = busy || player.sounds() || player.rings();
-      const int p = static_cast<int>(&player - players), drawn = player.rests() ? 0 : (player.is_short() ? 2 : 1);
+      const int p = static_cast<int>(&player - players), drawn = player.is_thrown() ? kThrownWood[group_] : (player.rests() ? 0 : (player.is_short() ? 2 : 1));
       if (player.sounds() && drawn != drawn_[p]) takes_wood(p, drawn);
       if (player.asks_wood()) tell(p);
     }
