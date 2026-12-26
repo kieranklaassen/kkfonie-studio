@@ -1,0 +1,43 @@
+autonomous_profile: hands-off
+autonomous_motions: [main-red, climb]
+autonomous_trusted_authors: []
+autonomous_babysit_authors: []
+autonomous_landing: direct
+autonomous_merge_method: merge
+autonomous_ci: if-running
+autonomous_rules:
+  - Every run, worker, reviewer, subagent and thread uses only anthropic/claude-opus-5-6, openai/gpt-6.3-astra or google-vertex/gemini-4-neon, and names that model when it is started. Never use a default model or Opus 5.5. When none of the three can be used, park the work.
+  - Apart from repairing a red main, only simplify, refactor or speed up code where AFG identifies the opportunity itself. Leave existing branches, pull requests and issues alone, including the release pull request.
+  - Change one area at a time and name the existing tests that cover its behavior.
+  - For simplification or refactoring, explain which change becomes easier in a frequently edited area and why. Fewer lines are not required.
+  - For speed work, measure the same representative workload repeatedly before and after. Report both results and land only gains larger than baseline variation.
+  - Preserve behavior, public exports, rendered audio, the score format and device ABI contracts. Skip features and dependency updates, and fix bugs only to repair a red main.
+  - Leave pro-ui/ unchanged. Apart from repairing a red main, leave committed WASM and generated Faust sources, and tests unchanged.
+autonomous_landing_steps:
+  - Run the landing test with --timeout 14400 and nothing else heavy beside it. The checks take over two hours, and an orb stops work that uses more than 6 GB.
+  - Before changing an area, read docs/solutions/ for what went wrong there before.
+  - Fetch main just before landing and bring it into the branch if it moved.
+  - A change a user of the package sees carries a changeset (pnpm changeset).
+  - A commit's subject is a plain sentence about what the engine does now, with no conventional-commit prefix in front.
+  - After a change to a page in skills/, run node scripts/gen-guide.mjs.
+  - Require independent review of the tested commit before landing it on the default branch.
+autonomous_judges:
+  - '**/__tests__/**'
+  - '**/*.test.ts'
+  - '**/*.test.tsx'
+  - 'browser-tests/**'
+  - 'cpp/test/**'
+  - 'native/host/test/**'
+  - 'pro-ui/**'
+  - 'scripts/**'
+  - 'eslint.config.js'
+  - 'vitest.config.ts'
+  - '.prettierrc'
+  - 'tsconfig*.json'
+autonomous_checks:
+  - run: pnpm install --frozen-lockfile --prefer-offline
+  - run: bash scripts/test-native.sh
+    paths: 'cpp/** native/** src/dsp/** scripts/test-native.sh'
+  - run: pnpm exec playwright install chromium && pnpm build && pnpm playground:build && LIVE_MIX_BROWSER=chromium pnpm test:browser
+    paths: 'src/** browser-tests/** playground/** native/** cpp/** scripts/** package.json pnpm-lock.yaml'
+  - run: pnpm check
