@@ -84,7 +84,7 @@ class StringSection : public kit::DeviceBase<string_section::kNumParams> {
   string_section::Stage stage_;
   string_section::Room room_;
   string_section::Asked ask_;
-  kit::Rng hands_;
+  kit::Rng hands_, bows_;
   kit::ControlClock clock_;
   kit::IdleGate idle_;
   kit::Smoother volume_, room_mix_, mute_;
@@ -99,6 +99,7 @@ class StringSection : public kit::DeviceBase<string_section::kNumParams> {
   // How each group takes the swell: a little behind, and with a tide of its own.
   string_section::Wander tides_[string_section::kGroups], lags_[string_section::kGroups];
   float swells_[string_section::kGroups] = {};
+  bool rested_ = false;  // a stroke that comes later than the row before it had them
   float dt_ = 1.0f / 750.0f, pace_ = 1.0f, usual_ = 0.65f;
   float muted_ = 0.0f, seats_gain_ = 1.0f;
   float returns_in_ = 0.0f;  // seconds until the keys that are held are dealt again, or 0

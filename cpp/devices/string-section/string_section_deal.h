@@ -33,6 +33,7 @@ inline void StringSection::note_on(int note_id, float frequency, float gain) {
   }
   const float gap = static_cast<float>(now_ - last_on_) / sample_rate();
   if (gap > kChordSeconds) {
+    rested_ = gap > 0.36f && gap > 1.5f * pace_;
     pace_ += 0.6f * (kit::clamp(gap, 0.08f, 2.0f) - pace_);
     last_on_ = now_;
   }
@@ -287,7 +288,7 @@ inline void StringSection::deal() {
     drawn[group][slot] = true;
     Gesture mine = together[group][slot];
     mine.shift = shift;
-    mine.late = all ? after[group] : 0.0f;
+    mine.late += all ? after[group] : 0.0f;
     cue(one, key, mine);
   };
   for (int u = 0; u < most; ++u) {
@@ -361,13 +362,19 @@ inline string_section::Gesture StringSection::gesture(int group, const string_se
   if (ask_.way == kThrown) g.spread = (0.004f + 0.046f * ask_.apart) * soft;
   if (ask_.way == kPlucked) g.spread = (0.005f + 0.046f * ask_.apart) * soft;
   if (!sustains()) g.length = std::exp(0.13f * loose * clamp(hands_.gaussian(), -1.6f, 1.6f));
-  // Quick strokes go by fours, and the first of them is leant on.
+  // Quick strokes go by fours, and the first of them is leant on. It is a down bow, and so
+  // is a stroke that comes after a rest: there is time to bring the bow back.
+  const bool strokes = ask_.way == kShort || ask_.way == kThrown;
+  if (strokes && rested_) {
+    strokes_[group] = 0;
+    ways_[group] = -1.0f;
+  }
   if (pace_ < 0.45f && !sustains()) {
     constexpr float kFours[4] = {1.6f, -0.9f, 0.5f, -0.7f};
     g.lean_db = kFours[strokes_[group] & 3] * (0.6f + 0.8f * hands_.uniform());
     ++strokes_[group];
   } else {
-    strokes_[group] = 1;
+    strokes_[group] = strokes && !rested_ ? strokes_[group] + 1 : 1;
   }
   // A desk bows a line together. Some notes go in one bow, fewer the louder it is, and
   // where that is used up everybody turns with the same new note.
@@ -375,6 +382,20 @@ inline string_section::Gesture StringSection::gesture(int group, const string_se
   g.turns = ask_.way == kJoined && drawn > (3.4f - 2.2f * ask_.swell) * (1.0f + 0.25f * loose * hands_.bipolar()) && pace_ > 0.2f;
   if (g.turns) turned_[group] = now_;
   ways_[group] = ways_[group] > 0.0f ? -1.0f : 1.0f;
+  if (strokes) {
+    // The bow goes back and forth, and the two are not one stroke: down it has the weight of
+    // the arm at once and lets go, up it is lighter, comes a little later and gains on its
+    // way. And no stroke is the last one again, for the group as a whole: what each player
+    // does by chance is lost among eight.
+    const float some = min(loose, 1.0f);
+    g.back = ways_[group] * some;
+    g.length *= std::exp(0.06f * g.back + 0.13f * loose * clamp(bows_.gaussian(), -1.6f, 1.6f));
+    g.rises = std::exp(-0.15f * g.back + 0.3f * loose * clamp(bows_.gaussian(), -1.5f, 1.5f));
+    g.lies = (ask_.way == kShort ? 0.1f : 0.13f) * g.back + 0.05f * loose * clamp(bows_.gaussian(), -1.5f, 1.5f);
+    g.bites = std::exp(0.32f * g.back + 0.25f * loose * clamp(bows_.gaussian(), -1.5f, 1.5f));
+    g.lean_db += (ask_.way == kShort ? 0.8f * g.back - 1.8f * smooth_step((pace_ - 0.16f) * 5.0f) : -1.3f * g.back);
+    if (g.back < 0.0f) g.late += 0.006f * some * bows_.uniform();
+  }
   g.way = ways_[group];
   return g;
 }

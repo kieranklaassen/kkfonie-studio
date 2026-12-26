@@ -105,6 +105,7 @@ inline void Player::begin(const Asked& ask) {
   if (way_kind_ == kPlucked) shifts_ *= 2.6f;  // every finger finds its own place
   touch_ = std::exp(0.45f * ask.hand * clamp(rng_.gaussian(), -2.0f, 2.0f));
   lands_ = 1.0f + 0.4f * ask.hand * rng_.bipolar();
+  bite_ *= plan_.bites;
   moved_ = slaps_ = thumps_ = 0.0f;
   leans();
   attack_ = ask.attack * std::sqrt(kKinds[group_].slow) * std::exp(0.5f * ask.hand * clamp(rng_.gaussian(), -1.8f, 1.8f)) * clamp(0.35f + 0.9f * plan_.pace, 0.5f, 1.9f) * plan_.eases * (way_kind_ == kEachBow ? 0.45f : 1.0f);
@@ -267,7 +268,7 @@ inline void Player::step(const Asked& ask, const Felt* felt, float gain, float d
   leaning_.step(rng_, dt, 0.25f, 1.7f);
   straying_.step(rng_, dt, 0.3f, 2.5f);
   hurrying_.step(rng_, dt, 0.25f, 1.7f);
-  const float place = ask.place + stands_ + moved_ + shifts_ + 0.11f * ask.hand * straying_.value + 0.9f * (slide_ - 0.5f) + 0.16f * clamp((colour_ - 0.65f) * (colour_ < 0.65f ? 0.5f : 0.7f), -1.0f, 0.35f);
+  const float place = ask.place + stands_ + moved_ + shifts_ + plan_.lies + 0.11f * ask.hand * straying_.value + 0.9f * (slide_ - 0.5f) + 0.16f * clamp((colour_ - 0.65f) * (colour_ < 0.65f ? 0.5f : 0.7f), -1.0f, 0.35f);
   knob_ = clamp(place, 0.0f, 1.0f);
   // Quite near the bridge the hair is too light for that place: the string slips more
   // than once in a period, its own note comes and goes and the whistling does too.
@@ -421,12 +422,12 @@ inline void Player::arm(const Asked& ask, float gain, float dt) {
   if (way_kind_ == kShort) {
     // The arm gets going, and on a low string the string takes its time as well.
     const float length = min(0.1f + 6.0f * period + 0.25f * ask.attack, 0.03f + 2.0f * period + 0.3f * plan_.pace) * 1.1f * plan_.length * odd_;
-    const float rise = min((0.08f + 2.0f * period + 0.12f * ask.attack) * touch_ , 0.75f * length);
+    const float rise = min((0.08f + 2.0f * period + 0.12f * ask.attack) * touch_ * plan_.rises, 0.75f * length);
     const float t = max(0.0f, since_ - stops_) / length;
-    draw = way_ * 1.5f * smooth_step(max(0.0f, since_ - stops_) / rise) * (1.0f - 0.5f * smooth_step(1.6f * t - 0.6f));
+    draw = way_ * 1.5f * smooth_step(max(0.0f, since_ - stops_) / rise) * (1.0f - (0.5f + 0.2f * plan_.back) * smooth_step(1.6f * t - 0.6f));
     // One lifts early and lets it ring, another stays to the end.
     const float leaves = clamp(0.7f + 0.3f * (lands_ - 1.0f) / max(0.4f * ask.hand, 0.05f), 0.45f, 0.95f);
-    lay = t < leaves ? 1.0f : clamp((1.0f - t) / (1.0f - leaves), 0.0f, 1.0f);
+    lay = (t < leaves ? 1.0f : clamp((1.0f - t) / (1.0f - leaves), 0.0f, 1.0f)) * (1.0f + 0.2f * plan_.back * (1.0f - 2.0f * t));
     bite = 0.8f * bite_ * std::exp(-since_ / (0.018f + 1.2f * period));
     least = 0.35f;
     catches = 1.0f;
@@ -440,11 +441,11 @@ inline void Player::arm(const Asked& ask, float gain, float dt) {
     // The bow comes down already on its way, lands heavily, builds the note while it
     // gives, and is in the air again: the string and the wood are left to ring.
     const float strong = clamp(dynamic_, 0.05f, 1.0f);
-    const float length = clamp((0.085f + 2.0f * period) * (0.75f + 0.4f * strong) * touch_, 0.022f, min(0.12f, 0.02f + 0.55f * plan_.pace));
+    const float length = clamp((0.085f + 2.0f * period) * (0.75f + 0.4f * strong) * touch_ * std::sqrt(plan_.length), 0.022f, min(0.12f, 0.02f + 0.55f * plan_.pace));
     const float t = since_ / length;
     moved_ = 0.4f * (strong - 0.65f);
-    draw = way_ * 1.4f * (0.12f + 0.88f * smooth_step(1.15f * t)) * odd_;
-    lay = lands_ * (0.6f + 0.55f * std::exp(-2.5f * t)) * clamp((1.0f - t) * 2.2f, 0.0f, 1.0f);
+    draw = way_ * 1.4f * (0.12f + 0.88f * smooth_step(1.15f * t / plan_.rises)) * odd_;
+    lay = lands_ * (0.6f + 0.55f * std::exp(-2.5f * t)) * clamp((1.0f - t) * 2.2f, 0.0f, 1.0f) * (1.0f + 0.15f * plan_.back * (1.0f - 2.0f * t));
     bite = (0.55f + 0.6f * strong * strong) * bite_ * std::exp(-since_ / (0.006f + 0.8f * period));
     least = 0.75f;
     catches = 0.6f + 0.6f * strong;

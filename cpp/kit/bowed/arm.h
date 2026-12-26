@@ -68,10 +68,19 @@ class RightArm {
     runs_ = false;
     sprung_ = stopped_ = false;
     alike_ = 1.0f;
+    back_ = lies_ = 0.0f;
+    if (stroke == kShort || stroke == kThrown) {
+      // Down the arm has its weight at once and lets go of it, up it is lighter and gains on
+      // its way, and it comes a little later.
+      back_ = way * min(3.3333f * hand, 1.0f);
+      lies_ = -0.2f * back_;
+      lasts_ *= std::exp(0.05f * back_);
+      alike_ = db_to_gain((stroke == kThrown ? 0.7f : -0.5f) * back_ + (springs_ ? 0.0f : 2.0f * hand * clamp(rng.gaussian(), -2.0f, 2.0f)));
+    }
     if (springs_ && stroke != kLong && stroke != kTremolo) {
       // No stroke is like the last: not in how loud it is nor in where it falls.
       const float loose = min(3.3333f * hand, 2.0f);
-      alike_ = db_to_gain(1.5f * loose * clamp(rng.gaussian(), -2.0f, 2.0f));
+      alike_ *= db_to_gain(1.5f * loose * clamp(rng.gaussian(), -2.0f, 2.0f));
       waver_place_ = waver_to_place_ = clamp(0.34f * loose * rng.gaussian(), -0.7f, 0.7f);
       waver_weight_ = 0.2f * loose * rng.bipolar();
       if (stroke != kPlucked) since_ = since_turn_ = note_ = min(since_, -0.006f * min(loose, 1.0f) * rng.uniform());
@@ -176,7 +185,7 @@ class RightArm {
   bool lifting() const { return lifting_; }
   bool waiting() const { return since_ < 0.0f; }
   // How far from its place the bow stands: it is never led quite straight.
-  float astray() const { return waver_place_; }
+  float astray() const { return waver_place_ + lies_; }
   // And how far it has gone over from there, to the bridge or to the board, as a share of the knob.
   float strays() const { return 0.13f * walk_[2]; }
   float speed() const { return speed_; }
@@ -593,26 +602,26 @@ class RightArm {
 
   // The bow bites, runs and is off again, and the string rings.
   void short_stroke(const Asked& ask, float period, float* draw, float* lay, float* least, float* bite) {
-    const float rise = clamp((springs_ ? 0.45f * lasts_ : 0.25f) * ask.attack, 0.006f, 0.06f) + period;
+    const float rise = clamp((springs_ ? 0.45f * lasts_ : 0.25f) * ask.attack, 0.006f, 0.06f) * (1.0f - 0.2f * back_) + period;
     const float length = springs_ ? lasts_ * min(0.055f + 5.0f * period + 0.25f * ask.attack, max(0.6f * ask.pace, 0.035f + period))
                                   : 0.075f + 7.0f * period + 0.25f * ask.attack;
     const float t = since_ / length;
     const float start = 0.0f;
-    *draw = way_ * 1.5f * speeding(since_ / rise) * (1.0f - 0.55f * smooth_step(t)) + start;
-    *lay = t < 0.72f ? 1.0f : clamp((1.0f - t) * 3.5714f, 0.0f, 1.0f);
+    *draw = way_ * 1.5f * (springs_ ? 1.0f : alike_) * speeding(since_ / rise) * (1.0f - 0.55f * smooth_step(t)) + start;
+    *lay = (t < 0.72f ? 1.0f : clamp((1.0f - t) * 3.5714f, 0.0f, 1.0f)) * (1.0f + 0.2f * back_ * (1.0f - 2.0f * min(t, 1.0f)));
     *least = 0.5f;
     if (springs_) {
       // It begins from the string and ends on it: the bow stands, and lies there still.
       const float over = (since_ - length) / 0.045f;
       stopped_ = over > -0.15f;
       *draw *= alike_ * (1.0f - smooth_step(3.0f * t - 2.0f));
-      *lay = over < 0.0f ? 1.0f : 1.0f - smooth_step(over);
+      *lay = (over < 0.0f ? 1.0f : 1.0f - smooth_step(over)) * (1.0f + 0.2f * back_ * (1.0f - 2.0f * min(t, 1.0f)));
       if (over < 1.0f) return bites(period, bite);
     }
     bites(period, bite);
     if (t >= 1.0f) rest();
   }
-  void bites(float period, float* bite) const { *bite = (0.7f + 0.6f * strength_) * std::exp(-since_ / (0.02f + 1.5f * period)); }
+  void bites(float period, float* bite) const { *bite = (0.7f + 0.6f * strength_) * (1.0f + 0.35f * back_) * std::exp(-since_ / (0.02f + 1.5f * period)); }
 
   // The stick is let fall and springs back by itself, lower and sooner each time.
   void thrown(const Asked& ask, float period, float dt, Rng& rng, float* draw, float* lay, float* least, float* bite) {
@@ -624,10 +633,10 @@ class RightArm {
       const float stays = min(ask.is->touches + ask.is->touches_more * period, 0.62f * min(gap, max(ask.pace, 0.06f))) * lasts_;
       const float w = bounce_at_ / stays;
       *draw = way_ * 1.5f * alike_ * (0.35f + 0.65f * height) * (0.2f + 0.8f * smooth_step(1.3f * w));
-      *lay = w < 1.0f ? 1.9f * height * SineTable::lookup(0.5f * std::sqrt(w)) : 0.0f;
+      *lay = w < 1.0f ? 1.9f * height * SineTable::lookup(0.5f * std::sqrt(w)) * (1.0f + 0.15f * back_ * (1.0f - 2.0f * w)) : 0.0f;
       *least = 0.6f;
       // The hair is heard before the string has come round to it.
-      *bite = 1.3f * std::exp(-bounce_at_ / 0.018f);
+      *bite = 1.3f * (1.0f + 0.35f * back_) * std::exp(-bounce_at_ / 0.018f);
       if (w >= 1.0f && (sprung_ || bounce_ >= 9)) return rest();
       if (bounce_at_ >= gap) {
         bounce_at_ -= gap;
@@ -641,8 +650,8 @@ class RightArm {
     }
     const float contact = min(0.36f * gap, 0.05f);
     const float u = bounce_at_ / contact;
-    *draw = way_ * 1.35f * (0.35f + 0.65f * height) * min(1.0f, since_ / 0.012f);
-    *lay = u < 1.0f ? 2.2f * height * SineTable::lookup(0.5f * u) : 0.0f;
+    *draw = way_ * 1.35f * alike_ * (0.35f + 0.65f * height) * min(1.0f, since_ / 0.012f);
+    *lay = u < 1.0f ? 2.2f * height * SineTable::lookup(0.5f * u) * (1.0f + 0.15f * back_ * (1.0f - 2.0f * u)) : 0.0f;
     damps_ = u >= 1.0f ? 1.0f : 0.0f;
     *least = 0.4f;
     if (bounce_at_ >= gap) {
@@ -678,6 +687,7 @@ class RightArm {
 
   float hair_long_ = 0.66f;  // metres, some two feet
   float quiet_ = 1.0f, floats_ = 1.0f, alike_ = 1.0f;
+  float back_ = 0.0f, lies_ = 0.0f;  // which way a short stroke goes, 1 down and -1 up, and what that does to its place
   bool runs_ = false;
   float turns_at_ = 1.0f, eased_ = 0.3f, caught_ = 0.0f, lasts_ = 1.0f;  // when it turns next, the bite of that, and how long a stroke is against the usual
   bool springs_ = false, sprung_ = false, stopped_ = false;

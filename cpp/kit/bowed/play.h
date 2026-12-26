@@ -33,6 +33,8 @@ inline void Bowed<Of>::note_on(int note_id, float frequency, float gain) {
   // How the line goes: keys of one chord do not count.
   const float gap = static_cast<float>(now_ - last_on_) / sample_rate();
   if (gap > kGathers) {
+    // After a rest there is time to bring the bow back, and the first stroke is a down one.
+    if (gap > 0.36f && gap > 1.5f * ask_.pace && (stroke() == kShort || stroke() == kThrown)) way_ = -1.0f;
     ask_.pace += 0.6f * (kit::clamp(gap, 0.08f, 1.6f) - ask_.pace);
     last_on_ = now_;
     bool held = false;
@@ -135,7 +137,9 @@ inline float Bowed<Of>::cost(int v, float hz, bool can_take_held) const {
   if (voice.key >= 0) {
     sum += can_take_held ? 70.0f : 1000.0f;
   } else if (voice.arm.on()) {
-    sum += 2.0f;
+    // The same note again is a stroke back on the same string.
+    const bool again = (stroke() == kShort || stroke() == kThrown) && std::fabs(semitones(v, voice.hz) - up) < 0.3f;
+    sum += again ? -4.0f : 2.0f;
   }
   return sum;
 }

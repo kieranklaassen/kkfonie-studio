@@ -39,6 +39,8 @@ struct Gesture {
   float pace = 1.0f;      // seconds from note to note
   float shift = 0.0f;     // semitones from the key: the basses under a chord
   float length = 1.0f;    // of a short stroke, against its usual one
+  float back = 0.0f;      // of a short stroke: 1 down, with the weight of the arm at once, -1 up, where it comes late
+  float rises = 1.0f, lies = 0.0f, bites = 1.0f;  // and how quickly it is there, where it lies and how it takes hold
   float lean_db = 0.0f;   // of a row of strokes the first is leant on
   bool turns = false;     // whether the bow turns with it
   float late = 0.0f;      // seconds the whole group comes after the others

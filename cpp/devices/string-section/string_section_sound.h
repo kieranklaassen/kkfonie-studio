@@ -87,7 +87,9 @@ inline void StringSection::wake() {
   for (kit::Smoother* s : smoothers) s->snap(s->target);
   clock_.counter = 0;
   hands_.seed(0x57A6Eu + 7919u * count_);
+  bows_.seed(0xB0157u + 6101u * count_);
   pace_ = 1.0f;
+  rested_ = false;
   usual_ = 0.0f;
   last_on_ = now_ - static_cast<long>(sample_rate());
   again_ = false;
