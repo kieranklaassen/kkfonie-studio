@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Makes a fresh Amp orb ready to work on live-mix. It runs again on an orb that
+# starts from an old snapshot, so every step skips what is already there.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+step() {
+  local start=$SECONDS
+  echo "==> $*"
+  "$@"
+  echo "    $((SECONDS - start))s"
+}
+
+# What the plug-in host needs to build and run on Linux. Keep in step with the
+# plugin-host job in .github/workflows/ci.yml.
+system_packages() {
+  local wanted=(
+    build-essential cmake ninja-build xvfb pkgconf
+    libasound2-dev libfreetype-dev libfontconfig-dev libx11-dev libxcomposite-dev
+    libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxrender-dev
+    libgl1-mesa-dev libegl-dev
+  )
+  local missing=() package
+  for package in "${wanted[@]}"; do
+    if [ "$(dpkg-query -W -f='${db:Status-Status}' "$package" 2> /dev/null)" != installed ]; then
+      missing+=("$package")
+    fi
+  done
+  if [ "${#missing[@]}" -gt 0 ]; then
+    sudo apt-get update -qq
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends "${missing[@]}"
+  fi
+}
+
+step system_packages
+# Also builds dist/ (the prepare script).
+step pnpm install --frozen-lockfile --prefer-offline
+step pnpm exec playwright install chromium
