@@ -73,9 +73,9 @@ class RightArm {
       // Down the arm has its weight at once and lets go of it, up it is lighter and gains on
       // its way, and it comes a little later.
       back_ = way * min(3.3333f * hand, 1.0f);
-      lies_ = -0.2f * back_;
+      lies_ = (stroke == kShort ? -0.32f : -0.25f) * back_;
       lasts_ *= std::exp(0.05f * back_);
-      alike_ = db_to_gain((stroke == kThrown ? 0.7f : -0.5f) * back_ + (springs_ ? 0.0f : 2.0f * hand * clamp(rng.gaussian(), -2.0f, 2.0f)));
+      alike_ = db_to_gain((stroke == kThrown ? 0.7f : springs_ ? 0.0f : 1.2f) * back_ + (springs_ ? 0.0f : 2.0f * hand * clamp(rng.gaussian(), -2.0f, 2.0f)));
     }
     if (springs_ && stroke != kLong && stroke != kTremolo) {
       // No stroke is like the last: not in how loud it is nor in where it falls.
