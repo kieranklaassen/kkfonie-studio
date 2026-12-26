@@ -11,3 +11,4 @@ playground/dist/
 browser-tests/.build/
 playground/screenshots/
 docs/api/
+.amp/portals/*
