@@ -391,14 +391,20 @@ void has_a_wide_reach() {
 // Over the board there is hardly any top and near the bridge hardly any ground, drawn
 // long and trembling.
 void the_place_is_heard() {
-  const std::vector<Event> five = chord(0.0, {50, 57, 65, 72, 76}, 9.0);
+  // Four chords of each, since no two are drawn alike.
+  std::vector<Event> five;
+  for (int i = 0; i < 4; ++i) five = five + chord(3.6 * i, {50, 57, 65, 72, 76}, 2.2, 0.8f, 1 + 5 * i);
   for (float way : {0.0f, 4.0f}) {
     double top[3];
     for (int i = 0; i < 3; ++i) {
-      const double share = std::pow(10.0, 0.1 * above(play({{kWay, way}, {kPlace, std::vector<float>{0.0f, 0.4f, 1.0f}[i]}}, five, 2.2).left, 2000.0, 0.8, 2.1));
-      top[i] = 10.0 * std::log10(share / (1.0 - share));
+      const Stereo s = play({{kWay, way}, {kPlace, std::vector<float>{0.0f, 0.4f, 1.0f}[i]}}, five, 13.2);
+      top[i] = 0.0;
+      for (int j = 0; j < 4; ++j) {
+        const double share = std::pow(10.0, 0.1 * above(s.left, 2000.0, 3.6 * j + 0.8, 3.6 * j + 2.1));
+        top[i] += 2.5 * std::log10(share / (1.0 - share));
+      }
     }
-    EXPECT(top[1] > top[0] + 3.0 && top[2] > top[1] + 5.0, SAY("what lies over 2 kHz is, against what lies under it, %.0f dB over the board, %.0f as usual and %.0f at the bridge, way %.0f", top[0], top[1], top[2], way));
+    EXPECT(top[1] > top[0] + 3.0 && top[2] > top[1] + 5.0, SAY("what lies over 2 kHz is, against what lies under it, %.1f dB over the board, %.1f as usual and %.1f at the bridge, way %.0f", top[0], top[1], top[2], way));
   }
 }
 
@@ -476,7 +482,8 @@ double there_after(const std::vector<float>& x, double key, double hz, double sh
   while (t < 0.5 && power(key + t) < share * later) t += 0.004;
   return 1000.0 * t;
 }
-// In a line the new note is there with its key: no note swells up from below again.
+// In a line the new note is there with its key, some decibels under what it comes to: the
+// bows of a real section sink behind a change and are themselves again a fifth of a second later.
 void joined_notes_are_there_at_once() {
   std::vector<double> half, most, fresh;
   for (float each : {0.5f, 0.9f}) {
@@ -484,10 +491,10 @@ void joined_notes_are_there_at_once() {
     const std::vector<float> line = {69, 71, 72, 76, 74, 72, 77, 76, 74, 79, 77, 72, 74, 71, 72, 69};
     for (size_t i = 0; i < line.size(); ++i) events.push_back(on(each * i, 1 + static_cast<int>(i), line[i])), events.push_back(off(each * (i + 1) + 0.03, 1 + static_cast<int>(i)));
     const Stereo s = play({{kPart, 1.0f}, {kRoom, 0.0f}}, events, each * line.size() + 0.2);
-    for (size_t i = 1; i < line.size(); ++i) half.push_back(there_after(s.left, each * i, midi(line[i]), 0.5)), most.push_back(there_after(s.left, each * i, midi(line[i]), 0.8));
+    for (size_t i = 1; i < line.size(); ++i) half.push_back(there_after(s.left, each * i, midi(line[i]), 0.25)), most.push_back(there_after(s.left, each * i, midi(line[i]), 0.8));
   }
   std::sort(most.begin(), most.end());
-  EXPECT(middle(half) < 50.0 && middle(most) < 70.0, SAY("a joined note has half its power after %.0f ms and four fifths after %.0f, three in four within %.0f", middle(half), middle(most), most[most.size() * 3 / 4]));
+  EXPECT(middle(half) < 45.0 && middle(most) < 200.0, SAY("a joined note has a quarter of its power after %.0f ms and four fifths after %.0f, three in four within %.0f", middle(half), middle(most), most[most.size() * 3 / 4]));
   for (float note : {48.0f, 55.0f, 62.0f, 69.0f, 76.0f}) fresh.push_back(there_after(play({{kRoom, 0.0f}}, {on(0.1, 1, note)}, 0.8).left, 0.1, midi(note), 0.1));
   EXPECT(middle(fresh) < 110.0, SAY("and a fresh one is within 10 dB of its best after %.0f ms", middle(fresh)));
 }
@@ -608,10 +615,12 @@ void levels_and_cost() {
   double high = -100.0, low = 100.0, tops = -100.0, bottoms = 100.0;
   for (float note = 36.0f; note <= 84.0f; note += 4.0f) {
     double p = 0.0, power = 0.0;
-    const Stereo s = play({}, {on(0.0, 1, note), off(1.5, 1), on(2.5, 2, note), off(4.0, 2), on(5.0, 3, note), off(6.5, 3)}, 6.6);
-    for (double t : {0.0, 2.5, 5.0}) {
-      p += db(std::max(peak(s.left, at(t), at(t + 1.5)), peak(s.right, at(t), at(t + 1.5)))) / 3.0;
-      power += (std::pow(rms(s.left, at(t + 0.4), at(t + 1.5)), 2) + std::pow(rms(s.right, at(t + 0.4), at(t + 1.5)), 2)) / 6.0;
+    std::vector<Event> six;
+    for (int i = 0; i < 6; ++i) six.push_back(on(2.5 * i, i + 1, note)), six.push_back(off(2.5 * i + 1.5, i + 1));
+    const Stereo s = play({}, six, 14.1);
+    for (double t = 0.0; t < 13.0; t += 2.5) {
+      p += db(std::max(peak(s.left, at(t), at(t + 1.5)), peak(s.right, at(t), at(t + 1.5)))) / 6.0;
+      power += (std::pow(rms(s.left, at(t + 0.4), at(t + 1.5)), 2) + std::pow(rms(s.right, at(t + 0.4), at(t + 1.5)), 2)) / 12.0;
     }
     const double l = 10.0 * std::log10(power);
     high = std::max(high, l), low = std::min(low, l), tops = std::max(tops, p), bottoms = std::min(bottoms, p);

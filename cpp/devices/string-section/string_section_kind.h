@@ -110,6 +110,8 @@ constexpr float kRounder[kGroups] = {50.0f, 63.0f, 63.0f, 65.0f, 65.0f};
 // How much hair is heard at the front of a stroke, one figure for each way to play.
 constexpr float kFront[6] = {0.36f, 0.75f, 1.5f, 0.0f, 0.36f, 0.0f};
 
+// From these notes on a group is heard over the ones below it, as high strings are.
+constexpr float kCarries[kGroups] = {52.0f, 57.0f, 61.0f, 70.0f, 72.0f};
 // Hair rubs over the string from about its note up to here, in hertz. What lies under the
 // note is a puff of air, which is how a horn or a flute begins and never a bow.
 constexpr float kRub = 1700.0f;

@@ -105,7 +105,7 @@ inline void Player::begin(const Asked& ask) {
   lands_ = 1.0f + 0.4f * ask.hand * rng_.bipolar();
   moved_ = slaps_ = thumps_ = 0.0f;
   leans();
-  attack_ = ask.attack * std::sqrt(kKinds[group_].slow) * std::exp(0.5f * ask.hand * clamp(rng_.gaussian(), -1.8f, 1.8f)) * clamp(0.35f + 0.9f * plan_.pace, 0.5f, 1.9f) * (way_kind_ == kEachBow ? 0.45f : 1.0f);
+  attack_ = ask.attack * std::sqrt(kKinds[group_].slow) * std::exp(0.5f * ask.hand * clamp(rng_.gaussian(), -1.8f, 1.8f)) * clamp(0.35f + 0.9f * plan_.pace, 0.5f, 1.9f) * plan_.eases * (way_kind_ == kEachBow ? 0.45f : 1.0f);
   own_from_ = clamp(1.0f + 0.7f * ask.hand * rng_.gaussian(), 0.2f, 2.0f);
   own_opens_ = std::exp(0.6f * ask.hand * clamp(rng_.gaussian(), -1.8f, 1.8f));
   own_falls_ = clamp(1.0f + 0.9f * ask.hand * rng_.gaussian(), 0.0f, 2.5f);
@@ -132,13 +132,14 @@ inline void Player::join(const Asked& ask, bool turns) {
   // Within a bow a note goes on from where the one before had got to, and does not
   // begin its swell from below again.
   if (!turns) plan_.from_db = clamp(down_ + own_db_, 0.0f, 1.3f);
+  if (turns && way_kind_ == kJoined) plan_.from_db = min(plan_.from_db, 2.5f);
   leans();
   key = cue_key_;
   lifting_ = false;
   const float goes = cue_note_ - (kind.open[string_] + at_);
   const float far = std::fabs(goes);
   const float loose = 2.0f * ask.hand;
-  const bool slides = !turns && far > 0.4f && rng_.uniform() < plan_.slides;
+  const bool slides = (!turns || way_kind_ == kJoined) && far > 0.4f && rng_.uniform() < plan_.slides;
   const int s = slides && cue_note_ > kind.open[string_] - 0.3f && cue_note_ < kind.open[string_] + 26.0f ? string_ : choose_string(cue_note_, far < 5.5f);
   if (s != string_) {
     // Another string: the finger is there already when the bow gets to it.
@@ -153,8 +154,8 @@ inline void Player::join(const Asked& ask, bool turns) {
     // A slide is heard; a step is only the time a finger takes to fall or to let go,
     // and a jump is a switch.
     const float haste = clamp(1.6f * plan_.pace, 0.45f, 1.0f);
-    float seconds = slides ? (0.055f + 0.06f * rng_.uniform() + 0.006f * far) * (0.55f + 1.5f * ask.slide)
-                           : 0.02f * std::exp(0.55f * loose * clamp(rng_.gaussian(), -1.8f, 1.6f));
+    float seconds = slides ? (0.035f + 0.04f * rng_.uniform() + 0.005f * far) * (0.6f + 1.9f * ask.slide * ask.slide)
+                           : (far < 1.5f ? 0.012f + 0.022f * smooth_step((plan_.pace - 0.2f) * 2.2f) : 0.008f) * std::exp(0.55f * loose * clamp(rng_.gaussian(), -1.8f, 1.6f));
     seconds = clamp(seconds * haste, 0.004f, 0.4f);
     if (seconds < 0.008f || (far > 2.5f && !slides)) {
       at_ = to_;
@@ -167,16 +168,18 @@ inline void Player::join(const Asked& ask, bool turns) {
   }
   asks_wood_ = true;
   miss_ = 0.01f * (3.0f + 11.0f * ask.tuning) * clamp(rng_.gaussian(), -2.0f, 2.0f) * loose;
-  roll(ask, rolled_ > 0.3f && rng_.uniform() < 0.8f);
+  roll(ask, rolled_ > 0.2f && rng_.uniform() < 0.72f - 0.3f * smooth_step((plan_.pace - 0.25f) * 2.5f));
   note_age_ = 0.0f;
   own_from_ = clamp(1.0f + 0.7f * ask.hand * rng_.gaussian(), 0.0f, 2.0f) * (turns ? 1.0f : 0.6f);
   own_opens_ = std::exp(0.6f * ask.hand * clamp(rng_.gaussian(), -1.8f, 1.8f));
   own_falls_ = clamp(1.0f + 0.9f * ask.hand * rng_.gaussian(), 0.0f, 2.5f);
   own_db_ = 1.6f * ask.hand * rng_.gaussian();
-  // Some give at the join, some do not; in a group nobody's gap is heard alone.
-  dip_ = rng_.uniform() < 0.3f ? 0.0f : 1.0f - db_to_gain(-plan_.dip * (0.4f + 1.4f * rng_.uniform()));
-  dip_at_ = 0.003f + 0.014f * rng_.uniform();
-  dip_back_ = (0.018f + 0.034f * rng_.uniform()) * clamp(1.6f * plan_.pace, 0.5f, 1.0f);
+  // Everybody gives a little behind the change and lets the new note come up, each in their
+  // own time: so the group breathes from note to note and no gap is heard.
+  const float time = smooth_step((plan_.pace - 0.14f) * 2.6f);
+  dip_ = 1.0f - db_to_gain(-0.85f * plan_.dip * (0.45f + 0.55f * time) * (0.6f + 0.8f * rng_.uniform()));
+  dip_at_ = 0.01f + (0.012f + 0.036f * time) * (0.6f + 0.8f * rng_.uniform());
+  dip_back_ = (0.045f + 0.12f * time) * (0.7f + 0.6f * rng_.uniform());
   // With a bow each there is a breath of air between two notes, longer when there is time.
   if (turns && way_kind_ == kEachBow) {
     dip_ = 1.0f - (1.0f - dip_) * db_to_gain(-9.0f - 8.0f * rng_.uniform());
@@ -303,22 +306,22 @@ inline void Player::hand(const Asked& ask, float dt) {
   rolls_left_ -= dt;
   if (rolls_left_ <= 0.0f) {
     const bool rests = rolls_now_ == 1.0f;
-    rolls_now_ = rests ? 1.0f - min(1.0f, loose * (0.55f + 0.45f * rng_.uniform())) : 1.0f;
-    rolls_left_ = rests ? 0.25f + 0.7f * rng_.uniform() : 0.9f + 3.0f * rng_.uniform();
+    rolls_now_ = rests ? 1.0f - min(0.7f, loose * (0.2f + 0.4f * rng_.uniform())) : 1.0f;
+    rolls_left_ = rests ? 0.3f + 0.6f * rng_.uniform() : 1.6f + 4.0f * rng_.uniform();
   }
   rolled_ += (grown * rolls_now_ - rolled_) * min(1.0f, dt * (rolls_now_ < 1.0f || roll_since_ > 1.5f ? 6.0f : 14.0f));
   if (rolled_ > 1.0e-3f) {
     const float warm = clamp(1.2f * arch_ - 0.2f, 0.0f, 1.2f);
-    turn_ += kind.roll * ask.vibrato_rate * roll_rate_ * (1.0f + rate_drift_) * (0.86f + 0.08f * rolled_ + 0.06f * warm) * dt;
+    turn_ += kind.roll * ask.vibrato_rate * roll_rate_ * (1.0f + rate_drift_) * (0.8f + 0.08f * rolled_ + 0.06f * warm) * dt;
     if (turn_ >= 1.0f) {
       turn_ -= 1.0f;
-      rate_drift_ = 0.45f * rate_drift_ + 0.46f * ask.hand * rng_.bipolar();
-      wide_drift_ = clamp(0.4f * wide_drift_ + 0.8f * ask.hand * rng_.bipolar(), -0.6f, 0.7f);
+      rate_drift_ = 0.6f * rate_drift_ + 0.11f * ask.hand * rng_.bipolar();
+      wide_drift_ = clamp(0.6f * wide_drift_ + 0.34f * ask.hand * rng_.bipolar(), -0.5f, 0.5f);
     }
     wander_ += (rng_.bipolar() - wander_) * min(1.0f, dt * 30.0f);
     const float s = SineTable::lookup(turn_);
-    const float wide = 2.0f * ask.vibrato * kind.wide * rolled_ * roll_wide_ * (1.0f + wide_drift_) * (0.75f + 0.35f * warm) * (0.12f + 1.36f * smooth_step(0.12f + 0.8f * colour_));
-    sway_ = wide * (s + 0.12f * SineTable::lookup(2.0f * turn_) - 0.04f + 0.8f * wander_);
+    const float wide = 2.0f * ask.vibrato * kind.wide * rolled_ * roll_wide_ * (1.0f + wide_drift_) * (0.9f + 0.12f * warm) * (0.6f + 0.45f * smooth_step(0.1f + 1.1f * colour_));
+    sway_ = wide * (s + 0.12f * SineTable::lookup(2.0f * turn_) - 0.04f + 0.15f * wander_);
   } else {
     sway_ = 0.0f;
   }
@@ -393,7 +396,7 @@ inline void Player::arm(const Asked& ask, float gain, float dt) {
   down_ = down_ > 60.0f ? down : down_ + (down - down_) * min(1.0f, dt * 15.0f);
   arch_ = db_to_gain(-down_);
   float dip = 0.0f;
-  if (dip_ > 0.0f && note_age_ < 0.25f) {
+  if (dip_ > 0.0f && note_age_ < 0.4f) {
     const float off = (note_age_ - dip_at_) * (note_age_ < dip_at_ ? 1.0f / (dip_at_ + 0.012f) : 1.0f / dip_back_);
     dip = dip_ * (1.0f - smooth_step(std::fabs(off)));
   }
@@ -435,8 +438,8 @@ inline void Player::arm(const Asked& ask, float gain, float dt) {
     moved_ = 0.4f * (strong - 0.65f);
     draw = way_ * 1.4f * (0.12f + 0.88f * smooth_step(1.15f * t)) * odd_;
     lay = lands_ * (0.6f + 0.55f * std::exp(-2.5f * t)) * clamp((1.0f - t) * 2.2f, 0.0f, 1.0f);
-    bite = (0.25f + 0.9f * strong * strong) * bite_ * std::exp(-since_ / (0.006f + 0.8f * period));
-    least = 0.55f;
+    bite = (0.55f + 0.6f * strong * strong) * bite_ * std::exp(-since_ / (0.006f + 0.8f * period));
+    least = 0.75f;
     catches = 0.6f + 0.6f * strong;
     if (t >= 1.0f) {
       on_ = false;

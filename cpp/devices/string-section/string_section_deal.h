@@ -328,9 +328,13 @@ inline string_section::Gesture StringSection::gesture(int group, const string_se
   g.pace = pace_;
   // Out of nothing only where the touch is very soft.
   const float softly = clamp(1.7f - 2.0f * key.gain, 0.0f, 1.0f);
-  g.from_db = (3.6f + 5.0f * softly) * (0.25f + 0.75f * slow) * clamp(1.0f + 0.35f * loose * hands_.gaussian(), 0.3f, 1.8f);
-  g.opens = (0.12f + 0.5f * clamp(pace_, 0.1f, 1.8f)) * std::exp2(0.4f * lean + 0.6f * loose * clamp(hands_.gaussian(), -1.6f, 1.6f));
-  g.falls_db = 5.6f * clamp(1.0f - 0.5f * lean + 0.4f * loose * hands_.gaussian(), 0.0f, 2.4f);
+  // A bite, a bounce and a pluck are over before a bow opens a note.
+  const bool opened = sustains();
+  g.from_db = (opened ? 1.4f + 7.0f * softly : 3.6f + 5.0f * softly) * (0.25f + 0.75f * slow) * clamp(1.0f + 0.35f * loose * hands_.gaussian(), 0.3f, 1.8f);
+  g.opens = (opened ? (0.1f + 0.24f * clamp(pace_, 0.1f, 1.8f)) * (1.0f + 1.6f * softly) : 0.12f + 0.5f * clamp(pace_, 0.1f, 1.8f)) *
+            std::exp2(0.4f * lean + 0.6f * loose * clamp(hands_.gaussian(), -1.6f, 1.6f));
+  if (opened) g.eases = 0.6f + 0.8f * softly;
+  g.falls_db = (opened ? 4.4f : 5.6f) * clamp(1.0f - 0.5f * lean + 0.4f * loose * hands_.gaussian(), 0.0f, 2.4f);
   // Where a line goes up or leans in, a long note may as well go on growing into the
   // next one; and now and then one simply stays.
   const float turn = hands_.uniform();
@@ -343,12 +347,12 @@ inline string_section::Gesture StringSection::gesture(int group, const string_se
   g.breath_db = 1.1f * loose * (0.5f + hands_.uniform());
   g.breath_rate = 0.2f + 0.2f * hands_.uniform();
   g.breath = hands_.uniform();
-  g.roll_waits = 0.28f * std::exp(0.35f * loose * hands_.bipolar()) * clamp(0.15f + 0.7f * pace_, 0.2f, 1.1f) * std::exp2(-0.5f * lean);
+  g.roll_waits = 0.17f * std::exp(0.35f * loose * hands_.bipolar()) * clamp(0.15f + 0.7f * pace_, 0.2f, 1.1f) * std::exp2(-0.5f * lean);
   g.roll_wide = std::exp2(0.35f * lean + 0.2f * loose * hands_.bipolar());
   g.roll_rate = 1.0f + 0.05f * lean + 0.02f * loose * hands_.bipolar();
-  g.slides = clamp(1.1f * ask_.slide * ask_.slide * (far > 2.5f ? 0.8f : 1.0f) * (1.0f + 0.7f * lean) * (0.4f + hands_.uniform()), 0.0f, 1.0f);
+  g.slides = clamp(1.1f * ask_.slide * ask_.slide * (far > 2.5f ? 0.8f : 0.7f + 0.3f * ask_.slide) * (1.0f + 0.7f * lean) * (0.4f + hands_.uniform()), 0.0f, 1.0f);
   if (ask_.slide > 0.95f) g.slides = 1.0f;
-  g.dip = 0.4f + 1.8f * hands_.uniform() * loose + (far > 5.5f ? 1.0f : 0.0f);
+  g.dip = (far > 2.6f ? 2.0f + 2.6f * hands_.uniform() : 3.0f + 3.4f * hands_.uniform()) * min(loose, 1.0f);
   // The softer, the less they are sure of each other's moment.
   const float soft = clamp(1.9f - 1.3f * key.gain * (0.35f + ask_.swell), 0.7f, 1.9f);
   g.spread = (0.004f + 0.075f * ask_.apart) * soft * clamp(0.35f + 0.8f * pace_, 0.35f, 1.0f) + 0.3f * ask_.attack * ask_.apart;
@@ -365,6 +369,11 @@ inline string_section::Gesture StringSection::gesture(int group, const string_se
   } else {
     strokes_[group] = 1;
   }
+  // A desk bows a line together. Some notes go in one bow, fewer the louder it is, and
+  // where that is used up everybody turns with the same new note.
+  const float drawn = static_cast<float>(now_ - turned_[group]) / sample_rate();
+  g.turns = ask_.way == kJoined && drawn > (3.4f - 2.2f * ask_.swell) * (1.0f + 0.25f * loose * hands_.bipolar()) && pace_ > 0.2f;
+  if (g.turns) turned_[group] = now_;
   ways_[group] = ways_[group] > 0.0f ? -1.0f : 1.0f;
   g.way = ways_[group];
   return g;
@@ -373,8 +382,9 @@ inline string_section::Gesture StringSection::gesture(int group, const string_se
 inline void StringSection::cue(string_section::Player& one, int key, const string_section::Gesture& gesture) {
   using namespace string_section;
   int which = kStarts;
-  if (sustains() && one.sounds() && !one.leaves() && ask_.way != kTrembling) which = ask_.way == kEachBow ? kTurnsTo : kJoins;
+  if (sustains() && one.sounds() && !one.leaves() && ask_.way != kTrembling) which = ask_.way == kEachBow || gesture.turns ? kTurnsTo : kJoins;
   if (ask_.way == kTrembling && one.sounds()) which = kJoins;
+  if (which == kStarts) turned_[one.group()] = now_;
   // In a line most of them are there at once and a few a little after.
   const float own = 0.5f * one.late() + 0.5f * hands_.uniform();
   const float line = smooth_step((pace_ - 0.9f) * 1.6f);

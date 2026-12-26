@@ -122,7 +122,7 @@ export const SOLO_VIOLIN_PARAMS = {
     name: 'Vibrato delay',
     min: 0.03,
     max: 3,
-    default: 0.24,
+    default: 0.2,
     taper: 'log',
     unit: 's',
     description:

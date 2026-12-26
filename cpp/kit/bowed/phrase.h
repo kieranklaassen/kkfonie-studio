@@ -66,9 +66,11 @@ struct Roll {
   static float smooth(float x) { return x < 0.0f ? 0.0f : (x > 1.0f ? 1.0f : x * x * (3.0f - 2.0f * x)); }
   void draw(float tension, float pace, float delay, float note, bool rolling, float hand, const Instrument& is, Rng& rng) {
     const float loose = min(hand * 3.3333f, 2.0f);  // one at the usual setting
-    goes_on = rolling && rng.uniform() < 0.45f - 0.4f * smooth(pace);
+    // Most of the time the hand comes to rest for the change and takes the roll up again
+    // once the new note stands.
+    goes_on = rolling && rng.uniform() < 0.62f - 0.34f * smooth((pace - 0.25f) * 2.5f);
     waits = delay * std::exp(0.62f * loose * clamp(rng.gaussian(), -2.0f, 2.0f)) * std::exp2(-0.8f * tension) * clamp(0.12f + 0.72f * pace, 0.25f, 1.0f);
-    grows = 0.1f + 0.75f * waits;
+    grows = 0.08f + 0.6f * waits;
     width = std::exp(0.2f * loose * clamp(rng.gaussian(), -2.0f, 2.0f)) * std::exp2((tension > 0.0f ? 0.36f : 0.3f) * tension * min(loose, 1.0f));
     rate = 1.0f + 0.09f * tension * min(loose, 1.0f) + 0.05f * loose * rng.bipolar();
     // The thicker the string and the farther apart its places, the slower and the
@@ -80,11 +82,11 @@ struct Roll {
     // Not where the line leans in.
     const float straight = rng.uniform();
     const float seldom = min(loose, 1.0f) * 0.75f * clamp(0.7f - tension, 0.0f, 1.0f);
-    if (straight < 0.12f * seldom) {
+    if (straight < 0.05f * seldom) {
       waits += 0.45f + 0.6f * rng.uniform();
       grows = 0.7f;
       goes_on = false;
-    } else if (straight < 0.17f * seldom) {
+    } else if (straight < 0.08f * seldom) {
       width *= 0.12f;
     }
   }

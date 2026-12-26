@@ -121,30 +121,28 @@ struct Join {
     if (sings) {
       seconds = (is.slide_least + is.slide_more * rng.uniform() + is.slide_far * far) * (0.55f + 1.3f * slide * slide * (1.0f + 0.08f * far));
     } else {
+      // Under one hand a finger falls or lets go, and the string has its new length at
+      // once. The nearest one lies against it and rolls into its place, and where there is
+      // time for that the last of the way is slow.
+      const float rolls_in = far < 1.5f ? 1.0f + 1.9f * smooth_step((pace - 0.2f) * 2.2f) : 1.0f;
       const float usual = far < 1.5f ? is.way_near : (far < 2.6f ? is.way_step : is.way_leap);
-      seconds = clamp(usual * (0.55f + 1.3f * slide) * std::exp(0.75f * loose * clamp(rng.gaussian(), -2.0f, 1.5f)), 0.004f, 0.09f) * quick;
+      const float goes = rng.uniform() < 0.1f + 0.3f * slide ? 1.0f : 0.4f + 0.4f * rng.uniform();
+      seconds = clamp(goes * usual * rolls_in * (0.75f + 0.8f * slide) * std::exp(0.4f * loose * clamp(rng.gaussian(), -2.0f, 1.5f)), 0.004f, 0.06f * rolls_in) * quick;
       falls = leap || seconds < 0.012f;
     }
-    wait = 0.003f * rng.uniform() * min(loose, 1.0f);
-    // Clean, light, or with a breath.
+    // The bow gives a little before the finger goes, sinks for a moment behind it and then
+    // lets the new note come up: without that a line is one tone that changes its height.
+    // Where the notes are short all of it is over at once.
+    const float time = smooth_step((pace - 0.14f) * 2.6f), some = min(loose, 1.0f);
+    wait = (0.002f + 0.014f * time) * (0.4f + 0.9f * rng.uniform()) * some;
     const float kind = rng.uniform();
-    const float clean = leap ? 0.25f : 0.12f, light = leap ? 0.55f : 0.35f;
-    dip = noise = 0.0f;
-    if (kind > light) {
-      dip = leap ? 0.8f + 2.2f * rng.uniform() : 1.5f + 4.0f * rng.uniform();
-      noise = 0.5f + 1.8f * rng.uniform() + 0.4f * dip;
-    } else if (kind > clean) {
-      if (rng.uniform() < 0.5f) {
-        dip = 0.5f + 1.5f * rng.uniform();
-      } else {
-        noise = 0.5f + 1.8f * rng.uniform();
-      }
-    }
-    dip *= min(loose, 1.0f);
-    noise *= 0.4f * min(loose, 1.0f);
-    dip_at = clamp(0.4f * seconds + 0.006f + 0.008f * loose * rng.gaussian(), 0.002f, 0.03f) * quick;
-    heals = clamp(0.025f + 0.01f * loose * rng.gaussian(), 0.012f, 0.05f) * quick;
-    level = clamp(-0.4f + 1.5f * loose * rng.gaussian(), -4.0f, 3.0f);
+    dip = leap ? 1.0f + 3.0f * rng.uniform() : 1.4f + 5.2f * rng.uniform();
+    if (kind < 0.13f) dip *= 0.3f;  // one in eight is clean
+    dip *= (0.4f + 0.6f * time) * some;
+    noise = (1.0f + 2.6f * rng.uniform() + 0.35f * dip) * (kind < 0.35f ? 0.3f : 1.0f) * some;
+    dip_at = wait + (0.010f + 0.018f * time) * (0.7f + 0.6f * rng.uniform());
+    heals = (0.05f + 0.13f * time) * (0.7f + 0.6f * rng.uniform());
+    level = clamp(1.8f * loose * rng.gaussian(), -3.2f, 3.0f);
   }
 };
 
@@ -238,20 +236,20 @@ class LeftHand {
     if (rolled_ > 1.0e-4f && ask.vibrato > 0.0f) {
       // It widens and quickens as the bow opens the note, and rests as that sinks.
       const float warm = clamp(1.25f * opened - 0.25f, 0.0f, 1.2f);
-      const float rate = ask.vibrato_rate * rate_ * (1.0f + rate_drift_ + 0.06f * (strength - 0.7f)) * (0.84f + 0.1f * rolled_ + 0.07f * warm);
+      const float rate = ask.vibrato_rate * rate_ * (1.0f + rate_drift_ + 0.25f * (strength - 0.7f)) * (0.79f + 0.1f * rolled_ + 0.07f * warm);
       turn_ += rate * dt;
       if (turn_ >= 1.0f) {
         turn_ -= 1.0f;
-        rate_drift_ = 0.4f * rate_drift_ + 0.6f * ask.is->roll_floats * ask.hand * rng.bipolar();
-        depth_drift_ = clamp(0.4f * depth_drift_ + 1.5f * ask.hand * rng.bipolar(), -0.7f, 0.8f);
+        rate_drift_ = 0.6f * rate_drift_ + 0.15f * ask.is->roll_floats * ask.hand * rng.bipolar();
+        depth_drift_ = clamp(0.6f * depth_drift_ + 0.75f * ask.hand * rng.bipolar(), -0.5f, 0.5f);
       }
       // A hand is never quite where a clean wave would have it.
       wander_ += (rng.bipolar() - wander_) * min(1.0f, dt * 30.0f);
-      const float width = ask.is->roll * ask.vibrato * rolled_ * width_ * (1.0f + depth_drift_) * (0.62f + 0.3f * strength) * (0.76f + 0.4f * warm) * clamp(1.0f + ask.is->leans_roll * leant, 0.12f, 1.6f);
+      const float width = ask.is->roll * ask.vibrato * rolled_ * width_ * (1.0f + depth_drift_) * (0.5f + 0.42f * strength) * (0.76f + 0.4f * warm) * clamp(1.0f + ask.is->leans_roll * leant, 0.12f, 1.6f);
       const float sway = SineTable::lookup(turn_);
       // Quicker up than down, and a little more of it under the note than over.
       const float roll = sway + 0.12f * SineTable::lookup(2.0f * turn_);
-      bend_ = width * (0.5f * roll - 0.03f + 0.9f * wander_);
+      bend_ = width * (0.5f * roll - 0.03f + 0.15f * wander_);
     } else {
       bend_ = 0.0f;
       turn_ = 0.0f;

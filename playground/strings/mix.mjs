@@ -1,6 +1,6 @@
 // The nine stems into one hall and one level. node mix.mjs stems out.wav
 import { readWav, wav, device, R } from './player.mjs'
-import { scenes } from './score.mjs'
+import { scenes, LOW } from './score.mjs'
 import { when } from './perform.mjs'
 const [, , dir, out] = process.argv,
   db = (x) => 10 ** (x / 20)
@@ -11,15 +11,16 @@ const L = {
   va: [1.5, 0, -5.5],
   vc: [2, 0, -6.5],
   cb: [3, 0, -9],
-  sv: [-5, -0.22, -7],
-  sa: [-3, 0.1, -7],
-  sc: [-4, 0.2, -7.5],
+  sv: [-5, -0.22, -5],
+  sa: [-3, 0.1, -5],
+  sc: [-4, 0.2, -5.5],
   sb: [-3, 0.35, -9.5],
 }
 // the hand of whoever recorded it, on the quiet scenes
-const ride = { A: 5, B: 4.5, C: 3.5, D: 6.5, E: 2.5, F: 4, G: 2, H: 5 }
+const ride = { A: 5, B: 4.5, C: 3.5, D: 6.5, E: 2.5, F: 4, G: 2, H: 5, I: 7 }
 let m, w
-for (const [k, [g, pan, send]] of Object.entries(L)) {
+for (const [k, [own, pan, send]] of Object.entries(L)) {
+  const g = own - (k[0] === 's' ? 0 : LOW)
   const p = readWav(`${dir}/${k}.wav`),
     n = p[0].length
   m ??= [new Float32Array(n), new Float32Array(n)]

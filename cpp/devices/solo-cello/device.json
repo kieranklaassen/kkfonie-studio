@@ -487,7 +487,7 @@
       "name": "Vibrato delay",
       "min": 0.03,
       "max": 3,
-      "default": 0.3,
+      "default": 0.2,
       "taper": "log",
       "unit": "s",
       "description": "How long a note stands still before the finger begins to roll. The rolling then grows for about as long again."
@@ -495,9 +495,9 @@
     {
       "key": "leftHand",
       "name": "Left hand",
-      "choices": ["Sings", "Clean slurs", "Fresh bow"],
+      "choices": ["Sings", "Clean slurs", "Fresh bow", "Harmonics"],
       "default": 0,
-      "description": "What a key does while another is held: a line that is joined another way each time, a finger that simply falls in the same bow, or a new note with a new bow."
+      "description": "What the fingers do: join a line in another way each time, simply fall in one bow, take a new bow for each key, or only touch the string at the points where it whistles."
     },
     {
       "key": "slide",

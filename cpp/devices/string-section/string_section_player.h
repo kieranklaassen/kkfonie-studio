@@ -28,6 +28,7 @@ struct Key {
 struct Gesture {
   float from_db = 6.0f;   // how far under its best the note begins
   float opens = 0.4f;     // seconds until it is there
+  float eases = 1.0f;     // how much longer a soft bow takes to get going, against a middling one
   float falls_db = 3.0f;  // and how far it sinks after
   float breath_db = 1.0f, breath_rate = 0.3f, breath = 0.0f;  // the slow breathing under a held note
   float roll_waits = 0.25f, roll_wide = 1.0f, roll_rate = 1.0f;
@@ -39,6 +40,7 @@ struct Gesture {
   float shift = 0.0f;     // semitones from the key: the basses under a chord
   float length = 1.0f;    // of a short stroke, against its usual one
   float lean_db = 0.0f;   // of a row of strokes the first is leant on
+  bool turns = false;     // whether the bow turns with it
   float late = 0.0f;      // seconds the whole group comes after the others
 };
 
@@ -140,6 +142,7 @@ class Player {
   int wanted_key() const { return cue_ != kNothing ? cue_key_ : key; }
   int key_after(float dt) const { return cue_ != kNothing && cue_in_ <= dt ? cue_key_ : key; }  // a note begins as hard as its own key
   bool free() const { return cue_ == kNothing && (!on_ || lifting_ || stops_in_ >= 0.0f); }
+  int group() const { return group_; }
   bool leaves() const { return lifting_ && away_ > 0.07f; }  // for good: what comes now is a new note
   float late() const { return late_; }
   float note() const { return static_cast<float>(kKinds[group_].open[string_]) + at_; }
@@ -166,8 +169,9 @@ class Player {
   // Under this many hertz the tone is left as it is, over it lifted or taken away.
   float round_hz(bool harmonics) const { return kRound[group_] * (harmonics ? 0.4f : 1.0f - 0.5f * height() + (trembles_ || rests() ? 0.0f : 0.35f) * glass_); }
   bool rests() const { return way_kind_ == kThrown || way_kind_ == kPlucked; }  // left to ring by itself
+  bool brief() const { return way_kind_ == kShort || way_kind_ == kThrown; }
   bool is_short() const { return way_kind_ == kShort; }
-  bool slides() const { return travel_ < 1.0f && travel_step_ < 14.0f; }
+  bool slides() const { return travel_ < 1.0f && travel_step_ < 50.0f; }  // a step of a finger is over in a fiftieth of a second
   Rng& rng() { return rng_; }
 
   int key = -1;        // whose note this is

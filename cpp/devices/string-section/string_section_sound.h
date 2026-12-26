@@ -96,6 +96,7 @@ inline void StringSection::wake() {
     middle_[g] = 0.0f;
     ways_[g] = -1.0f;
     strokes_[g] = 0;
+    turned_[g] = now_;
     tides_[g] = lags_[g] = string_section::Wander();
     swells_[g] = ask_.swell;
   }

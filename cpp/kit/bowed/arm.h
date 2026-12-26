@@ -111,7 +111,7 @@ class RightArm {
     sunk_ = 1.0f - db_to_gain(-join.dip);
     sinks_at_ = join.dip_at;
     noise_ = db_to_gain(join.noise) - 1.0f;
-    own_to_ = 0.65f * join.level;
+    own_to_ = join.level;
     changing_ = 1.0f;
     // A note that has just come keeps what it came with for a moment.
     if (ask.is->moves > 0.0f) {
@@ -215,6 +215,7 @@ class RightArm {
   float scratch() const { return scratch_; }
   // 1 where a note goes over into the next and its edge is gone for a moment.
   float changing() const { return changing_; }
+  float sinks() const { return dip_; }  // how far it has sunk behind a change, 0 to 1
   // Between two bounces the stick trembles over a string that is choked by the
   // landing: it rings on for less than it would by itself.
   bool chokes() const { return on_ && damps_ > 0.0f && stroke_ == kThrown; }
@@ -277,7 +278,7 @@ class RightArm {
     scratch_ = (0.45f + 1.6f * bite + (turning_ ? 0.6f : 0.0f) + 2.2f * caught_ + (stroke_ == kTremolo ? 0.8f : 0.0f)) *
                (1.0f + noise_ * smooth_step(t * 120.0f) * (1.0f - smooth_step((t - 0.02f) * 16.0f)));
     // The hair is heard to take hold, however softly.
-    if (ask.is->rustles > 0.0f && stroke_ == kLong && !joined_) scratch_ += ask.is->rustles * dig_ * (0.6f + strength_) * std::exp(-max(since_ - 0.02f, 0.0f) * 14.0f);
+    if (ask.is->rustles > 0.0f && stroke_ == kLong && !joined_) scratch_ += ask.is->rustles * dig_ * (0.1f + 1.5f * strength_) * std::exp(-max(since_ - 0.02f, 0.0f) * 14.0f);
     // On a string that has just been given another length it takes a while to run smoothly again.
     settling_ = 0.0f;
     if (ask.is->settles > 0.0f && stroke_ == kLong && (joined_ || slurred_)) {
@@ -413,13 +414,17 @@ class RightArm {
     const float up = way_ < 0.0f ? 1.0f : -1.0f;
     // Quick notes are parts of one gesture and are not opened one by one.
     const float slow = smooth_step((ask.pace - 0.12f) * 1.6f);
-    from_db_ = (joined ? 8.0f : 11.0f) * (0.3f + 0.7f * slow) * clamp(1.0f + 0.12f * loose * up + 0.42f * free * clamp(rng.gaussian(), -1.6f, 1.2f), 0.05f, 1.6f);
+    // A firm bow has the note at once, and only a soft one lets it come out of nothing.
+    const bool drawn = stroke_ == kLong || stroke_ == kTremolo;
+    const float softly = clamp(1.6f - 1.9f * strength_to_, 0.0f, 1.0f);
+    from_db_ = (drawn ? (joined ? 6.0f : 2.5f + 6.0f * softly) : (joined ? 8.0f : 11.0f)) * (0.3f + 0.7f * slow) * clamp(1.0f + 0.12f * loose * up + (drawn ? 0.28f : 0.42f) * free * clamp(rng.gaussian(), -1.6f, 1.2f), 0.05f, 1.6f);
     // A line is not a row of swells: under a joined note the bow goes on, and what
     // the note still gains is little and comes late.
     if (joined && slurred_) from_db_ = slow * free * (rng.uniform() < 0.15f ? 0.4f + 1.0f * rng.uniform() : 0.4f * rng.uniform());
     // On its way up a note is still growing where it would otherwise be over its best.
-    peak_at_ = std::exp2(0.7f * lean + 0.25f * loose * up + 0.55f * free * clamp(rng.gaussian(), -1.7f, 1.4f));
-    falls_db_ = 3.7f * clamp(1.0f - 0.45f * lean - 0.2f * loose * up + 0.45f * loose * clamp(rng.gaussian(), -1.6f, 2.0f), 0.0f, 2.6f);
+    opens_in_ = drawn ? 0.5f + 1.3f * softly : 1.0f;
+    peak_at_ = opens_in_ * std::exp2(0.7f * lean + 0.25f * loose * up + 0.55f * free * clamp(rng.gaussian(), -1.7f, 1.4f));
+    falls_db_ = (drawn ? 2.7f + 1.8f * softly : 3.7f) * clamp(1.0f - 0.45f * lean - 0.2f * loose * up + 0.45f * loose * clamp(rng.gaussian(), -1.6f, 2.0f), 0.0f, 2.6f);
     // Behind the goal of a line the bow is let run out: some notes die under it.
     dies_ = rng.uniform() < 0.14f * min(loose, 1.0f) * (1.0f - 1.6f * lean) ? 1.2f + 2.6f * rng.uniform() : 0.3f * loose * rng.uniform();
     // And under it all the arm breathes once or twice over a long note.
@@ -435,13 +440,15 @@ class RightArm {
     const float open = clamp((0.12f + 0.48f * clamp(ask.pace, 0.1f, 1.7f)) * peak_at_, 0.09f, 2.4f);
     const float t = max(note_, 0.0f);
     const float opened = smooth_step(0.1f + 0.9f * t / open);
-    const float gone = smooth_step((t - 1.05f * open) / (0.7f + 1.2f * open));
+    // In a line the bow is let go of toward the end of each note: there it makes room for
+    // the next one.
+    const float gone = slurred_ ? smooth_step((t - 0.8f * open) / (0.2f + 0.9f * open)) : smooth_step((t - 1.05f * open) / (0.7f + 1.2f * open));
     const float hold = 1.0f - 0.8f * fed_share_;
     breath_ += breath_step_ * dt;
     if (breath_ >= 1.0f) breath_ -= 1.0f;
     const float dying = min(dies_ * max(0.0f, t - 1.3f * open), 15.0f);
     const float swings = breath_db_ * (0.4f + 0.8f * SineTable::lookup(breath_)) * smooth_step(t * 0.8f - (slurred_ ? 0.4f : 0.2f));
-    const float down = 2.0f * ask.swell * hold * (from_db_ * (1.0f - opened) + falls_db_ * gone + dying + swings - 3.0f * ask.tension * min(3.3333f * ask.hand, 1.0f));
+    const float down = 2.0f * ask.swell * hold * (from_db_ * (1.0f - opened) + (falls_db_ + (slurred_ ? 3.6f * min(3.3333f * ask.hand, 1.0f) : 0.0f)) * gone + dying + swings - 3.0f * ask.tension * min(3.3333f * ask.hand, 1.0f));
     // The arm has weight: it goes from where the last note left it.
     down_ += (down - down_) * (fresh_ ? 1.0f : min(1.0f, dt * (slurred() ? 90.0f : 17.0f)));
     fresh_ = false;
@@ -450,6 +457,7 @@ class RightArm {
     const float dip = t > 0.0f || changing_ > 0.0f ? sunk_ * (1.0f - smooth_step(std::fabs(off))) : 0.0f;
     leans_ = 0.14f * ask.swell * hold * (1.5f * (slurred_ ? 0.8f + 0.2f * opened : opened) - 0.4f - gone);
     // It leans a little farther in, and nearer to the bridge, where the line does.
+    dip_ = dip;
     return db_to_gain(own_ * hold - down_) * (1.0f - dip);
   }
 
@@ -651,8 +659,8 @@ class RightArm {
   float strength_to_ = 0.7f, sunk_ = 0.0f, dig_ = 1.0f, haste_ = 1.0f, brisk_ = 1.0f, arch_ = 1.0f, leans_ = 0.0f, scratch_ = 1.0f;
   float waver_place_ = 0.0f, waver_to_place_ = 0.0f;
   float walk_[3] = {}, walk_mid_[3] = {}, walk_to_[3] = {}, walk_left_[3] = {}, walk_step_[3] = {};
-  float sinks_at_ = 0.03f, noise_ = 0.0f, changing_ = 0.0f, own_ = 0.0f, own_to_ = 0.0f;
-  float from_db_ = 8.0f, peak_at_ = 1.0f, falls_db_ = 10.0f, dies_ = 0.0f, down_ = 0.0f;
+  float dip_ = 0.0f, sinks_at_ = 0.03f, noise_ = 0.0f, changing_ = 0.0f, own_ = 0.0f, own_to_ = 0.0f;
+  float from_db_ = 8.0f, opens_in_ = 1.0f, peak_at_ = 1.0f, falls_db_ = 10.0f, dies_ = 0.0f, down_ = 0.0f;
   float turns_in_ = 0.05f;
   float breath_db_ = 0.0f, breath_ = 0.0f, breath_step_ = 0.4f;
   bool fresh_ = true;

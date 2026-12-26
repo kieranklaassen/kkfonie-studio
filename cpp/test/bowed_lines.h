@@ -10,7 +10,7 @@ namespace bowed_measure {
 
 // When each note of a line has come: ms until it has `share` of the power it settles at.
 struct Came {
-  std::vector<double> half, most, off;
+  std::vector<double> there, half, most, off;
 };
 inline Came comes(const Knobs& knobs, const std::vector<float>& line, double each, double lasts) {
   std::vector<Event> events;
@@ -30,24 +30,27 @@ inline Came comes(const Knobs& knobs, const std::vector<float>& line, double eac
       while (t < each && now(t) < full - under) t += 0.002;
       return 1000.0 * t;
     };
-    out.half.push_back(when(3.0)), out.most.push_back(when(1.0));
+    out.there.push_back(when(6.0)), out.half.push_back(when(3.0)), out.most.push_back(when(1.0));
     out.off.push_back(std::fabs(pitch_of(s.left, midi(line[i]), from + 0.4 * each, from + 0.95 * each)));
   }
   return out;
 }
 
-// A joined note is there at once, never twice in the same way.
+// A joined note is there at once, never twice in the same way. It is heard within 6 dB of
+// what it comes to with its key; the bow of a real player sinks four or five behind a
+// change, and is itself again a fifth of a second later.
 inline void joined_notes_are_there() {
   std::vector<float> steps, leaps;
   const float way[] = {0, 2, 3, 5, 7, 5, 3, 2, 4, 5, 3, 2, 0, 2, 4, 5, 7, 8, 7, 5}, far[] = {0, 5, 0, 7, 3, 10, 5, 12, 7, 2, 9, 4, 12, 7, 3, 8, 0, 5, 10, 5};
   for (float v : way) steps.push_back(over(2, 2.0f + v));
   for (float v : far) leaps.push_back(over(1, 2.0f + v));
   const Came step = comes({}, steps, 0.5, 0.56), leap = comes({}, leaps, 0.5, 0.56);
-  std::vector<double> all = step.half;
+  std::vector<double> all = step.half, there = step.there;
   all.insert(all.end(), leap.half.begin(), leap.half.end());
-  std::sort(all.begin(), all.end());
-  EXPECT(middle(step.half) < 60.0 && middle(leap.half) < 60.0 && all[all.size() * 9 / 10] < 150.0,
-         SAY("a joined note has half its power after %.0f ms over a step and %.0f over a leap, nine in ten after %.0f", middle(step.half), middle(leap.half), all[all.size() * 9 / 10]));
+  there.insert(there.end(), leap.there.begin(), leap.there.end());
+  std::sort(all.begin(), all.end()), std::sort(there.begin(), there.end());
+  EXPECT(middle(step.there) < 40.0 && middle(leap.there) < 40.0 && there[there.size() * 9 / 10] < 110.0 && all[all.size() * 9 / 10] < 230.0,
+         SAY("a joined note is there after %.0f ms over a step and %.0f over a leap, nine in ten after %.0f, and has half its power after %.0f", middle(step.there), middle(leap.there), there[there.size() * 9 / 10], all[all.size() * 9 / 10]));
   EXPECT(all[all.size() * 3 / 4] - all[all.size() / 4] > 5.0, SAY("and no two are alike: %.0f to %.0f ms for the middle half", all[all.size() / 4], all[all.size() * 3 / 4]));
 }
 

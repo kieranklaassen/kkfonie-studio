@@ -29,7 +29,7 @@ constexpr bowed::Instrument a_violin() {
   it.spans = 5.0f, it.easy_up = 10.0f, it.board_up = 30.0f, it.high_costs = 0.9f, it.high_costs_top = 0.05f, it.open_costs = 32.0f;
   it.way_near = 0.034f, it.way_step = 0.028f, it.way_leap = 0.010f;
   it.slide_least = 0.08f, it.slide_more = 0.1f, it.slide_far = 0.010f;
-  it.roll = 0.6f, it.roll_low = 60.0f, it.roll_low_span = 10.0f, it.roll_narrows = 0.25f, it.roll_slows = 0.08f;
+  it.roll = 0.57f, it.roll_low = 60.0f, it.roll_low_span = 10.0f, it.roll_narrows = 0.25f, it.roll_slows = 0.08f;
   it.flat = 6.0f, it.flat_hz = 0.01f, it.flat_low = 0.0f, it.flat_low_note = 60.0f;
   it.trembles = 14.0f, it.trembles_low = 0.5f, it.trembles_low_note = 62.0f, it.trembles_high = 0.015f, it.trembles_high_hz = 700.0f;
 

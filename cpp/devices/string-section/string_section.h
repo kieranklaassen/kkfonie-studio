@@ -95,6 +95,7 @@ class StringSection : public kit::DeviceBase<string_section::kNumParams> {
   float middle_[string_section::kGroups] = {};
   float ways_[string_section::kGroups] = {};
   int strokes_[string_section::kGroups] = {};
+  long turned_[string_section::kGroups] = {};  // when the bow of a group last turned
   // How each group takes the swell: a little behind, and with a tide of its own.
   string_section::Wander tides_[string_section::kGroups], lags_[string_section::kGroups];
   float swells_[string_section::kGroups] = {};

@@ -70,7 +70,13 @@ inline void Bowed<Of>::apply(int id) {
   }
   switch (id) {
     case kStrokeRate: ask_.stroke_rate = x; break;
-    case kPress: ask_.press = x; break;
+    case kPress:
+    case kLeftHand: {
+      // A string that is only touched whistles under a bow that means it, and is silent under a shy one.
+      const float press = param(kPress);
+      ask_.press = static_cast<int>(param(kLeftHand) + 0.5f) == kLightly ? 0.62f + 0.14f * press : press;
+      break;
+    }
     case kSpeed: ask_.speed = Of::kIs.draw_slowest * std::pow(Of::kIs.draw_range, x); break;
     case kPlace: ask_.place = x; break;
     case kAttack: ask_.attack = x; break;
@@ -223,12 +229,13 @@ inline void Bowed<Of>::step_voice(int v) {
   const BowedString::Make& make = Of::kIs.strings[v];
   const float n = 1.0f / static_cast<float>(clock_.period);
   voice.level = voice.string.take_level();
+  voice.still = 1.0f - 0.8f * voice.light;
   voice.seen = kit::max(voice.level, voice.seen * (1.0f - kit::min(1.0f, 18.0f * dt_)));
 
   // Once a note has rung out and its key is up the finger goes too, and the
   // string hangs there as it is tuned, for the others to stir.
   const float sympathy = param(kSympathy);
-  if (!voice.free && voice.key < 0 && !voice.arm.on() && voice.pull.left == 0 && voice.level < 2.5e-4f) {
+  if (!voice.free && voice.key < 0 && !voice.arm.on() && voice.pull.left == 0 && voice.level < (voice.light > 0.0f ? 1.0e-5f : 2.5e-4f)) {
     voice.free = true;
     voice.light = 0.0f;
     voice.rings = -1;
@@ -297,10 +304,17 @@ inline void Bowed<Of>::step_voice(int v) {
   }
   // The hair lies in the way of the finest waves, the more the farther out it stands.
   const float shortness = std::log2(kit::max(hz / make.open_hz, 1.0f));
-  float edge = (open ? make.edge_open : make.edge_stopped) * (1.0f - 0.45f * voice.light) *
+  float edge = (open ? make.edge_open : make.edge_stopped) * (1.0f - 0.6f * voice.light) *
                (Of::kIs.pads > 0.0f && !voice.free && !plucked ? std::exp2(-Of::kIs.pads * shortness) : 1.0f) *
                (bow_on ? std::exp2(1.6f * (knob - 0.4f)) : (plucked ? Of::kIs.pluck_edge : 1.0f));
   if (Of::kIs.rings > 0.0f && stroke() == kThrown && !voice.free) edge = make.edge_stopped * 1.4f * std::exp2(0.6f * shortness + 0.8f * (knob - 0.4f));
+  // A finger that touches it takes nearly everything over the note itself.
+  if (voice.light > 0.0f && bow_on) edge = kit::min(edge, 2.2f * hz);
+  // Nothing presses on a string that whistles: when the bow has gone it rings on.
+  if (voice.light > 0.0f && !voice.arm.on() && !voice.free) {
+    ring = kit::max(ring, (0.4f + 1.6f * voice.light) * std::sqrt(440.0f / hz));
+    edge = kit::max(edge, std::sqrt(0.2f * hz) * hz);
+  }
   if (std::fabs(hz - voice.designed_hz) > 0.004f * hz || std::fabs(ring - voice.designed_ring) > 0.02f * ring ||
       std::fabs(edge - voice.designed_edge) > 0.02f * edge) {
     voice.designed_hz = hz;
@@ -398,15 +412,15 @@ inline void Bowed<Of>::step_voice(int v) {
   // corner that runs along the string is round and little of it is left.
   const float high_up = 12.0f * std::log2(kit::max(hz / make.open_hz, 1.0f));
   const float edges = voice.free ? 0.0f
-                                 : (Of::kIs.turns_soft > 0.0f && knob < 0.4f ? 0.6f : 1.0f) * Of::kIs.plain_edge * (knob - 0.4f) + 8.0f * (ask_.press - 0.5f) + 6.0f * (voice.arm.opened() - 0.8f) - 4.0f * voice.arm.changing() - 14.0f * voice.light + make.tone -
+                                 : (Of::kIs.turns_soft > 0.0f && knob < 0.4f ? 0.6f : 1.0f) * Of::kIs.plain_edge * (knob - 0.4f) + 8.0f * (ask_.press - 0.5f) + 6.0f * (voice.arm.opened() - 0.8f) - 4.0f * voice.arm.changing() - 9.0f * voice.arm.sinks() - 20.0f * voice.light + make.tone -
                                        make.dull * kit::max(0.0f, high_up - 7.0f) - Of::kIs.rounds * kit::max(0.0f, std::log2(hz * 0.002f));
   const float sharp = kit::db_to_gain(kit::clamp(edges, -24.0f, Of::kIs.thins > 0.0f ? 16.0f : 12.0f)) - 1.0f;
   const float moving = std::fabs(voice.arm.speed()) * (voice.arm.weight() > 0.0f ? 1.0f : 0.0f);
-  const float rasp = Of::kIs.rasp * grit_ * std::sqrt(moving) * (0.4f + 6.0f * moving) * voice.arm.scratch() * evened * grain_scale_ * std::sqrt(voice.arm.quiet()) * (1.0f + 0.8f * voice.light) *
+  const float rasp = Of::kIs.rasp * grit_ * std::sqrt(moving) * (0.4f + 6.0f * moving) * voice.arm.scratch() * evened * grain_scale_ * std::sqrt(voice.arm.quiet()) * (1.0f - 0.8f * voice.light) *
                      (1.0f + 1.5f * kit::max(0.0f, knob - 0.5f)) * std::exp2(Of::kIs.rasp_climbs * std::log2(hz / Of::kIs.strings[0].open_hz));
   voice.rasp_step = (rasp - voice.rasp) * n * 0.5f;
   voice.settling = Of::kIs.rumble * rasp / kit::max(voice.arm.scratch(), 0.1f) * voice.arm.settling();
-  voice.sharp_step = (sharp - voice.sharp) * n * (voice.arm.blends() ? 0.022f : 0.2f);
+  voice.sharp_step = (sharp - voice.sharp) * n * (voice.arm.blends() ? 0.022f + 0.12f * voice.arm.changing() + 0.1f * voice.arm.sinks() : 0.2f);
   voice.thin += ((plucked || voice.free ? 0.0f : Of::kIs.thins * kit::max(0.0f, knob - 0.6f) * 2.5f) - voice.thin) * 0.2f;
   const float hang = voice.free ? 2.2f * sympathy * (0.15f + 0.85f * sympathy) : 1.0f;
   voice.hang_step = (hang - voice.hang) * n * 0.05f;
@@ -464,7 +478,7 @@ inline void Bowed<Of>::process(int frames) {
           if (!voice.runs) continue;
           float push = 0.0f, flesh = 0.0f;
           if (voice.pull.left > 0) push = pulled(voice.pull, &flesh);
-          voice.string.tick(speed * voice.hang, voice.speed, voice.weight, push, flesh, grain * voice.arm.scratch(), hiss * voice.speed);
+          voice.string.tick(speed * voice.hang, voice.speed, voice.weight, push, flesh, grain * voice.arm.scratch() * voice.still, hiss * voice.speed * voice.still);
           rasp += voice.rasp * (0.15f + 2.7f * voice.string.slides());
           breath += voice.settling;
         }

@@ -32,6 +32,30 @@ const lead = {
   cb: -0.008,
   sb: -0.006,
 }
+// Where a line leans and where it lets go, from -1 to 1: from one breath to the next it goes to
+// its highest and longest note, leaves it more slowly than it came, and its last note dies away.
+function phrased(list, at) {
+  const points = []
+  let b = at,
+    open = null
+  for (const n of list) {
+    const a = b
+    b += n.beats
+    if (!n.keys.length) continue
+    open ??= { a, best: -1, top: a }
+    const weight = n.keys.at(-1) / 3 + 2.2 * Math.min(n.beats, 3) + (a - open.a) * 0.15
+    if (weight > open.best) ((open.best = weight), (open.top = a + 0.35 * n.beats))
+    if (!n.marks.includes(',') && n !== list.at(-1)) continue
+    const z = b,
+      last = Math.min(n.beats * 0.6, 1.2)
+    points.push([open.a, -0.55], [Math.max(open.top, open.a + 0.3), 0.8])
+    if (z - last > open.top + 0.4) points.push([z - last, 0])
+    points.push([Math.max(z - 0.05, open.top + 0.6), -1])
+    open = null
+  }
+  points.sort((p, q) => p[0] - q[0])
+  return points.length > 1 ? curve(points) : () => 0
+}
 export function perform(name, choicesOf) {
   const v = voices[name],
     solo = v.id !== 'string-section',
@@ -48,21 +72,22 @@ export function perform(name, choicesOf) {
   const put = (k, t, x) => (K[k] ??= []).push([t, x])
   for (const s of [...v.segs].sort((a, b) => a.at - b.at)) {
     // No two voices swell as one: each comes to its top a little sooner or later than written, and breathes by itself.
-    const heard = curve(s.dyn),
+    const list = parse(s.text),
+      line = s.way === 'long' ? phrased(list, s.at) : () => 0,
+      heard = curve(s.dyn),
       soft = s.at < 32 || s.at >= 308 ? 1.45 : s.at >= 100 && s.at < 148 ? 1.35 : 1,
       ph = [r.u() * 6.3, r.u() * 6.3, r.u() * 6.3],
       slow = s.way === 'long' || s.way === 'tremble' ? 1 : 0.4
     const dyn = (x) => {
       const own = slow * (0.6 * Math.sin(x * 0.55 + ph[0]) + 0.4 * Math.sin(x * 1.31 + ph[1])),
-        v = heard(clamp(x + 0.45 * own, s.dyn[0][0], s.dyn.at(-1)[0]))
+        v = heard(clamp(x + 0.25 * own, s.dyn[0][0], s.dyn.at(-1)[0])) * (1 + 0.17 * line(x))
       return clamp(
         (v < 0.6 ? v * (soft + ((1 - soft) * v) / 0.6) : v) *
-          (1 + 0.13 * slow * Math.sin(x * 0.83 + ph[2])),
+          (1 + 0.05 * slow * Math.sin(x * 0.83 + ph[2])),
         0.02,
         1,
       )
     }
-    const list = parse(s.text)
     let b = s.at,
       way = WAYS[kind][s.way]
     if (!choicesOf(v.id, key.way).includes(way)) way = WAYS[kind].short
@@ -71,7 +96,7 @@ export function perform(name, choicesOf) {
       t0 = when(s.at + list.slice(0, first).reduce((a, x) => a + x.beats, 0)) - 0.05
     steps.push([t0, key.way, way])
     if (!solo) steps.push([t0, 'fingers', s.fingers ?? 'Pressed'])
-    if (solo) steps.push([t0, 'leftHand', s.way === 'each' ? 'Fresh bow' : 'Sings'])
+    if (solo) steps.push([t0, 'leftHand', s.fingers ?? (s.way === 'each' ? 'Fresh bow' : 'Sings')])
     for (const k of ['attack', 'release', 'mute', 'slide'])
       steps.push([t0, k, s[k] ?? (k === 'slide' ? 0.2 : k === 'mute' ? 0 : 0.1)])
     if (s.strokes) steps.push([t0, key.strokes, s.strokes])
@@ -87,6 +112,18 @@ export function perform(name, choicesOf) {
       put('vibrato', t, vib(x))
       put('press', t, press(x))
       if (!solo) put('swell', t, clamp(dyn(x) * 0.95, 0.03, 1))
+    }
+    // how many quick notes lie in each stroke of the bow, round and round
+    const bows = new Set()
+    if (s.bows) {
+      let left = s.bows[0],
+        k = 0
+      list.forEach((n, i) => {
+        if (n.beats > 0.3 || !n.keys.length) return
+        if (--left > 0) return
+        bows.add(i)
+        left = s.bows[++k % s.bows.length]
+      })
     }
     list.forEach((n, i) => {
       const a = b,
@@ -111,11 +148,13 @@ export function perform(name, choicesOf) {
       if (long)
         end += M.includes(',')
           ? -0.05 - 0.1 * Math.min(0.4, len)
-          : next && next.keys.length && !same
-            ? 0.05
-            : same
-              ? -0.03
-              : -0.02
+          : bows.has(i)
+            ? -0.012
+            : next && next.keys.length && !same
+              ? 0.05
+              : same
+                ? -0.03
+                : -0.02
       else if (s.way === 'pluck') end += 0
       else end = when(a) + Math.min(len * 0.6, M.includes("'") ? 0.11 : 0.18)
       if (s.way === 'each') end = when(a + n.sounds) - 0.03
@@ -126,7 +165,7 @@ export function perform(name, choicesOf) {
           0.06 * strong +
           0.05 * leap +
           (M.includes('>') ? 0.17 : 0) +
-          0.045 * r.g() -
+          0.03 * r.g() -
           (!on && len < 0.3 ? 0.05 + (Math.abs(beat % 0.5) < 0.01 ? 0 : 0.03) : 0) -
           (M.includes(',') && n.beats < 1 ? 0.06 : 0)
       n.keys.forEach((m, j) => {
@@ -144,7 +183,10 @@ export function perform(name, choicesOf) {
         }
         if (solo && s.way === 'long' && len > 0.3) {
           // one line of touch: the phrase, and in it each note leans and lets go a little
-          const amp = 0.5 + 0.5 * r.u(),
+          // A note that comes out of another one has its sound already, and hands it on.
+          const amp = (0.45 + 0.75 * r.u()) * clamp(1.5 * len - 0.25, 0, 1),
+            from = list[i - 1]?.keys.length && !list[i - 1].marks.includes(',') ? 0.45 : 0,
+            to = next?.keys.length && !M.includes(',') ? 0.4 : 0.1,
             top = 0.3 + 0.35 * r.u(),
             t1 = o.t,
             L = len
@@ -153,10 +195,10 @@ export function perform(name, choicesOf) {
               x = a + (z - a) * u
             const arch =
               u < top
-                ? Math.sin((0.5 * Math.PI * u) / top)
-                : Math.cos(((0.5 * Math.PI * (u - top)) / (1 - top)) * 0.8)
+                ? from + (1 - from) * Math.sin((0.5 * Math.PI * u) / top)
+                : to + (1 - to) * Math.cos((0.5 * Math.PI * (u - top)) / (1 - top))
             return clamp(
-              dyn(x) * (0.92 + 0.16 * amp * (arch - 0.6)) + 0.35 * acc * (1 - u) + 0.02,
+              dyn(x) * (0.94 + 0.42 * amp * (arch - 0.78)) + 0.6 * acc * (1 - 0.6 * u) + 0.02,
               0.02,
               1,
             )
