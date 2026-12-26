@@ -39,7 +39,8 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
   place_ += (place - place_) * (still || since_ == 0.0f ? 1.0f : 0.07f);
 
   // High up a string that is left alone is not over at once: the wood holds it.
-  float ring = kind.ring / hz * (brief() ? 1.0f + 1.9f * height() : 1.0f);
+  float ring = kind.ring / hz * (brief() ? lerp(kSings[group_][0], kSings[group_][1], height()) : 1.0f);
+  if (way_kind_ == kThrown) ring *= 0.8f;  // the finger is up again before the string has done
   if (plucked) ring *= (group_ == 1 ? 0.52f : (group_ == 2 ? 0.65f : 0.8f)) * held_;
   // A thrown bow leaves the finger where it is: the string rings on until the key is up.
   if (!on_ && way_kind_ == kThrown && hushed_) ring = min(ring, 0.8f + 2.0f * ask.release);  // and the next stroke stops it
@@ -50,7 +51,7 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
   float edge = kind.edge[string_] * (bows ? std::exp2(1.3f * (knob - 0.4f)) : 1.0f);
   // And the soft pad of the finger, as wide as ever, takes the top of it.
   edge = plucked ? edge / (std::pow(short_by, 1.6f) * std::exp2(0.05f * max(0.0f, kind.open[string_] - 68.0f)))
-                 : edge * (brief() ? kBright[group_].brief : kBright[group_].drawn) / std::pow(short_by, 0.2f);
+                 : edge * (brief() ? kBright[group_].brief : trembles_ ? kTrembles[group_][0] : kBright[group_].drawn) / std::pow(short_by, 0.2f);
   // The hair that has stopped on the string, or come off it, leaves the bottom and the
   // wood to ring and takes the top at once.
   if (!on_ && way_kind_ == kShort) edge *= 0.9f;
@@ -152,9 +153,9 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
   gain_ = level * std::pow(z, 0.45f);
   // Over the board next to nothing is left but the first few partials; at the bridge
   // everything but the first few.
-  const float board = smooth_step((0.3f - knob) * 3.4f), near = clamp((knob - 0.4f) * (1.0f / 0.57f), 0.0f, 1.0f), above = (brief() ? near : 1.0f) * (hz_to_midi(hz) - kRounder[group_]), past = colour_ - 0.65f;
+  const float board = smooth_step((0.3f - knob) * 3.4f), near = clamp((knob - 0.4f) * (1.0f / 0.57f), 0.0f, 1.0f), above = (brief() ? near : 1.0f) * (hz_to_midi(hz) - rounder()), past = colour_ - 0.65f;
   float shelf = 4.0f * (1.0f - height()) + (knob > 0.4f ? 16.5f : 14.0f) * (knob - 0.4f) + 8.0f * (ask.press - 0.5f) + tint_ + 6.0f * ask.hand * leaning_.value + 3.0f * leads_ +
-                4.0f * (min(arch_, 1.2f) - 0.8f) - 4.0f * changing_ - 0.3f * max(0.0f, at_ + bend_ - 9.0f) + (plucked ? 0.0f : (brief() ? kBright[group_].brief_db : kBright[group_].drawn_db));
+                4.0f * (min(arch_, 1.2f) - 0.8f) - 4.0f * changing_ - 0.3f * max(0.0f, at_ + bend_ - 9.0f) + (plucked ? 0.0f : (brief() ? kBright[group_].brief_db : trembles_ ? kTrembles[group_][1] : kBright[group_].drawn_db));
   float hair = 1.0f + 1.5f * max(0.0f, knob - 0.5f) + (1.0f + 3.0f * flicker_) * glass_ + (trembles_ ? 0.0f : 0.8f) * board + (brief() || trembles_ ? 0.8f : -0.35f) * clamp(2.5f * past, 0.0f, 1.0f);
   const float faint = clamp(1.0f - 1.8f * colour_, 0.0f, 1.0f);
   if (ask.harmonics) shelf -= 23.0f, hair *= 1.2f;
@@ -165,14 +166,14 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
   const float harder = past < 0.0f ? 1.0f : (way_kind_ == kShort || way_kind_ == kThrown ? -6.0f : 9.0f * (1.0f - 0.8f * height()));
   const float plain = db_to_gain(clamp(shelf + clamp(harder * past, -24.0f, 6.0f) + light - 2.0f * board + (13.0f + 7.0f * flicker_) * glass_ -
                                        7.0f * smooth_step(3.0f * height()) - clamp(above, 0.0f, 20.0f), -34.0f, 26.0f));
-  gain_ *= db_to_gain(kind.loud + even_db_ + 2.0f * board + 0.6f * clamp(above - 2.0f, 0.0f, 16.0f) - (trembles_ ? 13.0f : 10.0f) * glass_);
+  gain_ *= db_to_gain(kind.loud + (lightly() ? 0.0f : kEvens[group_][way_kind_ == kShort ? 1 : way_kind_ == kThrown ? 2 : 0]) + even_db_ + knows() + 2.0f * board + 0.6f * clamp(above - 2.0f, 0.0f, 16.0f) - (trembles_ ? 13.0f : 10.0f) * glass_);
   if (rests()) {
     sharp_ = plain - 1.0f;
     hair += 4.0f * faint;
   } else {
     // Drawn, it keeps its colour from soft to loud and from low to high, and is as loud to
     // the ear as if it had not.
-    shelf += clamp((6.0f * smooth_step(2.0f - 4.0f * height()) - 4.0f) * past, -24.0f, 6.0f) +
+    shelf += clamp((6.0f * smooth_step(2.0f - 4.0f * height()) - 4.0f) * past, -24.0f, 6.0f) + (trembles_ ? 0.0f : 7.0f) * near +
              (trembles_ ? -1.0f : 5.0f) * board + (18.0f + 7.0f * flicker_) * glass_ + (way_kind_ == kEachBow ? 7.5f : 0.0f) + (trembles_ ? 16.0f : 0.0f);
     const float bright = way_kind_ == kShort ? plain : db_to_gain(clamp(shelf, -34.0f, 30.0f)), ratio = hz / round_hz(ask.harmonics);
     // The very highest notes speak more readily than they are wanted, near the bridge above
@@ -196,7 +197,7 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
     const float leans = smooth_step(2.5f * (colour_ - 0.35f));
     hair = (hair - (trembles_ ? 0.0f : 0.8f) * board + 0.4f * faint) * (2.1f - 0.9f * leans) * (1.0f + height()) * (trembles_ ? 2.4f - 1.2f * board : 1.0f);
   }
-  rasp_ = plucked ? 0.5f * slaps_ + thumps_ : (trembles_ ? 0.045f : 0.035f) * std::sqrt(rate_ * (1.0f / 48000.0f)) * min(place_ * 10.0f, 1.1f) * scratch_ * hair * (rests() ? 1.0f : 0.75f);
+  rasp_ = plucked ? 0.5f * slaps_ + thumps_ : (trembles_ ? 0.045f : 0.035f) * std::sqrt(rate_ * (1.0f / 48000.0f)) * min(place_ * 10.0f, 1.1f) * scratch_ * hair * (rests() ? 1.0f : 0.75f) * (way_kind_ == kJoined || way_kind_ == kEachBow ? lerp(kHiss[group_][0], kHiss[group_][1], clamp(1.6f * colour_ - 0.3f, 0.0f, 1.0f)) : 1.0f);
   const float quick = still ? 1.0f : 0.35f;
   (*gains)[lane] += (gain_ - (*gains)[lane]) * quick;
   (*sharps)[lane] += (sharp_ - (*sharps)[lane]) * quick;

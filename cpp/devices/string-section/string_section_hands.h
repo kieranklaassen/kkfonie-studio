@@ -163,6 +163,7 @@ inline void Player::join(const Asked& ask, bool turns) {
       fall_ = true;
     } else {
       travel_ = 0.0f;
+      slid_ = slides;
       travel_step_ = 1.0f / seconds;
     }
   }
@@ -546,7 +547,7 @@ inline void Player::arm(const Asked& ask, float gain, float dt) {
   // Hair and rosin are heard before the string has found its note, and most at the front
   // of a stroke of its own.
   const float front = max(0.0f, since_ - stops_);
-  rub_ = way_kind_ == kThrown || way_kind_ == kPlucked ? 0.0f : full * bite_ * kFront[way_kind_] * smooth_step(front / 0.007f) * std::exp(-max(0.0f, front - 0.012f - 1.5f * period) / (0.01f + period));
+  rub_ = way_kind_ == kThrown || way_kind_ == kPlucked ? 0.0f : full * bite_ * kFront[group_][way_kind_ == kShort ? 2 : way_kind_ == kEachBow ? 1 : 0] * smooth_step(front / 0.007f) * std::exp(-max(0.0f, front - 0.012f - 1.5f * period) / (0.01f + period));
   scratch_ = 0.5f + 1.6f * min(1.0f, loose) * grips + (way_kind_ == kShort ? 2.6f : 1.5f) * bite + (turning_ ? 0.5f : 0.0f) + (trembles_ ? 0.6f : 0.0f);
 }
 

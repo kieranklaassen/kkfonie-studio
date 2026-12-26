@@ -502,8 +502,14 @@ class RightArm {
     // A heavy low string wants a few periods to come round.
     const float hurried = clamp(0.35f + 0.9f * ask.pace, 0.5f, 1.0f);
     float seconds = max((slurred_ && joined_ ? 0.012f : joined_ ? min(ask.attack, 0.05f) : ask.attack * hurried) * haste_, slurred_ && joined_ ? 0.0f : 4.0f * period);
-    // Out of the air a slow note comes in its own time, a quick or a hard one at once.
-    if (ask.is->opens > 0.0f && !joined_ && from_ == 0.0f) seconds *= 1.0f + ask.is->opens * clamp(1.6f - 1.2f * strength_, 0.0f, 1.0f) * smooth_step((ask.pace - 0.35f) * 2.0f);
+    // Out of the air a slow note comes in its own time, and the softer the later it is
+    // all there: the bow is let sink into the string. A quick or a hard one is there at once.
+    float sinks_in = 0.0f;
+    if (ask.is->opens > 0.0f && !joined_ && from_ == 0.0f && !runs_) {
+      const float slow = smooth_step((ask.pace - 0.35f) * 2.0f);
+      sinks_in = clamp(1.9f - 2.2f * strength_, 0.0f, 1.0f) * slow;
+      seconds *= (1.0f + 2.5f * ask.is->opens * sinks_in) * (1.0f - 0.35f * slow * smooth_step((strength_ - 0.6f) * 3.3f));
+    }
     // From one bow straight into the next it is a turn like any other.
     if (from_ * way_ < 0.0f) seconds = min(seconds, max(0.035f, 4.0f * period));
     if (runs_) seconds = 0.014f;
@@ -518,7 +524,8 @@ class RightArm {
     // way when it catches: a string pulled from full rest keeps one waiting for
     // twice as many periods.
     const float moves = from_ != 0.0f ? 0.0f : min(0.045f / max(full * arch, 1.0e-3f), clamp(0.2f + 20.0f * period, 0.25f, 0.45f)) * clamp(since_ / period, 0.0f, 1.0f);
-    const float up = (runs_ ? 0.0f : moves) + (1.0f - (runs_ ? 0.0f : moves)) * speeding(since_ / seconds);
+    const float comes = speeding(since_ / seconds);
+    const float up = (runs_ ? 0.0f : moves) + (1.0f - (runs_ ? 0.0f : moves)) * comes * lerp(1.0f, 0.3f + 0.7f * comes, sinks_in);
     float going = way_ * arch, turns = 0.0f;
     if (turning_) {
       const float t = since_turn_ / turn_seconds;

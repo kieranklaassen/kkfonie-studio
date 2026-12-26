@@ -412,7 +412,7 @@ inline void Bowed<Of>::step_voice(int v) {
   // corner that runs along the string is round and little of it is left.
   const float high_up = 12.0f * std::log2(kit::max(hz / make.open_hz, 1.0f));
   const float edges = voice.free ? 0.0f
-                                 : (Of::kIs.turns_soft > 0.0f && knob < 0.4f ? 0.6f : 1.0f) * Of::kIs.plain_edge * (knob - 0.4f) + 8.0f * (ask_.press - 0.5f) + 6.0f * (voice.arm.opened() - 0.8f) - 4.0f * voice.arm.changing() - 9.0f * voice.arm.sinks() - 20.0f * voice.light + make.tone -
+                                 : (Of::kIs.turns_soft > 0.0f && knob < 0.4f ? 0.6f : 1.0f) * Of::kIs.plain_edge * (knob - 0.4f) + 8.0f * (ask_.press - 0.5f) + Of::kIs.brightens * (voice.arm.strength() - Of::kIs.brightens_to) + 6.0f * (voice.arm.opened() - 0.8f) - 4.0f * voice.arm.changing() - 9.0f * voice.arm.sinks() - 20.0f * voice.light + make.tone -
                                        make.dull * kit::max(0.0f, high_up - 7.0f) - Of::kIs.rounds * kit::max(0.0f, std::log2(hz * 0.002f));
   const float sharp = kit::db_to_gain(kit::clamp(edges, -24.0f, Of::kIs.thins > 0.0f ? 16.0f : 12.0f)) - 1.0f;
   const float moving = std::fabs(voice.arm.speed()) * (voice.arm.weight() > 0.0f ? 1.0f : 0.0f);

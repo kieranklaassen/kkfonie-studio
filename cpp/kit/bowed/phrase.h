@@ -68,9 +68,9 @@ struct Roll {
     const float loose = min(hand * 3.3333f, 2.0f);  // one at the usual setting
     // Most of the time the hand comes to rest for the change and takes the roll up again
     // once the new note stands.
-    goes_on = rolling && rng.uniform() < 0.62f - 0.34f * smooth((pace - 0.25f) * 2.5f);
-    waits = delay * std::exp(0.62f * loose * clamp(rng.gaussian(), -2.0f, 2.0f)) * std::exp2(-0.8f * tension) * clamp(0.12f + 0.72f * pace, 0.25f, 1.0f);
-    grows = 0.08f + 0.6f * waits;
+    goes_on = rolling && rng.uniform() < 0.55f - 0.42f * smooth((pace - 0.2f) * 2.5f);
+    waits = delay * std::exp(0.62f * loose * clamp(rng.gaussian(), -2.0f, 2.0f)) * std::exp2(-0.8f * tension) * clamp(0.05f + 1.25f * pace, 0.25f, 1.7f);
+    grows = 0.1f + 0.8f * waits;
     width = std::exp(0.2f * loose * clamp(rng.gaussian(), -2.0f, 2.0f)) * std::exp2((tension > 0.0f ? 0.36f : 0.3f) * tension * min(loose, 1.0f));
     rate = 1.0f + 0.09f * tension * min(loose, 1.0f) + 0.05f * loose * rng.bipolar();
     // The thicker the string and the farther apart its places, the slower and the

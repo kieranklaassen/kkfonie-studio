@@ -125,7 +125,7 @@ class Player {
     stops_in_ = -1.0f;
   }
   // How high up it plays for its group, from 0 to 1 an octave further.
-  float height() const { return clamp((hz_to_midi(hz) - kRounder[group_]) * (1.0f / 12.0f), 0.0f, 1.0f); }
+  float height() const { return clamp((hz_to_midi(hz) - rounder()) * (1.0f / 12.0f), 0.0f, 1.0f); }
   void hush() { hushed_ = true; }
   void stop(float seconds) {
     hushed_ = true;
@@ -167,11 +167,21 @@ class Player {
   bool bows() const { return on_ && std::fabs(speed_) > 0.0f; }
   int string() const { return string_; }
   // Under this many hertz the tone is left as it is, over it lifted or taken away.
-  float round_hz(bool harmonics) const { return kRound[group_] * (harmonics ? 0.4f : 1.0f - 0.5f * height() + (trembles_ || rests() ? 0.0f : 0.35f) * glass_); }
+  // What the player knows of a note, in dB; a string that is plucked or trembles is left alone.
+  float knows() const {
+    if (lightly()) return 0.0f;
+    const float at = clamp(0.5f * (hz_to_midi(hz) - kKinds[group_].open[0]), 0.0f, static_cast<float>(kLearnt) - 1.01f);
+    const int k = static_cast<int>(at);
+    const float* known = kKnows[brief() ? 1 : 0][group_];
+    return lerp(known[k], known[k + 1], at - static_cast<float>(k));
+  }
+  bool lightly() const { return way_kind_ == kPlucked || trembles_; }
+  float rounder() const { return (lightly() ? kLightRounder : kRounder)[group_]; }
+  float round_hz(bool harmonics) const { return (lightly() ? kLightRound : kRound)[group_] * (harmonics ? 0.4f : 1.0f - 0.5f * height() + (trembles_ || rests() ? 0.0f : 0.35f) * glass_); }
   bool rests() const { return way_kind_ == kThrown || way_kind_ == kPlucked; }  // left to ring by itself
   bool brief() const { return way_kind_ == kShort || way_kind_ == kThrown; }
   bool is_short() const { return way_kind_ == kShort; }
-  bool slides() const { return travel_ < 1.0f && travel_step_ < 50.0f; }  // a step of a finger is over in a fiftieth of a second
+  bool slides() const { return travel_ < 1.0f && slid_; }  // and not the time a finger takes to fall
   Rng& rng() { return rng_; }
 
   int key = -1;        // whose note this is
@@ -255,6 +265,7 @@ class Player {
   float place_ = 0.1f, told_hz_ = 0.0f, told_ring_ = 0.0f, told_edge_ = 0.0f, lag_ = 3.0f;
   int told_string_ = -1;
   bool asks_wood_ = false, hushed_ = false;
+  bool slid_ = false;
   float even_db_ = 0.0f;
   float gain_ = 0.0f, sharp_ = 0.0f, rasp_ = 0.0f;
 };

@@ -333,7 +333,7 @@ inline string_section::Gesture StringSection::gesture(int group, const string_se
   g.from_db = (opened ? 1.4f + 7.0f * softly : 3.6f + 5.0f * softly) * (0.25f + 0.75f * slow) * clamp(1.0f + 0.35f * loose * hands_.gaussian(), 0.3f, 1.8f);
   g.opens = (opened ? (0.1f + 0.24f * clamp(pace_, 0.1f, 1.8f)) * (1.0f + 1.6f * softly) : 0.12f + 0.5f * clamp(pace_, 0.1f, 1.8f)) *
             std::exp2(0.4f * lean + 0.6f * loose * clamp(hands_.gaussian(), -1.6f, 1.6f));
-  if (opened) g.eases = 0.6f + 0.8f * softly;
+  if (opened) g.eases = 0.8f + 1.7f * softly;
   g.falls_db = (opened ? 4.4f : 5.6f) * clamp(1.0f - 0.5f * lean + 0.4f * loose * hands_.gaussian(), 0.0f, 2.4f);
   // Where a line goes up or leans in, a long note may as well go on growing into the
   // next one; and now and then one simply stays.
@@ -347,7 +347,7 @@ inline string_section::Gesture StringSection::gesture(int group, const string_se
   g.breath_db = 1.1f * loose * (0.5f + hands_.uniform());
   g.breath_rate = 0.2f + 0.2f * hands_.uniform();
   g.breath = hands_.uniform();
-  g.roll_waits = 0.17f * std::exp(0.35f * loose * hands_.bipolar()) * clamp(0.15f + 0.7f * pace_, 0.2f, 1.1f) * std::exp2(-0.5f * lean);
+  g.roll_waits = 0.2f * std::exp(0.35f * loose * hands_.bipolar()) * clamp(0.1f + 0.9f * pace_, 0.2f, 1.5f) * std::exp2(-0.5f * lean);
   g.roll_wide = std::exp2(0.35f * lean + 0.2f * loose * hands_.bipolar());
   g.roll_rate = 1.0f + 0.05f * lean + 0.02f * loose * hands_.bipolar();
   g.slides = clamp(1.1f * ask_.slide * ask_.slide * (far > 2.5f ? 0.8f : 0.7f + 0.3f * ask_.slide) * (1.0f + 0.7f * lean) * (0.4f + hands_.uniform()), 0.0f, 1.0f);

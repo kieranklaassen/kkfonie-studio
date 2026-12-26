@@ -152,7 +152,7 @@ void long_notes_are_each_their_own() {
   }
   EXPECT(begins.size() >= 36 && middle(wide) > 13.0 && middle(wide) < 45.0 && middle(none) < 0.45 * middle(wide),
          SAY("%d of %d long notes are rolled, %.0f cents wide in the middle, %.1f with the knob at none", static_cast<int>(begins.size()), static_cast<int>(long_line.size()), middle(wide), middle(none)));
-  EXPECT(middle(begins) > 0.14 && spread(begins) > 0.15 && spread(wide) > 7.0, SAY("the roll begins after %.2f s in the middle, over a span of %.2f, and its width over %.0f cents", middle(begins), spread(begins), spread(wide)));
+  EXPECT(middle(begins) > 0.22 && spread(begins) > 0.15 && spread(wide) > 7.0, SAY("the roll begins after %.2f s in the middle, over a span of %.2f, and its width over %.0f cents", middle(begins), spread(begins), spread(wide)));
   // A joined note does not grow out of nothing: it is there at once, each a little other.
   EXPECT(middle(first) > -1.5 && middle(first) < 1.5 && spread(first) > 1.2 && spread(last) > 2.0,
          SAY("joined notes begin %.1f dB from themselves over a span of %.1f, %.1f without a hand, and end over one of %.1f", middle(first), spread(first), spread(same), spread(last)));

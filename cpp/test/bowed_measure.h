@@ -158,11 +158,13 @@ inline std::vector<Told> told(const Knobs& knobs, const std::vector<float>& line
     t.loud = level(s.left, from + 0.1, from + each - 0.03);
     t.first = level(s.left, from + 0.06, from + 0.2) - t.loud, t.last = level(s.left, from + each - 0.2, from + each - 0.02) - t.loud;
     std::vector<double> bends;
-    for (double u = 0.12; u < each - 0.1; u += 0.02) bends.push_back(cents(pitch(s.left, hz, from + u, from + u + 0.07), hz));
+    // A finger that rolls over to the note beside it is up to 80 ms on its way, as real
+    // cellists are, so the roll is looked for after that.
+    for (double u = 0.2; u < each - 0.1; u += 0.02) bends.push_back(cents(pitch(s.left, hz, from + u, from + u + 0.07), hz));
     for (size_t k = 0; k + 11 < bends.size(); ++k) {
       const auto two = std::minmax_element(bends.begin() + k, bends.begin() + k + 11);
       const double wide = *two.second - *two.first;
-      if (wide > 9.0 && t.begins > 8.0) t.begins = 0.12 + 0.02 * k;
+      if (wide > 9.0 && t.begins > 8.0) t.begins = 0.2 + 0.02 * k;
       t.wide = std::max(t.wide, wide);
     }
     out.push_back(t);
