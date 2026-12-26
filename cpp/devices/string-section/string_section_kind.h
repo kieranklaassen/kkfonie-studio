@@ -72,14 +72,24 @@ struct Drawn {
   bool alike;
 };
 constexpr Drawn kDrawn[kGroups] = {
-    {{-1.0f, 0.0f, 0.0f, -1.0f}, {260.0f, 500.0f, 900.0f, 1500.0f, 3200.0f}, {-1.0f, -2.0f, 0.0f, -4.0f, -16.0f}, 8.0f, 3.0f, false},
-    {{-2.0f, 0.0f, 0.0f, 0.0f}, {370.0f, 800.0f, 1500.0f, 2300.0f, 4800.0f}, {-1.0f, -2.0f, 1.0f, 4.0f, -4.0f}, 8.0f, 3.0f, false},
-    {{1.0f, 1.0f, 1.0f, -4.0f}, {640.0f, 1000.0f, 1600.0f, 2400.0f, 5900.0f}, {-4.0f, -4.0f, -1.0f, 3.0f, -3.0f}, 11.0f, 5.0f, true},
-    {{-1.0f, -6.0f, 1.0f, 2.5f}, {610.0f, 1120.0f, 1650.0f, 2700.0f, 7000.0f}, {2.0f, -9.0f, -7.0f, 8.0f, -13.0f}, 14.0f, 5.0f, true},
-    {{-1.0f, -6.0f, 1.0f, 2.5f}, {620.0f, 1150.0f, 1700.0f, 2900.0f, 7300.0f}, {2.0f, -9.0f, -7.0f, 8.0f, -13.0f}, 14.0f, 5.0f, true}};
+    {{-1.0f, 0.0f, 0.0f, -1.0f}, {260.0f, 500.0f, 900.0f, 1500.0f, 3200.0f}, {-1.0f, -4.0f, 1.0f, -3.0f, -9.0f}, 8.0f, 3.0f, false},
+    {{-0.5f, 0.0f, 1.4f, 2.0f}, {370.0f, 800.0f, 1500.0f, 2300.0f, 4800.0f}, {-1.0f, -7.0f, 3.0f, 5.0f, 6.0f}, 8.0f, 3.0f, false},
+    {{1.7f, 4.0f, 3.2f, -6.0f}, {640.0f, 1000.0f, 1600.0f, 2400.0f, 5900.0f}, {-6.7f, -9.2f, -2.6f, -1.4f, 6.5f}, 11.0f, 5.0f, true},
+    {{-5.7f, -7.4f, 1.4f, 2.7f}, {610.0f, 1120.0f, 1650.0f, 2700.0f, 7000.0f}, {5.0f, -3.0f, -2.0f, 13.4f, -3.0f}, 14.0f, 5.0f, true},
+    {{-5.7f, -7.4f, 1.4f, 2.7f}, {620.0f, 1150.0f, 1700.0f, 2900.0f, 7300.0f}, {5.0f, -3.0f, -2.0f, 13.4f, -3.0f}, 14.0f, 5.0f, true}};
 
 // What short bows take from the plain wood and give it, in dB at so many hertz.
-constexpr float kLeanAt[5] = {420.0f, 560.0f, 950.0f, 2300.0f, 7000.0f}, kLean[5] = {2.0f, -10.0f, -10.0f, 3.0f, -1.0f};
+constexpr float kLeanAt[5] = {420.0f, 560.0f, 950.0f, 2300.0f, 7000.0f};
+constexpr float kLean[kGroups][5] = {{1.0f, -10.0f, -11.0f, 1.0f, 5.0f}, {0.5f, -9.5f, -12.3f, -1.5f, 10.0f}, {1.5f, -4.5f, -8.5f, -1.5f, 2.5f}, {0.0f, -8.5f, -11.0f, 4.0f, 1.5f}, {0.0f, -8.5f, -11.0f, 4.0f, 1.5f}};
+
+// A section heard in the room keeps far more of its top than a string damped by a soft
+// finger would: how much later a trip along the string costs 3 dB under a bow that is
+// drawn and one that goes short, and how much brighter a player then draws, in dB.
+// Without it the high notes of violas and cellos are a horn's.
+struct Bright {
+  float drawn, brief, drawn_db, brief_db;
+};
+constexpr Bright kBright[kGroups] = {{2.5f, 3.5f, -1.0f, 2.0f}, {4.0f, 5.0f, -3.0f, 5.5f}, {3.6f, 5.0f, 3.3f, 0.0f}, {1.9f, 5.0f, 2.0f, 0.5f}, {1.9f, 5.0f, 2.0f, 0.5f}};
 
 // What the knobs ask of everybody, worked out when one is moved.
 struct Asked {
@@ -98,7 +108,11 @@ struct Asked {
 constexpr float kRounder[kGroups] = {50.0f, 63.0f, 63.0f, 65.0f, 65.0f};
 
 // How much hair is heard at the front of a stroke, one figure for each way to play.
-constexpr float kFront[6] = {1.2f, 2.5f, 5.0f, 0.0f, 1.2f, 0.0f};
+constexpr float kFront[6] = {0.36f, 0.75f, 1.5f, 0.0f, 0.36f, 0.0f};
+
+// Hair rubs over the string from about its note up to here, in hertz. What lies under the
+// note is a puff of air, which is how a horn or a flute begins and never a bow.
+constexpr float kRub = 1700.0f;
 
 // Hertz over which a player's touch makes the tone brighter or duller.
 constexpr float kRound[kGroups] = {330.0f, 600.0f, 850.0f, 1100.0f, 1200.0f};
