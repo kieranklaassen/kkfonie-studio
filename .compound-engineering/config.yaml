@@ -40,4 +40,6 @@ autonomous_checks:
     paths: 'cpp/** native/** src/dsp/** scripts/test-native.sh'
   - run: pnpm exec playwright install chromium && pnpm build && pnpm playground:build && LIVE_MIX_BROWSER=chromium pnpm test:browser
     paths: 'src/** browser-tests/** playground/** native/** cpp/** scripts/** package.json pnpm-lock.yaml'
+  - run: pnpm host:build && LIVE_MIX_REQUIRE_LINK_SESSION=1 xvfb-run -a pnpm test:host && LIVE_MIX_BROWSER=chromium LIVE_MIX_REQUIRE_PLUGIN_HOST=1 LIVE_MIX_REQUIRE_LINK_SESSION=1 xvfb-run -a pnpm test:browser native-host native-link
+    paths: 'native/**'
   - run: pnpm check
