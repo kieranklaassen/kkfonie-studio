@@ -5,7 +5,7 @@
 
 import {
   ABSOLUTE_GATE_LUFS,
-  Biquad,
+  ASLEEP,
   GATING_HOP_SECONDS,
   kWeightingCoefficients,
   LOUDNESS_OFFSET_LU,
@@ -40,26 +40,51 @@ export function hear({ channels, sampleRate }: PlanarAudio): Heard {
   const { length } = channels[0]
   const power = new Float32Array(Math.ceil(length / hop))
   const common = new Float32Array(power.length)
-  const weighting = kWeightingCoefficients(sampleRate)
-  const ear = (): ((x: number) => number) => {
-    const [first, second] = [new Biquad(weighting.shelf), new Biquad(weighting.highpass)]
-    return (x) => second.process(first.process(x))
-  }
-  const [onLeft, onRight] = [ear(), ear()]
+  const { shelf, highpass } = kWeightingCoefficients(sampleRate)
+  const { b0, b1, b2, a1, a2 } = shelf
+  const { b0: c0, b1: c1, b2: c2, a1: d1, a2: d2 } = highpass
   const [left, right] = channels
+  let [ls1, ls2, lh1, lh2] = [0, 0, 0, 0]
+  let [rs1, rs2, rh1, rh2] = [0, 0, 0, 0]
   for (let n = 0; n < power.length; n += 1) {
     const end = Math.min(length, (n + 1) * hop)
     let sum = 0
     let both = 0
     for (let i = n * hop; i < end; i += 1) {
-      const l = onLeft(left[i])
-      const r = onRight(right[i])
+      // The two filters of each channel, as `Biquad` computes them.
+      const x = left[i]
+      const sl = b0 * x + ls1
+      ls1 = b1 * x - a1 * sl + ls2
+      ls2 = b2 * x - a2 * sl
+      const l = c0 * sl + lh1
+      lh1 = c1 * sl - d1 * l + lh2
+      lh2 = c2 * sl - d2 * l
+      const y = right[i]
+      const sr = b0 * y + rs1
+      rs1 = b1 * y - a1 * sr + rs2
+      rs2 = b2 * y - a2 * sr
+      const r = c0 * sr + rh1
+      rh1 = c1 * sr - d1 * r + rh2
+      rh2 = c2 * sr - d2 * r
       sum += l * l + r * r
       both += l * r
     }
     // The last may be a shorter one, with silence after it.
     power[n] = sum / hop
     common[n] = both / hop
+
+    // Into silence the filters ring down to numbers so small that the machine takes many times as long to add
+    // them. Each state is looked at once a hop and laid to rest once it is under `ASLEEP`, so up to about a hop
+    // can still run on them. In `common` this can change the sign of a zero, and beside a sample that is infinite
+    // it can give NaN or the other infinity for an infinity.
+    if (-ASLEEP < ls1 && ls1 < ASLEEP) ls1 = 0
+    if (-ASLEEP < ls2 && ls2 < ASLEEP) ls2 = 0
+    if (-ASLEEP < lh1 && lh1 < ASLEEP) lh1 = 0
+    if (-ASLEEP < lh2 && lh2 < ASLEEP) lh2 = 0
+    if (-ASLEEP < rs1 && rs1 < ASLEEP) rs1 = 0
+    if (-ASLEEP < rs2 && rs2 < ASLEEP) rs2 = 0
+    if (-ASLEEP < rh1 && rh1 < ASLEEP) rh1 = 0
+    if (-ASLEEP < rh2 && rh2 < ASLEEP) rh2 = 0
   }
   return { power, common }
 }
