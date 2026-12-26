@@ -410,7 +410,7 @@ inline void Player::arm(const Asked& ask, float gain, float dt) {
   float draw = 0.0f, lay = 1.0f, bite = 0.0f, catches = 0.0f, least = 0.3f;
   if (way_kind_ == kShort) {
     // The arm gets going, and on a low string the string takes its time as well.
-    const float length = min(0.1f + 6.0f * period + 0.25f * ask.attack, 0.03f + 2.0f * period + 0.3f * plan_.pace) * plan_.length * odd_;
+    const float length = min(0.1f + 6.0f * period + 0.25f * ask.attack, 0.03f + 2.0f * period + 0.3f * plan_.pace) * 1.1f * plan_.length * odd_;
     const float rise = min((0.08f + 2.0f * period + 0.12f * ask.attack) * touch_ , 0.75f * length);
     const float t = max(0.0f, since_ - stops_) / length;
     draw = way_ * 1.5f * smooth_step(max(0.0f, since_ - stops_) / rise) * (1.0f - 0.5f * smooth_step(1.6f * t - 0.6f));
