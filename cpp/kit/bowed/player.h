@@ -116,7 +116,7 @@ struct Join {
     const bool leap = far > 2.6f;
     // Over a step now and then; over more only for one who asks for it.
     const float asked = max(slide - 0.4f, 0.0f) * 1.6667f;
-    const float chance = (leap ? asked * std::sqrt(asked) : slide * std::sqrt(slide)) * (eager ? 1.1f : 0.55f);
+    const float chance = (leap ? asked * std::sqrt(asked) : slide * std::sqrt(slide)) * (eager ? 1.1f : 0.55f) * smooth_step((pace - 0.14f) * 6.0f);
     sings = rng.uniform() < max(chance, (slide - 0.9f) * 10.0f) && (!just || slide > 0.85f);
     if (sings) {
       seconds = (is.slide_least + is.slide_more * rng.uniform() + is.slide_far * far) * (0.55f + 1.3f * slide * slide * (1.0f + 0.08f * far));

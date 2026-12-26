@@ -15,6 +15,7 @@ class RightArm {
   static constexpr float kPush = 8.0f, kListen = 12.0f;  // periods
   static constexpr float kCatch = 0.022f;                // metres a second
   static constexpr float kSlowest = 0.012f;
+  static constexpr float kSinging = 0.02f;
   static constexpr float kCatchWeight = 0.6f;            // newtons for each kilogram a second of string
 
   void reset() { *this = RightArm(); }
@@ -183,6 +184,7 @@ class RightArm {
   // While a joined note takes its place: all of it is there at once.
   // How far the string still is from running smoothly after another note of the same bow.
   float settling() const { return settling_; }
+  bool slurred_on() const { return slurred_; }
   bool slurred() const { return slurred_ && note_ < 0.08f; }
   // A joined note takes on its own colour little by little.
   bool blends() const { return slurred_ && note_ < 0.2f; }
@@ -205,7 +207,7 @@ class RightArm {
     return 0.95f * off + 0.05f * (is.loud_far * min(hard, 1.5f) - is.soft_far * under);
   }
   // The rest of it, that is not in the speed: how lightly it lies on the string.
-  float quiet() const { return quiet_; }
+  float quiet() const { return quiet_ * floats_; }
   // 1 while a stroke has just begun and the hand still looks for its place.
   float fresh() const { return joined_ ? 0.0f : 1.0f - smooth_step((since_ - 0.35f) * 5.0f); }
   // How far the note has opened, 0 to 1.
@@ -242,7 +244,8 @@ class RightArm {
     since_ += dt;
     since_turn_ += dt;
     note_ += dt;
-    strength_ += (strength_to_ - strength_) * min(1.0f, dt * (slurred() ? 90.0f : 16.0f));
+    // Under notes of one bow the hand goes on as it went: it is the finger that is quick.
+    strength_ += (strength_to_ - strength_) * min(1.0f, dt * (slurred_ ? 7.0f + 5.0f * smooth_step((ask.pace - 0.2f) * 2.0f) : 16.0f));
     if (since_ < 0.0f && from_ == 0.0f) return;
     waver(ask.hand, dt, rng);
     if (ask.is->moves > 0.0f) walk(ask.is->moves * min(3.3333f * ask.hand, 2.0f), dt, rng);
@@ -278,7 +281,7 @@ class RightArm {
     scratch_ = (0.45f + 1.6f * bite + (turning_ ? 0.6f : 0.0f) + 2.2f * caught_ + (stroke_ == kTremolo ? 0.8f : 0.0f)) *
                (1.0f + noise_ * smooth_step(t * 120.0f) * (1.0f - smooth_step((t - 0.02f) * 16.0f)));
     // The hair is heard to take hold, however softly.
-    if (ask.is->rustles > 0.0f && stroke_ == kLong && !joined_) scratch_ += ask.is->rustles * dig_ * (0.1f + 1.5f * strength_) * std::exp(-max(since_ - 0.02f, 0.0f) * 14.0f);
+    if (ask.is->rustles > 0.0f && stroke_ == kLong && !joined_ && !runs_) scratch_ += ask.is->rustles * dig_ * (0.1f + 1.5f * strength_) * std::exp(-max(since_ - 0.02f, 0.0f) * 14.0f);
     // On a string that has just been given another length it takes a while to run smoothly again.
     settling_ = 0.0f;
     if (ask.is->settles > 0.0f && stroke_ == kLong && (joined_ || slurred_)) {
@@ -287,7 +290,7 @@ class RightArm {
     }
     if (!turning_) caught_ -= caught_ * min(1.0f, dt * 22.0f);
     changing_ -= changing_ * min(1.0f, dt * (t < 0.008f ? 0.0f : 55.0f));
-    own_ += (own_to_ - own_) * min(1.0f, dt * (slurred() ? 90.0f : 12.0f));
+    own_ += (own_to_ - own_) * min(1.0f, dt * 12.0f);
     if (!on_) return;
     if (stroke_ == kPlucked) {
       speed_ = weight_ = share_ = 0.0f;
@@ -318,6 +321,18 @@ class RightArm {
 
     // From whatever the bow was doing to what is asked of it now.
     speed_ = full * draw * (1.0f + waver_speed_ + (walk_[0] > 0.0f && springs_ ? 0.1f : 0.2f) * walk_[0] + kFlutter * ask.patchy * patch_) * (1.0f - 0.08f * easing);
+
+    // Under some two centimetres a second the rosin does not warm, and the string is dragged
+    // and does not sing. Whoever means it softer still draws so fast, and lets the hair float.
+    float floats = 1.0f;
+    if (ask.is->springs && stroke_ == kLong && !turning_ && !lifting_ && since_ > 0.0f) {
+      const float slow = kSinging * min(1.0f, since_ * 80.0f), v = std::fabs(speed_);
+      if (v < slow) {
+        floats = max(v / slow, 0.02f);
+        speed_ = way_ * slow;
+      }
+    }
+    floats_ += (floats - floats_) * (floats < floats_ ? 1.0f : min(1.0f, dt * 120.0f));
 
     // Rosin lies on the hair in patches of a few millimetres, and they go by as
     // fast as the bow does: no two periods are quite alike.
@@ -450,7 +465,7 @@ class RightArm {
     const float swings = breath_db_ * (0.4f + 0.8f * SineTable::lookup(breath_)) * smooth_step(t * 0.8f - (slurred_ ? 0.4f : 0.2f));
     const float down = 2.0f * ask.swell * hold * (from_db_ * (1.0f - opened) + (falls_db_ + (slurred_ ? 3.6f * min(3.3333f * ask.hand, 1.0f) : 0.0f)) * gone + dying + swings - 3.0f * ask.tension * min(3.3333f * ask.hand, 1.0f));
     // The arm has weight: it goes from where the last note left it.
-    down_ += (down - down_) * (fresh_ ? 1.0f : min(1.0f, dt * (slurred() ? 90.0f : 17.0f)));
+    down_ += (down - down_) * (fresh_ ? 1.0f : min(1.0f, dt * 17.0f));
     fresh_ = false;
     // The breath of a join: deepest at its own moment, healed some 70 ms later.
     const float off = (t - sinks_at_) * (t < sinks_at_ ? 1.0f / (sinks_at_ + 0.012f) : 1.0f / heals_);
@@ -566,7 +581,9 @@ class RightArm {
     const float fresh = 1.0f - smooth_step((since_ - max(0.1f, 7.0f * period)) * 5.0f);
     catches_ = fresh;
     *least = lerp(min(held, 0.3f), held, fresh) * (1.0f - 0.8f * turns);
-    *bite = (joined_ ? 0.2f : quick * (0.75f + 1.2f * strength_) * dig_) * std::exp(-max(since_, 0.0f) / (0.05f + 5.0f * period));
+    // In a line the hair turns round on the string and has hold again within a few periods.
+    *bite = runs_ ? 0.45f * quick * (0.4f + strength_) * dig_ * std::exp(-max(since_, 0.0f) / (0.008f + 3.0f * period))
+                  : (joined_ ? 0.2f : quick * (0.75f + 1.2f * strength_) * dig_) * std::exp(-max(since_, 0.0f) / (0.05f + 5.0f * period));
   }
 
   // The bow bites, runs and is off again, and the string rings.
@@ -655,7 +672,7 @@ class RightArm {
   }
 
   float hair_long_ = 0.66f;  // metres, some two feet
-  float quiet_ = 1.0f, alike_ = 1.0f;
+  float quiet_ = 1.0f, floats_ = 1.0f, alike_ = 1.0f;
   bool runs_ = false;
   float turns_at_ = 1.0f, eased_ = 0.3f, caught_ = 0.0f, lasts_ = 1.0f;  // when it turns next, the bite of that, and how long a stroke is against the usual
   bool springs_ = false, sprung_ = false, stopped_ = false;

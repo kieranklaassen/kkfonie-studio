@@ -66,6 +66,8 @@ inline void Player::roll(const Asked& ask, bool goes_on) {
 // A note of its own, from the string.
 inline void Player::begin(const Asked& ask) {
   const bool sounding = on_;
+  slurs_ = false;
+  falls_in_ = 0.007f;
   plan_ = cue_gesture_;
   key = cue_key_;
   way_kind_ = ask.way;
@@ -129,10 +131,14 @@ inline void Player::begin(const Asked& ask) {
 inline void Player::join(const Asked& ask, bool turns) {
   const Kind& kind = kKinds[group_];
   plan_ = cue_gesture_;
+  slurs_ = way_kind_ == kJoined;
+  falls_in_ = way_kind_ == kJoined ? 0.005f + 0.011f * rng_.uniform() : 0.007f;
   // Within a bow a note goes on from where the one before had got to, and does not
   // begin its swell from below again.
   if (!turns) plan_.from_db = clamp(down_ + own_db_, 0.0f, 1.3f);
   if (turns && way_kind_ == kJoined) plan_.from_db = min(plan_.from_db, 2.5f);
+  // A line is not a row of swells: what a note lets go of the next has to take up again.
+  if (way_kind_ == kJoined && plan_.falls_db > 0.0f) plan_.falls_db *= 0.55f;
   leans();
   key = cue_key_;
   lifting_ = false;
@@ -178,7 +184,7 @@ inline void Player::join(const Asked& ask, bool turns) {
   // Everybody gives a little behind the change and lets the new note come up, each in their
   // own time: so the group breathes from note to note and no gap is heard.
   const float time = smooth_step((plan_.pace - 0.14f) * 2.6f);
-  dip_ = 1.0f - db_to_gain(-0.85f * plan_.dip * (0.45f + 0.55f * time) * (0.6f + 0.8f * rng_.uniform()));
+  dip_ = 1.0f - db_to_gain((way_kind_ == kJoined ? -0.5f : -0.85f) * plan_.dip * (0.45f + 0.55f * time) * (0.6f + 0.8f * rng_.uniform()));
   dip_at_ = 0.01f + (0.012f + 0.036f * time) * (0.6f + 0.8f * rng_.uniform());
   dip_back_ = (0.045f + 0.12f * time) * (0.7f + 0.6f * rng_.uniform());
   // With a bow each there is a breath of air between two notes, longer when there is time.

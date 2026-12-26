@@ -388,7 +388,8 @@ inline void StringSection::cue(string_section::Player& one, int key, const strin
   // In a line most of them are there at once and a few a little after.
   const float own = 0.5f * one.late() + 0.5f * hands_.uniform();
   const float line = smooth_step((pace_ - 0.9f) * 1.6f);
-  const float seconds = which == kStarts ? 0.001f + gesture.spread * own : lerp(min(0.55f * gesture.spread, 0.05f * ask_.apart + 0.002f), gesture.spread, line) * own * lerp(own, 1.0f, line);
+  const float seconds = which == kStarts ? 0.001f + gesture.spread * own : ask_.way == kJoined ? (0.016f + 0.09f * ask_.apart) * clamp(1.9f * pace_, 0.3f, 1.0f + 0.35f * line) * own
+                                                                                    : lerp(min(0.55f * gesture.spread, 0.05f * ask_.apart + 0.002f), gesture.spread, line) * own * lerp(own, 1.0f, line);
   one.cue(which, key, keys_[key].note + gesture.shift, gesture, seconds + gesture.late * (which == kStarts ? 1.0f : 0.7f));
 }
 

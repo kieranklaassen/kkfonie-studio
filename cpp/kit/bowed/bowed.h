@@ -141,7 +141,7 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
     float settling = 0.0f;                // and its low part while the string settles
     float hang = 0.0f, hang_step = 0.0f;  // how firmly it hangs on the bridge
     float ear_time = 0.0f;
-    float evened = 1.0f, evened_to = 1.0f, evened_for = 0.0f;  // what the player gives a note the wood answers badly
+    float evened = 1.0f, evened_to = 1.0f, evened_for = 0.0f, hissed = 1.0f;  // what the player gives a note the wood answers badly
     float bowed = 0.0f;     // how much of what the ear mends is owed to the bow
     float hz = 0.0f;        // as it sounds now
     float meant = 0.0f;     // as the finger means it, without what the ear mends
@@ -210,6 +210,8 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
   float dt_ = 1.0f / 1500.0f, inner_rate_ = 96000.0f, grain_scale_ = 1.0f;
   float dull_a_[kStrings] = {};
   float scrape_ = 0.0f, scrape_a_ = 0.4f, grit_ = 1.0f;
+  float uneven_ = 1.0f;  // how much of the hair's unevenness the note feels
+  float under_ = 0.0f, lower_ = 0.0f, under_a_ = 0.02f;  // what the hair's noise has too low for the note
   float rumble_ = 0.0f, rumble_a_ = 0.03f;
   float breath_ = 0.0f, breath_a_ = 0.03f;
   float loud_ = 0.0f, loud_up_ = 0.01f, loud_down_ = 1.0e-4f;

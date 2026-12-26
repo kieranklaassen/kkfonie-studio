@@ -335,7 +335,7 @@ add(
     [32, 0.5],
   ],
   tuneB,
-  { ...sing, vibrato: 0.5 },
+  { ...sing, vibrato: 0.5, place: 0.24 },
 )
 add(
   'cb',

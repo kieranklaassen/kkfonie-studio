@@ -113,7 +113,7 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
   } else if (fall_ && strings.fade[lane] <= 0.0f) {
     strings.old_nut[lane] = strings.nut_delay[lane];
     strings.fade[lane] = 1.0f;
-    strings.fade_step[lane] = 1.0f / (0.007f * rate_);
+    strings.fade_step[lane] = 1.0f / (falls_in_ * rate_);
     strings.nut_delay[lane] = nut;
     fall_ = false;
   }
@@ -199,9 +199,15 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
   }
   rasp_ = plucked ? 0.5f * slaps_ + thumps_ : (trembles_ ? 0.045f : 0.035f) * std::sqrt(rate_ * (1.0f / 48000.0f)) * min(place_ * 10.0f, 1.1f) * scratch_ * hair * (rests() ? 1.0f : 0.75f) * (way_kind_ == kJoined || way_kind_ == kEachBow ? lerp(kHiss[group_][0], kHiss[group_][1], clamp(1.6f * colour_ - 0.3f, 0.0f, 1.0f)) : 1.0f);
   const float quick = still ? 1.0f : 0.35f;
+  // Under notes of one bow the hair goes on hissing as it did, whatever finger is down and
+  // however readily the wood gives that note; and the colour goes over and does not jump.
+  const bool goes_on = slurs_ && !still && bows && note_age_ < 0.5f;
+  const float seconds = static_cast<float>(n) / rate_;
+  aired_ += (gain_ - aired_) * (goes_on ? min(1.0f, seconds * 7.0f) : quick);
+  const float air = goes_on || slurs_ ? rasp_ * clamp(aired_ / max(gain_, 1.0e-6f), 0.2f, 5.0f) : rasp_;
   (*gains)[lane] += (gain_ - (*gains)[lane]) * quick;
-  (*sharps)[lane] += (sharp_ - (*sharps)[lane]) * quick;
-  (*rasps)[lane] += (rasp_ - (*rasps)[lane]) * quick;
+  (*sharps)[lane] += (sharp_ - (*sharps)[lane]) * (goes_on ? min(1.0f, seconds * 30.0f) : quick);
+  (*rasps)[lane] += (air - (*rasps)[lane]) * quick;
 }
 
 }  // namespace string_section

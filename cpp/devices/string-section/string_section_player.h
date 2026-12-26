@@ -267,7 +267,9 @@ class Player {
   bool asks_wood_ = false, hushed_ = false;
   bool slid_ = false;
   float even_db_ = 0.0f;
-  float gain_ = 0.0f, sharp_ = 0.0f, rasp_ = 0.0f;
+  float gain_ = 0.0f, sharp_ = 0.0f, rasp_ = 0.0f, aired_ = 0.0f;
+  bool slurs_ = false;       // this note goes on in the bow of the one before
+  float falls_in_ = 0.007f;  // seconds a finger takes to press the string down
 };
 
 }  // namespace string_section

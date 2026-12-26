@@ -172,11 +172,11 @@ inline void Bowed<Of>::wake() {
     voice.open_hz = voice.hz = voice.meant = Of::kIs.strings[v].open_hz;
     voice.designed_hz = voice.designed_ring = 0.0f;
     voice.designed_edge = voice.evened_for = 0.0f;
-    voice.evened = voice.evened_to = 1.0f;
+    voice.evened = voice.evened_to = voice.hissed = 1.0f;
     voice.level = voice.seen = voice.bowed = voice.ear_time = 0.0f;
     voice.place = 0.1f;
     voice.speed = voice.speed_step = voice.weight = voice.weight_step = 0.0f;
-    rough_ = scrape_ = rumble_ = breath_ = 0.0f;
+    rough_ = scrape_ = under_ = lower_ = rumble_ = breath_ = 0.0f;
     voice.rasp = voice.rasp_step = voice.settling = 0.0f;
     voice.sharp = voice.sharp_step = voice.dull = voice.thin = 0.0f;
     voice.gain = voice.gain_step = voice.hang = voice.hang_step = 0.0f;
@@ -403,6 +403,8 @@ inline void Bowed<Of>::step_voice(int v) {
   }
   voice.evened += (voice.evened_to - voice.evened) * (voice.level < 1.0e-4f ? 1.0f : kit::min(1.0f, dt_ * (voice.arm.slurred() ? 110.0f : 35.0f)));
   const float evened = voice.evened;
+  // The hair hisses as the bow goes, whatever finger is down.
+  voice.hissed += (evened - voice.hissed) * (voice.arm.slurred_on() ? kit::min(1.0f, dt_ * 4.0f) : 1.0f);
   // An open string gives itself away: it is louder, and the bow goes easier on it.
   const float eased = (open ? 1.0f - 0.23f * voice.bowed : 1.0f) * (1.0f - 0.3f * voice.light);
   const float gain = balance * evened * eased * (plucked ? 1.0f : voice.arm.quiet()) / std::pow(make.impedance, Of::kIs.evens);
@@ -416,8 +418,12 @@ inline void Bowed<Of>::step_voice(int v) {
                                        make.dull * kit::max(0.0f, high_up - 7.0f) - Of::kIs.rounds * kit::max(0.0f, std::log2(hz * 0.002f));
   const float sharp = kit::db_to_gain(kit::clamp(edges, -24.0f, Of::kIs.thins > 0.0f ? 16.0f : 12.0f)) - 1.0f;
   const float moving = std::fabs(voice.arm.speed()) * (voice.arm.weight() > 0.0f ? 1.0f : 0.0f);
-  const float rasp = Of::kIs.rasp * grit_ * std::sqrt(moving) * (0.4f + 6.0f * moving) * voice.arm.scratch() * evened * grain_scale_ * std::sqrt(voice.arm.quiet()) * (1.0f - 0.8f * voice.light) *
+  const float rasp = Of::kIs.rasp * grit_ * std::sqrt(moving) * (0.4f + 6.0f * moving) * voice.arm.scratch() * voice.hissed * grain_scale_ * std::sqrt(voice.arm.quiet()) * (1.0f - 0.8f * voice.light) *
                      (1.0f + 1.5f * kit::max(0.0f, knob - 0.5f)) * std::exp2(Of::kIs.rasp_climbs * std::log2(hz / Of::kIs.strings[0].open_hz));
+  if (rasp > 0.0f && !voice.taken) under_a_ += (kit::min(0.2f, kit::kTwoPi * 0.6f * hz / inner_rate_) - under_a_) * 0.2f;
+  // Hair that goes by quickly evens itself out, and a short string takes no slow push from
+  // it: else a loud high note has a murmur of the box under it.
+  if (moving > 0.0f && !voice.taken) uneven_ += (0.55f * kit::min(1.0f, std::sqrt(0.2f / kit::max(moving, 0.02f))) * kit::min(1.0f, 400.0f / hz) - uneven_) * 0.2f;
   voice.rasp_step = (rasp - voice.rasp) * n * 0.5f;
   voice.settling = Of::kIs.rumble * rasp / kit::max(voice.arm.scratch(), 0.1f) * voice.arm.settling();
   voice.sharp_step = (sharp - voice.sharp) * n * (voice.arm.blends() ? 0.022f + 0.12f * voice.arm.changing() + 0.1f * voice.arm.sinks() : 0.2f);
@@ -472,7 +478,7 @@ inline void Bowed<Of>::process(int frames) {
         const float grain = hair_.bipolar();
         float rasp = 0.0f, breath = 0.0f;
         rough_ += (grain - rough_) * rough_a_;
-        const float hiss = rough_ * roughness_;
+        const float hiss = rough_ * roughness_ * uneven_;
         for (int v = 0; v < kStrings; ++v) {
           Voice& voice = voices_[v];
           if (!voice.runs) continue;
@@ -485,7 +491,12 @@ inline void Bowed<Of>::process(int frames) {
         // The hair goes by with a noise of its own, louder while the string slips.
         rumble_ += (grain - rumble_) * rumble_a_;
         scrape_ += (rasp * (grain + Of::kIs.rumble * rumble_) - scrape_) * scrape_a_;
-        inner[k] = out + scrape_;
+        // A string under the hair hands on little that is lower than its own note.
+        const float over = scrape_ - under_;
+        under_ += over * under_a_;
+        const float well_over = over - lower_;
+        lower_ += well_over * under_a_;
+        inner[k] = out + well_over;
         if (Of::kIs.settles > 0.0f) {
           breath_ += (breath * rumble_ - breath_) * breath_a_;
           inner[k] += breath_;
