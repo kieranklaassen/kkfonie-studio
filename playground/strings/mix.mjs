@@ -6,15 +6,15 @@ const [, , dir, out] = process.argv,
   db = (x) => 10 ** (x / 20)
 // level, place from left to right, how much of it goes to the hall
 const L = {
-  v1: [-1.5, 0, -9.5],
-  v2: [0, 0, -9.5],
-  va: [1.5, 0, -9],
-  vc: [2, 0, -10],
-  cb: [3, 0, -12],
-  sv: [-5, -0.22, -11],
-  sa: [-3, 0.1, -11],
-  sc: [-4, 0.2, -11.5],
-  sb: [-3, 0.35, -13],
+  v1: [-1.5, 0, -6],
+  v2: [0, 0, -6],
+  va: [1.5, 0, -5.5],
+  vc: [2, 0, -6.5],
+  cb: [3, 0, -9],
+  sv: [-5, -0.22, -7],
+  sa: [-3, 0.1, -7],
+  sc: [-4, 0.2, -7.5],
+  sb: [-3, 0.35, -9.5],
 }
 // the hand of whoever recorded it, on the quiet scenes
 const ride = { A: 5, B: 4.5, C: 3.5, D: 6.5, E: 2.5, F: 4, G: 2, H: 5 }
@@ -46,6 +46,27 @@ for (const [k, [g, pan, send]] of Object.entries(L)) {
 }
 const n = m[0].length,
   h = await device('fdn-reverb', 'w')
+// What the walls and the floor give back first, before the hall itself is heard. Without it
+// the players stand in one place and the hall in another.
+const walls = [
+  [13.7, 0.27, 21.3, 0.23, 31.9, 0.2, 41.3, 0.16, 55.7, 0.14, 73.1, 0.1],
+  [16.1, 0.26, 24.7, 0.22, 29.3, 0.19, 46.1, 0.16, 59.9, 0.13, 78.5, 0.096],
+]
+const soft = Math.exp((-2 * Math.PI * 5500) / R)
+for (const c of [0, 1]) {
+  let y = 0
+  const near = w[c],
+    far = w[1 - c]
+  for (let i = 0; i < n; i++) {
+    let x = 0
+    for (let k = 0; k < walls[c].length; k += 2) {
+      const at = i - Math.round((walls[c][k] / 1000) * R)
+      if (at >= 0) x += walls[c][k + 1] * (k % 4 ? far : near)[at]
+    }
+    y = x + (y - x) * soft
+    m[c][i] += y
+  }
+}
 for (let t = 0; t < n; t += 128) {
   const c = Math.min(128, n - t)
   h.v(h.d.device_in_left(), c).set(w[0].subarray(t, t + c))
@@ -54,8 +75,8 @@ for (let t = 0; t < n; t += 128) {
   const a = h.v(h.d.device_out_left(), c),
     b = h.v(h.d.device_out_right(), c)
   for (let i = 0; i < c; i++) {
-    m[0][t + i] += a[i]
-    m[1][t + i] += b[i]
+    m[0][t + i] += 1.1 * a[i]
+    m[1][t + i] += 1.1 * b[i]
   }
 }
 // a little more body, wide and shallow

@@ -87,7 +87,9 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
   strings.cools[lane] = std::exp(-1.0f / (rate_ * sets));
   strings.warm[lane] = kWarm;
   strings.extra[lane] = kCold - kWarm;
-  const float grain = std::sqrt(rate_ * (1.0f / 48000.0f)) * min(scratch_, 1.5f);
+  // Many bows together grip more evenly than one alone, and a short bow bites clean.
+  const float loose = rests() || trembles_ ? 1.0f : (way_kind_ == kShort ? 0.2f : 0.35f);
+  const float grain = std::sqrt(rate_ * (1.0f / 48000.0f)) * min(scratch_, 1.5f) * loose;
   strings.grain[lane] = 0.07f * grain;
   strings.rough[lane] = 0.05f * grain;
   strings.rub[lane] = on_ && !plucked ? rub_ : 0.0f;
@@ -178,7 +180,10 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
     gain_ *= db_to_gain(-less);
     gain_ *= std::sqrt(heard(plain_heard_, ratio, plain) / heard(drawn_heard_, ratio, bright));
     sharp_ = bright - 1.0f;
-    hair = (hair + 2.0f * faint) * (2.4f + 0.8f * smooth_step(2.5f * (colour_ - 0.35f))) * (1.0f + height()) * (trembles_ ? 2.4f - 1.2f * board : 1.0f);
+    // Leaned on, the hair holds the string and is heard less beside it. A soft bow over the
+    // board is a tone with a little hair in it, and not the other way round.
+    const float leans = smooth_step(2.5f * (colour_ - 0.35f));
+    hair = (hair - (trembles_ ? 0.0f : 0.8f) * board + 0.4f * faint) * (2.1f - 0.9f * leans) * (1.0f + height()) * (trembles_ ? 2.4f - 1.2f * board : 1.0f);
   }
   rasp_ = plucked ? 0.5f * slaps_ + thumps_ : (trembles_ ? 0.045f : 0.035f) * std::sqrt(rate_ * (1.0f / 48000.0f)) * min(place_ * 10.0f, 1.1f) * scratch_ * hair * (rests() ? 1.0f : 0.75f);
   const float quick = still ? 1.0f : 0.35f;

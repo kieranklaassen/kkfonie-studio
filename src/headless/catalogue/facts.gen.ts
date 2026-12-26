@@ -1412,23 +1412,23 @@ string-machine|-23 650 .34 1.2 5.2 24 78
  Detuned strings|-22 650 .34 1.8 5.8 24 84
  Muted violins|-23 600 .59 1.3 5.3 24 96
  Bowed bass|-34 140 .035 .46 4.5 24 84
-string-section|-23 830 .2 .67 4.7 30 96
- Warm film pad|-23 830 .2 .67 4.7 30 96
- Chorale|-27 740 .21 .96 5 36 96
- High shimmer|-30 740 .82 1.8 5.8 30 96
+string-section|-23 830 .21 .67 4.7 30 90
+ Warm film pad|-23 830 .21 .67 4.7 30 90
+ Chorale|-27 750 .22 .96 5 36 96
+ High shimmer|-30 590 .82 1.6 5.6 30 96
  Low doom|-29 420 .6 1.8 5.8 24 84
- Pulse of short bows|-19 620 .07 0 .79 36 96
+ Pulse of short bows|-22 940 .07 0 .73 48 90
  Thrown and ringing|-21 500 .075 0 .69 42 84
  Pizzicato|-32 580 .025 0 .79 24 90
- Tremolo fear|-26 2200 .38 .49 4.5 36 84
- Muted night|-27 370 .57 1.6 5.6 30 84
- Harmonics|-31 440 .29 1.5 5.5 36 96
- The big tune|-21 900 .47 .71 4.7 36 84
- Over the board|-26 570 .37 1.3 5.3 36 96
- Cellos alone|-26 830 .64 .62 4.6 24 102
- Five soloists|-22 1000 .3 .54 4.5 48 84
- A bow for each|-26 950 .09 .28 4.3 36 84
- Out of nowhere|-23 970 1.3 4.1 8.1 36 84
+ Tremolo fear|-26 2100 .39 .49 4.5 36 84
+ Muted night|-26 390 .63 1.6 5.6 30 84
+ Harmonics|-31 430 .31 1.5 5.5 36 96
+ The big tune|-21 910 .48 .74 4.7 30 84
+ Over the board|-26 570 .39 1.3 5.3 36 96
+ Cellos alone|-26 840 .43 .66 4.7 24 102
+ Five soloists|-23 1000 .27 .54 4.5 48 84
+ A bow for each|-26 910 .05 .28 4.3 36 84
+ Out of nowhere|-24 1000 1.6 4 8 36 84
 struck-filters|-34 280 0 0 .55 24 108
  Weight on the floor|-34 170 0 0 .92 24 108
  Three barrels|-35 200 0 0 .94 24 108
@@ -3900,26 +3900,26 @@ solo-cello-cradle-song|-25 370 .17 1.1 5.1 24 96
 solo-cello-practice-next-door|-28 230 .7 1.3 5.3 24 78
 solo-cello-wolf-at-the-door|-29 330 .1 .83 4.8 24 108
 solo-cello-half-tamed|-28 220 .12 .51 4.5 24 108
-string-section-lamps-turned-low|-26 540 .75 1.2 5.2 36 96
-string-section-hymn-in-four-parts|-24 710 .21 .94 4.9 36 96
-string-section-the-whole-valley|-24 940 .47 .71 4.7 36 84
-string-section-bows-on-velvet|-27 460 .37 1.4 5.4 36 96
-string-section-snow-on-the-roof|-27 380 .57 1.6 5.6 30 84
-string-section-pale-ceiling|-30 420 .29 1.5 5.5 36 96
-string-section-poplars-before-rain|-28 790 .76 .9 4.9 36 96
-string-section-below-the-trapdoor|-27 240 .46 1.9 5.9 24 54
-string-section-five-at-a-table|-25 1000 .3 .56 4.6 48 84
-string-section-rails-at-midnight|-24 650 .07 0 .8 36 96
+string-section-lamps-turned-low|-26 550 .45 1.2 5.2 36 96
+string-section-hymn-in-four-parts|-24 710 .22 .95 4.9 36 96
+string-section-the-whole-valley|-25 950 .48 .74 4.7 30 84
+string-section-bows-on-velvet|-27 440 .39 1.3 5.3 36 96
+string-section-snow-on-the-roof|-28 370 .63 1.6 5.6 30 84
+string-section-pale-ceiling|-30 430 .32 1.5 5.5 36 96
+string-section-poplars-before-rain|-28 720 .76 .87 4.9 48 96
+string-section-below-the-trapdoor|-27 230 .52 1.8 5.8 24 54
+string-section-five-at-a-table|-25 1000 .27 .55 4.6 48 84
+string-section-rails-at-midnight|-24 630 .075 0 .73 48 90
 string-section-skipping-stones|-27 550 .075 0 .69 42 84
 string-section-on-tiptoe|-28 480 .025 0 .79 24 90
 string-section-barefoot-walk|-30 120 .03 0 2 24 108
-string-section-eight-by-the-window|-28 560 .32 .6 4.6 24 102
-string-section-heels-in-the-ground|-24 1100 .09 .28 4.3 36 84
-string-section-shapes-in-the-fog|-27 450 1.6 4.1 8.1 36 96
-string-section-the-inner-voice|-24 660 .37 .63 4.6 30 84
-string-section-the-door-opens|-25 1500 .29 .5 4.5 30 84
-string-section-first-light-on-the-hill|-26 1100 .38 .68 4.7 24 96
-string-section-frost-on-the-glass|-27 1200 .82 1.8 5.8 30 96
+string-section-eight-by-the-window|-27 520 .43 .66 4.7 24 102
+string-section-heels-in-the-ground|-24 1100 .05 .29 4.3 36 84
+string-section-shapes-in-the-fog|-27 450 2.5 4.1 8.1 30 96
+string-section-the-inner-voice|-24 660 .34 .66 4.7 30 84
+string-section-the-door-opens|-25 1400 .29 .5 4.5 30 84
+string-section-first-light-on-the-hill|-26 1100 .35 .67 4.7 24 96
+string-section-frost-on-the-glass|-27 1000 .82 1.6 5.6 30 96
 solo-violin-one-warm-line|-27 870 .1 .46 4.5 24 108
 solo-violin-song-on-the-g|-26 480 .19 .49 4.5 30 108
 solo-violin-all-in-one-bow|-27 970 .075 .35 4.4 24 108
