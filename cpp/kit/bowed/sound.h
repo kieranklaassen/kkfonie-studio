@@ -176,8 +176,6 @@ inline void Bowed<Of>::wake() {
     voice.level = voice.seen = voice.bowed = voice.ear_time = 0.0f;
     voice.place = 0.1f;
     voice.speed = voice.speed_step = voice.weight = voice.weight_step = 0.0f;
-    leans_ = still_leans_ = leans_a_ = 0.0f;
-    rough_ = scrape_ = under_ = lower_ = rumble_ = breath_ = 0.0f;
     voice.rasp = voice.rasp_step = voice.settling = 0.0f;
     voice.sharp = voice.sharp_step = voice.dull = voice.thin = 0.0f;
     voice.gain = voice.gain_step = voice.hang = voice.hang_step = 0.0f;
@@ -186,6 +184,10 @@ inline void Bowed<Of>::wake() {
     voice.left = false;
     voice.light = 0.0f;
   }
+  leans_ = still_leans_ = leans_a_ = leans_hz_ = 0.0f;
+  rough_ = scrape_ = under_ = lower_ = rumble_ = breath_ = 0.0f;
+  under_a_ = 0.02f;
+  uneven_ = 1.0f;
   bridge_.silence();
 }
 
