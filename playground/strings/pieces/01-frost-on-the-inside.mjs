@@ -21,6 +21,7 @@ export const { scenes, voices, END, lead, desk, add } = book({
   },
   ride: [[0, 6], [32, 5], [64, 3], [96, 6]], // prettier-ignore
   walls: 1.5,
+  air: 5,
   hall: 1.5,
 })
 const rock = (...notes) =>
