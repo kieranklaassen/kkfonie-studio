@@ -3897,7 +3897,7 @@ solo-cello-heel-of-the-bow|-26 960 .015 0 .7 24 108
 solo-cello-two-strings-at-once|-29 520 .065 .64 4.6 24 108
 solo-cello-finger-beside-open|-24 1000 .085 .7 4.7 24 108
 solo-cello-cradle-song|-29 390 .12 1.2 5.2 24 96
-solo-cello-practice-next-door|-32 270 .32 1.5 5.5 24 90
+solo-cello-practice-next-door|-31 270 .32 1.5 5.5 24 90
 solo-cello-wolf-at-the-door|-30 410 .045 1.4 5.4 24 108
 solo-cello-half-tamed|-29 280 .11 .46 4.5 24 66
 string-section-lamps-turned-low|-25 610 .33 1.2 5.2 36 96

@@ -544,7 +544,7 @@ export const SOLO_CELLO_PRESETS: readonly FactoryPreset[] = [
         vibratoRate: 5,
         slide: 0.6,
         room: 0.1,
-        volume: -16.5,
+        volume: -15,
       },
     },
     effects: [{ deviceId: 'distance', preset: 'Next door', params: { distance: 0.5, air: 0.7 } }],
