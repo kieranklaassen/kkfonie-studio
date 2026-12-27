@@ -69,12 +69,14 @@ inline void quick_lines() {
 }
 
 inline void chords_and_harmonics() {
-  // Two and three strings, rolled from the low one up.
+  // Three strings: the bow lies on two at most for longer than a moment, so it rolls from the
+  // low ones, which are heard first, on to the upper two, and stays there.
   const std::vector<float> three = {over(0, 2.0f), over(1, 4.0f), over(2, 5.0f)};
   const Stereo s = play({{kRoom, 0.0f}}, {on(0.05, 1, three[0]), on(0.05, 2, three[1]), on(0.05, 3, three[2])}, 1.8);
-  double least = 100.0;
-  for (float note : three) least = std::min(least, heard(s, note, 0.7, 1.7) - level(s.left, 0.7, 1.7));
-  EXPECT(least > -14.0, SAY("each of three notes is %.1f dB under the whole or more", least));
+  double stays = 100.0;
+  for (int k : {1, 2}) stays = std::min(stays, heard(s, three[k], 0.7, 1.7) - level(s.left, 0.7, 1.7));
+  const double first = heard(s, three[0], 0.06, 0.3) - level(s.left, 0.06, 0.3);
+  EXPECT(stays > -14.0 && first > -14.0, SAY("of three notes the low one is %.1f dB under the whole as the chord begins, and the upper two %.1f or more as it is held", first, stays));
   // The finger only touches: an octave over the string there is one pure partial.
   const float node = over(1, 12.0f);
   const Stereo light = play(with(kStill, {{kLeftHand, 3.0f}}), {on(0.0, 1, node)}, 1.6), firm = play(kStill, {on(0.0, 1, node)}, 1.6);

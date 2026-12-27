@@ -151,6 +151,8 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
     bool runs = false;
     bool free = true;       // nobody has a finger on it
     bool left = false;      // the finger has gone over to another string
+    long began = 0;         // when its key came to it
+    float over = 0.0f;      // seconds the bow has lain on it that ought to be elsewhere
     bool taken = false;     // the bow comes over to it from another one and has not got there
     float comes = 1.0f;     // how far it has
   };
@@ -160,6 +162,8 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
   void wake();
   void control();
   void give_strings();
+  void one_bow();
+  bool bowed(int v) const { return voices_[v].arm.on() && !voices_[v].arm.lifting(); }
   // An accent is the bow's, and the longer the stroke the more there is of it.
   void strike(Voice& voice) {
     // In a run a stroke with a bow to itself is no louder than the slurs beside it.
@@ -169,7 +173,11 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
     const float much = reading() && reads_.turns() ? 0.3f : 1.0f;
     voice.arm.strike(much * kMuch[stroke()] * reads_.accent() * kit::min(3.3333f * ask_.hand, 1.0f), ask_.pace);
   }
-  void start(int voice, Key& key, float wait, bool joined, float way, bool rolling);
+  void start(int voice, Key& key, float wait, bool joined, const Bow::Next& bow, bool rolling);
+  Bow::Next bow_for(float gain) {
+    const float off = static_cast<float>(now_ - hair_on_) / sample_rate();
+    return bow_.next(stroke(), gain, RightArm::takes(ask_, stroke(), gain, ask_.pace), off);
+  }
   void move(int voice, Key& key);
   void step_voice(int voice);
   void feel(Voice& voice, const Key& key);
@@ -178,6 +186,12 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
   float cost(int voice, float hz, bool can_take_held) const;
   // What each of so many strings gets of one arm.
   static float share_of(int strings) { return strings < 2 ? 1.0f : (strings == 2 ? 0.78f : (strings == 3 ? 0.57f : 0.39f)); }
+  // Seconds the bow comes later to a string of a chord with so many of its strings under it: it
+  // rolls over, two and two, and only a firm one takes three at once.
+  static float rolls(int count, int under, float hard) {
+    if (count == 4) return under > 1 ? 0.09f : 0.0f;
+    return count == 3 && under == 2 ? 0.075f - 0.055f * smooth_step((hard - 0.5f) * 3.0f) : 0.0f;
+  }
   static float pulled(Pull& pull, float* flesh);
   float semitones(int voice, float hz) const { return 12.0f * std::log2(hz / Of::kIs.strings[voice].open_hz); }
   static float note_of(float hz) { return 69.0f + 12.0f * std::log2(hz * (1.0f / 440.0f)); }
@@ -237,7 +251,8 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
   long now_ = 0, last_on_ = 0, last_up_ = 0;
   uint32_t order_ = 0;
   bool live_ = false, slept_ = false;
-  float way_ = -1.0f;
+  Bow bow_;
+  long hair_on_ = 0;  // when it was last on a string
   float hand_at_ = 2.0f;  // where the first finger lies, in semitones over the open strings
   int newest_ = 3;
   bool slid_ = false;       // the last join was a slide one hears

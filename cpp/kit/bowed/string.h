@@ -164,7 +164,8 @@ class BowedString {
   // A string the bow comes over to while it is drawn: it is taken along, and swings
   // the way a bowed string does from its first period on. One corner runs round on
   // it, and under the hair it goes by at `bow_speed`.
-  void sets_out(float bow_speed, float hz) {
+  // `keeps` is how much stays of what rang there.
+  void sets_out(float bow_speed, float hz, float keeps = 0.0f) {
     const float period = rate_ / hz, step = bow_speed / max(bridge_delay_, 2.0f);
     const float first = period - bridge_delay_ - 2.0f;
     const int count = min_int(static_cast<int>(period) + 8, kLine - 1);
@@ -174,12 +175,17 @@ class BowedString {
     };
     for (int k = 1; k <= count; ++k) {
       const float back = static_cast<float>(k);
-      bridge_[(write_ - k) & kMask] = wave(back);
-      nut_[(write_ - k) & kMask] = -wave(back + bridge_delay_);
+      float& bridge = bridge_[(write_ - k) & kMask];
+      float& nut = nut_[(write_ - k) & kMask];
+      bridge = keeps * bridge + wave(back);
+      nut = keeps * nut - wave(back + bridge_delay_);
     }
-    for (int i = 0; i < kTwist; ++i) twist_nut_[i] = twist_bridge_[i] = 0.0f;
-    loss_ = stiff_x1_ = stiff_y1_ = stiff_x2_ = stiff_y2_ = -wave(nut_delay_ + bridge_delay_);
-    bridge_loss_ = arriving_ = wave(bridge_delay_);
+    for (int i = 0; i < kTwist; ++i) twist_nut_[i] *= keeps, twist_bridge_[i] *= keeps;
+    const float at_nut = wave(nut_delay_ + bridge_delay_), at_bridge = wave(bridge_delay_);
+    float* const at_the_nut[] = {&loss_, &stiff_x1_, &stiff_y1_, &stiff_x2_, &stiff_y2_};
+    float* const at_the_bridge[] = {&bridge_loss_, &arriving_};
+    for (float* one : at_the_nut) *one = keeps * *one - at_nut;
+    for (float* one : at_the_bridge) *one = keeps * *one + at_bridge;
     heat_ = 0.0f;
     fade_ = 0.0f;
   }

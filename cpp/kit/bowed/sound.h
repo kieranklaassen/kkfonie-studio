@@ -45,7 +45,7 @@ inline void Bowed<Of>::init(float sample_rate) {
   for (Key& key : keys_) key = Key();
   now_ = 0;
   order_ = 0;
-  way_ = -1.0f;
+  bow_.reset(Of::kIs.hair);
   hand_at_ = 2.0f;
   newest_ = 3;
   live_ = false;
@@ -137,7 +137,7 @@ inline void Bowed<Of>::wake() {
   clock_.counter = 0;
   ask_.among = ask_.pace = 1.0f;
   // A second of silence has gone before, or the line would begin with its second note.
-  last_on_ = last_up_ = now_ - static_cast<long>(sample_rate());
+  last_on_ = last_up_ = hair_on_ = now_ - static_cast<long>(sample_rate());
   line_.reset();
   reads_.reset();
   ask_.tension = 0.0f;
@@ -184,7 +184,8 @@ inline void Bowed<Of>::wake() {
     voice.runs = false;
     voice.free = true;
     voice.left = false;
-    voice.light = 0.0f;
+    voice.light = voice.over = 0.0f;
+    voice.began = 0;
   }
   leans_ = still_leans_ = leans_a_ = leans_hz_ = 0.0f;
   rough_ = scrape_ = under_ = lower_ = rumble_ = breath_ = 0.0f;
@@ -199,6 +200,7 @@ inline void Bowed<Of>::control() {
   for (const Key& key : keys_) {
     if (key.brief || (key.leaves > 0 && now_ >= key.leaves)) let_go(key.id);
   }
+  one_bow();
   // One arm feeds all the strings that lie under the bow, and each gets less.
   int under = 0;
   for (const Voice& voice : voices_) under += voice.arm.on() && !voice.arm.lifting() ? 1 : 0;
@@ -211,6 +213,22 @@ inline void Bowed<Of>::control() {
     step_voice(v);
     const Voice& voice = voices_[v];
     alive = alive || voice.key >= 0 || voice.arm.on() || voice.level > kStill || voice.pull.left > 0;
+  }
+  // There is one bow, and what it does over the newest string it does over the others.
+  int leads = newest_;
+  // A bow that is being taken off is still on its way.
+  auto lies = [this](int v) { return voices_[v].arm.on() && !voices_[v].arm.waiting() && voices_[v].arm.weight() > 0.015f; };
+  for (int v = 0; v < kStrings; ++v) {
+    if (lies(v) && (!lies(leads) || (bowed(v) && !bowed(leads)))) leads = v;
+  }
+  if (lies(leads)) hair_on_ = now_;
+  RightArm& first = voices_[leads].arm;
+  if (first.on() && !first.waiting() && stroke() != kPlucked) {
+    first.leads(bow_.at());
+    bow_.is(first.way(), first.hair() * Of::kIs.hair);
+    for (int v = 0; v < kStrings; ++v) {
+      if (v != leads && bowed(v)) voices_[v].arm.goes_with(first, hands_, ask_.hand);
+    }
   }
   if (sustains() && leans_hz_ > 0.0f) {
     leans_a_ += (kit::min(0.1f, kit::kTwoPi * 0.3f * leans_hz_ / inner_rate_) - leans_a_) * 0.1f;
@@ -356,6 +374,7 @@ inline void Bowed<Of>::step_voice(int v) {
   const float easing = voice.hand.travelling() ? 4.0f * t * (1.0f - t) * kit::min(1.0f, 0.3f + 0.1f * voice.hand.far()) : 0.0f;
   voice.arm.step(ask_, make.impedance, voice.place, 1.0f / hz, snaps, easing, dt_, hands_);
   voice.string.expect_snap(voice.arm.speed(), voice.place);
+  if (voice.arm.sets_going()) voice.string.sets_out(voice.arm.speed(), hz, 1.0f);
   if (voice.taken) {
     // What rings there still is let go of first.
     voice.comes = voice.level > 1.0e-3f ? kit::max(0.0f, voice.comes - dt_ * 400.0f) : 0.0f;
@@ -572,7 +591,7 @@ template <class Of>
 inline float Bowed<Of>::meter(int index) const {
   const Voice& voice = voices_[newest_];
   switch (index) {
-    case 0: return voice.arm.hair();
+    case 0: return bow_.at() / bow_.metres();
     case 1: return voice.speed;
     case 2: return voice.weight;
     case 3: return static_cast<float>(newest_);

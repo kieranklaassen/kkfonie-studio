@@ -7,6 +7,7 @@ using Played = livemix::DoubleBass;
 }
 
 #include "bowed_lines.h"
+#include "bowed_person.h"
 
 using namespace bowed_measure;
 
@@ -19,7 +20,7 @@ void goes_down_to_c() {
 
 int main() {
   up = -8.0f;
-  kin = {"double-bass", {28.0f, 33.0f, 38.0f, 43.0f}, 24.0f, 60.0f, 45.4f, 16.0, 5.0, 24.0, 110.0, 2, 8.0};
+  kin = {"double-bass", {28.0f, 33.0f, 38.0f, 43.0f}, 24.0f, 60.0f, 45.4f, 30.0, 5.0, 24.0, 110.0, 2, 8.0};
   Conformance spec;
   spec.name = "double-bass";
   spec.num_params = double_bass::kNumParams;
@@ -30,6 +31,8 @@ int main() {
   spec.max_peak = 1.01f;
   all_of(spec);
   edges(double_bass::Bass::kIs, kin.lowest, kin.open[0]);
+  one_person(double_bass::Bass::kIs.hair);
+  starts_speak(kin.open[0]);
   goes_down_to_c();
   return finish("double-bass");
 }

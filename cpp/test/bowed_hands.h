@@ -96,8 +96,8 @@ inline void fingers_on_glass() {
   EXPECT(apart(board, bridge) > 4.0 && apart(middle_of_it, untouched) < 0.1, SAY("from board to bridge under one finger: %.1f dB apart", apart(board, bridge)));
 
   // One note of two moves and the other stays.
-  const Stereo pair = play(kStill, {on(0.0, 1, up + 45.0f), on(0.0, 2, up + 57.4f), finger(0.6, 2, 0, 3.0f)}, 1.8);
-  EXPECT(std::fabs(cents(pitch(pair.left, midi(up + 45.0f), 1.0, 1.7), midi(up + 45.0f))) < 4.0 && tone_level(pair.left, midi(up + 60.4f), kRate, at(1.0), at(1.7)) > 8.0 * tone_level(pair.left, midi(up + 57.4f), kRate, at(1.0), at(1.7)),
+  const Stereo pair = play(kStill, {on(0.0, 1, up + 50.0f), on(0.0, 2, up + 57.4f), finger(0.6, 2, 0, 3.0f)}, 1.8);
+  EXPECT(std::fabs(cents(pitch(pair.left, midi(up + 50.0f), 1.0, 1.7), midi(up + 50.0f))) < 4.0 && tone_level(pair.left, midi(up + 60.4f), kRate, at(1.0), at(1.7)) > 8.0 * tone_level(pair.left, midi(up + 57.4f), kRate, at(1.0), at(1.7)),
          "one finger of two moves its own note alone");
 
   // A key that is up still rings, and its finger still moves it.
