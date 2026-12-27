@@ -1,0 +1,123 @@
+// Native test of what a bow reads from a line (cpp/kit/bowed/reads.h): the keys go down
+// and up as a hand gives them, a little late and a little early and never twice as strong,
+// and what each note is taken for is held to what was meant.
+
+#include "../kit/bowed/reads.h"
+
+#include "support/test_kit.h"
+
+using namespace testkit;
+using livemix::bowed::Reads;
+namespace b = livemix::bowed;
+
+struct Note {
+  float at, lasts, gain;
+};
+
+enum Meant { kSlurred, kApart, kStopped, kThrownUp };
+
+static const char* kSaid[] = {"slurred", "a bow each", "short", "thrown"};
+
+// How many of these notes, from `first` on, are taken for what was meant.
+static float right(const std::vector<Note>& line, Meant meant, size_t first = 2) {
+  Reads reads;
+  int good = 0, all = 0;
+  float up = -10.0f, was = -10.0f;
+  for (size_t i = 0; i < line.size(); ++i) {
+    const Note& n = line[i];
+    const bool held = up > n.at;
+    reads.hear(n.gain, i == 0 ? 10.0f : n.at - was, held, held ? 0.0f : n.at - up);
+    const Meant told = reads.stroke() == b::kShort ? kStopped : reads.stroke() == b::kThrown ? kThrownUp : reads.slurs() ? kSlurred : kApart;
+    if (i >= first) {
+      ++all;
+      good += told == meant;
+    }
+    was = n.at;
+    up = n.at + n.lasts;
+  }
+  return static_cast<float>(good) / static_cast<float>(all);
+}
+
+// `share` of the time from note to note is played, by a hand that is `loose`.
+static std::vector<Note> line_of(int notes, float apart, float share, float gain, float loose = 1.0f) {
+  std::vector<Note> line;
+  for (int i = 0; i < notes; ++i) {
+    const float at = static_cast<float>(i) * apart + 0.008f * loose * white();
+    line.push_back({at, apart * share * (1.0f + 0.1f * loose * white()), gain + 0.05f * loose * white()});
+  }
+  return line;
+}
+
+static void lines() {
+  struct {
+    float apart, share, gain;
+    Meant meant;
+  } kLines[] = {
+      {0.5f, 1.12f, 0.6f, kSlurred},   {0.12f, 1.25f, 0.7f, kSlurred}, {1.5f, 1.12f, 0.4f, kSlurred},
+      {0.5f, 0.85f, 0.6f, kApart},     {0.25f, 0.86f, 0.75f, kApart},  {1.0f, 0.86f, 0.5f, kApart},
+      {0.5f, 0.4f, 0.6f, kStopped},    {0.25f, 0.45f, 0.8f, kStopped}, {0.6f, 0.3f, 0.75f, kStopped},
+      {0.125f, 0.45f, 0.5f, kThrownUp}, {0.17f, 0.4f, 0.6f, kThrownUp}, {0.14f, 0.5f, 0.45f, kThrownUp},
+  };
+  for (const auto& l : kLines) {
+    const float share = right(line_of(32, l.apart, l.share, l.gain), l.meant);
+    std::printf("  %.3f s apart, %.0f %% of it held, at %.2f: %s %.0f %%\n", l.apart, 100.0f * l.share, l.gain, kSaid[l.meant], 100.0f * share);
+    EXPECT(share > 0.9f, "a line is read as it is meant");
+  }
+}
+
+// Where the way of playing changes, the second note of the new way is played in it.
+static void changes() {
+  struct {
+    float apart, share;
+    Meant meant;
+  } kNext[] = {{0.25f, 1.15f, kSlurred}, {0.25f, 0.4f, kStopped}, {0.14f, 0.42f, kThrownUp}, {0.4f, 0.86f, kApart}};
+  for (const auto& from : kNext) {
+    for (const auto& to : kNext) {
+      if (from.meant == to.meant) continue;
+      int good = 0;
+      for (int t = 0; t < 50; ++t) {
+        std::vector<Note> line = line_of(10, from.apart, from.share, 0.62f), after = line_of(6, to.apart, to.share, 0.62f);
+        // The last of the old way ends where the new one begins.
+        if (line.back().lasts > from.apart) line.back().lasts = 0.95f * from.apart;
+        for (Note n : after) {
+          n.at += 10.0f * from.apart + 0.01f;
+          line.push_back(n);
+        }
+        good += right(line, to.meant, 11) > 0.75f;
+      }
+      std::printf("  from %s to %s: %d of 50 at once\n", kSaid[from.meant], kSaid[to.meant], good);
+      EXPECT(good >= 40, "a new way of playing is taken up with its second note");
+    }
+  }
+}
+
+// One note in four is struck harder: those are accents, and the others are not.
+static void accents() {
+  Reads reads;
+  int struck = 0, plain = 0;
+  for (int i = 0; i < 64; ++i) {
+    reads.hear((i % 4 == 0 ? 0.88f : 0.62f) + 0.04f * white(), 0.12f, true, 0.0f);
+    if (i < 4) continue;
+    if (i % 4 == 0) struck += reads.accent() > 0.5f;
+    else plain += reads.accent() > 0.15f;
+  }
+  std::printf("  accents heard: %d of 15, others taken for one: %d of 45\n", struck, plain);
+  EXPECT(struck >= 14, "a note over its neighbours is an accent");
+  EXPECT(plain <= 4, "the notes between are none");
+  // A line that grows is not a row of accents, and neither is one that is loud throughout.
+  reads.reset();
+  int grew = 0;
+  for (int i = 0; i < 24; ++i) {
+    reads.hear(0.3f + 0.025f * static_cast<float>(i) + 0.02f * white(), 0.25f, false, 0.03f);
+    grew += reads.accent() > 0.3f;
+  }
+  EXPECT(grew <= 1, "a line that grows has no accents");
+}
+
+int main() {
+  lines();
+  changes();
+  accents();
+  if (failures() == 0) std::printf("what a bow reads: all passed\n");
+  return failures() == 0 ? 0 : 1;
+}
