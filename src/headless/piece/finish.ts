@@ -163,7 +163,12 @@ export function peaksOver(
   }))
 }
 
-const turnedUp = ({ channels, sampleRate }: PlanarAudio, gain: number): PlanarAudio => ({
+/** A sound turned up or down by a gain, in arrays of its own. A plain loop takes a fraction of the time that `map` does. */
+export const turnedUp = ({ channels, sampleRate }: PlanarAudio, gain: number): PlanarAudio => ({
   sampleRate,
-  channels: channels.map((channel) => channel.map((x) => x * gain)),
+  channels: channels.map((channel) => {
+    const turned = new Float32Array(channel.length)
+    for (let i = 0; i < turned.length; i += 1) turned[i] = channel[i] * gain
+    return turned
+  }),
 })
