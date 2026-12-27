@@ -1,6 +1,6 @@
 // Finds in everything that ships with the package. What loads at once was
 // measured when the package was made. What is in a pack is measured here, when
-// it is first given back, and only then: there are 25,000 of them, and each
+// it is first given back, and only then: there are 26,250 of them, and each
 // takes a third of a second.
 
 import { type FactoryPreset } from '../../dsp/factory'

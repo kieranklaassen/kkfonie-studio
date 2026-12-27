@@ -1189,8 +1189,8 @@ it is made. No artist names, trademarks or praise.
 A pack is a hundred presets that share one idea. It stands on a shelf
 (`FactoryPack.shelf`), so a host can list the packs in groups: `scenes`,
 `harmony`, `melody`, `time` and `hands`. A sixth shelf, `instruments`, holds
-the sets: five hundred presets of one instrument each
-([Sets](#sets-of-one-instrument-instruments)).
+the sets: five hundred presets of one instrument each, or 250 for each of the
+five bowed strings ([Sets](#sets-of-one-instrument-instruments)).
 
 The twenty-five packs of the scenes share a sound: a room, a way of working, a
 kind of tape. Each has at least two presets for each of the thirty-four
@@ -1219,7 +1219,7 @@ the bank.
 import {
   FACTORY_PACKS, // FactoryPack[]: id, name, description, count, sounds, chains
   FACTORY_PACK_SIZE, // 100
-  FACTORY_SET_SIZE, // 500, what a pack on the shelf `instruments` holds
+  FACTORY_SET_SIZE, // 500, what a pack on the shelf `instruments` holds; its `count` says when it is fewer
   factoryPack,
   loadFactoryPacks, // () => Promise<readonly FactoryPreset[]>
 } from '@kieranklaassen/live-mix/dsp'
@@ -1229,7 +1229,7 @@ const mine = presets.filter((preset) => preset.pack === FACTORY_PACKS[0].id)
 ```
 
 `FACTORY_PACKS` is a few lines of names and comes with the bank. The presets
-do not: all 25,000 of them are modules of their own, one for each shelf
+do not: all 26,250 of them are modules of their own, one for each shelf
 (`src/dsp/factory/packs/shelves/`), behind a dynamic `import()`, which a bundler
 keeps out of the script a page starts with. `loadFactoryPacks()` fetches them
 once and hands back the same list from then on; a fetch that fails is tried
@@ -1395,8 +1395,9 @@ and the packs never meet.
 
 #### Sets of one instrument (`instruments`)
 
-A set is five hundred presets of one instrument in ten directions of fifty: a
-direction is what the instrument is played for. A host finds a set's
+A set is the presets of one instrument in ten directions of as many each: a
+direction is what the instrument is played for. A set has five hundred
+presets, or as many as its line in `packs/sets.ts` says. A host finds a set's
 instrument in `FactoryPack.instrument` and its ten directions, in order, in
 `FactoryPack.directions`; each of its presets says which one it is in
 (`FactoryPreset.direction`). The twenty-five instruments of November have one
@@ -1430,10 +1431,30 @@ each, 12,500 presets:
 | **Wire Lantern** (`wire-lantern-set`)     | Wire strung on the edges of a solid and turned past the ears: open harps, handmade bells, rings, blown corners and muted ones.           |
 | **Singing Sand** (`singing-sand-set`)     | Grains that fall into step until a slope sings: dune pads, squeaking keys, glass beaches, aftershocks and far rain.                      |
 
+The five bowed strings have one each of 250 presets, 1,250 together. They are
+all in the same ten ambient styles, in the same order, twenty-five presets in
+each, so what is liked on one of them is found by the same name on the others:
+slow clouds, drones, tape and dust, rooms at night, far halls, frozen light,
+patient patterns, plucked water, weather and long lines. Their chains are one
+list (`sets/strings.ts`), of which each set takes what its rows ask for.
+
+| Set                                       | What it is                                                                                                                                          |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **String Section** (`string-section-set`) | Forty players in ten ambient styles: wide slow chords, drones, worn tape, muted rooms at night, far halls, patient short bows and plucked rain.     |
+| **Solo Violin** (`solo-violin-set`)       | One violin in ten ambient styles: long quiet bows, whistling harmonics, plucked drops, slow tunes, and the tape, rooms and echoes round them.       |
+| **Solo Viola** (`solo-viola-set`)         | One viola in ten ambient styles: veiled low strings, open drones, tunes told quietly, rounded plucks, and the tape, rooms and echoes round them.    |
+| **Solo Cello** (`solo-cello-set`)         | One cello in ten ambient styles: deep slow bows, double stops, long songs, ringing plucks, and the tape, rooms and echoes round them.               |
+| **Double Bass** (`double-bass-set`)       | One double bass in ten ambient styles: ground notes, dark bowed clouds, long warm plucks, far harmonics, and the tape, rooms and echoes round them. |
+
+Nearly all the rows of the four solo strings keep Human hand at 0.05 to 0.2, under
+its default of 0.3. There the notes of a rising scale lie 1.6 to 3.3 dB
+(standard deviation) apart in level on the cello and 1.6 to 2.3 on the violin,
+where at 0.3 they lie 4.8 and 3.9 apart.
+
 A set is written as a table and not as a list of objects
 (`src/dsp/factory/sets/<instrument>.ts`, read by `sets/set.ts`): its chains
 and its phrases once, and a row for each preset with what it changes, which
-keeps 12,500 of them a fraction of the text the same objects would be. What a
+keeps thousands of them a fraction of the text the same objects would be. What a
 row says is at the top of `set.ts`. `packs/sets.ts` has what a host is told
 before a table is fetched, and a test holds it to the tables.
 
@@ -1444,7 +1465,7 @@ of its pack, and `packs.test.ts` reads across them:
 
 | Entry  | Rule                                                                                                                                              |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pack   | Exactly 100 presets (a set: exactly 500), a kebab-case id, a name of at most 24 characters, a one-sentence description                            |
+| Pack   | Exactly 100 presets (a set: exactly its own count), a kebab-case id, a name of at most 24 characters, a one-sentence description                  |
 | Scenes | At least two presets for each instrument (`AFTER_THE_PACKS` left out)                                                                             |
 | Others | At least 3 instruments and at most 65 presets on one, at least 4 phrases of its own with at least 50 presets heard on one                         |
 | Preset | The bank's rules, and tighter levels: raw preview peak at or below −8 dBFS, loudest 400 ms between −30 and −22 dBFS, no DC offset, 1 to 4 effects |
@@ -1508,10 +1529,10 @@ bear out.
 A set's table goes in `sets/<instrument>.ts`, its entry in `packs/sets.ts` and
 its line in `packs/shelves/instruments.ts`, with a `<instrument>.set.test.ts`
 beside the others. What it is held to is `SET_LIMITS` in
-`sets/__tests__/support.ts`: ten directions of fifty rows, at least forty
-chains and ten phrases of its own, no chain on more than 25 presets and no
-effect on more than 150, each of the instrument's own knobs set by 25 presets
-or more, every preset inside the levels of a pack's, and no two nearer than
+`sets/__tests__/support.ts`: ten directions of as many rows each, at least
+forty chains and ten phrases of its own, no chain on more than 25 presets and
+no effect on more than 150, each of the instrument's own knobs set by one
+preset in twenty or more, every preset inside the levels of a pack's, and no two nearer than
 1 dB on the phrase all are compared on. The last is measured by the bench
 only, and the test renders one preset in 25 unless `FACTORY_PACKS=all` is set:
 
@@ -1520,9 +1541,21 @@ SET_BENCH=<instrument> pnpm vitest run src/dsp/factory/sets/__tests__/bench.test
 cat tmp/bench/<instrument>.txt
 ```
 
+`SET_SHARD=1/4` to `4/4`, four at once, render a share each, and a run without
+it after them reads what they left: 250 presets take about a minute that way.
+`SET_AUDIO=<folder>` keeps every preview it renders, to listen to or to
+measure.
+
 Each of the twenty-five was written by one worker and checked at the bench by
 another, all 500 rendered: no level, word or neighbour was outside its limit
 at the end. Nobody has heard one.
+
+The 1,250 of the bowed strings were written in one hand and all rendered at
+the bench. No level, word or neighbour was outside its limit at the end, and
+the half of the presets with their nearest neighbour farthest off are 1.8 to
+2.3 dB from it or more. Each preview was also measured for the balance of its
+octaves, for jumps of level and for how late it starts, and those with a hard
+top were mended. No test holds them to that.
 
 ## Pack sounds
 

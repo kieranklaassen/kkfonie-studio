@@ -6,8 +6,11 @@
 //     what the set breaks as a whole. Only a preset whose patch or phrase changed is rendered again.
 //     Written to tmp/bench/<id>.txt, with the level each preset's volume is off by in
 //     tmp/bench/<id>.trim.json. SET_NAMES=<file> is a list of names that are taken: [name, id][].
+//     SET_SHARD=2/4 renders the second of four shares and stops, so that four can go at once; a run
+//     without it then takes up what they left. SET_AUDIO=<folder> keeps each preview it renders
+//     there, as stereo 16 bit samples with no header.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { describe, it } from 'vitest'
@@ -34,7 +37,20 @@ import { SET_LIMITS, setProblems } from './support'
 
 const asked = process.env.SET_BENCH ?? ''
 const only = process.env.SET_ONLY ?? ''
+const [share, shares] = (process.env.SET_SHARD ?? '0/1').split('/').map(Number)
+const audioDir = process.env.SET_AUDIO ?? ''
 const DIR = join('tmp', 'bench')
+
+function keepAudio(id: string, channels: readonly Float32Array[]): void {
+  mkdirSync(audioDir, { recursive: true })
+  const [left, right = left] = channels
+  const samples = new Int16Array(left.length * 2)
+  left.forEach((value, at) => {
+    samples[2 * at] = Math.max(-1, Math.min(1, value)) * 32767
+    samples[2 * at + 1] = Math.max(-1, Math.min(1, right[at])) * 32767
+  })
+  writeFileSync(join(audioDir, `${id}.s16`), new Uint8Array(samples.buffer))
+}
 
 interface Kept {
   stamp: string
@@ -69,6 +85,12 @@ describe('set bench', () => {
       ]
       const file = join(DIR, `${asked}.prints.json`)
       const kept = read<Record<string, Kept>>(file, {})
+      const shareFile = (n: number) => join(DIR, `${asked}.prints.${n}.json`)
+      if (share === 0)
+        for (let n = 1; existsSync(shareFile(n)); n += 1) {
+          Object.assign(kept, read<Record<string, Kept>>(shareFile(n), {}))
+          rmSync(shareFile(n))
+        }
       const taken = new Map(
         read<[string, string][]>(process.env.SET_NAMES ?? '', []).map(([name, id]) => [
           name.toLowerCase(),
@@ -79,7 +101,8 @@ describe('set bench', () => {
       const problemsOf = new Map<string, string[]>()
       const counts = { words: 0, level: 0, alike: 0, taken: 0 }
       let since = Date.now()
-      for (const preset of presets) {
+      for (const [index, preset] of presets.entries()) {
+        if (share > 0 && index % shares !== share - 1) continue
         const own = preset.id.startsWith(`${setId(asked)}-`)
         const problems = own ? presetProblems(setId(asked), preset) : []
         if (problems.length > 0) counts.words += 1
@@ -95,15 +118,21 @@ describe('set bench', () => {
           known?.stamp === stamp ? { ...known, name: preset.name } : undefined
         if (!entry && problems.some((p) => p.startsWith('{') || p.includes('render'))) continue
         if (!entry && preset.id.includes(only)) {
-          const { peakDb, loudestDb, dc } = measureAudio(await renderPackPreset(preset))
+          const audio = await renderPackPreset(preset)
+          const { peakDb, loudestDb, dc } = measureAudio(audio)
+          if (audioDir) keepAudio(preset.id, audio.channels)
           const print = rounded(soundPrint(await renderCompared(preset)))
           entry = { stamp, name: preset.name, print, peakDb, loudestDb, dc }
-          if (Date.now() - since > 30_000) {
+          if (share === 0 && Date.now() - since > 30_000) {
             writeFileSync(file, JSON.stringify({ ...kept, ...mine }))
             since = Date.now()
           }
         }
         if (entry) mine[preset.id] = entry
+      }
+      if (share > 0) {
+        writeFileSync(shareFile(share), JSON.stringify(mine))
+        return
       }
       writeFileSync(file, JSON.stringify(mine))
       const trims: Record<string, number> = {}

@@ -1,12 +1,13 @@
-// The sets: five hundred presets of one instrument each, in ten directions of
-// fifty, listed as a pack so that everything that reads packs reads them. Their
+// The sets: the presets of one instrument each in ten directions, five hundred
+// of them or, for one of a family that shares its directions, half as many.
+// They are listed as a pack so that everything that reads packs reads them. Their
 // tables (../sets) are fetched with the other packs (./index); this is what a
 // host can know before. A test holds it to the tables (./__tests__/packs.test.ts).
 
 import { setId } from '../sets/set'
 import { type FactoryPack } from '../types'
 
-/** How many presets a set holds. */
+/** How many presets a set holds, unless its own line says otherwise. */
 export const FACTORY_SET_SIZE = 500
 
 interface Set_ {
@@ -14,7 +15,23 @@ interface Set_ {
   name: string
   description: string
   directions: readonly string[]
+  /** How many presets it holds, when that is not `FACTORY_SET_SIZE`. */
+  size?: number
 }
+
+/** The styles the five bowed strings are set in, the same ten for each. */
+const STRING_STYLES: readonly string[] = [
+  'Slow clouds',
+  'Drones',
+  'Tape and dust',
+  'Rooms at night',
+  'Far halls',
+  'Frozen light',
+  'Patient patterns',
+  'Plucked water',
+  'Weather',
+  'Long lines',
+]
 
 const SETS: readonly Set_[] = [
   {
@@ -467,19 +484,65 @@ const SETS: readonly Set_[] = [
       'Far rain',
     ],
   },
+  {
+    device: 'string-section',
+    name: 'String Section',
+    description:
+      'Forty players in ten ambient styles: wide slow chords, drones, worn tape, muted rooms at night, far halls, patient short bows and plucked rain.',
+    directions: STRING_STYLES,
+    size: 250,
+  },
+  {
+    device: 'solo-violin',
+    name: 'Solo Violin',
+    description:
+      'One violin in ten ambient styles: long quiet bows, whistling harmonics, plucked drops, slow tunes, and the tape, rooms and echoes round them.',
+    directions: STRING_STYLES,
+    size: 250,
+  },
+  {
+    device: 'solo-viola',
+    name: 'Solo Viola',
+    description:
+      'One viola in ten ambient styles: veiled low strings, open drones, tunes told quietly, rounded plucks, and the tape, rooms and echoes round them.',
+    directions: STRING_STYLES,
+    size: 250,
+  },
+  {
+    device: 'solo-cello',
+    name: 'Solo Cello',
+    description:
+      'One cello in ten ambient styles: deep slow bows, double stops, long songs, ringing plucks, and the tape, rooms and echoes round them.',
+    directions: STRING_STYLES,
+    size: 250,
+  },
+  {
+    device: 'double-bass',
+    name: 'Double Bass',
+    description:
+      'One double bass in ten ambient styles: ground notes, dark bowed clouds, long warm plucks, far harmonics, and the tape, rooms and echoes round them.',
+    directions: STRING_STYLES,
+    size: 250,
+  },
 ]
 
-const IN_A_DIRECTION = 50
+/** How many presets the set of an instrument holds. */
+export function factorySetSize(device: string): number {
+  return SETS.find((set) => set.device === device)?.size ?? FACTORY_SET_SIZE
+}
 
 export const SET_PACKS: readonly FactoryPack[] = /* @__PURE__ */ SETS.map(
-  ({ device, name, description, directions }): FactoryPack => ({
+  ({ device, name, description, directions, size = FACTORY_SET_SIZE }): FactoryPack => ({
     id: setId(device),
     name,
     description,
     shelf: 'instruments',
-    count: FACTORY_SET_SIZE,
+    count: size,
     instrument: device,
-    directions: directions.map((direction) => ({ name: direction, count: IN_A_DIRECTION })),
+    directions: directions.map((direction) => ({
+      name: direction,
+      count: size / directions.length,
+    })),
     sounds: 0,
     chains: 0,
   }),

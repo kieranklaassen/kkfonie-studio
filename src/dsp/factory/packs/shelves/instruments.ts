@@ -27,6 +27,11 @@ import { SET as SPUN_WIRE } from '../../sets/spun-wire'
 import { SET as FLAME_ORGAN } from '../../sets/flame-organ'
 import { SET as WIRE_LANTERN } from '../../sets/wire-lantern'
 import { SET as SINGING_SAND } from '../../sets/singing-sand'
+import { SET as STRING_SECTION } from '../../sets/string-section'
+import { SET as SOLO_VIOLIN } from '../../sets/solo-violin'
+import { SET as SOLO_VIOLA } from '../../sets/solo-viola'
+import { SET as SOLO_CELLO } from '../../sets/solo-cello'
+import { SET as DOUBLE_BASS } from '../../sets/double-bass'
 
 /** The tables, in the order of `FACTORY_PACKS`. */
 export const SETS: readonly InstrumentSet[] = [
@@ -55,6 +60,11 @@ export const SETS: readonly InstrumentSet[] = [
   FLAME_ORGAN,
   WIRE_LANTERN,
   SINGING_SAND,
+  STRING_SECTION,
+  SOLO_VIOLIN,
+  SOLO_VIOLA,
+  SOLO_CELLO,
+  DOUBLE_BASS,
 ]
 
 /** In the order of `FACTORY_PACKS`. */
