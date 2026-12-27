@@ -1,4 +1,4 @@
-// What a request needs of the packs. They hold 25,000 presets beside the rest
+// What a request needs of the packs. They hold 26,250 presets beside the rest
 // of the bank, take half a second to open, and whoever asks for a piano needs
 // none of them. So they are opened for a word that nothing else has, and only
 // what has that word is handed on.

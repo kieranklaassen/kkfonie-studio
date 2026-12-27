@@ -11,21 +11,20 @@ import {
   renderPackPreset,
   repeatedSettings,
 } from '../../packs/__tests__/support'
+import { factorySetSize } from '../../packs/sets'
 import { type FactoryPreset } from '../../types'
 import { setId, setPresets, setRows, type InstrumentSet } from '../set'
 
 export const SET_LIMITS = {
   directions: 10,
-  /** Presets in each direction. */
-  rows: 50,
   /** Chains of effects and phrases of its own, at least. */
   chains: 40,
   phrases: 10,
   /** Presets on one chain, and presets of one effect, at most. */
   onOneChain: 25,
   onOneEffect: 150,
-  /** Each of the instrument's own knobs is set by this many presets at least. */
-  knob: 25,
+  /** Each of the instrument's own knobs is set by one preset in this many at least. */
+  knob: 20,
   /** How near two presets may be on the phrase all are compared on, dB: the bank's own limit. */
   nearestDb: 1,
   /** One preset in so many is rendered by its test; all of them with FACTORY_PACKS=all, as the bench does. */
@@ -46,11 +45,12 @@ export function presetsWithRows(set: InstrumentSet): SetPreset[] {
 export function setProblems(set: InstrumentSet, knobs: readonly string[]): string[] {
   const problems: string[] = []
   const presets = setPresets(set)
+  const size = factorySetSize(set.device)
   if (set.directions.length !== SET_LIMITS.directions)
     problems.push(`${set.directions.length} directions`)
   for (const direction of set.directions) {
     const count = setRows(direction).length
-    if (count !== SET_LIMITS.rows) problems.push(`${count} rows in ${direction.name}`)
+    if (count !== size / SET_LIMITS.directions) problems.push(`${count} rows in ${direction.name}`)
   }
   const tally = (of: readonly string[]) => {
     const counts = new Map<string, number>()
@@ -72,7 +72,7 @@ export function setProblems(set: InstrumentSet, knobs: readonly string[]): strin
     if (!phrases.has(id)) problems.push(`phrase ${id} unused`)
   const set_ = tally(presets.flatMap(({ instrument }) => Object.keys(instrument.params ?? {})))
   for (const knob of knobs)
-    if ((set_.get(knob) ?? 0) < SET_LIMITS.knob)
+    if ((set_.get(knob) ?? 0) < size / SET_LIMITS.knob)
       problems.push(`knob ${knob} set by ${set_.get(knob) ?? 0}`)
   return problems
 }

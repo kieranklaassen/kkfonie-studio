@@ -9,13 +9,8 @@ import { FACTORY_CHAINS } from '../../chains'
 import { FACTORY_PRESETS } from '../../presets'
 import { setPresets } from '../../sets/set'
 import { PACK_PRESETS } from '../all'
-import {
-  FACTORY_PACKS,
-  FACTORY_PACK_SIZE,
-  FACTORY_SET_SIZE,
-  factoryPack,
-  loadFactoryPacks,
-} from '../index'
+import { FACTORY_PACKS, FACTORY_PACK_SIZE, factoryPack, loadFactoryPacks } from '../index'
+import { factorySetSize } from '../sets'
 import { SETS } from '../shelves/instruments'
 import { repeatedSettings } from './support'
 
@@ -37,7 +32,7 @@ describe('packs', () => {
       expect(pack.name.length, pack.id).toBeLessThanOrEqual(24)
       expect(pack.description, pack.id).toMatch(/^[A-Z].{40,200}\.$/)
       expect(pack.count, pack.id).toBe(
-        pack.shelf === 'instruments' ? FACTORY_SET_SIZE : FACTORY_PACK_SIZE,
+        pack.instrument ? factorySetSize(pack.instrument) : FACTORY_PACK_SIZE,
       )
       expect(factoryPack(pack.id)).toBe(pack)
     }

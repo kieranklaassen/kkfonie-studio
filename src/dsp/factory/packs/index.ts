@@ -1,5 +1,5 @@
 // The packs: a hundred presets each that share one idea of sound, and the sets,
-// five hundred on one instrument each (./sets). What is here
+// up to five hundred on one instrument each (./sets). What is here
 // is only their names, so a host can list them with the rest of the bank; the
 // presets themselves are modules of their own (./shelves), fetched the first
 // time someone asks for them. A pack's sounds to paint with and its effect
@@ -11,7 +11,7 @@ import { SET_PACKS } from './sets'
 
 export { FACTORY_SET_SIZE } from './sets'
 
-/** How many presets a pack holds; a set holds `FACTORY_SET_SIZE`. */
+/** How many presets a pack holds; a set holds `FACTORY_SET_SIZE`, or what its own `count` says. */
 export const FACTORY_PACK_SIZE = 100
 
 /** How many sounds a pack holds, once they are written. */
