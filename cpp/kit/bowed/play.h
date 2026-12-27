@@ -13,7 +13,7 @@ inline void Bowed<Of>::note_on(int note_id, float frequency, float gain) {
   if (!(gain >= 0.0f)) gain = 0.7f;
   frequency = kit::clamp(frequency, lowest_hz_, Of::kIs.highest_hz);
   gain = kit::clamp(gain, 0.02f, 1.0f);
-  note_off(note_id);  // a key that comes twice has been up between
+  let_go(note_id);  // a key that comes twice has been up between
   if (Key* twice = find(note_id)) *twice = Key();  // and at one moment it is the last that is meant
   if (!live_) {
     ++order_;
@@ -29,23 +29,30 @@ inline void Bowed<Of>::note_on(int note_id, float frequency, float gain) {
     }
     if (key.order < place->order) place = &key;
   }
-  if (place->id >= 0) note_off(place->id);
+  if (place->id >= 0) let_go(place->id);
   // How the line goes: keys of one chord do not count.
   const float gap = static_cast<float>(now_ - last_on_) / sample_rate();
   if (gap > kGathers) {
+    // A run is one from its second note on.
+    ask_.pace += (gap < 0.5f * ask_.pace ? 0.9f : 0.6f) * (kit::clamp(gap, 0.08f, 1.6f) - ask_.pace);
+    last_on_ = now_;
+    bool held = false;
+    for (const Key& key : keys_) held = held || (key.id >= 0 && !key.brief && key.leaves == 0);
+    const float rest = held ? 0.0f : static_cast<float>(now_ - last_up_) / sample_rate();
+    line_.hear(note_of(frequency), gain, gap, rest);
+    ask_.tension = line_.tension();
+    reads_.hear(note_of(frequency), gain, gap, held, rest);
     // After a rest there is time to bring the bow back, and the first stroke is a down one.
     // Only a long note that is to come out of nothing begins at the tip.
     const float quiet = static_cast<float>(now_ - last_up_) / sample_rate();
     const bool bow = stroke() == kShort || stroke() == kThrown || (stroke() == kLong && quiet > 0.2f);
     if (gap > 0.36f && gap > 1.5f * ask_.pace && bow) way_ = stroke() == kLong && gain < 0.4f ? 1.0f : -1.0f;
-    ask_.pace += 0.6f * (kit::clamp(gap, 0.08f, 1.6f) - ask_.pace);
-    last_on_ = now_;
-    bool held = false;
-    for (const Key& key : keys_) held = held || (key.id >= 0 && !key.brief);
-    const float rest = held ? 0.0f : static_cast<float>(now_ - last_up_) / sample_rate();
-    line_.hear(note_of(frequency), gain, gap, rest);
-    ask_.tension = line_.tension();
-    reads_.hear(gain, gap, held, rest);
+    // What the bow goes on from is held until the next finger is down, and all else ends here.
+    for (Key& key : keys_) {
+      if (key.id < 0 || key.leaves == 0) continue;
+      if (reads_.goes_on() && !key.waiting) key.leaves = now_ + static_cast<long>(0.03f * sample_rate());
+      else let_go(key.id);
+    }
   }
   *place = Key();
   place->id = note_id;
@@ -60,9 +67,22 @@ template <class Of>
 inline void Bowed<Of>::note_off(int note_id) {
   if (note_id < 0) return;
   Key* key = find(note_id);
+  if (!key || key->leaves > 0) return;
+  last_up_ = now_;
+  if (reading() && stroke() == kLong && !key->waiting) {
+    // It may be only the moment between two notes of one bow.
+    const float lasted = static_cast<float>(now_ - key->born) / sample_rate();
+    key->leaves = now_ + 1 + static_cast<long>(kit::min(0.012f + 0.05f * lasted, 0.04f) * sample_rate());
+    return;
+  }
+  let_go(note_id);
+}
+
+template <class Of>
+inline void Bowed<Of>::let_go(int note_id) {
+  Key* key = note_id < 0 ? nullptr : find(note_id);
   if (!key) return;
   const int v = key->string;
-  last_up_ = now_;
   const bool brief = reading() && stroke() == kLong && static_cast<float>(now_ - key->born) < 0.14f * sample_rate();
   // The hand has not moved yet: it plays the key first and leaves it then.
   if (key->waiting) {
@@ -74,7 +94,7 @@ inline void Bowed<Of>::note_off(int note_id) {
   // Another key still held under this finger: the hand goes back to it.
   Key* back = nullptr;
   for (Key& other : keys_) {
-    if (other.id >= 0 && !other.brief && other.string == v && (!back || other.order > back->order)) back = &other;
+    if (other.id >= 0 && !other.brief && other.leaves == 0 && other.string == v && (!back || other.order > back->order)) back = &other;
   }
   if (back && sustains()) {
     move(v, *back);

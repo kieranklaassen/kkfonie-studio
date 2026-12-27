@@ -924,7 +924,7 @@ const run = {
 add(
   'sv',
   244,
-  'long',
+  'reads',
   [
     [0, 0.7],
     [3, 0.55],
@@ -935,12 +935,12 @@ add(
     [19, 0.9],
   ],
   'A4/.25> D5 E5 F5 G5 A5 Bb5 A5 G5> F5 E5 D5 C5 Bb4 A4 G4 | F4> G4 A4 Bb4 C5 D5 E5 F5 G5> A5 Bb5 C6 D6/.7~ -/.3 | D6/.25> C6 Bb5 A5 Bb5 A5 G5 F5 G5> F5 E5 D5 E5 D5 C5 Bb4 | A4> C#5 E5 G5 Bb5> A5 G5 E5 C#5> E5 G5 A5 C#6/.7 -/.3 | ',
-  { ...run, vibrato: 0.5, bows: [2, 1, 1] },
+  { ...run, vibrato: 0.5 },
 )
 add(
   'sv',
   260,
-  'throw',
+  'reads',
   [
     [0, 0.5],
     [8, 0.85],
@@ -953,26 +953,26 @@ add(
 add(
   'sa',
   276,
-  'long',
+  'reads',
   [
     [0, 0.75],
     [4, 0.95],
     [8, 0.8],
   ],
   'D4/.25> E4 F4 G4 A4 Bb4 C5 D5 C5> Bb4 A4 G4 F4 E4 D4 C4 | Bb3> D4 F4 A4 Bb4 A4 F4 D4 Bb3> A3 G3 F3 E3/.7> -/.3',
-  { ...run, vibrato: 0.45, bows: [2, 1, 1] },
+  { ...run, vibrato: 0.45 },
 )
 add(
   'sc',
   284,
-  'long',
+  'reads',
   [
     [0, 0.8],
     [5, 1],
     [8, 0.95],
   ],
   'C3/.25> D3 E3 F3 G3 A3 Bb3 C4 D4> C4 Bb3 A3 G3 F3 E3 D3 | C#3> E3 G3 Bb3 A3 G3 E3 C#3 A2> C#3 E3 G3 A3> C#4 E4 G4',
-  { ...run, vibrato: 0.45, bows: [2, 1, 1] },
+  { ...run, vibrato: 0.45 },
 )
 add(
   'sb',

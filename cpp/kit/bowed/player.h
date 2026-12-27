@@ -140,8 +140,8 @@ struct Join {
     dip *= is.yields * (0.88f - 0.38f * time) * some;
     noise = (1.0f + 2.6f * rng.uniform() + 0.35f * dip) * (kind < 0.35f ? 0.3f : 1.0f) * some;
     dip_at = max(0.004f, wait + (0.010f + 0.018f * time) * (0.7f + 0.6f * rng.uniform()) + 0.12f * (0.3f + 0.7f * time) * (rng.uniform() - 0.35f) * some);
-    heals = (0.05f + 0.13f * time) * (0.7f + 0.6f * rng.uniform());
-    level = clamp((1.1f + 1.1f * time) * loose * rng.gaussian(), -4.2f, 3.8f);  // the notes of a run are even
+    heals = (0.026f + 0.154f * time) * (0.7f + 0.6f * rng.uniform());
+    level = clamp((0.4f + 1.8f * time) * loose * rng.gaussian(), -4.2f, 3.8f);  // the notes of a run are even
   }
 };
 

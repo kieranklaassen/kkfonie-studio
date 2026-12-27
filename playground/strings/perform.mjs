@@ -16,6 +16,7 @@ const WAYS = {
     long: 'Long bow',
     each: 'Long bow',
     short: 'Short strokes',
+    reads: 'Reads the line',
     throw: 'Thrown bow',
     tremble: 'Tremolo',
     pluck: 'Plucked',
@@ -137,12 +138,12 @@ export function perform(name, choicesOf) {
         long = s.way === 'long' || s.way === 'tremble',
         M = n.marks,
         quick = clamp(len / 0.35, 0.3, 1)
-      off = 0.3 * off + (solo ? (len < 0.2 ? 0.007 : 0.0125) : 0.009) * clamp(r.g(), -2.2, 2.2) * (0.6 + 0.4 * quick)
+      off = 0.3 * off + (solo ? (len < 0.2 ? 0.0025 : 0.0125) : 0.009) * clamp(r.g(), -2.2, 2.2) * (0.6 + 0.4 * quick)
       // the first of four is leant on and a little long, a high note a little stronger, the last of a line lighter
       const beat = a - scenes.findLast((c) => c.at <= a + 1e-6).at,
         on = Math.abs(beat - Math.round(beat)) < 0.01,
         strong = on ? (Math.round(beat) % (s.at >= 100 && s.at < 148 ? 3 : 4) === 0 ? 1 : 0.4) : 0
-      const t = when(a) + lead[name] + off + (len < 0.2 ? (on ? 0 : 0.012 - 0.016 * (beat % 1)) : 0)
+      const t = when(a) + lead[name] + off + (len < 0.2 ? (on ? 0 : 0.003) : 0)
       const late =
         long && len > 0.9 ? 0.03 * Math.abs(r.g()) * (s.at < 32 || s.at >= 308 ? 2 : 1) : 0
       const same = next?.keys.length === 1 && n.keys.length === 1 && next.keys[0] === n.keys[0]
@@ -160,6 +161,8 @@ export function perform(name, choicesOf) {
       else if (s.way === 'pluck') end += 0
       else end = when(a) + Math.min(len * 0.6, M.includes("'") ? 0.11 : 0.18)
       if (s.way === 'each') end = when(a + n.sounds) - 0.03
+      // As it is written down, and what the bow does is left to the player.
+      if (s.way === 'reads') end = when(a + n.sounds)
       // Read ahead: a quick note that has a bow to itself is a short stroke, and those that share one are slurred.
       if (solo && s.bows && s.way === 'long') {
         const begins = !list[i - 1]?.keys.length || bows.has(i - 1),
@@ -180,7 +183,7 @@ export function perform(name, choicesOf) {
         acc =
           0.06 * strong * lean +
           0.05 * leap * lean +
-          (M.includes('>') ? (solo && s.way === 'long' ? 0.3 : 0.17) : 0) +
+          (M.includes('>') ? (s.way === 'reads' ? 0.08 : solo && s.way === 'long' ? 0.3 : 0.17) : 0) +
           0.03 * r.g() * lean -
           (!on && len < 0.3 ? 0.05 + (Math.abs(beat % 0.5) < 0.01 ? 0 : 0.03) : 0) * lean -
           (M.includes(',') && n.beats < 1 ? 0.06 : 0)
@@ -199,7 +202,8 @@ export function perform(name, choicesOf) {
         }
         if (inside && list[i - 1].keys[0] !== n.keys[0]) o.joins = before
         if (bows.has(i) && len < 0.25) o.turns = true
-        if (solo && s.way === 'long' && len > 0.3) {
+        if (s.way === 'reads' && next?.keys.length && !M.includes(',')) o.turns = 0.002
+        if (solo && (s.way === 'long' || s.way === 'reads') && len > 0.3) {
           // one line of touch: the phrase, and in it each note leans and lets go a little
           // A note that comes out of another one has its sound already, and hands it on.
           const amp = (0.45 + 0.75 * r.u()) * clamp(1.5 * len - 0.25, 0, 1),
@@ -235,7 +239,7 @@ export function perform(name, choicesOf) {
   // Where the bow changes in a quick line the last note is let go of before the next begins, however early that comes.
   notes.forEach((o, i) => {
     const next = notes[i + 1]
-    if (o.turns && next) o.end = Math.max(o.t + 0.04, Math.min(o.end, next.t - 0.008))
+    if (o.turns && next) o.end = Math.max(o.t + 0.04, Math.min(o.end, next.t - (o.turns === true ? 0.008 : o.turns)))
   })
   // A joined note is there before the last one is let go of, however late it comes.
   for (const o of notes) if (o.joins) for (const p of o.joins) p.end = Math.max(p.end, o.t + 0.05)

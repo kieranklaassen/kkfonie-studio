@@ -98,6 +98,13 @@ class RightArm {
     struck_at_ = 0.0f;
   }
   float struck() const { return struck_; }
+  // One of a run of thrown strokes: they are nearly alike, and each is off the string sooner.
+  void holds_back(float share) {
+    alike_ = std::sqrt(alike_) * share;
+    lasts_ *= 0.72f;
+  }
+  // How far a note is past its beginning, where all its partials are, 0 to 1.
+  float past() const { return smooth_step((note_ - 0.012f) * 22.0f); }
 
   // A finger that lies on the key and presses feeds the stroke from now on, in
   // place of the strength the key was struck with.
@@ -204,6 +211,12 @@ class RightArm {
   float strays() const { return 0.13f * walk_[2]; }
   float speed() const { return speed_; }
   float weight() const { return weight_; }
+  // How much more or less than a long bow a thrown one lies on the string just now, and one
+  // that bites: so much more it takes off the pitch, and the finger makes up for it.
+  float falls() const {
+    if (stroke_ == kThrown) return springs_ ? 1.15f * fallen_ : 1.0f;
+    return (stroke_ == kShort && springs_ ? 1.0f + 1.9f * std::exp(-max(since_, 0.0f) * 26.0f) : 1.0f) + 1.2f * struck_;
+  }
   // While a joined note takes its place: all of it is there at once.
   // How far the string still is from running smoothly after another note of the same bow.
   float settling() const { return settling_; }
@@ -424,6 +437,7 @@ class RightArm {
     }
     // Under some half a newton, more on a heavier string, hair does not catch.
     const float catching = kCatchWeight * impedance * catches_ * clamp(2.0f * ask.press, 0.0f, 1.0f);
+    fallen_ = lay;
     weight_ = max(edge * share_, catching) * lay * (1.0f + 0.3f * bite) * (1.0f + waver_weight_ + 0.22f * walk_[1] + ask.patchy * patch_) * std::exp2(1.44f * lean_ * care);
   }
 
@@ -471,7 +485,7 @@ class RightArm {
     // A firm bow has the note at once, and only a soft one lets it come out of nothing.
     const bool drawn = stroke_ == kLong || stroke_ == kTremolo;
     const float softly = clamp(1.6f - 1.9f * strength_to_, 0.0f, 1.0f);
-    from_db_ = (drawn ? (joined ? 6.0f : 2.5f + 6.0f * softly) : (joined ? 8.0f : 11.0f)) * (0.3f + 0.7f * slow) * clamp(1.0f + 0.25f * loose * up + (drawn ? 0.28f : 0.42f) * free * clamp(rng.gaussian(), -1.6f, 1.2f), 0.05f, 1.6f);
+    from_db_ = (drawn ? (joined ? 6.0f : 2.5f + 6.0f * softly) : (joined ? 8.0f : 11.0f)) * ((joined || !drawn ? 0.3f : 0.1f) + (joined || !drawn ? 0.7f : 0.9f) * slow) * clamp(1.0f + 0.25f * loose * up + (drawn ? 0.28f : 0.42f) * free * clamp(rng.gaussian(), -1.6f, 1.2f), 0.05f, 1.6f);
     // A line is not a row of swells: under a joined note the bow goes on, and what
     // the note still gains is little and comes late.
     if (joined && slurred_) from_db_ = slow * free * (rng.uniform() < 0.15f ? 0.4f + 1.0f * rng.uniform() : 0.4f * rng.uniform());
@@ -746,7 +760,7 @@ class RightArm {
   float struck_ = 0.0f, struck_for_ = 0.05f, struck_at_ = 0.0f;
   float lean_ = 0.0f, firm_ = 0.0f, lost_ = 0.0f, slips_ = 1.0f, away_ = 0.0f, hurry_ = 0.0f, pluck_ = 0.0f;
   float patch_ = 0.0f, patch_to_ = 0.0f, patch_left_ = 0.0f;
-  float damps_ = 0.0f, catches_ = 0.0f;
+  float fallen_ = 1.0f, damps_ = 0.0f, catches_ = 0.0f;
   float bounce_at_ = 0.0f, beat_left_ = 0.0f, beat_long_ = 1.0f;
   float waver_speed_ = 0.0f, waver_weight_ = 0.0f, waver_to_speed_ = 0.0f, waver_to_weight_ = 0.0f, waver_left_ = 0.0f;
 };

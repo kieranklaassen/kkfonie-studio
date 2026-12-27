@@ -76,6 +76,7 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
   void process(int frames);
   void note_on(int note_id, float frequency, float gain);
   void note_off(int note_id);
+  void let_go(int note_id);
   // Axis 0 drags the finger along the string by semitones, 1 presses the bow
   // from 0 to 1, 2 moves the bow from the board, 0, to the bridge, 1.
   void note_finger(int note_id, int axis, float value);
@@ -106,6 +107,7 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
     bool waiting = false;  // has not been given a string yet
     bool brief = false;    // and was up again before it had one
     long born = 0;
+    long leaves = 0;       // up already, and the bow waits this long for the next one
     uint32_t order = 0;
     Felt felt;
   };
@@ -160,6 +162,8 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
   void give_strings();
   // An accent is the bow's, and the longer the stroke the more there is of it.
   void strike(Voice& voice) {
+    // In a run a stroke with a bow to itself is no louder than the slurs beside it.
+    if (reading() && stroke() == kThrown) voice.arm.holds_back(kit::db_to_gain(-3.0f));
     constexpr float kMuch[] = {1.0f, 0.5f, 0.4f, 0.8f, 0.0f};
     voice.arm.strike(kMuch[stroke()] * reads_.accent() * kit::min(3.3333f * ask_.hand, 1.0f), ask_.pace);
   }

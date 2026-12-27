@@ -4,6 +4,8 @@
 
 #include "../kit/bowed/reads.h"
 
+#include <string>
+
 #include "support/test_kit.h"
 
 using namespace testkit;
@@ -26,8 +28,8 @@ static float right(const std::vector<Note>& line, Meant meant, size_t first = 2)
   for (size_t i = 0; i < line.size(); ++i) {
     const Note& n = line[i];
     const bool held = up > n.at;
-    reads.hear(n.gain, i == 0 ? 10.0f : n.at - was, held, held ? 0.0f : n.at - up);
-    const Meant told = reads.stroke() == b::kShort ? kStopped : reads.stroke() == b::kThrown ? kThrownUp : reads.slurs() ? kSlurred : kApart;
+    reads.hear(67.0f + 2.0f * static_cast<float>(i % 5), n.gain, i == 0 ? 10.0f : n.at - was, held, held ? 0.0f : n.at - up);
+    const Meant told = reads.stroke() == b::kShort ? kStopped : reads.stroke() == b::kThrown ? kThrownUp : reads.goes_on() ? kSlurred : kApart;
     if (i >= first) {
       ++all;
       good += told == meant;
@@ -96,7 +98,7 @@ static void accents() {
   Reads reads;
   int struck = 0, plain = 0;
   for (int i = 0; i < 64; ++i) {
-    reads.hear((i % 4 == 0 ? 0.88f : 0.62f) + 0.04f * white(), 0.12f, true, 0.0f);
+    reads.hear(67.0f + static_cast<float>(i % 3), (i % 4 == 0 ? 0.88f : 0.62f) + 0.04f * white(), 0.12f, true, 0.0f);
     if (i < 4) continue;
     if (i % 4 == 0) struck += reads.accent() > 0.5f;
     else plain += reads.accent() > 0.15f;
@@ -108,13 +110,50 @@ static void accents() {
   reads.reset();
   int grew = 0;
   for (int i = 0; i < 24; ++i) {
-    reads.hear(0.3f + 0.025f * static_cast<float>(i) + 0.02f * white(), 0.25f, false, 0.03f);
+    reads.hear(60.0f + static_cast<float>(i), 0.3f + 0.025f * static_cast<float>(i) + 0.02f * white(), 0.25f, false, 0.03f);
     grew += reads.accent() > 0.3f;
   }
   EXPECT(grew <= 1, "a line that grows has no accents");
 }
 
+// A part as a machine writes it: every note as long as its place and all of them equally
+// strong unless `gains` says otherwise. What comes back is the bowing, a letter for each
+// note: `n` a new bow, `-` the same bow goes on, `t` thrown, `s` short.
+static std::string bowing(const std::vector<int>& notes, float apart, float gain, float share = 1.0f, const std::vector<float>& more = {}) {
+  Reads reads;
+  std::string said;
+  for (size_t i = 0; i < notes.size(); ++i) {
+    const bool held = i > 0 && share > 1.0f;
+    const float g = gain + (more.empty() ? 0.0f : more[i % more.size()]);
+    reads.hear(static_cast<float>(notes[i]), g, i == 0 ? 10.0f : apart, held, i == 0 ? 10.0f : held ? 0.0f : apart * (1.0f - share));
+    said += reads.stroke() == b::kShort ? 's' : reads.stroke() == b::kThrown ? 't' : reads.goes_on() ? '-' : 'n';
+  }
+  return said;
+}
+
+static void is(const char* what, const std::string& got, const std::string& meant) {
+  std::printf("  %-52s %s\n", what, got.c_str());
+  if (got != meant) std::printf("  %-52s %s\n", "  meant", meant.c_str());
+  EXPECT(got == meant, what);
+}
+
+// How a violinist bows what is written without a bowing.
+static void bowings() {
+  const std::vector<int> scale = {62, 64, 65, 67, 69, 70, 72, 74, 76, 77, 79, 81}, chord = {62, 65, 69, 74, 77, 81, 77, 74, 69, 65, 62, 57}, same(12, 69), slow = {69, 71, 72, 74, 72, 71, 69, 67};
+  is("a loud run: two slurred, two on their own", bowing(scale, 0.115f, 0.75f), "n-ttn-ttn-tt");
+  is("a soft run: four to a bow", bowing(scale, 0.115f, 0.4f), "n---n---n---");
+  is("broken chords: a bow each, thrown", bowing(chord, 0.115f, 0.7f), "nttttttttttt");
+  is("the same note again: a bow each", bowing(same, 0.115f, 0.7f), "nttttttttttt");
+  is("a run that is slurred by the hand stays slurred", bowing(scale, 0.115f, 0.75f, 1.2f), "n-----------");
+  is("an accent begins a bow", bowing(scale, 0.115f, 0.62f, 1.0f, {0.25f, 0.0f, 0.0f}), "n-tn-tn-tn-t");
+  is("a melody in quarter notes: two to a bow", bowing(slow, 0.5f, 0.6f), "n-n-n-n-");
+  is("a soft melody: longer bows", bowing(slow, 0.5f, 0.35f), "n---n---");
+  is("wide steps in a melody: a bow each", bowing({60, 67, 72, 64, 71, 62}, 0.5f, 0.6f), "nnnnnn");
+  is("notes let go of early stay apart", bowing(scale, 0.5f, 0.6f, 0.45f), "nsssssssssss");
+}
+
 int main() {
+  bowings();
   lines();
   changes();
   accents();
