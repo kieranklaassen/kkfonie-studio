@@ -58,12 +58,16 @@ const AROUND_SEC = 1
  * much as it is over by left up to 0.37 dB of the peaks, and these 0.1.
  */
 const CUTS = [1, 3]
-/** Places looked at from one sample to the next, and the samples on each side that say what is there. */
+/**
+ * Places looked at from one sample to the next, and the samples on each side
+ * that say what is there. `cutAt` has a name for each of the four, so another
+ * number needs a change there.
+ */
 const PLACES = 4
 const REACH = 16
 /** The part of what the sample rate has room for that a cut keeps to: 22 kHz of 24. */
 const ROOM = 0.92
-/** Samples that are gone through before the clock is looked at again: a sixth of a second of sound. */
+/** Samples that are gone through before the clock is looked at again: a sixth of a second of sound, or more where only the loud ones are. */
 const AT_ONCE = 8192
 
 /** Goes through that many samples a stretch at a time. */
@@ -109,10 +113,12 @@ async function gainsUnder(
 ): Promise<Float64Array> {
   const energy = await energyAt(channels, every, pass)
   const gains = new Float64Array(energy.length).fill(1)
+  const loud: Loud[] = []
+  for (const channel of channels) loud.push(await loudIn(channel, level, pass))
   // What is over the level at one gain is not at another. Each step is the best gain for what was over at the last.
   for (let step = 0; step < MOST_STEPS; step += 1) {
     const costs = costsOf(energy, gains)
-    await addOver(costs, channels, gains, level, every, pass)
+    await addOver(costs, loud, gains, level, every, pass)
     if (movedTo(gains, solved(costs)) < SAME) break
   }
   return gains
@@ -166,21 +172,38 @@ function costsOf(energy: Float64Array, gains: Float64Array): Costs {
   return { own, next, wanted }
 }
 
+/** A channel, and which of its samples are over some level. */
+interface Loud {
+  readonly channel: Float32Array
+  readonly over: readonly number[]
+}
+
+/** Finds these once for all the steps. No gain is over 1, so what is under the level now is under it with any. */
+async function loudIn(channel: Float32Array, level: number, pass: Pass): Promise<Loud> {
+  const over: number[] = []
+  await pass(channel.length, (from, to) => {
+    for (let i = from; i < to; i += 1) {
+      if (Math.abs(channel[i]) <= level) continue
+      over.push(i)
+    }
+  })
+  return { channel, over }
+}
+
 /** Adds what it costs to cut off what is over `level` under these gains. */
 async function addOver(
   { own, next, wanted }: Costs,
-  channels: readonly Float32Array[],
+  loud: readonly Loud[],
   gains: Float64Array,
   level: number,
   every: number,
   pass: Pass,
 ): Promise<void> {
-  for (const channel of channels) {
-    await pass(channel.length, (from, to) => {
-      for (let i = from; i < to; i += 1) {
+  for (const { channel, over } of loud) {
+    await pass(over.length, (from, to) => {
+      for (let n = from; n < to; n += 1) {
+        const i = over[n]
         const height = Math.abs(channel[i])
-        // No gain is over 1, so what is under the level now is under it with any.
-        if (height <= level) continue
         const knot = Math.floor(i / every)
         const on = i / every - knot
         if (height * (gains[knot] * (1 - on) + gains[knot + 1] * on) <= level) continue
@@ -235,8 +258,10 @@ async function turnedBy(
   const turned = new Float32Array(channel.length)
   await pass(channel.length, (from, to) => {
     for (let i = from; i < to; i += 1) {
-      const knot = Math.floor(i / every)
-      const on = i / every - knot
+      const at = i / every
+      // The same as `Math.floor` here, and mostly faster.
+      const knot = at | 0
+      const on = at - knot
       turned[i] = channel[i] * gain * (gains[knot] * (1 - on) + gains[knot + 1] * on)
     }
   })
@@ -256,21 +281,32 @@ async function cutAt(
 ): Promise<Float32Array> {
   const cut = channel.slice()
   const ways = Array.from({ length: PLACES }, (_, place) => between(place / PLACES))
+  const [, second, third, fourth] = ways
   await pass(channel.length, (from, to) => {
+    let next = Math.abs(channel[from])
     for (let i = from; i < to; i += 1) {
+      const height = next
+      next = i + 1 < channel.length ? Math.abs(channel[i + 1]) : 0
       // Between two samples that are far from the ceiling nothing gets there.
-      if (Math.max(Math.abs(channel[i]), Math.abs(channel[i + 1] ?? 0)) < 0.5 * ceiling) continue
-      for (const way of ways) {
-        let x = 0
-        if (way === ways[0]) x = channel[i]
-        else for (let n = 0; n < way.length; n += 1) x += way[n] * (channel[i + n - REACH] ?? 0)
-        const over = Math.abs(x) - ceiling
+      if (height < 0.5 * ceiling && next < 0.5 * ceiling) continue
+      // Beyond its ends a sound is silent, which adds nothing.
+      const first = Math.max(0, REACH - i)
+      const end = Math.min(2 * REACH + 1, channel.length + REACH - i)
+      // The three sums do not wait for each other, so side by side they take little more than half the time.
+      let [b, c, d] = [0, 0, 0]
+      for (let n = first; n < end; n += 1) {
+        const x = channel[i + n - REACH]
+        b += second[n] * x
+        c += third[n] * x
+        d += fourth[n] * x
+      }
+      const heights = [channel[i], b, c, d]
+      for (let place = 0; place < PLACES; place += 1) {
+        const over = Math.abs(heights[place]) - ceiling
         if (over <= 0) continue
-        const off = (Math.sign(x) * over * much) / PLACES
-        for (let n = 0; n < way.length; n += 1) {
-          const at = i + n - REACH
-          if (at >= 0 && at < cut.length) cut[at] -= off * way[n]
-        }
+        const way = ways[place]
+        const off = (Math.sign(heights[place]) * over * much) / PLACES
+        for (let n = first; n < end; n += 1) cut[i + n - REACH] -= off * way[n]
       }
     }
   })
