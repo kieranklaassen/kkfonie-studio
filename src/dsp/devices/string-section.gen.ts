@@ -22,7 +22,7 @@ export const STRING_SECTION_PARAMS = {
     id: 1,
     name: 'Way to play',
     min: 0,
-    max: 5,
+    max: 6,
     default: 0,
     taper: 'linear',
     unit: '',
@@ -33,6 +33,7 @@ export const STRING_SECTION_PARAMS = {
       'Thrown bows',
       'Tremolo',
       'Plucked',
+      'Reads the line',
     ],
     description:
       'What the bows do with a key: join it to the last, turn for each, bite and stop, fall and bounce off so that it rings, tremble, or let fingers pluck.',

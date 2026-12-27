@@ -34,7 +34,10 @@ inline void Bowed<Of>::note_on(int note_id, float frequency, float gain) {
   const float gap = static_cast<float>(now_ - last_on_) / sample_rate();
   if (gap > kGathers) {
     // After a rest there is time to bring the bow back, and the first stroke is a down one.
-    if (gap > 0.36f && gap > 1.5f * ask_.pace && (stroke() == kShort || stroke() == kThrown)) way_ = -1.0f;
+    // Only a long note that is to come out of nothing begins at the tip.
+    const float quiet = static_cast<float>(now_ - last_up_) / sample_rate();
+    const bool bow = stroke() == kShort || stroke() == kThrown || (stroke() == kLong && quiet > 0.2f);
+    if (gap > 0.36f && gap > 1.5f * ask_.pace && bow) way_ = stroke() == kLong && gain < 0.4f ? 1.0f : -1.0f;
     ask_.pace += 0.6f * (kit::clamp(gap, 0.08f, 1.6f) - ask_.pace);
     last_on_ = now_;
     bool held = false;
@@ -42,6 +45,7 @@ inline void Bowed<Of>::note_on(int note_id, float frequency, float gain) {
     const float rest = held ? 0.0f : static_cast<float>(now_ - last_up_) / sample_rate();
     line_.hear(note_of(frequency), gain, gap, rest);
     ask_.tension = line_.tension();
+    reads_.hear(gain, gap, held, rest);
   }
   *place = Key();
   place->id = note_id;
@@ -59,6 +63,7 @@ inline void Bowed<Of>::note_off(int note_id) {
   if (!key) return;
   const int v = key->string;
   last_up_ = now_;
+  const bool brief = reading() && stroke() == kLong && static_cast<float>(now_ - key->born) < 0.14f * sample_rate();
   // The hand has not moved yet: it plays the key first and leaves it then.
   if (key->waiting) {
     key->brief = true;
@@ -80,6 +85,8 @@ inline void Bowed<Of>::note_off(int note_id) {
   }
   voices_[v].key = -1;
   voices_[v].arm.let_go();
+  // It was read as a long note and turns out to be a short one: the bow is off at once.
+  if (brief && !voices_[v].arm.slurred_on()) voices_[v].arm.leave(0.03f);
 }
 
 template <class Of>
@@ -302,6 +309,7 @@ inline void Bowed<Of>::start(int v, Key& key, float wait, bool joined, float way
   voice.ear.reset();
   voice.ear_time = 0.0f;
   voice.arm.begin(ask_, stroke(), way, key.gain, wait, joined, hands_);
+  strike(voice);
   if (voice.felt.pressed) voice.arm.feed(voice.felt.press);
   if (!joined && Of::kIs.springs && stroke() == kLong && ask_.pace < 0.32f) {
     voice.arm.runs();
@@ -370,11 +378,13 @@ inline void Bowed<Of>::move(int v, Key& key) {
   Roll roll;
   roll.draw(ask_.tension, ask_.pace, ask_.vibrato_delay, note_of(key.hz), voice.hand.rolling(), ask_.hand, Of::kIs, hands_);
   voice.hand.move(there, there == 0.0f || voice.light >= 1.0f, 0.1f * ask_.hand * hands_.gaussian(), join, roll);
-  voice.arm.next(ask_, key.gain, join, hands_);
+  voice.arm.next(ask_, key.gain, join, hands_, join.far < 0.3f);
+  strike(voice);
   newest_ = v;
   if (!sustains()) {
     way_ = -way_;
     voice.arm.begin(ask_, stroke(), way_, key.gain, 0.0f, false, hands_);
+    strike(voice);
   }
   if (voice.felt.pressed) {
     voice.arm.feed(voice.felt.press);

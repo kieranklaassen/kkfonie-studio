@@ -36,6 +36,14 @@ inline void StringSection::note_on(int note_id, float frequency, float gain) {
     rested_ = gap > 0.36f && gap > 1.5f * pace_;
     pace_ += 0.6f * (kit::clamp(gap, 0.08f, 2.0f) - pace_);
     last_on_ = now_;
+    bool held = false;
+    for (int k = 0; k < kKeys; ++k) held = held || (k != place && keys_[k].id >= 0);
+    reads_.hear(gain, gap, held, held ? 0.0f : static_cast<float>(now_ - last_up_) / sample_rate());
+    if (reading_) {
+      const int stroke = reads_.stroke();
+      using namespace string_section;
+      ask_.way = stroke == bowed::kShort ? kShort : stroke == bowed::kThrown ? kThrown : reads_.slurs() ? kJoined : kEachBow;
+    }
   }
   string_section::Key& key = keys_[place];
   key = string_section::Key();
@@ -55,6 +63,7 @@ inline void StringSection::note_off(int note_id) {
   if (k < 0) return;
   string_section::Key& key = keys_[k];
   key.id = -1;
+  last_up_ = now_;
   if (key.deals) return;  // it goes on being dealt, and is played as short as it was
   // A line: where the next key came while this one was still held, the players who
   // had not gone over with the others go now. Where this one came over a key that is
@@ -92,7 +101,7 @@ inline void StringSection::note_off(int note_id) {
     const int group = (i >> 2) / string_section::kRowsOfGroup;
     float shift = 0.0f;
     if (next >= 0 && takes(i, keys_[next].note, &shift)) {
-      if (!drawn[group]) together[group] = gesture(group, keys_[next], keys_[next].note - key.note);
+      if (!drawn[group]) together[group] = gesture(group, keys_[next], keys_[next].note - key.note, true);
       drawn[group] = true;
       string_section::Gesture mine = together[group];
       mine.shift = shift;
@@ -284,7 +293,7 @@ inline void StringSection::deal() {
     if (one.wanted_key() == key && !one.free() && !keys_[key].deals) return;
     int slot = 0;
     while (slot < count - 1 && held[slot] != key) ++slot;
-    if (!drawn[group][slot]) together[group][slot] = gesture(group, keys_[key], one.sounds() ? keys_[key].note - one.goal() : 0.0f);
+    if (!drawn[group][slot]) together[group][slot] = gesture(group, keys_[key], one.sounds() ? keys_[key].note - one.goal() : 0.0f, one.sounds() && !one.leaves());
     drawn[group][slot] = true;
     Gesture mine = together[group][slot];
     mine.shift = shift;
@@ -314,7 +323,7 @@ inline void StringSection::deal() {
 }
 
 // How a group means to play a note. The same for all of it, and never the same twice.
-inline string_section::Gesture StringSection::gesture(int group, const string_section::Key& key, float goes) {
+inline string_section::Gesture StringSection::gesture(int group, const string_section::Key& key, float goes, bool sounds) {
   using namespace string_section;
   Gesture g;
   const float loose = 2.0f * ask_.hand;
@@ -365,9 +374,11 @@ inline string_section::Gesture StringSection::gesture(int group, const string_se
   // Quick strokes go by fours, and the first of them is leant on. It is a down bow, and so
   // is a stroke that comes after a rest: there is time to bring the bow back.
   const bool strokes = ask_.way == kShort || ask_.way == kThrown;
-  if (strokes && rested_) {
+  const bool bows = ask_.way != kPlucked && ask_.way != kTrembling;
+  if (bows && rested_ && !sounds) {
     strokes_[group] = 0;
-    ways_[group] = -1.0f;
+    // Only a long note that is to come out of nothing begins at the tip.
+    ways_[group] = !strokes && key.gain * (0.35f + ask_.swell) < 0.4f ? 1.0f : -1.0f;
   }
   if (pace_ < 0.45f && !sustains()) {
     constexpr float kFours[4] = {1.6f, -0.9f, 0.5f, -0.7f};
@@ -379,9 +390,12 @@ inline string_section::Gesture StringSection::gesture(int group, const string_se
   // A desk bows a line together. Some notes go in one bow, fewer the louder it is, and
   // where that is used up everybody turns with the same new note.
   const float drawn = static_cast<float>(now_ - turned_[group]) / sample_rate();
-  g.turns = ask_.way == kJoined && drawn > (3.4f - 2.2f * ask_.swell) * (1.0f + 0.25f * loose * hands_.bipolar()) && pace_ > 0.2f;
+  // The same note again is no slur: only the bow can say it a second time.
+  const bool again = sounds && far < 0.3f, line = ask_.way == kJoined && sounds;
+  g.turns = line && again;
+  if (!g.turns) g.turns = ask_.way == kJoined && drawn > (3.4f - 2.2f * ask_.swell) * (1.0f + 0.25f * loose * hands_.bipolar()) && pace_ > 0.2f;
   if (g.turns) turned_[group] = now_;
-  ways_[group] = ways_[group] > 0.0f ? -1.0f : 1.0f;
+  if (!line || g.turns) ways_[group] = ways_[group] > 0.0f ? -1.0f : 1.0f;
   if (strokes) {
     // The bow goes back and forth, and the two are not one stroke: down it has the weight of
     // the arm at once and lets go, up it is lighter, comes a little later and gains on its
@@ -396,6 +410,17 @@ inline string_section::Gesture StringSection::gesture(int group, const string_se
     g.lean_db += (ask_.way == kShort ? 0.8f * g.back - 1.8f * smooth_step((pace_ - 0.16f) * 5.0f) : -1.3f * g.back);
     if (g.back < 0.0f) g.late += 0.006f * some * bows_.uniform();
   }
+  if (bows && !strokes && (!line || g.turns)) {
+    // A long stroke too: down it is there at once and eases, up it gains on its way.
+    g.back = ways_[group] * min(loose, 1.0f);
+    const float much = ask_.way == kEachBow ? 1.0f : 0.6f;
+    g.bites = std::exp(0.3f * g.back);
+    g.from_db *= 1.0f - 0.3f * g.back;
+    g.opens *= std::exp(-0.2f * g.back);
+    g.falls_db += 0.8f * much * g.back;
+    g.lean_db += 0.7f * much * g.back;
+  }
+  if (bowed_long(ask_.way)) g.struck = reads_.accent() * 0.6f * min(loose, 1.0f);
   g.way = ways_[group];
   return g;
 }
@@ -423,7 +448,7 @@ inline void StringSection::begin_again() {
     const int k = one.wanted_key();
     if (k < 0 || keys_[k].id < 0 || keys_[k].deals || one.lifting()) continue;
     const int group = (i >> 2) / string_section::kRowsOfGroup;
-    string_section::Gesture g = gesture(group, keys_[k], 0.0f);
+    string_section::Gesture g = gesture(group, keys_[k], 0.0f, false);
     one.cue(string_section::kStarts, k, one.goal(), g, 0.002f + 0.08f * hands_.uniform());
   }
 }

@@ -388,7 +388,8 @@
         "Short bows",
         "Thrown bows",
         "Tremolo",
-        "Plucked"
+        "Plucked",
+        "Reads the line"
       ],
       "default": 0,
       "description": "What the bows do with a key: join it to the last, turn for each, bite and stop, fall and bounce off so that it rings, tremble, or let fingers pluck."

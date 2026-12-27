@@ -399,7 +399,14 @@
     {
       "key": "stroke",
       "name": "Stroke",
-      "choices": ["Long bow", "Short strokes", "Thrown bow", "Tremolo", "Plucked"],
+      "choices": [
+        "Long bow",
+        "Short strokes",
+        "Thrown bow",
+        "Tremolo",
+        "Plucked",
+        "Reads the line"
+      ],
       "default": 0,
       "description": "What the right hand does with a key: draws the bow, bites and stops the string, throws the bow so that it rings after each touch, trembles, or plucks."
     },

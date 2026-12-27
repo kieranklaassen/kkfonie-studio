@@ -24,6 +24,7 @@
 #include "arm.h"
 #include "body.h"
 #include "player.h"
+#include "reads.h"
 #include "string.h"
 
 namespace livemix {
@@ -157,6 +158,11 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
   void wake();
   void control();
   void give_strings();
+  // An accent is the bow's, and the longer the stroke the more there is of it.
+  void strike(Voice& voice) {
+    constexpr float kMuch[] = {1.0f, 0.5f, 0.4f, 0.8f, 0.0f};
+    voice.arm.strike(kMuch[stroke()] * reads_.accent() * kit::min(3.3333f * ask_.hand, 1.0f), ask_.pace);
+  }
   void start(int voice, Key& key, float wait, bool joined, float way, bool rolling);
   void move(int voice, Key& key);
   void step_voice(int voice);
@@ -182,7 +188,9 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
     }
     return up > 23.6f ? 0.7f : 0.0f;
   }
-  int stroke() const { return static_cast<int>(param(kStroke) + 0.5f); }
+  // The knob names a stroke, or leaves it to the player to read one from the keys.
+  bool reading() const { return static_cast<int>(param(kStroke) + 0.5f) == kReads; }
+  int stroke() const { return reading() ? reads_.stroke() : static_cast<int>(param(kStroke) + 0.5f); }
   bool sustains() const { return stroke() == kLong || stroke() == kTremolo; }
   Key* find(int id) {
     for (Key& key : keys_) {
@@ -198,6 +206,7 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
   Room room_;
   Asked ask_;
   Phrase line_;
+  Reads reads_;
   kit::Halfband2x half_;
   kit::Svf mute_, box_;
   kit::OnePole bare_low_;

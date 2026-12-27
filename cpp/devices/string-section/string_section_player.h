@@ -43,6 +43,7 @@ struct Gesture {
   float rises = 1.0f, lies = 0.0f, bites = 1.0f;  // and how quickly it is there, where it lies and how it takes hold
   float lean_db = 0.0f;   // of a row of strokes the first is leant on
   bool turns = false;     // whether the bow turns with it
+  float struck = 0.0f;    // an accent: for a moment faster, heavier and nearer to the bridge
   float late = 0.0f;      // seconds the whole group comes after the others
 };
 
@@ -62,6 +63,7 @@ struct Wander {
   float pace = 1.0f;
 };
 
+inline bool bowed_long(int way) { return way == kJoined || way == kEachBow; }
 enum Cue { kNothing = 0, kStarts, kJoins, kTurnsTo };
 
 // One player: two hands, an ear and a chair. Everything here goes on at the pace of
@@ -231,7 +233,7 @@ class Player {
   float hair_at_ = 0.5f;  // only to be looked at
   int way_kind_ = kJoined;
   float way_ = 1.0f, towards_ = 1.0f, since_ = 0.0f, since_turn_ = 0.0f, note_age_ = 0.0f, hair_ = 0.0f, turned_from_ = 0.0f, turn_long_ = 0.05f;
-  float speed_ = 0.0f, weight_ = 0.0f, away_ = 0.0f, attack_ = 0.1f, dynamic_ = 0.0f, down_ = 0.0f, arch_ = 1.0f, fade_ = 1.0f, bite_ = 0.0f, scratch_ = 0.5f;
+  float speed_ = 0.0f, weight_ = 0.0f, away_ = 0.0f, attack_ = 0.1f, dynamic_ = 0.0f, down_ = 0.0f, arch_ = 1.0f, fade_ = 1.0f, along_ = 0.0f, hit_ = 0.0f, bite_ = 0.0f, scratch_ = 0.5f;
   float own_from_ = 1.0f, own_opens_ = 1.0f, own_falls_ = 1.0f, own_breath_ = 0.0f, breath_ = 0.0f, own_db_ = 0.0f;
   float dip_ = 0.0f, dip_at_ = 0.01f, dip_back_ = 0.03f, dip_left_ = 0.0f, changing_ = 0.0f;
   float beat_left_ = 0.0f, beat_long_ = 0.1f, odd_ = 1.0f, waver_ = 0.0f, waver_to_ = 0.0f, waver_left_ = 0.0f;

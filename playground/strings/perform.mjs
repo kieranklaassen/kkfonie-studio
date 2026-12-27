@@ -173,7 +173,7 @@ export function perform(name, choicesOf) {
         acc =
           0.06 * strong * lean +
           0.05 * leap * lean +
-          (M.includes('>') ? 0.17 : 0) +
+          (M.includes('>') ? (solo && s.way === 'long' ? 0.3 : 0.17) : 0) +
           0.03 * r.g() * lean -
           (!on && len < 0.3 ? 0.05 + (Math.abs(beat % 0.5) < 0.01 ? 0 : 0.03) : 0) * lean -
           (M.includes(',') && n.beats < 1 ? 0.06 : 0)

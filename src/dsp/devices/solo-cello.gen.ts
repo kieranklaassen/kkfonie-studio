@@ -10,11 +10,11 @@ export const SOLO_CELLO_PARAMS = {
     id: 0,
     name: 'Stroke',
     min: 0,
-    max: 4,
+    max: 5,
     default: 0,
     taper: 'linear',
     unit: '',
-    choices: ['Long bow', 'Short strokes', 'Thrown bow', 'Tremolo', 'Plucked'],
+    choices: ['Long bow', 'Short strokes', 'Thrown bow', 'Tremolo', 'Plucked', 'Reads the line'],
     description:
       'What the right hand does with a key: draws the bow for as long as it is held, bites and lets ring, throws the bow so it bounces, trembles, or plucks.',
   },

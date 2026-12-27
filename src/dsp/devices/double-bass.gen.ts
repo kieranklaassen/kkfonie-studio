@@ -10,11 +10,11 @@ export const DOUBLE_BASS_PARAMS = {
     id: 0,
     name: 'Stroke',
     min: 0,
-    max: 4,
+    max: 5,
     default: 0,
     taper: 'linear',
     unit: '',
-    choices: ['Long bow', 'Short strokes', 'Thrown bow', 'Tremolo', 'Plucked'],
+    choices: ['Long bow', 'Short strokes', 'Thrown bow', 'Tremolo', 'Plucked', 'Reads the line'],
     description:
       'What the right hand does with a key: draws the bow, bites and stops the string, throws the bow so that it rings after each touch, trembles, or plucks.',
   },

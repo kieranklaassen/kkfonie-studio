@@ -2,12 +2,11 @@
 
 #include "body.h"
 #include "phrase.h"
+#include "reads.h"
 #include "string.h"
 
 namespace livemix {
 namespace bowed {
-
-enum Stroke { kLong = 0, kShort, kThrown, kTremolo, kPlucked };
 
 inline float smooth_step(float x) {
   x = clamp(x, 0.0f, 1.0f);
@@ -138,11 +137,11 @@ struct Join {
     const float kind = rng.uniform();
     dip = leap ? 1.0f + 3.0f * rng.uniform() : 1.4f + 5.2f * rng.uniform();
     if (kind < 0.13f) dip *= 0.3f;  // one in eight is clean
-    dip *= (0.4f + 0.6f * time) * some;
+    dip *= (0.88f - 0.38f * time) * some;
     noise = (1.0f + 2.6f * rng.uniform() + 0.35f * dip) * (kind < 0.35f ? 0.3f : 1.0f) * some;
-    dip_at = wait + (0.010f + 0.018f * time) * (0.7f + 0.6f * rng.uniform());
+    dip_at = max(0.004f, wait + (0.010f + 0.018f * time) * (0.7f + 0.6f * rng.uniform()) + 0.12f * (0.3f + 0.7f * time) * (rng.uniform() - 0.35f) * some);
     heals = (0.05f + 0.13f * time) * (0.7f + 0.6f * rng.uniform());
-    level = clamp(1.8f * loose * rng.gaussian(), -3.2f, 3.0f);
+    level = clamp(2.2f * loose * rng.gaussian(), -4.2f, 3.8f);
   }
 };
 

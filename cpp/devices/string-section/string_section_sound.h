@@ -49,6 +49,8 @@ inline void StringSection::apply(int id) {
       break;
     case kWay: {
       const int way = static_cast<int>(x + 0.5f);
+      reading_ = way == kReads;
+      if (reading_) break;
       again_ = again_ || (live_ && way != ask_.way);
       ask_.way = way;
       break;
@@ -91,6 +93,8 @@ inline void StringSection::wake() {
   pace_ = 1.0f;
   rested_ = false;
   usual_ = 0.0f;
+  reads_.reset();
+  last_up_ = now_ - static_cast<long>(sample_rate());
   last_on_ = now_ - static_cast<long>(sample_rate());
   again_ = false;
   returns_in_ = 0.0f;

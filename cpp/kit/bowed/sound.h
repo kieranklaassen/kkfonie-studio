@@ -138,6 +138,7 @@ inline void Bowed<Of>::wake() {
   ask_.among = ask_.pace = 1.0f;
   last_on_ = last_up_ = now_;
   line_.reset();
+  reads_.reset();
   ask_.tension = 0.0f;
   slid_ = false;
   last_far_ = 0.0f;
@@ -428,7 +429,7 @@ inline void Bowed<Of>::step_voice(int v) {
   // corner that runs along the string is round and little of it is left.
   const float high_up = 12.0f * std::log2(kit::max(hz / make.open_hz, 1.0f));
   const float edges = voice.free ? 0.0f
-                                 : (Of::kIs.turns_soft > 0.0f && knob < 0.4f ? 0.6f : 1.0f) * Of::kIs.plain_edge * (knob - 0.4f) + 8.0f * (ask_.press - 0.5f) + Of::kIs.brightens * (voice.arm.strength() - Of::kIs.brightens_to) + 6.0f * (voice.arm.opened() - 0.8f) - 4.0f * voice.arm.changing() - 9.0f * voice.arm.sinks() - 20.0f * voice.light + make.tone -
+                                 : (Of::kIs.turns_soft > 0.0f && knob < 0.4f ? 0.6f : 1.0f) * Of::kIs.plain_edge * (knob - 0.4f) + 8.0f * (ask_.press - 0.5f) + Of::kIs.brightens * (voice.arm.strength() - Of::kIs.brightens_to) + 6.0f * (voice.arm.opened() - 0.8f) + 6.0f * voice.arm.struck() - 20.0f * voice.light + make.tone -
                                        make.dull * kit::max(0.0f, high_up - 7.0f) - Of::kIs.rounds * kit::max(0.0f, std::log2(hz * 0.002f));
   const float sharp = kit::db_to_gain(kit::clamp(edges, -24.0f, Of::kIs.thins > 0.0f ? 16.0f : 12.0f)) - 1.0f;
   const float moving = std::fabs(voice.arm.speed()) * (voice.arm.weight() > 0.0f ? 1.0f : 0.0f);
@@ -440,7 +441,7 @@ inline void Bowed<Of>::step_voice(int v) {
   if (moving > 0.0f && !voice.taken) uneven_ += (0.55f * kit::min(1.0f, std::sqrt(0.2f / kit::max(moving, 0.02f))) * kit::min(1.0f, 400.0f / hz) - uneven_) * 0.2f;
   voice.rasp_step = (rasp - voice.rasp) * n * 0.5f;
   voice.settling = Of::kIs.rumble * rasp / kit::max(voice.arm.scratch(), 0.1f) * voice.arm.settling();
-  voice.sharp_step = (sharp - voice.sharp) * n * (voice.arm.blends() ? 0.022f + 0.12f * voice.arm.changing() + 0.1f * voice.arm.sinks() : 0.2f);
+  voice.sharp_step = (sharp - voice.sharp) * n * 0.2f;
   voice.thin += ((plucked || voice.free ? 0.0f : Of::kIs.thins * kit::max(0.0f, knob - 0.6f) * 2.5f) - voice.thin) * 0.2f;
   const float hang = voice.free ? 2.2f * sympathy * (0.15f + 0.85f * sympathy) : 1.0f;
   voice.hang_step = (hang - voice.hang) * n * 0.05f;
