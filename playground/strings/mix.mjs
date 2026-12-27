@@ -14,6 +14,8 @@ const {
   ratio = 2.2,
   target = -18,
   far: FAR = 1,
+  air = 1.5,
+  mud = 0,
 } = desk
 let m, w
 for (const [k, [own, pan, send, far]] of Object.entries(L)) {
@@ -73,8 +75,20 @@ const bell = (c, f0, q, g) => {
     c[i] = y
   }
 }
+// What the way through the hall takes off the top comes back here: from about 4 kHz up, softly.
+const shelf = (c, f0, g) => {
+  const a = 1 - Math.exp((-2 * Math.PI * f0) / R),
+    more = db(g) - 1
+  let y = 0
+  for (let i = 0; i < n; i++) {
+    y += (c[i] - y) * a
+    c[i] += more * (c[i] - y)
+  }
+}
 for (const c of m) {
   bell(c, 230, 0.7, 0.6)
+  if (mud) bell(c, 520, 0.8, -mud)
+  if (air) shelf(c, 5200, air)
 }
 const at = ride.map(([beat, d]) => [when(beat) - 0.4, d])
 let g = at[0][1],

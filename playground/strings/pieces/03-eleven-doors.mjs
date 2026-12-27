@@ -31,6 +31,7 @@ export const { scenes, voices, END, lead, desk, add } = book({
   hall: 1.8,
   grip: 5,
   target: -18.5,
+  air: 2.5,
 })
 const dim = (list, x) => list.map(([b, d]) => [b, d * x])
 const foot = { ...hands.bite, place: 0.4, press: 0.32, attack: 0.03, release: 0.35, vibrato: 0.1 }
@@ -83,7 +84,7 @@ add('vc', 33, 'long', warm, 'D3/4 G3/5 F#3/2', cloth)
 add('va', 33, 'long', warm, 'Bb3/3 A3/1 Bb3/3 A3/4', cloth)
 add('v2', 33, 'long', warm, 'D4/4 Eb4/5 D4/2', cloth)
 add('so', 34, 'reads', [[0, 0.34], [2, 0.5], [4, 0.46], [6, 0.52], [8, 0.4], [10, 0.12]],
-  'A5/1.5 Bb5/.5 F#5/1 G5/2.8, | C6/1.5 Bb5/.5 A5/1.9,', close) // prettier-ignore
+  'A5/1.5 Bb5/.5 F#5/1 G5/2.8, | C6/1.5 Bb5/.5 A5/1.9,', { ...close, vibrato: 0.56 }) // prettier-ignore
 
 // Fifth. The feet are back, twice as many, and they have learned the four notes.
 const steps = (a, b, c, d) => `${a}/.5 ${b} ${c} ${d}`
@@ -148,7 +149,7 @@ const calm = [[0, 0.04], [3, 0.26], [5, 0.2], [8, 0.3], [11, 0.14]] // prettier-
 add('va', 99, 'tremble', calm, 'F#3+A3/5 G3+Bb3/5.9,', { ...door(99, 11, 0.5), attack: 0.3 })
 add('v2', 100, 'long', dim(calm, 1.1), 'D4/9.9,', cloth)
 add('so', 101, 'reads', [[0, 0.32], [2, 0.46], [4, 0.42], [9, 0.36], [11, 0.38], [15, 0.24], [20, 0.03]],
-  'A5/1.5 Bb5/.5 F#5/1 G5/6 F#5/10.8,', { ...close, slide: 0.3 }) // prettier-ignore
+  'A5/1.5 Bb5/.5 F#5/1 G5/6 F#5/10.8,', { ...close, slide: 0.3, vibrato: 0.56 }) // prettier-ignore
 
 // Eleventh. G falls the last half step, and the door is open: D major, one after the other.
 const light = [[0, 0.06], [3, 0.28], [6, 0.24], [12, 0.03]] // prettier-ignore

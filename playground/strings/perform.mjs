@@ -1,7 +1,21 @@
 import { parse, tempo, curve, clamp, rng } from './player.mjs'
 import { scenes, voices, END, lead } from './piece.mjs'
-export const when = tempo(scenes),
-  SECONDS = when(END) + 2
+const beats = tempo(scenes)
+// One player alone, `free`, holds the note a figure stands on and makes the time good before the
+// next one: more at a bar, most where four bars begin. `free` is that in seconds, `figure` its beats.
+export const when = (x) => {
+    const scene = scenes.findLast((c) => c.at <= x + 1e-6)
+    if (!scene?.free) return beats(x)
+    const long = scene.figure ?? 2,
+      at = (x - scene.at) / long,
+      n = Math.floor(at + 1e-6),
+      u = Math.max(at - n, 0),
+      bars = (n * long) / (scene.bar ?? 4),
+      much =
+        (Number.isInteger(bars) ? (bars % 4 === 0 ? 1.5 : 1.1) : 0.6) + 0.35 * Math.sin(n * 2.4)
+    return beats(x) + scene.free * much * Math.min(u * 8, 1) * (1 - u) ** 0.8
+  },
+  SECONDS = beats(END) + 2
 // names of the ways in the devices
 const WAYS = {
   section: {

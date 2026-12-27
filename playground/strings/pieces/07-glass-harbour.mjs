@@ -9,6 +9,7 @@ export const { scenes, voices, END, lead, desk, add } = book({
       bpm: 52.5,
       soft: 1.4,
       loose: true,
+      unbroken: true,
       shape: [[0, 0.9], [12, 1], [28, 0.98], [31, 0.86], [33, 0.98], [50, 1], [54, 0.92], [58, 1], [64, 1.08], [70, 1], [76, 0.88], [79, 0.78], [82, 0.94], [92, 1], [98, 0.92], [102, 0.84], [106, 0.8], [112, 0.7]], // prettier-ignore
     },
   ],
@@ -30,12 +31,14 @@ export const { scenes, voices, END, lead, desk, add } = book({
   grip: 1,
   ratio: 1.7,
   target: -20,
+  air: 8.5,
+  mud: 2,
 })
 // Three states of the bow: lying far over the fingerboard, at its usual place, and far away again.
-const far = { ...hands.tasto, mute: 0.2, attack: 0.7, release: 1.3, slide: 0 }
-const still = { placeTo: [[0, 0.13], [30, 0.17], [46, 0.14], [56, 0.2]], vibratoTo: [[0, 0], [30, 0.12], [56, 0.2]] } // prettier-ignore
-const wide = { placeTo: [[56, 0.2], [61, 0.36], [72, 0.36], [80, 0.18]], vibratoTo: [[56, 0.2], [64, 0.6], [72, 0.55], [80, 0.15]] } // prettier-ignore
-const after = { placeTo: [[80, 0.18], [90, 0.14], [112, 0.12]], vibratoTo: [[80, 0.15], [92, 0.08], [112, 0]] } // prettier-ignore
+const far = { ...hands.tasto, mute: 0.08, attack: 0.7, release: 1.3, slide: 0 }
+const still = { placeTo: [[0, 0.18], [30, 0.23], [46, 0.2], [56, 0.26]], vibratoTo: [[0, 0], [30, 0.12], [56, 0.2]] } // prettier-ignore
+const wide = { placeTo: [[56, 0.26], [61, 0.4], [72, 0.4], [80, 0.24]], vibratoTo: [[56, 0.2], [64, 0.6], [72, 0.55], [80, 0.15]] } // prettier-ignore
+const after = { placeTo: [[80, 0.24], [90, 0.2], [112, 0.17]], vibratoTo: [[80, 0.15], [92, 0.08], [112, 0]] } // prettier-ignore
 const open = { ...far, mute: 0.04, attack: 0.28, release: 0.7, slide: 0.15 }
 const water = [[0, 0.08], [6, 0.22], [13, 0.3], [18, 0.26], [22, 0.32], [29, 0.26], [32, 0.24], [38, 0.32], [44, 0.24], [49, 0.34], [56, 0.3]] // prettier-ignore
 const flood = [
