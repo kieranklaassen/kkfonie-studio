@@ -198,7 +198,7 @@ class RightArm {
   bool lifting() const { return lifting_; }
   bool waiting() const { return since_ < 0.0f; }
   // How far from its place the bow stands: it is never led quite straight.
-  float astray() const { return waver_place_ + lies_ - 0.5f * struck_; }
+  float astray() const { return waver_place_ + lies_ - 0.3f * struck_; }
   // And how far it has gone over from there, to the bridge or to the board, as a share of the knob.
   float strays() const { return 0.13f * walk_[2]; }
   float speed() const { return speed_; }
@@ -306,7 +306,7 @@ class RightArm {
       default: draw = 0.0f; lay = 0.0f; break;
     }
     if (struck_ > 0.0f) {
-      draw *= db_to_gain(5.0f * struck_);
+      draw *= db_to_gain(4.0f * struck_);
       bite += 0.75f * struck_;
       leans_ += 0.17f * struck_;
     }

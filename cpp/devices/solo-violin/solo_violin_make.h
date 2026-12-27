@@ -23,7 +23,7 @@ constexpr bowed::Instrument a_violin() {
   it.turns_soft = 5.6f, it.turns_loud = 2.1f;
   it.soft_far = 20.6f, it.loud_far = 3.3f, it.leans_press = 0.1f, it.leans_roll = 1.0f;
   it.touches = 0.052f, it.touches_more = 9.0f, it.rings = 4.0f, it.springs = true;
-  it.moves = 0.7f, it.brightens = 3.0f, it.rustles = 0.6f, it.opens = 0.7917f, it.settles = 6.0f, it.sways_least = 0.5f, it.roll_floats = 1.7f;
+  it.moves = 0.7f, it.brightens = 1.5f, it.mellows = 6.0f, it.yields = 1.6f, it.rustles = 0.6f, it.opens = 0.7917f, it.settles = 6.0f, it.sways_least = 0.5f, it.roll_floats = 1.7f;
   it.plain_edge = 23.8f, it.thins = 0.75f, it.pads = 0.5f;
 
   it.spans = 5.0f, it.easy_up = 10.0f, it.board_up = 30.0f, it.high_costs = 0.9f, it.high_costs_top = 0.05f, it.open_costs = 32.0f;
@@ -49,7 +49,7 @@ constexpr bowed::Instrument a_violin() {
   it.low_q = 6.89f, it.low_q_more = 2.0f, it.space = 18.0f, it.space_more = 0.009f;
   it.crowd_q = 97.79f, it.crowd_q_loose = 24.0f, it.crowd_q_more = 0.005f, it.crowd_uneven = 2.14f;
   const float at[] = {120.0f, 196.0f, 240.0f, 290.0f, 400.0f, 560.0f, 840.0f, 1250.0f, 1750.0f, 2350.0f, 3050.0f, 3900.0f, 5100.0f, 9000.0f};
-  const float db[] = {-40.0f, -22.0f, -3.6f, 0.5467f, -8.4f, 0.248f, -3.4f, -12.6f, -21.9f, -17.5f, -10.8f, -2.0f, -11.0f, -19.9f};
+  const float db[] = {-40.0f, -22.0f, -3.6f, 0.5467f, -8.4f, 0.248f, -3.4f, -12.6f, -21.9f, -17.5f, -11.5f, -4.0f, -15.0f, -25.0f};
   for (int k = 0; k < bowed::Instrument::kOutline; ++k) it.outline_hz[k] = at[k], it.outline_db[k] = db[k];
   it.woods = 3, it.tilts_low = 420.0f, it.tilts_high = 2000.0f;
   it.wood[0] = {1.0f, 0x0F1DD1u, 0.0f, 0.0f, 0.0f};

@@ -160,6 +160,13 @@ export function perform(name, choicesOf) {
       else if (s.way === 'pluck') end += 0
       else end = when(a) + Math.min(len * 0.6, M.includes("'") ? 0.11 : 0.18)
       if (s.way === 'each') end = when(a + n.sounds) - 0.03
+      // Read ahead: a quick note that has a bow to itself is a short stroke, and those that share one are slurred.
+      if (solo && s.bows && s.way === 'long') {
+        const begins = !list[i - 1]?.keys.length || bows.has(i - 1),
+          alone = begins && bows.has(i) && len < 0.25
+        if (alone) end = when(a) + 0.62 * len
+        steps.push([t - 0.004, key.way, alone ? WAYS[kind].short : way])
+      }
       const prev = list[i - 1]?.keys[0],
         leap = prev && n.keys[0] ? clamp((n.keys.at(-1) - prev) / 12, -0.6, 0.8) : 0
       // a note in the middle of a bow is not struck: the arm goes on under it
