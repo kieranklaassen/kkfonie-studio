@@ -12,6 +12,7 @@ namespace bowed {
 class RightArm {
  public:
   static constexpr float kFlutter = 0.8f;
+  static constexpr float kSure = 0.55f;  // how much of chance is left in the shape of a note that has a bow of its own
   static constexpr float kInSpeed = 0.6f;                // how much of soft and loud is in the speed
   static constexpr float kPush = 8.0f, kListen = 12.0f;  // periods
   static constexpr float kCatch = 0.022f;                // metres a second
@@ -209,6 +210,7 @@ class RightArm {
     drawn_ = other.drawn_;
     way_ = other.way_;
     hastes_ = other.hastes_;
+    strays_ = other.strays_;
     strength_ = other.strength_;
     own_ = other.own_;
     from_ = speed_ = other.speed_;
@@ -253,7 +255,7 @@ class RightArm {
   bool waiting() const { return since_ < 0.0f; }
   // How far from its place the bow stands: it is never led quite straight.
   // A bow that is drawn faster to get back goes farther from the bridge, and is no louder for it.
-  float astray() const { return waver_place_ + lies_ - 0.3f * struck_ + 1.7f * (hastes_ - 1.0f); }
+  float astray() const { return waver_place_ + lies_ - 0.3f * struck_ + (stroke_ == kLong ? 0.8f : 1.7f) * (hastes_ - 1.0f); }
   // And how far it has gone over from there, to the bridge or to the board, as a share of the knob.
   float strays() const { return 0.13f * walk_[2]; }
   float speed() const { return speed_; }
@@ -452,7 +454,11 @@ class RightArm {
     }
 
     // From whatever the bow was doing to what is asked of it now.
-    speed_ = full * draw * hastes_ * (1.0f + waver_speed_ + (walk_[0] > 0.0f && springs_ ? 0.16f : 0.26f) * walk_[0] + kFlutter * ask.patchy * patch_) * (1.0f - 0.08f * easing);
+    strays_ += ((slurred_ || stroke_ != kLong ? 1.0f : kSure) - strays_) * min(1.0f, dt * 9.0f);
+    // Whoever has to hurry a long stroke or save hair in it keeps the tone where it was, with the
+    // weight and the place: little of the haste is heard. In a short one it is part of the throw.
+    const float hastes = stroke_ == kLong ? std::sqrt(std::sqrt(hastes_)) : hastes_;
+    speed_ = full * draw * hastes * (1.0f + waver_speed_ + strays_ * (walk_[0] > 0.0f && springs_ ? 0.16f : 0.26f) * walk_[0] + kFlutter * ask.patchy * patch_) * (1.0f - 0.08f * easing);
 
     // Under some two centimetres a second the rosin does not warm, and the string is dragged
     // and does not sing. Whoever means it softer still draws so fast, and lets the hair float.
@@ -565,10 +571,13 @@ class RightArm {
   void plan(const Asked& ask, Rng& rng, bool joined) {
     const float loose = min(ask.hand * 3.3333f, 2.0f);
     const float lean = ask.tension * min(loose, 1.0f);
+    // Notes bowed one by one stand side by side and are heard against each other, so there the
+    // hand is surer of what becomes of a note than under a slur.
+    const float sure = stroke_ != kLong || (joined && slurred_) ? 1.0f : kSure;
     // However loose the hand, a note is not left without its best.
-    const float free = min(loose, 1.3f);
+    const float free = sure * min(loose, 1.3f);
     // A down bow has its weight at the beginning, an up bow gains it on its way.
-    const float up = way_ < 0.0f ? 1.0f : -1.0f;
+    const float up = sure * (way_ < 0.0f ? 1.0f : -1.0f);
     // Quick notes are parts of one gesture and are not opened one by one.
     const float slow = smooth_step((ask.pace - 0.12f) * 1.6f);
     // A firm bow has the note at once, and only a soft one lets it come out of nothing.
@@ -581,7 +590,7 @@ class RightArm {
     // On its way up a note is still growing where it would otherwise be over its best.
     opens_in_ = drawn ? 0.5f + 1.3f * softly : 1.0f;
     peak_at_ = opens_in_ * std::exp2(0.7f * lean + 0.25f * loose * up + 0.55f * free * clamp(rng.gaussian(), -1.7f, 1.4f));
-    falls_db_ = (drawn ? 2.7f + 1.8f * softly : 3.7f) * clamp(1.0f - 0.45f * lean - 0.2f * loose * up + 0.45f * loose * clamp(rng.gaussian(), -1.6f, 2.0f), 0.0f, 2.6f);
+    falls_db_ = (drawn ? 2.7f + 1.8f * softly : 3.7f) * clamp(1.0f - 0.45f * lean - 0.2f * loose * up + 0.45f * sure * loose * clamp(rng.gaussian(), -1.6f, 2.0f), 0.0f, 2.6f);
     // Behind the goal of a line the bow is let run out: some notes die under it.
     dies_ = rng.uniform() < 0.14f * min(loose, 1.0f) * (1.0f - 1.6f * lean) ? 1.0f + 1.6f * rng.uniform() : 0.3f * loose * rng.uniform();
     // And under it all the arm breathes once or twice over a long note.
@@ -843,6 +852,7 @@ class RightArm {
   static constexpr float kTrembles = 0.05f;  // metres to and fro
   static constexpr float kEnd = 0.985f;  // of the hair: nobody draws it to its last
   float hair_long_ = 0.66f;  // metres, some two feet
+  float strays_ = 1.0f;  // how far the arm strays under this note
   float drawn_ = 0.0f, hastes_ = 1.0f, trembles_at_ = 0.0f;  // metres in this stroke, how much faster than usual, and where it trembles
   float left_ = 1.0f;        // of its weight, while it is taken off
   bool led_ = false;         // over a second string the bow does what it does over the first

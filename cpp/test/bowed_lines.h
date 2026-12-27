@@ -44,7 +44,14 @@ inline void joined_notes_are_there() {
   const float way[] = {0, 2, 3, 5, 7, 5, 3, 2, 4, 5, 3, 2, 0, 2, 4, 5, 7, 8, 7, 5}, far[] = {0, 5, 0, 7, 3, 10, 5, 12, 7, 2, 9, 4, 12, 7, 3, 8, 0, 5, 10, 5};
   for (float v : way) steps.push_back(over(2, 2.0f + v));
   for (float v : far) leaps.push_back(over(1, 2.0f + v));
-  const Came step = comes({}, steps, 0.5, 0.56), leap = comes({}, leaps, 0.5, 0.56);
+  // Each line twice, a hair slower the second time: a tenth of one line is four notes, and
+  // which four hangs on one throw.
+  Came step = comes({}, steps, 0.5, 0.56), leap = comes({}, leaps, 0.5, 0.56);
+  for (Came* line : {&step, &leap}) {
+    const Came again = comes({}, line == &step ? steps : leaps, 0.508, 0.568);
+    line->half.insert(line->half.end(), again.half.begin(), again.half.end());
+    line->there.insert(line->there.end(), again.there.begin(), again.there.end());
+  }
   std::vector<double> all = step.half, there = step.there;
   all.insert(all.end(), leap.half.begin(), leap.half.end());
   there.insert(there.end(), leap.there.begin(), leap.there.end());

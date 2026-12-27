@@ -32,6 +32,8 @@ A part is often written with every key equally strong. `phrase.h` makes of it wh
 
 It is worth up to about 5 dB either way on a soloist and 3 dB on a section. Where the keys differ in strength the player follows those and adds half as much of its own. Hand at none leaves all of it out. A bow that sings lets no note go under by more than about 7 dB. `cpp/test/bowed_phrase_test.cpp` holds these.
 
+What is left to chance is small where notes stand side by side. A bow that has to hurry home over its hair, or to save it, is drawn faster or slower, and the weight and the place make up for most of that: about 1 dB of it is heard. Keys struck alike with a bow each lie some 1.5 to 2 dB about their mean at the default Hand, and under 1 dB at none. Under a slur the arm is left a little freer. `cpp/test/bowed_person.h` holds this for all four soloists.
+
 ## The left hand
 
 A finger lands up to some 15 cents beside its note, and the ear mends most of that and not all. Half steps are taken narrow. The roll waits, opens as the note goes on, and is about 30 cents from top to bottom on a violin and 40 on a cello at the defaults. Quick notes have none.
