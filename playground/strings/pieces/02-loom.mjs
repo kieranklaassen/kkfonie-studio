@@ -13,19 +13,20 @@ export const { scenes, voices, END, lead, desk, add } = book({
       shape: [[0, 0.93], [5, 0.98], [28, 0.97], [30, 0.94], [32, 1], [66, 1.01], [69, 0.93], [71, 0.98], [90, 1.02], [105, 0.98], [109, 0.93], [111, 1], [115, 1.03], [118, 0.96], [120.5, 1], [135, 1.05], [142, 1], [150, 0.98], [155, 0.9], [159, 0.86], [161, 0.96], [174, 0.92], [180, 0.95], [195, 0.92], [203, 0.84], [208, 0.7], [212, 0.62]], // prettier-ignore
     },
   ],
-  end: 214,
+  end: 215,
   players: {
-    v1: { pan: -0.28 },
+    v1: { pan: -0.28, level: 1.5 },
     v2: { pan: -0.1 },
     va: { pan: 0.12 },
     vc: { pan: 0.26 },
     cb: { pan: 0.34 },
-    sv: { solo: 'violin', pan: -0.12, level: 1 },
+    sv: { solo: 'violin', pan: -0.12, level: 0.5 },
   },
-  ride: [[0, 4]],
+  ride: [[0, 5], [15, 4], [20, 2.5], [25, 1], [30, -0.5], [45, -2], [60, -2], [70, -1.5], [85, -2.5], [100, -2], [109, -1.5], [115, 0], [120, 1], [126, 2.5], [130, 4], [135, 5], [140, 3.5], [145, 1], [150, -1], [155, -1], [175, 0], [190, 1.5], [200, -6]], // prettier-ignore
   walls: 1.4,
   hall: 1.7,
-  grip: 5,
+  grip: 4,
+  ratio: 1.9,
   target: -18,
 })
 const bar = (n) => 5 * (n - 1)
@@ -91,7 +92,7 @@ add('va', bar(15), 'reads', [[0, 0.2], [12, 0.3], [22, 0.42], [30, 0.46], [38, 0
   'E3/3 G3/2 | G3/3 E3/1.9, | D3/2 G3/1 B3/2 | A3/3 F#3/1.9, | G3/3 B3/2 | C4/3 A3/1.9, | G3/3 C4/2 | B3/3 A3/1.9, | A3/2 C#4/1 E4/2',
   { ...draw, vibrato: 0.4 }) // prettier-ignore
 // 24 to 31: the ten notes are theirs
-add('va', bar(24), 'long', [[0, 0.52], [10, 0.56], [18, 0.64], [22, 0.74], [28, 0.66], [35, 0.5], [40, 0.36]], join(
+add('va', bar(24), 'long', [[0, 0.42], [10, 0.46], [18, 0.54], [22, 0.66], [28, 0.56], [35, 0.42], [40, 0.34]], join(
   flow('E4', 'B4', 'G4', 'G4', 'A4'), // C
   flow('D4', 'B4', 'G4', 'G4', 'A4'), // G over B
   flow('E4', 'C5', 'A4', 'A4', 'G4'), // A minor 7
@@ -111,7 +112,7 @@ add('vc', bar(7), 'reads', [[0, 0.3], [8, 0.42], [13, 0.4], [19, 0.34], [25, 0.4
 add('vc', bar(15), 'reads', [[0, 0.22], [10, 0.32], [20, 0.4], [27, 0.44], [36, 0.34], [40, 0.36], [45, 0.56]],
   'G3/2 F#3/1 E3/2 | C3/3 E3/1.9, | G3/3 D3/2 | F#3/2 A3/2.9, | B3/3 G3/1 E3/1 | A2/2 C3/1 E3/1.9, | G3/3 E3/2 | F#3/3 D3/1.9, | C#3/2 E3/1 A3/2',
   low) // prettier-ignore
-add('vc', bar(24), 'reads', [[0, 0.54], [10, 0.58], [18, 0.68], [22, 0.8], [28, 0.7], [35, 0.52], [40, 0.32]],
+add('vc', bar(24), 'reads', [[0, 0.46], [10, 0.5], [16, 0.54], [22, 0.7], [28, 0.58], [35, 0.44], [40, 0.32]],
   'G3/3 E3/2 | D3/2 G3/1 B3/2 | C4/3 A3/1 E3/1 | E3/2 G3/1 B3/2 | A3/2 F#3/1 D3/2 | G3/3 D4/2 | E4/2 D4/1 C4/2 | B3/3 A3/1 F#3/.9,',
   { ...low, press: 0.36, vibrato: 0.52 }) // prettier-ignore
 
@@ -124,9 +125,9 @@ add('cb', bar(15), 'long', [[0, 0.16], [12, 0.26], [22, 0.34], [30, 0.36], [38, 
   { ...low, vibrato: 0.28 }) // prettier-ignore
 
 // The first violins: high flecks on the high thread, thrown, then plucked.
-add('v1', bar(11), 'throw', [[0, 0.2], [10, 0.3], [16, 0.32], [20, 0.24]],
+add('v1', bar(11), 'throw', [[0, 0.42], [10, 0.56], [16, 0.56], [20, 0.44]],
   join(fleck('A5', 'A5', 'G5'), fleck('C6', 'C6', 'G5'), fleck('B5', 'B5', 'G5'), fleck('B5', 'B5', 'F#5', 'A5')), flying) // prettier-ignore
-add('v1', bar(17), 'pluck', [[0, 0.3], [15, 0.42], [28, 0.4]],
+add('v1', bar(17), 'pluck', [[0, 0.66], [15, 0.8], [28, 0.7]],
   join(fleck('B5', 'B5', 'G5'), fleck('A5', 'A5', 'F#5'), fleck('B5', 'B5', 'G5'), fleck('C6', 'C6', 'A5'), fleck('B5', 'B5', 'G5'), fleck('B5', 'B5', 'F#5')), plucked) // prettier-ignore
 
 // 15 to 23: one violin has the tune, and it has grown.
@@ -142,7 +143,7 @@ const tune = `E5/2 G5/1.5 A5/.5 B5/1 | D6/3 B5/1 G5/.9, | A5/2.5 G5/.5 E5/1.9, |
 const under = tune.replace(/([A-G]#?)(\d)(?=\/)/g, (_, n, o) => n + (o - 1))
 add('v1', bar(24), 'reads', wide, tune, { ...draw, vibrato: 0.6, place: 0.35, press: 0.46 })
 add('v2', bar(24), 'reads', wide.map(([b, d]) => [b, d * 0.92]), under, { ...draw, vibrato: 0.56 }) // prettier-ignore
-add('sv', bar(24), 'reads', wide.map(([b, d]) => [b, d * 0.9]), tune, { ...hands.sing, place: 0.35, press: 0.48, vibrato: 0.5 }) // prettier-ignore
+add('sv', bar(24), 'reads', wide.map(([b, d]) => [b, d * 0.76]), tune, { ...hands.sing, place: 0.35, press: 0.48, vibrato: 0.5 }) // prettier-ignore
 
 // 32 to 42: the threads are taken out. The one violin remembers how the tune began.
 add('v2', bar(32), 'short', [[0, 0.3], [10, 0.28], [20, 0.2]], join(
@@ -151,7 +152,7 @@ add('v2', bar(32), 'short', [[0, 0.3], [10, 0.28], [20, 0.2]], join(
   turn('D4', 'B4', 'G4', 'G4', 'A4'), // G over B
   turn('D4', 'A4', 'F#4', 'G4', 'F#4'), // D over A
 ), { ...flying, place: 0.28 }) // prettier-ignore
-add('v2', bar(36), 'pluck', [[0, 0.42], [12, 0.4], [24, 0.32]], join(
+add('v2', bar(36), 'pluck', [[0, 0.42], [12, 0.44], [24, 0.44]], join(
   turn('E4', 'A4', 'G4', 'G4', 'F#4'), // A minor 7
   turn('E4', 'B4', 'G4', 'A4', 'G4'), // C
   turn('E4', 'B4', 'G4', 'G4', 'F#4'), // E minor
@@ -166,4 +167,4 @@ add('va', bar(36), 'pluck', [[0, 0.34], [15, 0.28]], join(beam('E3', 'C4', 'A3',
 add('vc', bar(38), 'long', [[0, 0.1], [4, 0.24], [11, 0.03]], 'E2+B2/11,', { ...hands.tasto, press: 0.32, attack: 0.9, release: 1.6 }) // prettier-ignore
 add('cb', bar(32), 'pluck', [[0, 0.44], [30, 0.34]], 'E2/5 | C2/5 | B1/5 | A1/5 | A1/5 | C2/5 | E2/5', { ...plucked, release: 2.4 }) // prettier-ignore
 // the last thread, in one pair of hands
-add('sv', bar(41), 'pluck', [[0, 0.46], [6, 0.42], [11, 0.38]], `${turn('E4', 'B4', 'F#4', 'F#4', 'F#4')} | E4/.5 B4 F#4 E4/1 B4/1.5 E4/3`, { ...plucked, release: 2 }) // prettier-ignore
+add('sv', bar(41), 'pluck', [[0, 0.34], [6, 0.34], [11, 0.3]], `${turn('E4', 'B4', 'F#4', 'F#4', 'F#4')} | E4/.5 B4 F#4 E4/1 B4/1.5 E4/3`, { ...plucked, release: 2 }) // prettier-ignore
