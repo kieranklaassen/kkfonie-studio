@@ -140,23 +140,31 @@ export function perform(name, choicesOf) {
         strong = on ? (Math.round(beat) % (scene.bar ?? 4) === 0 ? 1 : 0.4) : 0
       const t = when(a) + (lead[name] ?? 0) + off + (len < 0.2 ? (on ? 0 : 0.003) : 0)
       const late = long && len > 0.9 ? 0.03 * Math.abs(r.g()) * (scene.loose ? 2 : 1) : 0
+      // Where a line is to have no holes a group breathes by turns, and one player only quickly.
+      const more =
+          scene.unbroken &&
+          (next ? next.keys.length : v.segs.some((x) => Math.abs(x.at - z) < 1e-6)),
+        over = more && long && !solo && (M.includes(',') || !next)
       const same = next?.keys.length === 1 && n.keys.length === 1 && next.keys[0] === n.keys[0]
       let end = when(a + n.sounds)
       if (long)
-        end += M.includes(',')
-          ? -0.05 - 0.1 * Math.min(0.4, len)
-          : bows.has(i)
-            ? -0.012
-            : next && next.keys.length && !same
-              ? 0.05
-              : same
-                ? -0.03
-                : -0.02
+        end +=
+          M.includes(',') && !over
+            ? -0.05 - 0.1 * Math.min(0.4, len)
+            : bows.has(i)
+              ? -0.012
+              : next && next.keys.length && !same
+                ? 0.05
+                : same
+                  ? -0.03
+                  : -0.02
       else if (s.way === 'pluck') end += 0
       else end = when(a) + Math.min(len * 0.6, M.includes("'") ? 0.11 : 0.18)
       if (s.way === 'each') end = when(a + n.sounds) - 0.03
       // As it is written down, and what the bow does is left to the player.
       if (s.way === 'reads') end = when(a + n.sounds)
+      if (over) end = when(z) + (same ? -0.03 : 0.05)
+      if (more && solo && (M.includes(',') || !next)) end = Math.max(end, when(z) - 0.16)
       // Read ahead: a quick note that has a bow to itself is a short stroke, and those that share one are slurred.
       if (solo && s.bows && s.way === 'long') {
         const begins = !list[i - 1]?.keys.length || bows.has(i - 1),
@@ -170,7 +178,7 @@ export function perform(name, choicesOf) {
       const inside =
           s.way === 'long' &&
           list[i - 1]?.keys.length &&
-          !list[i - 1].marks.includes(',') &&
+          (!list[i - 1].marks.includes(',') || (scene.unbroken && !solo)) &&
           !bows.has(i - 1),
         lean = inside ? 0.4 : 1
       const d = dyn(a),
@@ -207,8 +215,10 @@ export function perform(name, choicesOf) {
           // one line of touch: the phrase, and in it each note leans and lets go a little
           // A note that comes out of another one has its sound already, and hands it on.
           const amp = (0.45 + 0.75 * r.u()) * clamp(1.5 * len - 0.25, 0, 1),
-            from = inside ? 0.7 : 0,
-            to = next?.keys.length && !M.includes(',') ? 0.6 : 0.1,
+            // under one line the arm hardly lets go between two notes
+            line = s.way === 'reads' && list[i - 1]?.keys.length,
+            from = inside || line ? 0.85 : 0,
+            to = next?.keys.length && !M.includes(',') ? 0.8 : more ? 0.45 : 0.1,
             top = 0.3 + 0.35 * r.u(),
             t1 = o.t,
             L = len,

@@ -134,7 +134,7 @@ constexpr float kKnows[2][kGroups][kLearnt] = {
      {-2.1f, -1.4f, 4.3f, 3.3f, 3.4f, 3.5f, 3.4f, 1.8f, 1.3f, 1.7f, 0.9f, 3.6f, -1.9f, 1.4f, -0.5f, -3.1f, -0.1f, 0.9f, -0.2f, 0.4f}}};
 
 // How much hair is heard at the front of a stroke: held notes, each bow, and short ones.
-constexpr float kFront[kGroups][3] = {{0.36f, 0.75f, 1.5f}, {0.258f, 0.516f, 0.506f}, {0.502f, 1.0f, 0.506f}, {0.207f, 0.414f, 3.6f}, {0.207f, 0.414f, 3.6f}};
+constexpr float kFront[kGroups][3] = {{0.36f, 0.75f, 1.5f}, {0.258f, 0.516f, 0.506f}, {0.502f, 1.0f, 0.506f}, {0.207f, 0.414f, 1.6f}, {0.207f, 0.414f, 1.6f}};
 
 // How much of the hair is heard under a held note, against what the bow would give by
 // itself: with a soft bow and with a loud one. A real group is never quite clean.

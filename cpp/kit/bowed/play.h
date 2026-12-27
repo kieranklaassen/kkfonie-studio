@@ -427,6 +427,7 @@ inline void Bowed<Of>::move(int v, Key& key) {
     voices_[to].arm.take(ask_, join, hands_);
     if (reading() && reads_.turns()) {
       voices_[to].arm.turns(ask_, hands_);
+      voices_[to].arm.rolls_over();
       voices_[to].arm.lightly();
     }
     for (Key& other : keys_) {

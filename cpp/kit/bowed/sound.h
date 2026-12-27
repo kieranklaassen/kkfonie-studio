@@ -180,6 +180,7 @@ inline void Bowed<Of>::wake() {
     voice.speed = voice.speed_step = voice.weight = voice.weight_step = 0.0f;
     voice.rasp = voice.rasp_step = voice.settling = 0.0f;
     voice.sharp = voice.sharp_step = voice.dull = voice.thin = 0.0f;
+    voice.step = 0.0f;
     voice.gain = voice.gain_step = voice.hang = voice.hang_step = 0.0f;
     voice.runs = false;
     voice.free = true;
@@ -358,6 +359,7 @@ inline void Bowed<Of>::step_voice(int v) {
   }
   const float trim = voice.string.bridge_lag() + bridge_.lag(hz, make.impedance) * inner_rate_;
   if (voice.hand.take_fall() && !voice.string.falling()) {
+    if (voice.arm.slurred_on() && voice.arm.on()) voice.arm.takes_along();
     if (voice.hand.fits()) {
       voice.string.refit(hz, voice.place, trim);
     } else {
@@ -374,6 +376,7 @@ inline void Bowed<Of>::step_voice(int v) {
   const float easing = voice.hand.travelling() ? 4.0f * t * (1.0f - t) * kit::min(1.0f, 0.3f + 0.1f * voice.hand.far()) : 0.0f;
   voice.arm.step(ask_, make.impedance, voice.place, 1.0f / hz, snaps, easing, dt_, hands_);
   voice.string.expect_snap(voice.arm.speed(), voice.place);
+  if (!voice.taken && !voice.string.falling() && !voice.hand.travelling() && voice.arm.comes_round()) voice.step += voice.string.sets_out(voice.arm.speed(), hz, 0.4f);
   if (voice.arm.sets_going()) voice.string.sets_out(voice.arm.speed(), hz, 1.0f);
   if (voice.taken) {
     // What rings there still is let go of first.
@@ -505,7 +508,8 @@ inline void Bowed<Of>::process(int frames) {
           Voice& voice = voices_[v];
           if (!voice.runs) continue;
           const float z = Of::kIs.strings[v].impedance;
-          const float wave = 2.0f * z * voice.string.arriving();
+          const float wave = 2.0f * z * (voice.string.arriving() - voice.step);
+          voice.step = flush_denormal(voice.step * kSpares);
           pull += voice.hang * wave;
           load += voice.hang * voice.hang * z;
           voice.dull = flush_denormal(wave + (voice.dull - wave) * dull_a_[v]);

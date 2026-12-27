@@ -137,7 +137,7 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
     } else {
       const float soft = clamp(std::log(ask.attack / 0.02f) * 0.15f, 0.0f, 1.0f);
       // What the hand gives the instrument as it lets go is heard in the wood.
-      if (pull_ == aside + 1) thumps_ = 0.16f * (0.25f + dynamic_) * bite_;
+      if (pull_ == aside + 1) thumps_ = 0.07f * (0.25f + dynamic_) * bite_;
       // The soft pad of a thumb rolls off the string, a hard finger lets it snap.
       const float pad = 1.0f - clamp(dynamic_ * 1.3f, 0.0f, 1.0f);
       const float slip = 0.0002f + 0.005f * pad * pad + 0.003f * soft * soft + (0.006f + 0.05f * pad) * touch_ / hz;
@@ -173,7 +173,7 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
   gain_ *= db_to_gain(kind.loud + (lightly() ? 0.0f : kEvens[group_][way_kind_ == kShort ? 1 : way_kind_ == kThrown ? 2 : 0]) + even_db_ + knows() + 2.0f * board + 0.6f * clamp(above - 2.0f, 0.0f, 16.0f) - (trembles_ ? 13.0f : 10.0f) * glass_);
   if (rests()) {
     sharp_ = plain - 1.0f;
-    hair += 4.0f * faint + (bites ? 0.7f : 0.0f);
+    hair += 1.2f * faint + (bites ? 0.7f : 0.0f);
   } else {
     // Drawn, it keeps its colour from soft to loud and from low to high, and is as loud to
     // the ear as if it had not.

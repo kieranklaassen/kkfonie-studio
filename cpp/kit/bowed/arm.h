@@ -24,7 +24,7 @@ class RightArm {
   // Begins a stroke, the way and from the part of the bow `it` says. `strength` is the key's, `wait` how long
   // the arm takes to get there, `joined` a string crossed to in the same bow.
   void begin(const Asked& ask, int stroke, const Bow::Next& it, float strength, float wait, bool joined, Rng& rng) {
-    going_ = false;
+    going_ = round_ = false;
     eased_in_ = 0.0f;
     const float hand = ask.hand;
     hair_long_ = ask.is->hair;
@@ -54,6 +54,8 @@ class RightArm {
     noise_ = changing_ = own_ = own_to_ = 0.0f;
     plan(ask, rng, false);
     fresh_ = !joined && (from_ == 0.0f || other);
+    turns_in_ = turns_least_;
+    round_ = stroke == kLong && from_ * way < 0.0f;
     walk_left_[0] = walk_left_[1] = 0.3f;
     // No two starts are alike: this one a little more from the string, the next
     // a little more out of the air.
@@ -129,6 +131,7 @@ class RightArm {
   // Another note in the same stroke, joined to the last as `join` has it. When
   // enough hair has gone by the bow turns there, where it is least heard.
   void next(const Asked& ask, float strength, const Join& join, Rng& rng, bool again) {
+    const float far = join.far;
     const float hand = ask.hand;
     strength_to_ = strength;
     note_ = 0.0f;
@@ -136,7 +139,9 @@ class RightArm {
     take(ask, join, rng);
     // The same note again is no slur: only the bow can say it a second time.
     const bool spent = drawn_ > hair_long_ * (0.36f + 0.5f * hand * rng.bipolar()) || hair_ > 0.93f * hair_long_;
-    if (stroke_ == kLong && (again || !led_) && !turning_ && !lifting_ && (spent || again)) {
+    // A bow that has only just turned does not turn again for the note: it was a little early.
+    const bool early = far > 0.3f && since_turn_ < since_ && since_turn_ < 0.25f && drawn_ < 0.3f * hair_long_;
+    if (stroke_ == kLong && !early && (again || !led_) && !turning_ && !lifting_ && (spent || again)) {
       turns(ask, rng);
     }
   }
@@ -145,8 +150,24 @@ class RightArm {
     turn(rng, ask.hand);
     turns_in_ *= 0.75f;
     caught_ = 0.1f;
-    sunk_ *= 0.3f;  // the turn is breath enough
+    sunk_ = 0.0f;  // the turn is breath enough
     noise_ = max(noise_, 0.5f);
+  }
+  // It turns while it rolls over to another string, and comes there already on its new way.
+  void rolls_over() {
+    turned_from_ *= -1.0f;
+    sunk_ = 0.0f;
+    since_turn_ = 1.0f;
+    turning_ = false;
+    caught_ *= 0.5f;
+  }
+  // Once in a turn, where the hair has its new way: the string is taken along on it, and need
+  // not look for its first clean period.
+  void takes_along() { round_ = true; }
+  bool comes_round() {
+    if (!round_ || since_turn_ < 0.6f * turns_in_) return false;
+    round_ = false;
+    return on_ && stroke_ == kLong;
   }
   // What a join does to the bow.
   void take(const Asked& ask, const Join& join, Rng& rng) {
@@ -534,6 +555,7 @@ class RightArm {
     // It never comes back quite as it went: a little nearer or farther, and rosin bites.
     walk_to_[2] = walk_mid_[2] = clamp(rng.gaussian(), -1.6f, 1.6f) * min(3.3333f * hand, 1.5f);
     caught_ = 1.0f;
+    round_ = true;
   }
 
   // What becomes of a note: how far under its best it begins, when it is at its
@@ -696,7 +718,7 @@ class RightArm {
         // A soft bow is quicker about it, or the string would be gone before it is back.
         const float loud = smooth_step(1.6f * lerp(strength_, fed_now_, fed_share_) - 0.1f);
         if (since_turn_ < since_) *draw *= 1.0f + 0.4f * (1.0f - loud) * (1.0f - smooth_step(since_turn_ * 10.0f));
-        *draw *= 1.0f - loud * eased_ * (turning_ ? 1.0f : max(1.0f - smooth_step(left * 11.0f), (since_turn_ < since_ ? 1.0f - smooth_step((since_turn_ - turn_seconds) * 9.0f) : 0.0f)));
+        *draw *= 1.0f - loud * eased_ * (turning_ ? 1.0f : max(1.0f - smooth_step(left * 11.0f), (since_turn_ < since_ ? 1.0f - smooth_step((since_turn_ - turn_seconds) * 18.0f) : 0.0f)));
       }
     }
     if (!turning_ && !led_ && !lifting_ && (hair_ > kEnd * hair_long_ || (ask.is->turns_soft > 0.0f && drawn_ > hair_long_ * turns_at_))) {
@@ -709,7 +731,7 @@ class RightArm {
     }
     const float quick = clamp(1.0f - (ask.attack - 0.02f) / 0.4f, 0.0f, 1.0f);
     // The weight is there before the speed is: that is what a start holds on to.
-    const float held = joined_ ? 0.85f : (0.06f + min(quick * quick, 0.75f)) * (1.0f - 0.6f * ask.swell * (1.0f - quick));
+    const float held = joined_ || (from_ * way_ < 0.0f && !runs_) ? 0.3f : (0.06f + min(quick * quick, 0.75f)) * (1.0f - 0.6f * ask.swell * (1.0f - quick));
     const float fresh = 1.0f - smooth_step((since_ - max(0.1f, 7.0f * period)) * 5.0f);
     catches_ = fresh;
     *least = lerp(min(held, 0.3f), held, fresh) * (1.0f - 0.8f * turns);
@@ -825,6 +847,7 @@ class RightArm {
   bool lightly_ = false, runs_ = false;
   float turns_at_ = 1.0f, eased_ = 0.3f, caught_ = 0.0f, lasts_ = 1.0f;  // when it turns next, the bite of that, and how long a stroke is against the usual
   bool springs_ = false, sprung_ = false, stopped_ = false;
+  bool round_ = false;
   float slows_ = 1.0f, turns_least_ = 0.027f, heals_ = 0.03f;
   float settling_ = 0.0f;
   bool slurred_ = false;     // it goes on from the note before

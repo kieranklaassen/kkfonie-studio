@@ -91,6 +91,7 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
   static constexpr float kStill = 2.0e-6f;  // metres a second: a string that does not move
   static constexpr float kSway = 2.8f;
   static constexpr float kSets = 0.35f;  // of the time a slip takes: how long the rosin needs to set
+  static constexpr float kSpares = 0.99f;  // of a step at the bridge that is still held back a sample later, some 2 ms in all
 
   enum LeftHandWay { kSings = 0, kSlurs, kFreshBow, kLightly };
 
@@ -155,6 +156,7 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
     float over = 0.0f;      // seconds the bow has lain on it that ought to be elsewhere
     bool taken = false;     // the bow comes over to it from another one and has not got there
     float comes = 1.0f;     // how far it has
+    float step = 0.0f;      // what the bridge is spared of a wave that is set anew, for a moment
   };
 
   void apply(int id);

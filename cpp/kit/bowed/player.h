@@ -135,12 +135,12 @@ struct Join {
     const float time = smooth_step((pace - 0.14f) * 2.6f), some = min(loose, 1.0f);
     wait = (0.002f + 0.014f * time) * (0.4f + 0.9f * rng.uniform()) * some;
     const float kind = rng.uniform();
-    dip = leap ? 1.0f + 3.0f * rng.uniform() : 1.4f + 5.2f * rng.uniform();
+    dip = leap ? 1.0f + 3.0f * rng.uniform() : 1.2f + 4.0f * rng.uniform();
     if (kind < 0.13f) dip *= 0.3f;  // one in eight is clean
     dip *= is.yields * (0.88f - 0.38f * time) * some;
     noise = (1.0f + 2.6f * rng.uniform() + 0.35f * dip) * (kind < 0.35f ? 0.3f : 1.0f) * some;
     dip_at = max(0.004f, wait + (0.010f + 0.018f * time) * (0.7f + 0.6f * rng.uniform()) + 0.12f * (0.3f + 0.7f * time) * (rng.uniform() - 0.35f) * some);
-    heals = (0.026f + 0.154f * time) * (0.7f + 0.6f * rng.uniform());
+    heals = (0.022f + 0.05f * time) * (0.7f + 0.6f * rng.uniform());
     level = clamp((0.4f + 1.8f * time) * loose * rng.gaussian(), -4.2f, 3.8f);  // the notes of a run are even
   }
 };

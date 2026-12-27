@@ -98,6 +98,8 @@ class Reads {
     } else {
       // The softer, the slower the bow, and the longer it lasts.
       goes_on_ = far > 0.3f && far < 9.5f && accent_ < 0.4f && drawn_ + gap < lerp(3.6f, 1.7f, clamp((usual_ - 0.25f) * 1.6f, 0.0f, 1.0f));
+      // Between two notes that are held for all of their time the bow turns on the string.
+      turns_ = !goes_on_;
     }
     if (!goes_on_) drawn_ = 0.0f;
   }

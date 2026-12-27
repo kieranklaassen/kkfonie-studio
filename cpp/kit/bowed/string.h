@@ -165,7 +165,9 @@ class BowedString {
   // the way a bowed string does from its first period on. One corner runs round on
   // it, and under the hair it goes by at `bow_speed`.
   // `keeps` is how much stays of what rang there.
-  void sets_out(float bow_speed, float hz, float keeps = 0.0f) {
+  // Says by how much the wave at the bridge steps.
+  float sets_out(float bow_speed, float hz, float keeps = 0.0f) {
+    const float was = bridge_loss_;
     const float period = rate_ / hz, step = bow_speed / max(bridge_delay_, 2.0f);
     const float first = period - bridge_delay_ - 2.0f;
     const int count = min_int(static_cast<int>(period) + 8, kLine - 1);
@@ -188,6 +190,7 @@ class BowedString {
     for (float* one : at_the_bridge) *one = keeps * *one + at_bridge;
     heat_ = 0.0f;
     fade_ = 0.0f;
+    return bridge_loss_ - was;
   }
 
   // A finger that falls: the string is as long as before and as long as it will

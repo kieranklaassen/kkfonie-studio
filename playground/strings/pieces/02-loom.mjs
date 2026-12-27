@@ -125,9 +125,9 @@ add('cb', bar(15), 'long', [[0, 0.16], [12, 0.26], [22, 0.34], [30, 0.36], [38, 
   { ...low, vibrato: 0.28 }) // prettier-ignore
 
 // The first violins: high flecks on the high thread, thrown, then plucked.
-add('v1', bar(11), 'throw', [[0, 0.42], [10, 0.56], [16, 0.56], [20, 0.44]],
+add('v1', bar(11), 'throw', [[0, 0.3], [10, 0.38], [16, 0.38], [20, 0.3]],
   join(fleck('A5', 'A5', 'G5'), fleck('C6', 'C6', 'G5'), fleck('B5', 'B5', 'G5'), fleck('B5', 'B5', 'F#5', 'A5')), flying) // prettier-ignore
-add('v1', bar(17), 'pluck', [[0, 0.66], [15, 0.8], [28, 0.7]],
+add('v1', bar(17), 'pluck', [[0, 0.48], [15, 0.56], [28, 0.5]],
   join(fleck('B5', 'B5', 'G5'), fleck('A5', 'A5', 'F#5'), fleck('B5', 'B5', 'G5'), fleck('C6', 'C6', 'A5'), fleck('B5', 'B5', 'G5'), fleck('B5', 'B5', 'F#5')), plucked) // prettier-ignore
 
 // 15 to 23: one violin has the tune, and it has grown.
