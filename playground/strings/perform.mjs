@@ -62,6 +62,9 @@ function phrased(list, at) {
   points.sort((p, q) => p[0] - q[0])
   return points.length > 1 ? curve(points) : () => 0
 }
+// How much of the chance in a player's timing and touch is left where the bow plays. A trained
+// player strays little by accident: what is heard of one is meant. The left hand has its own.
+const CHANCE = { timing: 0.35, touch: 0.4 }
 export function perform(name, choicesOf) {
   const v = voices[name],
     solo = v.id !== 'string-section',
@@ -84,13 +87,16 @@ export function perform(name, choicesOf) {
       heard = curve(s.dyn),
       soft = scene.soft ?? 1,
       ph = [r.u() * 6.3, r.u() * 6.3, r.u() * 6.3],
-      slow = s.way === 'long' || s.way === 'reads' || s.way === 'tremble' ? 1 : 0.4
+      slow = s.way === 'long' || s.way === 'reads' || s.way === 'tremble' ? 1 : 0.4,
+      timing = s.way === 'pluck' ? 1 : CHANCE.timing,
+      touch = s.way === 'pluck' ? 1 : CHANCE.touch
     const dyn = (x) => {
-      const own = slow * (0.6 * Math.sin(x * 0.55 + ph[0]) + 0.4 * Math.sin(x * 1.31 + ph[1])),
+      const own =
+          touch * slow * (0.6 * Math.sin(x * 0.55 + ph[0]) + 0.4 * Math.sin(x * 1.31 + ph[1])),
         v = heard(clamp(x + 0.25 * own, s.dyn[0][0], s.dyn.at(-1)[0])) * (1 + 0.17 * line(x))
       return clamp(
         (v < 0.6 ? v * (soft + ((1 - soft) * v) / 0.6) : v) *
-          (1 + 0.05 * slow * Math.sin(x * 0.83 + ph[2])),
+          (1 + 0.05 * touch * slow * Math.sin(x * 0.83 + ph[2])),
         0.02,
         1,
       )
@@ -104,6 +110,10 @@ export function perform(name, choicesOf) {
       t0 = when(s.at + list.slice(0, first).reduce((a, x) => a + x.beats, 0)) - 0.05
     steps.push([t0, key.way, way])
     if (!solo) steps.push([t0, 'fingers', s.fingers ?? 'Pressed'])
+    // A section that is well rehearsed joins its notes together. Its short strokes stay a little
+    // apart, or they come down as one blow.
+    if (!solo && v.set.apart === undefined)
+      steps.push([t0, 'apart', s.way === 'long' || s.way === 'reads' ? 0.35 : 0.5])
     if (solo) steps.push([t0, 'leftHand', s.fingers ?? (s.way === 'each' ? 'Fresh bow' : 'Sings')])
     for (const k of ['attack', 'release', 'mute', 'slide'])
       steps.push([t0, k, s[k] ?? (k === 'slide' ? 0.2 : k === 'mute' ? 0 : 0.1)])
@@ -145,7 +155,8 @@ export function perform(name, choicesOf) {
         quick = clamp(len / 0.35, 0.3, 1)
       off =
         0.3 * off +
-        (solo ? (len < 0.2 ? 0.0025 : 0.0125) : 0.009) *
+        timing *
+          (solo ? (len < 0.2 ? 0.0025 : 0.0125) : 0.009) *
           clamp(r.g(), -2.2, 2.2) *
           (0.6 + 0.4 * quick)
       // the first of four is leant on and a little long, a high note a little stronger, the last of a line lighter
@@ -153,7 +164,7 @@ export function perform(name, choicesOf) {
         on = Math.abs(beat - Math.round(beat)) < 0.01,
         strong = on ? (Math.round(beat) % (scene.bar ?? 4) === 0 ? 1 : 0.4) : 0
       const t = when(a) + (lead[name] ?? 0) + off + (len < 0.2 ? (on ? 0 : 0.003) : 0)
-      const late = long && len > 0.9 ? 0.03 * Math.abs(r.g()) * (scene.loose ? 2 : 1) : 0
+      const late = long && len > 0.9 ? timing * 0.03 * Math.abs(r.g()) * (scene.loose ? 2 : 1) : 0
       // Where a line is to have no holes a group breathes by turns, and one player only quickly.
       const more =
           scene.unbroken &&
@@ -206,7 +217,7 @@ export function perform(name, choicesOf) {
                 ? 0.3
                 : 0.17
             : 0) +
-          0.03 * r.g() * lean -
+          0.03 * touch * r.g() * lean -
           (!on && len < 0.3 ? 0.05 + (Math.abs(beat % 0.5) < 0.01 ? 0 : 0.03) : 0) * lean -
           (M.includes(',') && n.beats < 1 ? 0.06 : 0)
       n.keys.forEach((m, j) => {
@@ -228,12 +239,12 @@ export function perform(name, choicesOf) {
         if (solo && (s.way === 'long' || s.way === 'reads') && len > 0.3) {
           // one line of touch: the phrase, and in it each note leans and lets go a little
           // A note that comes out of another one has its sound already, and hands it on.
-          const amp = (0.45 + 0.75 * r.u()) * clamp(1.5 * len - 0.25, 0, 1),
+          const amp = (0.825 + 0.75 * touch * (r.u() - 0.5)) * clamp(1.5 * len - 0.25, 0, 1),
             // under one line the arm hardly lets go between two notes
             line = s.way === 'reads' && list[i - 1]?.keys.length,
             from = inside || line ? 0.85 : 0,
             to = next?.keys.length && !M.includes(',') ? 0.8 : more ? 0.45 : 0.1,
-            top = 0.3 + 0.35 * r.u(),
+            top = 0.475 + 0.35 * touch * (r.u() - 0.5),
             t1 = o.t,
             L = len,
             // the last of a breath is not cut off, it is let go of
