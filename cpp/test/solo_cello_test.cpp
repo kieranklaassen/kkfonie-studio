@@ -357,17 +357,23 @@ void joins_are_all_different() {
 }
 
 void levels_are_kept() {
-  std::vector<Event> chord;
-  for (int i = 0; i < 10; ++i) chord.push_back(on(0.0, 1 + i, 36.0f + 5.0f * i, 1.0f));
-  const double ten = loudest(play({}, chord, 2.0));
+  // Five times over, with a few soft notes before it: no two are drawn alike.
+  double ten = 0.0;
+  for (int before = 0; before < 5; ++before) {
+    std::vector<Event> chord;
+    for (int i = 0; i < before; ++i) chord.push_back(on(0.1 * i, 100 + i, 45.0f, 0.1f)), chord.push_back(off(0.1 * i + 0.05, 100 + i));
+    for (int i = 0; i < 10; ++i) chord.push_back(on(1.5, 1 + i, 36.0f + 5.0f * i, 1.0f));
+    ten += loudest(play({}, chord, 3.5)) / 5.0;
+  }
   // The bend begins at a half and is gentle: all four strings may just lean on it, and a
   // line of keys that are all alike is led a little further up than it was.
   EXPECT(ten < 0.65, SAY("ten hard keys hardly reach the bend of the clip: %.2f", ten));
   double most = -100.0, least = 100.0, high = -100.0, low = 100.0;
   for (float note = 36.0f; note <= 84.0f; note += 4.0f) {
-    // Three times over: no two are drawn alike, and it is the note that counts.
+    // Six times over, in two goes: no two are drawn alike, and it is the note that counts.
     const Stereo s = play({}, {on(0.0, 1, note), off(1.9, 1), on(2.6, 2, note), off(4.5, 2), on(5.2, 3, note)}, 7.2);
-    const double p = db(loudest(s)), l = (level(s.left, 0.3, 1.9) + level(s.left, 2.9, 4.5) + level(s.left, 5.5, 7.1)) / 3.0;
+    const Stereo t = play({}, {on(0.0, 9, 50.0f, 0.1f), off(0.05, 9), on(1.0, 1, note), off(2.9, 1), on(3.6, 2, note), off(5.5, 2), on(6.2, 3, note)}, 8.2);
+    const double p = db(loudest(s)), l = (level(s.left, 0.3, 1.9) + level(s.left, 2.9, 4.5) + level(s.left, 5.5, 7.1) + level(t.left, 1.3, 2.9) + level(t.left, 3.9, 5.5) + level(t.left, 6.5, 8.1)) / 6.0;
     most = std::max(most, p), least = std::min(least, p);
     high = std::max(high, l), low = std::min(low, l);
   }
