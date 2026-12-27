@@ -426,7 +426,7 @@ export const DOUBLE_BASS_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'double-bass',
       preset: 'Gravel',
-      params: { rosin: 0.8, press: 0.8, place: 0.5, room: 0.06, volume: -15 },
+      params: { rosin: 0.8, press: 0.8, place: 0.5, room: 0.06, volume: -14 },
     },
     effects: [{ deviceId: 'ambient-eq', preset: 'Warm', params: { presence: -2, highCut: 6000 } }],
     preview: DRAGGED,
@@ -530,7 +530,7 @@ export const DOUBLE_BASS_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'double-bass',
       preset: 'Far harmonics',
-      params: { place: 0.3, room: 0.26, volume: -9 },
+      params: { place: 0.3, room: 0.26, volume: -7 },
     },
     effects: [{ deviceId: 'hall-reverb', preset: 'Room', params: { mix: 0.14 } }],
     preview: LAMPS,

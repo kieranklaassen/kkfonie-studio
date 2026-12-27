@@ -3970,14 +3970,14 @@ double-bass-bottom-of-the-lake|-29 110 .085 1.3 5.3 24 108
 double-bass-far-up-the-neck|-30 510 .1 .63 4.6 24 84
 double-bass-under-a-few-players|-29 340 .055 .44 4.4 24 108
 double-bass-long-dark-stairs|-26 200 .04 .45 4.4 24 108
-double-bass-dragging-a-chest|-32 200 .14 .53 4.5 24 84
+double-bass-dragging-a-chest|-31 200 .14 .53 4.5 24 84
 double-bass-cold-iron-gate|-28 450 .095 .87 4.9 24 108
 double-bass-harbour-in-fog|-30 120 .12 .91 4.9 24 84
 double-bass-cradle-for-a-bear|-32 170 .11 .72 4.7 24 78
 double-bass-thunder-two-hills-off|-30 120 .2 .41 4.4 24 90
 double-bass-big-and-light|-27 270 .045 0 1.6 42 84
 double-bass-boots-in-the-yard|-28 270 .04 0 .38 24 84
-double-bass-lamps-over-water|-33 210 .13 1.2 5.2 24 84
+double-bass-lamps-over-water|-31 210 .13 1.2 5.2 24 84
 double-bass-a-heavy-door|-29 140 .085 2 6 24 84
 double-bass-finally-its-turn|-25 410 .05 .63 4.6 24 84
 `,
