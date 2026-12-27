@@ -355,7 +355,9 @@ describe('what an instrument makes of keys that are struck together', () => {
     }
     expect(paramOf('string-section', 'way')?.choices).toEqual([
       ...['Long and joined', 'A bow for each', 'Short bows', 'Thrown bows', 'Tremolo', 'Plucked'],
+      'Reads the line',
     ])
+    expect(joinsHeld('string-section', { way: 6 })).toBe(true)
     expect(paramOf('chord-harp', 'strum')).toMatchObject({ min: 0, unit: 'ms' })
     expect(headersOf('chord-harp')).toMatch(/kSingleBelowMs = 0\.5f/)
     const joining = (controls: Record<string, number>): string[] =>

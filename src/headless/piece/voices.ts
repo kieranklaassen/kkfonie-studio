@@ -113,8 +113,9 @@ const JOINS_WHERE = new Map<string, (controls: Controls) => boolean>([
   ...['double-bass', 'solo-cello', 'solo-viola', 'solo-violin'].map(
     (id) => [id, ({ leftHand }: Controls) => leftHand !== 2] as const,
   ),
-  // Long bows, one for each note, or a trembling one: a short, thrown or plucked note is one of its own.
-  ['string-section', ({ way }) => way === 0 || way === 1 || way === 4],
+  // Long bows, one for each note, a trembling one, or players who read the line, who join a key that
+  // is still held: a short, thrown or plucked note is one of its own.
+  ['string-section', ({ way }) => way === 0 || way === 1 || way === 4 || way === 6],
   // Both oscillators on one key, the first choice of what the second follows.
   ['two-gates', ({ second }) => second === 0],
 ])
