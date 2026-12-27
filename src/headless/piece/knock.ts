@@ -13,6 +13,7 @@ import { canonicalJson, type JsonValue } from '../../core/json'
 import { type PlanarAudio } from '../../core/render/encode'
 import { BAND_EDGES, BANDS, bandsOf } from './bands'
 import { GOES_SEC } from './ends'
+import { turnedUp } from './finish'
 import { type PieceSpace } from './format'
 import { gainOf, hear, HOP_SEC, ownLoudness } from './series'
 import { heardThrough, sumOf, type Trial } from './spaces'
@@ -90,7 +91,7 @@ function noiseAt(sampleRate: number): PlanarAudio {
   }
   const channels = [noise, noise.slice()]
   const gain = gainOf(KNOCKS_AT - ownLoudness(hear({ channels, sampleRate }).power))
-  return { sampleRate, channels: channels.map((channel) => channel.map((each) => each * gain)) }
+  return turnedUp({ channels, sampleRate }, gain)
 }
 
 /**

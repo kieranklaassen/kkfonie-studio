@@ -8,6 +8,7 @@
 import { type PlanarAudio } from '../../core/render/encode'
 import { inline, type JobRun, type Workers } from '../jobs'
 import { HeldRenders, type Piece, type RenderedPiece, renderPiece } from '../piece'
+import { turnedUp } from '../piece/finish'
 import { makeAll, missingOf, prepareToPlay } from '../piece/make'
 import { type Work } from '../piece/work'
 import { gainOf } from '../piece/series'
@@ -141,7 +142,7 @@ function turnedTo(rendered: RenderedPiece, loudness: number): RenderedPiece {
   const gain = gainOf(more)
   return {
     ...{ ...rendered, loudness, gainDb: gainDb + more, peak: peak + more },
-    audio: { ...audio, channels: audio.channels.map((channel) => channel.map((x) => x * gain)) },
+    audio: turnedUp(audio, gain),
     prepared: { ...prepared, piece: { ...piece, mix: { ...piece.mix, loudness } } },
   }
 }

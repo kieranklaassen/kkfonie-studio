@@ -39,6 +39,13 @@ export class GainNode extends HeadlessNode {
   }
 }
 
+/** The angle that a channel is panned to at a place from -1 to 1: none is all left, a quarter turn is all right. */
+function turnAt(place: number, stereo: boolean): number {
+  // One channel is spread over the whole quarter turn; of two, the one panned away from gives its share.
+  const turn = stereo ? (place <= 0 ? place + 1 : place) : (place + 1) / 2
+  return (turn * Math.PI) / 2
+}
+
 export class StereoPannerNode extends HeadlessNode {
   readonly pan: HeadlessParam
 
@@ -60,17 +67,39 @@ export class StereoPannerNode extends HeadlessNode {
     const [inLeft] = input.channels
     const inRight = input.count > 1 ? input.channels[1] : inLeft
     const stereo = input.count > 1
-    let at = Number.NaN
-    let cos = 1
-    let sin = 0
+    let at = pan.first
+    let turn = turnAt(at, stereo)
+    let cos = Math.cos(turn)
+    let sin = Math.sin(turn)
+    if (pan.constant) {
+      if (!stereo) {
+        for (let i = 0; i < BLOCK_FRAMES; i += 1) {
+          const l = inLeft[i]
+          left[i] = l * cos
+          right[i] = l * sin
+        }
+      } else if (at <= 0) {
+        for (let i = 0; i < BLOCK_FRAMES; i += 1) {
+          const r = inRight[i]
+          left[i] = inLeft[i] + r * cos
+          right[i] = r * sin
+        }
+      } else {
+        for (let i = 0; i < BLOCK_FRAMES; i += 1) {
+          const l = inLeft[i]
+          left[i] = l * cos
+          right[i] = l * sin + inRight[i]
+        }
+      }
+      return
+    }
     for (let i = 0; i < BLOCK_FRAMES; i += 1) {
-      const place = pan.constant ? pan.first : pan.values[i]
+      const place = pan.values[i]
       if (place !== at) {
         at = place
-        // One channel is spread over the whole quarter turn; of two, the one panned away from gives its share.
-        const turn = stereo ? (place <= 0 ? place + 1 : place) : (place + 1) / 2
-        cos = Math.cos((turn * Math.PI) / 2)
-        sin = Math.sin((turn * Math.PI) / 2)
+        turn = turnAt(place, stereo)
+        cos = Math.cos(turn)
+        sin = Math.sin(turn)
       }
       const l = inLeft[i]
       const r = inRight[i]

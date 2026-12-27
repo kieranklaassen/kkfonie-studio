@@ -8,7 +8,7 @@ import { type PlanarAudio } from '../../core/render/encode'
 import { type Issue, issueLine, stops } from '../issues'
 import { type JobRun } from '../jobs'
 import { nearestNames } from '../names'
-import { truePeakOf } from '../piece/finish'
+import { truePeakOf, turnedUp } from '../piece/finish'
 import { gainOf } from '../piece/series'
 import { read } from '../piece/takes'
 import { recipeNamed, RECIPES } from '../sound'
@@ -218,8 +218,6 @@ export function forGame(recorded: PlanarAudio, round: boolean): PlanarAudio {
   const sampleRate = GAME_RATE
   const channels = [...read(recorded, 0, sampleRate, { goesRound: round })]
   const gain = Math.min(1, gainOf(PEAK) / truePeakOf({ channels, sampleRate }, round))
-  return {
-    channels: gain === 1 ? channels : channels.map((each) => each.map((x) => x * gain)),
-    sampleRate,
-  }
+  const audio = { channels, sampleRate }
+  return gain === 1 ? audio : turnedUp(audio, gain)
 }
