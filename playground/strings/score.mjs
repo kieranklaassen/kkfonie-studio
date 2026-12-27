@@ -1088,13 +1088,13 @@ add(
 add(
   'cb',
   292,
-  'each',
+  'long',
   [
     [0, 0.7],
     [8, 0.8],
   ],
   'D2/1> A1 D2 A1 | Bb1> G1 A1> A1>',
-  { ...bite, press: 0.34, attack: 0.05 },
+  { ...bite, press: 0.34, attack: 0.08 },
 )
 const shake = {
   place: 0.5,
