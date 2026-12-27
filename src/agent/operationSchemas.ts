@@ -6,11 +6,39 @@
 // guaranteed to fit the score — `apply` still checks references — but the
 // model gets ranges, enums and required fields up front.
 
-import { FOLLOW_ACTION_KINDS } from '../core/session/followActions'
+import { type Breakpoint } from '../core/automation/ParamLane'
+import { type Clip, type ClipTurns } from '../core/clips/Clip'
+import { FOLLOW_ACTION_KINDS, type ScoreFollowAction } from '../core/session/followActions'
 import { KEY_TUNINGS } from '../core/music/tuning'
-import { LAUNCH_MODES } from '../core/session/Slot'
-import { OPERATION_TYPES, type OperationType } from '../score/operations'
-import { STRIP_PARAMS } from '../score/schema'
+import { type FollowTime, type LaunchQuantize } from '../core/session/launch'
+import { type ScoreScene } from '../core/session/Scene'
+import { LAUNCH_MODES, type ScoreSlot, type SlotClip } from '../core/session/Slot'
+import { type TempoSegment } from '../core/time/TempoMap'
+import {
+  OPERATION_TYPES,
+  type ClipPatch,
+  type ModulatorPatch,
+  type Operation,
+  type OperationType,
+  type SlotPatch,
+  type SourcePatch,
+} from '../score/operations'
+import {
+  STRIP_PARAMS,
+  type ParamTarget,
+  type ScoreDestination,
+  type ScoreDevice,
+  type ScoreElementTrack,
+  type ScoreGroup,
+  type ScoreLane,
+  type ScoreModRoute,
+  type ScoreModulator,
+  type ScoreReturn,
+  type ScoreSend,
+  type ScoreSource,
+  type ScoreStrip,
+  type ScoreTrack,
+} from '../score/schema'
 import { withDefs, type JsonSchema } from './jsonSchema'
 
 // --- Tool names --------------------------------------------------------------------------
@@ -30,6 +58,13 @@ export function operationForToolName(name: string): OperationType | undefined {
 }
 
 // --- Shared definitions --------------------------------------------------------------------
+
+// A schema for every field of `T`, the optional ones too, and for a union the
+// fields of all its members. The object schemas are closed, so a field added
+// to a type and forgotten here would be refused before it reaches the score;
+// this makes the typecheck fail first. A field left out on purpose is named in
+// an `Omit`.
+type Fields<T> = Record<T extends unknown ? keyof T : never, JsonSchema>
 
 const id = (description: string): JsonSchema => ({ type: 'string', minLength: 1, description })
 const number = (description: string, range: { min?: number; max?: number } = {}): JsonSchema => ({
@@ -62,7 +97,7 @@ const paramMap: JsonSchema = {
 // stretch track, was refused before it reached the score that holds it. A
 // slot's clip keeps its markers and no loop region (a launch makes one of its
 // offset and length).
-const loopRegion: Record<string, JsonSchema> = {
+const loopRegion = {
   loopStartSec: number(
     'Where the source region a looping clip cycles over begins, in source seconds; offsetSec may sit anywhere inside it.',
     { min: 0 },
@@ -73,7 +108,7 @@ const loopRegion: Record<string, JsonSchema> = {
       min: 0,
     },
   ),
-}
+} satisfies Fields<Pick<Clip, 'loopStartSec' | 'loopEndSec'>>
 const warp: JsonSchema = {
   type: 'array',
   description:
@@ -83,7 +118,7 @@ const warp: JsonSchema = {
     properties: {
       sourceSec: number('Seconds into the source.', { min: 0 }),
       beat: number('Beat from the clip start.', { min: 0 }),
-    },
+    } satisfies Fields<NonNullable<Clip['warp']>[number]>,
     required: ['sourceSec', 'beat'],
     additionalProperties: false,
   },
@@ -97,13 +132,17 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
     anyOf: [
       {
         type: 'object',
-        properties: { kind: { const: 'master' } },
+        properties: { kind: { const: 'master' } } satisfies Fields<
+          Extract<ScoreDestination, { kind: 'master' }>
+        >,
         required: ['kind'],
         additionalProperties: false,
       },
       {
         type: 'object',
-        properties: { kind: { const: 'group' }, id: id('Group id.') },
+        properties: { kind: { const: 'group' }, id: id('Group id.') } satisfies Fields<
+          Extract<ScoreDestination, { kind: 'group' }>
+        >,
         required: ['kind', 'id'],
         additionalProperties: false,
       },
@@ -128,7 +167,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
         enum: [...KEY_TUNINGS],
         description: "An instrument's own tuning, over the piece's.",
       },
-    },
+    } satisfies Fields<ScoreDevice>,
     required: ['id', 'deviceId', 'params', 'bypass'],
     additionalProperties: false,
   },
@@ -137,7 +176,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
     properties: {
       target: id('Return id.'),
       level: nullableNumber('Send level ≥ 0; null is a direct connection.', 0),
-    },
+    } satisfies Fields<ScoreSend>,
     required: ['target', 'level'],
     additionalProperties: false,
   },
@@ -153,7 +192,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       soloSafe: { type: 'boolean' },
       inserts: { type: 'array', items: ref('Device') },
       sends: { type: 'array', items: ref('Send') },
-    },
+    } satisfies Fields<ScoreStrip>,
     required: ['level', 'pan', 'inputGain', 'mute', 'solo', 'soloSafe', 'inserts', 'sends'],
     additionalProperties: false,
   },
@@ -190,7 +229,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       ),
       turns: ref('ClipTurns'),
       meta: ref('Meta'),
-    },
+    } satisfies Fields<Clip>,
     required: [
       'id',
       'sourceId',
@@ -234,7 +273,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
         description: 'Other sources the clip plays in turn; null takes them off the clip.',
       },
       meta: ref('Meta'),
-    },
+    } satisfies Fields<ClipPatch>,
     additionalProperties: false,
   },
   ClipTurns: {
@@ -254,7 +293,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
         description: 'How many counted passes a turn lasts. Default 1.',
         minimum: 1,
       },
-    },
+    } satisfies Fields<ClipTurns>,
     required: ['sourceIds'],
     additionalProperties: false,
   },
@@ -272,7 +311,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       durationSec: { type: ['number', 'null'], minimum: 0 },
       analysis: { type: ['object', 'null'], additionalProperties: true },
       meta: { type: ['object', 'null'], additionalProperties: true },
-    },
+    } satisfies Fields<SourcePatch>,
     additionalProperties: false,
   },
   Source: {
@@ -288,7 +327,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
         additionalProperties: true,
       },
       meta: ref('Meta'),
-    },
+    } satisfies Fields<ScoreSource>,
     required: ['id'],
     additionalProperties: false,
   },
@@ -317,7 +356,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       },
       clips: { type: 'array', items: ref('Clip'), description: 'Audio tracks only.' },
       device: ref('Device'),
-    },
+    } satisfies Fields<ScoreTrack>,
     required: ['kind', 'id', 'name', 'destination', 'strip'],
     additionalProperties: false,
   },
@@ -329,7 +368,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       name: { type: 'string' },
       destination: ref('Destination'),
       strip: ref('Strip'),
-    },
+    } satisfies Fields<ScoreGroup>,
     required: ['id', 'name', 'destination', 'strip'],
     additionalProperties: false,
   },
@@ -342,7 +381,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       destination: ref('Destination'),
       strip: ref('Strip'),
       device: ref('Device'),
-    },
+    } satisfies Fields<ScoreReturn>,
     required: ['id', 'name', 'destination', 'strip', 'device'],
     additionalProperties: false,
   },
@@ -356,7 +395,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
           kind: { const: 'strip' },
           owner: id("Track, group or return id, or 'master' (level only)."),
           param: { type: 'string', enum: [...STRIP_PARAMS] },
-        },
+        } satisfies Fields<Extract<ParamTarget, { kind: 'strip' }>>,
         required: ['kind', 'owner', 'param'],
         additionalProperties: false,
       },
@@ -366,7 +405,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
           kind: { const: 'device' },
           device: id('Device instance id.'),
           param: id('Parameter name.'),
-        },
+        } satisfies Fields<Extract<ParamTarget, { kind: 'device' }>>,
         required: ['kind', 'device', 'param'],
         additionalProperties: false,
       },
@@ -382,7 +421,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
         enum: ['step', 'linear', 'exponential', 'smooth'],
         description: 'Segment shape towards the next breakpoint; linear when omitted.',
       },
-    },
+    } satisfies Fields<Breakpoint>,
     required: ['timeSec', 'value'],
     additionalProperties: false,
   },
@@ -394,7 +433,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       target: ref('ParamTarget'),
       defaultValue: number('Value while the lane has no breakpoints.'),
       breakpoints: { type: 'array', items: ref('Breakpoint') },
-    },
+    } satisfies Fields<ScoreLane>,
     required: ['id', 'target', 'breakpoints'],
     additionalProperties: false,
   },
@@ -411,7 +450,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
           shape: { type: 'string', enum: ['sine', 'triangle', 'saw', 'square'] },
           depth: number('0..1', { min: 0, max: 1 }),
           phase: number('Start phase in cycles.'),
-        },
+        } satisfies Fields<Extract<ScoreModulator, { kind: 'lfo' }>>,
         required: ['id', 'kind', 'rateHz', 'shape', 'depth', 'phase'],
         additionalProperties: false,
       },
@@ -423,7 +462,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
           rateHz: number('Steps per second.', { min: 0 }),
           seed: number('PRNG seed.'),
           smooth: { type: 'boolean' },
-        },
+        } satisfies Fields<Extract<ScoreModulator, { kind: 'random' }>>,
         required: ['id', 'kind', 'rateHz', 'seed', 'smooth'],
         additionalProperties: false,
       },
@@ -433,7 +472,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
           id: id('Modulator id.'),
           kind: { const: 'macro' },
           value: number('0..1', { min: 0, max: 1 }),
-        },
+        } satisfies Fields<Extract<ScoreModulator, { kind: 'macro' }>>,
         required: ['id', 'kind', 'value'],
         additionalProperties: false,
       },
@@ -445,7 +484,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
           phaseOffset: number('Offset in cycles.'),
           depth: number('0..1', { min: 0, max: 1 }),
           shape: { type: 'string', enum: ['sine', 'triangle', 'saw', 'square'] },
-        },
+        } satisfies Fields<Extract<ScoreModulator, { kind: 'external-phase' }>>,
         required: ['id', 'kind', 'phaseOffset', 'depth', 'shape'],
         additionalProperties: false,
       },
@@ -463,7 +502,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       smooth: { type: 'boolean' },
       value: number('0..1', { min: 0, max: 1 }),
       phaseOffset: number('Offset in cycles.'),
-    },
+    } satisfies Fields<ModulatorPatch>,
     additionalProperties: false,
   },
   Route: {
@@ -475,7 +514,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       target: ref('ParamTarget'),
       depth: number('−1..1 fraction of the target range.', { min: -1, max: 1 }),
       polarity: { type: 'string', enum: ['unipolar', 'bipolar'] },
-    },
+    } satisfies Fields<ScoreModRoute>,
     required: ['id', 'source', 'target', 'depth', 'polarity'],
     additionalProperties: false,
   },
@@ -486,7 +525,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       atSec: number('Timeline second the segment starts at.', { min: 0 }),
       bpm: number('Beats per minute.', { min: 0 }),
       beatsPerBar: integer('Beats per bar from this point on; default 4.', 1),
-    },
+    } satisfies Fields<TempoSegment>,
     required: ['atSec', 'bpm'],
     additionalProperties: false,
   },
@@ -500,7 +539,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       lookaheadSec: number('Scheduler lookahead.', { min: 0 }),
       preloadSec: number('Preload lead.', { min: 0 }),
       clips: { type: 'array', items: ref('Clip') },
-    },
+    } satisfies Fields<ScoreElementTrack>,
     required: ['id', 'name', 'destination', 'clips'],
     additionalProperties: false,
   },
@@ -512,7 +551,9 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       { type: 'number', exclusiveMinimum: 0, description: 'Bars.' },
       {
         type: 'object',
-        properties: { seconds: number('Period in seconds.', { min: 0 }) },
+        properties: { seconds: number('Period in seconds.', { min: 0 }) } satisfies Fields<
+          Extract<LaunchQuantize, object>
+        >,
         required: ['seconds'],
         additionalProperties: false,
       },
@@ -546,7 +587,8 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       spaceDb: number(
         "Send into the track's space (a long dark room), in dB against the clip's own level.",
       ),
-    },
+      // The type has the four omitted here, but a slot does not keep them (`slotClipOf`).
+    } satisfies Fields<Omit<SlotClip, 'loopStartSec' | 'loopEndSec' | 'muted' | 'meta'>>,
     required: [
       'sourceId',
       'offsetSec',
@@ -572,18 +614,21 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
         properties: {
           unit: { type: 'string', enum: ['bars', 'seconds'] },
           value: number('Amount.', { min: 0 }),
-        },
+        } satisfies Fields<FollowTime>,
         required: ['unit', 'value'],
         additionalProperties: false,
       },
-    },
+    } satisfies Fields<ScoreFollowAction>,
     required: ['a', 'b', 'chance'],
     additionalProperties: false,
   },
   Scene: {
     type: 'object',
     description: 'A session grid row.',
-    properties: { id: id('Scene id.'), name: { type: 'string' } },
+    properties: {
+      id: id('Scene id.'),
+      name: { type: 'string' },
+    } satisfies Fields<ScoreScene>,
     required: ['id', 'name'],
     additionalProperties: false,
   },
@@ -600,7 +645,7 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
       launchMode: { type: 'string', enum: [...LAUNCH_MODES] },
       legato: { type: 'boolean', description: 'Enter the new clip where the old one was.' },
       follow: ref('FollowAction'),
-    },
+    } satisfies Fields<ScoreSlot>,
     required: ['id', 'track', 'scene', 'clip', 'launchMode', 'legato'],
     additionalProperties: false,
   },
@@ -615,16 +660,16 @@ export const OPERATION_DEFS: Record<string, JsonSchema> = {
 
 // --- Per-operation schemas ---------------------------------------------------------------------
 
-interface OperationSpec {
+interface OperationSpec<T extends OperationType> {
   description: string
-  properties: Record<string, JsonSchema>
+  properties: Fields<Omit<Extract<Operation, { type: T }>, 'type'>>
   required: readonly string[]
 }
 
 const owner = id("Track, group or return id; 'master' where the master is allowed.")
 const index = integer('Position in the list; appended when omitted.')
 
-const OPERATION_SPECS: Record<OperationType, OperationSpec> = {
+const OPERATION_SPECS: { [T in OperationType]: OperationSpec<T> } = {
   'score.rename': {
     description: 'Rename the score.',
     properties: { name: { type: 'string' } },
@@ -1030,7 +1075,7 @@ const OPERATION_SPECS: Record<OperationType, OperationSpec> = {
           launchMode: { type: 'string', enum: [...LAUNCH_MODES] },
           legato: { type: 'boolean' },
           follow: { anyOf: [ref('FollowAction'), { type: 'null' }] },
-        },
+        } satisfies Fields<SlotPatch>,
         additionalProperties: false,
       },
     },
