@@ -143,6 +143,7 @@ inline void Player::join(const Asked& ask, bool turns) {
   if (turns && way_kind_ == kJoined) plan_.from_db = min(plan_.from_db, 2.5f);
   // A line is not a row of swells: what a note lets go of the next has to take up again.
   if (way_kind_ == kJoined && plan_.falls_db > 0.0f) plan_.falls_db *= 0.55f;
+  const float runs = clamp((0.24f - plan_.pace) * 14.0f, 0.0f, 1.0f);
   leans();
   key = cue_key_;
   lifting_ = false;
@@ -184,7 +185,7 @@ inline void Player::join(const Asked& ask, bool turns) {
   own_from_ = clamp(1.0f + 0.7f * ask.hand * rng_.gaussian(), 0.0f, 2.0f) * (turns ? 1.0f : 0.6f);
   own_opens_ = std::exp(0.6f * ask.hand * clamp(rng_.gaussian(), -1.8f, 1.8f));
   own_falls_ = clamp(1.0f + 0.9f * ask.hand * rng_.gaussian(), 0.0f, 2.5f);
-  own_db_ = 1.6f * ask.hand * rng_.gaussian();
+  own_db_ = 1.6f * ask.hand * rng_.gaussian() * (1.0f - 0.5f * runs);
   // Everybody gives a little behind the change and lets the new note come up, each in their
   // own time: so the group breathes from note to note and no gap is heard.
   const float time = smooth_step((plan_.pace - 0.14f) * 2.6f);
@@ -193,29 +194,31 @@ inline void Player::join(const Asked& ask, bool turns) {
   dip_back_ = (0.045f + 0.12f * time) * (0.7f + 0.6f * rng_.uniform());
   // With a bow each there is a breath of air between two notes, longer when there is time.
   if (turns && way_kind_ == kEachBow) {
-    dip_ = 1.0f - (1.0f - dip_) * db_to_gain(-9.0f - 8.0f * rng_.uniform());
-    dip_back_ *= 1.5f;
+    // In a run there is none: the hair turns round on the string and is there again.
+    dip_ = 1.0f - (1.0f - dip_) * db_to_gain(-(9.0f + 8.0f * rng_.uniform()) * (1.0f - 0.8f * runs));
+    dip_back_ *= 0.8f - 0.2f * runs;
   }
   changing_ = 1.0f;
   // With a new stroke, or a new note under trembling bows, everybody leans in once.
-  if (way_kind_ == kEachBow) accent(4.5f * (0.5f + rng_.uniform()), 0.11f);
+  if (way_kind_ == kEachBow) accent(4.5f * (0.5f + rng_.uniform()) * (1.0f - 0.6f * runs), 0.11f - 0.065f * runs);
   if (trembles_) accent(8.0f * (0.5f + rng_.uniform()), 0.2f);
   // In a run each note has its own small push of the finger or the arm, never two alike.
-  const float runs = clamp((0.24f - plan_.pace) * 14.0f, 0.0f, 1.0f);
   if (runs > 0.0f) {
     dip_ = max(dip_, runs * (1.0f - db_to_gain(-1.6f - 3.4f * rng_.uniform())));
-    accent(runs * loose * (0.4f + 2.4f * rng_.uniform() * rng_.uniform()), 0.045f);
+    accent(runs * loose * (0.4f + 1.4f * rng_.uniform() * rng_.uniform()), 0.045f);
   }
   if (turns) {
     turned_from_ = towards_;
     way_ = plan_.way == way_ ? -way_ : plan_.way;
-    towards_ = -towards_;
-    heard_turn_ = false;
+    // In a run the string has no time to begin again from nothing, and it does not have to:
+    // it only sinks where the hair turns.
+    heard_turn_ = runs > 0.5f;
+    if (!heard_turn_) towards_ = -towards_;
     hair_ = kHair * 0.03f;
     new_bow(loose);
     since_turn_ = 0.0f;
     turning_ = true;
-    turn_long_ = 0.05f * std::exp(0.5f * loose * clamp(rng_.gaussian(), -1.2f, 1.6f) * 0.5f);
+    turn_long_ = (0.05f - 0.026f * runs) * std::exp(0.5f * loose * clamp(rng_.gaussian(), -1.2f, 1.6f) * 0.5f);
   }
 }
 
@@ -550,7 +553,8 @@ inline void Player::arm(const Asked& ask, float gain, float dt) {
   const float warm = 0.5f * (v / place_) * kSoftens;
   const float drop = (kCold - kWarm) * (1.0f - 1.0f / (1.0f + warm + warm * warm));
   const float edge = 2.0f * z * v / (place_ * max(drop, 0.02f));
-  const float p = clamp(ask.press + (colour_ < 0.65f ? 0.06f : 0.2f) * (colour_ - 0.65f) + 0.2f * leads_ + 0.22f * hit_ + 0.1f * loose * leaning_.value + (way_kind_ == kShort ? 0.03f : 0.1f) * bite - 0.08f * height(), 0.0f, 1.05f) * 0.76f - 0.38f;
+  // A heavy string that is leant on groans, so there an accent is a faster bow and no heavier one.
+  const float p = clamp(ask.press + (colour_ < 0.65f ? 0.06f : 0.2f) * (colour_ - 0.65f) + 0.2f * leads_ + 0.22f * hit_ * clamp((note_hz - 60.0f) * (1.0f / 160.0f), 0.2f, 1.0f) + 0.1f * loose * leaning_.value + (way_kind_ == kShort ? 0.03f : 0.1f) * bite - 0.08f * height(), 0.0f, 1.05f) * 0.76f - 0.38f;
   const float out = knob_ - 0.4f;
   const float middle = 0.15f * std::exp2((out < 0.0f ? 1.6f : 1.35f) * out);
   const float share = min(middle * std::exp2((p < 0.0f ? 4.0f : 4.2f) * p), 0.95f);

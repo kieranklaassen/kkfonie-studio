@@ -1024,11 +1024,11 @@ const all1 = 'D/.25> E F G A G F E D> E F G A Bb c# d',
       /[a-g]/.test(n[0]) ? n[0].toUpperCase() + n.slice(1) + (o + 1) : n + o,
     )
 const up = (o) => at(all1, o),
-  high = { ...run, press: 0.52, bows: [4, 4, 2, 2, 1, 1, 1, 1] }
+  high = { ...run, press: 0.52 }
 add(
   'v1',
   292,
-  'long',
+  'reads',
   [
     [0, 0.7],
     [3.8, 1],
@@ -1041,7 +1041,7 @@ add(
 add(
   'v2',
   292,
-  'long',
+  'reads',
   [
     [0, 0.7],
     [3.8, 1],
@@ -1054,7 +1054,7 @@ add(
 add(
   'va',
   292,
-  'long',
+  'reads',
   [
     [0, 0.7],
     [3.8, 1],
@@ -1067,7 +1067,7 @@ add(
 add(
   'vc',
   292,
-  'long',
+  'reads',
   [
     [0, 0.7],
     [3.8, 1],
@@ -1082,11 +1082,11 @@ add(
   292,
   'each',
   [
-    [0, 0.85],
-    [8, 1],
+    [0, 0.7],
+    [8, 0.8],
   ],
   'D2/1> A1 D2 A1 | Bb1> G1 A1> A1>',
-  { ...bite, attack: 0.04 },
+  { ...bite, press: 0.34, attack: 0.05 },
 )
 const shake = {
   place: 0.5,
@@ -1155,7 +1155,9 @@ add(
   'D2/1> C2 Bb1 G1 A1/1',
   { ...sing, press: 0.56, attack: 0.04, vibrato: 0.4 },
 )
-const hammer = { ...bite, press: 0.5, release: 0.5, vibrato: 0.6, attack: 0.02 }
+const hammer = { ...bite, press: 0.42, release: 0.5, vibrato: 0.6, attack: 0.03 }
+// Low strings speak when they are drawn, not when they are pressed.
+const heave = { ...hammer, press: 0.32, attack: 0.05 }
 add(
   'v1',
   305,
@@ -1183,33 +1185,33 @@ add(
   305,
   'each',
   [
-    [0, 0.82],
-    [3, 0.82],
+    [0, 0.74],
+    [3, 0.74],
   ],
   'A3+F4/.42>, -/.58 A3+E4/.42>, -/.58 A3+D4/.8>, -/.2',
-  hammer,
+  heave,
 )
 add(
   'vc',
   305,
   'each',
   [
-    [0, 0.82],
-    [3, 0.82],
+    [0, 0.74],
+    [3, 0.74],
   ],
   'D2+A2/.42>, -/.58 A2+E3/.42>, -/.58 D2+A2/.8>, -/.2',
-  hammer,
+  heave,
 )
 add(
   'cb',
   305,
   'each',
   [
-    [0, 0.82],
-    [3, 0.82],
+    [0, 0.74],
+    [3, 0.74],
   ],
   'D2/.42>, -/.58 A1/.42>, -/.58 D2/.8>, -/.2',
-  hammer,
+  heave,
 )
 
 // H. Home: the cloth again, a last look at the tune, whistles and one pluck.
