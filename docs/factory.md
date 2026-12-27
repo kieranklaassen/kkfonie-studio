@@ -1446,10 +1446,11 @@ list (`sets/strings.ts`), of which each set takes what its rows ask for.
 | **Solo Cello** (`solo-cello-set`)         | One cello in ten ambient styles: deep slow bows, double stops, long songs, ringing plucks, and the tape, rooms and echoes round them.               |
 | **Double Bass** (`double-bass-set`)       | One double bass in ten ambient styles: ground notes, dark bowed clouds, long warm plucks, far harmonics, and the tape, rooms and echoes round them. |
 
-Nearly all the rows of the four solo strings keep Human hand at 0.05 to 0.2, under
-its default of 0.3. There the notes of a rising scale lie 1.6 to 3.3 dB
-(standard deviation) apart in level on the cello and 1.6 to 2.3 on the violin,
-where at 0.3 they lie 4.8 and 3.9 apart.
+Nearly all the rows of the four solo strings keep Human hand at 0.05 to 0.2,
+under its default of 0.3, so that a slow line stays level from note to note
+([Bowed strings](bowed-strings.md)). Their volumes were set on that bowing: a
+change to how a long bow is drawn moves some of them by several dB, and the
+bench has to be run on the four again.
 
 A set is written as a table and not as a list of objects
 (`src/dsp/factory/sets/<instrument>.ts`, read by `sets/set.ts`): its chains
@@ -1543,6 +1544,8 @@ cat tmp/bench/<instrument>.txt
 
 `SET_SHARD=1/4` to `4/4`, four at once, render a share each, and a run without
 it after them reads what they left: 250 presets take about a minute that way.
+What it measured it keeps, and measures again when a preset or the
+instrument's build has changed, though not when an effect has.
 `SET_AUDIO=<folder>` keeps every preview it renders, to listen to or to
 measure.
 

@@ -20,12 +20,12 @@ Whale cloud | - | slide=.8 attack=.6 mute=0.15 vibrato=.15 hand=0.05 volume=-6 |
 Dusk, lying down | Muted night | attack=.8 release=1.8 speed=0.44 hand=0.08 press=0.45 rosin=0.1 volume=-12.5 | hanging | double | A muted bass at rest
 The low half of a sky | - | attack=.9 vibrato=.2 mute=0.1 press=.42 vibratoDelay=0.5 sympathy=0.7 hand=0.06 rosin=0.06 | glow | tenth | A low note and a tenth over it
 Slow barge, no lights | - | leftHand=Clean_slurs attack=.5 mute=0.15 hand=0.1 rosin=0.14 volume=-8 | drift | sway | Slurs that hardly move
-Softest ground | - | rosin=0 mute=0.35 attack=.8 vibrato=.1 speed=0.4 hand=0.07 press=0.38 | slowfilter | lowlong | Smooth, low and covered
+Softest ground | - | rosin=0 mute=0.35 attack=.8 vibrato=.1 speed=0.4 hand=0.07 press=0.38 volume=-7.5 | slowfilter | lowlong | Smooth, low and covered
 Cloud with a cellar | - | string=E_string attack=.9 mute=0.1 vibrato=.1 vibratoDelay=0.7 hand=0.05 press=0.45 rosin=0.06 volume=-10 | subs | lowlong | The E string and an octave below
 Fold in the dark | - | attack=.6 mute=0.2 vibrato=.3 release=1.4 hand=0.08 rosin=0.14 | climbing | sway | Slow steps
 Big coat, slow walk | High solo song | attack=.5 mute=0.2 speed=0.36 sympathy=0.6 hand=0.06 press=0.42 rosin=0.1 volume=-4.5 | common | sway | A high soft voice for a bass
-Heavy curtain, slow air | - | wood=Dark attack=.8 mute=0.2 vibrato=.2 vibratoDelay=0.9 hand=0.1 press=0.38 body=0.78 | bed | double | A dark bass on two strings
-Under the weather | - | attack=1.1 mute=0.25 swell=.2 release=2.2 hand=0.07 rosin=0.14 | dissolve | double | Two strings, nearly level
+Heavy curtain, slow air | - | wood=Dark attack=.8 mute=0.2 vibrato=.2 vibratoDelay=0.9 hand=0.1 press=0.38 body=0.78 volume=-8 | bed | double | A dark bass on two strings
+Under the weather | - | attack=1.1 mute=0.25 swell=.2 release=2.2 hand=0.07 rosin=0.14 volume=-10.5 | dissolve | double | Two strings, nearly level
 Bear in winter | - | speed=.35 attack=.9 mute=0.2 body=1 hand=0.05 press=0.4 rosin=0.1 | heldstrings | lowlong | The slowest bow of all
 Harbour asleep | - | attack=.7 mute=0.2 vibrato=.25 swell=.7 vibratoDelay=0.5 hand=0.08 press=0.42 rosin=0.06 volume=-10.5 | water | double | Two strings rocking
 Lowest shelf of cloud | - | string=E_string swell=.3 attack=1 release=2.4 mute=0.2 sympathy=0.7 hand=0.06 | lowgrains | lowlong | A low note with no start
@@ -41,7 +41,7 @@ Mooring rope | - | attack=.5 mute=0.2 vibrato=.2 leftHand=Fresh_bow speed=0.44 h
   {
     ...STYLES.drones,
     rows: `
-Lowest bow on earth | Ground under it all | attack=.6 wolf=0.05 hand=0.05 press=0.42 rosin=0.1 volume=-11.5 | hall | lowlong | The lowest bow, held
+Lowest bow on earth | Ground under it all | attack=.6 wolf=0.05 hand=0.05 press=0.42 rosin=0.1 volume=-10 | hall | lowlong | The lowest bow, held
 E, until further notice | - | string=E_string vibrato=0 attack=.6 mute=0.15 speed=0.42 hand=0.08 press=0.38 | room | elong | The open E
 Two low strings, open | - | vibrato=0 attack=.6 mute=0.1 sympathy=0.7 hand=0.06 rosin=0.14 body=1 wood=Clear volume=-9 | chamber | openlow | The open E and A
 Generator hum, muted | - | mute=0.4 vibrato=0 swell=0 attack=.6 hand=0.1 press=0.4 rosin=0.1 | throb | elong | A muted even hum
@@ -94,7 +94,7 @@ Rusty but in tune | Chamber bass | mute=0.1 hand=0.07 press=0.4 rosin=0.06 volum
 Belt drive blues | - | stroke=Plucked slide=.6 release=1 mute=0.1 volume=-19.5 | sway | walk | Plucks that slide
 Bow marks on tape | Short march | mute=0.2 vibratoRate=4.4 touch=0.85 hand=0.08 press=0.38 volume=-4.5 | slap | fournotes | Short soft bows
 Radiator song | - | mute=0.2 vibrato=.35 slide=.4 place=0.34 hand=0.06 press=0.45 rosin=0.06 body=1 | downhall | lowtune | A low tune
-Moss on the master | - | mute=0.2 vibrato=.3 wood=Dark attack=.2 hand=0.1 rosin=0.14 volume=-14 | lastcopy | waltz | A dark bass in three
+Moss on the master | - | mute=0.2 vibrato=.3 wood=Dark attack=.2 hand=0.1 rosin=0.14 volume=-15.5 | lastcopy | waltz | A dark bass in three
 Crackle and ground | - | attack=.4 mute=0.15 vibrato=.15 vibratoRate=5.5 hand=0.07 press=0.42 rosin=0.1 volume=-12.5 | record | lowlong | A deep long note
 `,
   },
@@ -115,12 +115,12 @@ Sock on the bridge | - | stroke=Plucked mute=0.4 room=.1 release=.8 attack=.05 p
 After the guests | Chamber bass | mute=0.2 room=.15 hand=0.08 rosin=0.14 volume=-10 | chamber | waltz | A chamber waltz
 Something to lean on | - | attack=.35 mute=0.2 room=.12 vibrato=.15 touch=0.45 vibratoDelay=0.4 hand=0.06 press=0.42 rosin=0.1 volume=-14.5 | drawn | double | Two strings held close
 Bath running upstairs | - | mute=0.35 attack=.3 room=.15 vibrato=.2 place=0.33 hand=0.1 press=0.38 body=0.78 volume=-8 | room | lowlong | One covered low note
-Speaks when spoken to | - | leftHand=Fresh_bow mute=0.2 attack=.12 room=.12 hand=0.07 rosin=0.14 volume=-14 | mike | tune | One bow to a word
+Speaks when spoken to | - | leftHand=Fresh_bow mute=0.2 attack=.12 room=.12 hand=0.07 rosin=0.14 volume=-8.5 | mike | tune | One bow to a word
 Warm pipe | - | mute=0.25 body=1 room=.1 vibrato=.3 attack=.2 touch=0.55 hand=0.05 press=0.4 rosin=0.1 volume=-7.5 | valve | sway | Slow warm steps
 Sat on the stairs | Let it ring warm | room=.12 mute=0.2 place=0.36 hand=0.08 press=0.42 rosin=0.06 volume=-13 | bare | plucks | Warm plucks, alone
-Low lamp, long string | - | string=A_string mute=0.2 room=.12 vibrato=.3 vibratoDelay=0.6 hand=0.06 volume=-12 | ambience | tune | A tune up the A string
+Low lamp, long string | - | string=A_string mute=0.2 room=.12 vibrato=.3 vibratoDelay=0.6 hand=0.06 volume=-11 | ambience | tune | A tune up the A string
 Tired amplifier | - | stroke=Plucked release=1 room=.1 mute=0.1 touch=0.5 volume=-11.5 | combo | plucks | Plucks, a little boxy
-Old carpet | - | mute=0.35 rosin=0 room=.12 vibrato=.25 place=0.33 hand=0.07 press=0.4 volume=-13 | thick | lowtune | No edges anywhere
+Old carpet | - | mute=0.35 rosin=0 room=.12 vibrato=.25 place=0.33 hand=0.07 press=0.4 volume=-12 | thick | lowtune | No edges anywhere
 Two people breathing | - | swell=.8 mute=0.25 room=.15 attack=.3 hand=0.05 rosin=0.14 | warmth | double | Two strings in and out
 Whole house asleep | - | mute=0.45 room=.12 vibrato=.2 attack=.25 touch=0.45 hand=0.08 press=0.38 volume=-10 | silk | waltz | A waltz under the heaviest mute
 Kitchen floor, early | Fog over the board | press=.45 mute=0.2 room=.12 place=0.36 vibratoDelay=0.4 hand=0.06 rosin=0.06 body=1 volume=-12 | ensemble | tune | A hollow tune
@@ -142,8 +142,8 @@ Drops in the crypt | Let it ring warm | string=E_string hand=0.06 press=0.4 rosi
 Waits for the wall | - | attack=.25 release=.5 mute=0.1 place=0.35 hand=0.1 rosin=0.14 | late | sway | Slow notes with gaps
 Procession, very slow | Chamber bass | mute=0.1 vibrato=.1 vibratoRate=4.4 hand=0.07 press=0.38 volume=-8 | darkplate | waltz | Slow plain steps
 Whole room for one E | - | attack=.4 release=.6 mute=0.1 vibrato=0 sympathy=0.65 hand=0.05 press=0.45 rosin=0.06 | bloom | elong | The open E
-Call over the marsh | - | slide=.8 mute=0.1 vibrato=.15 attack=.3 hand=0.08 rosin=0.14 | farechoes | sway | Long slides
-Springs and a big box | - | mute=0.1 vibrato=.35 slide=.4 place=0.42 hand=0.06 press=0.42 rosin=0.1 volume=-13 | spring | tune | A tune
+Call over the marsh | - | slide=.8 mute=0.1 vibrato=.15 attack=.3 hand=0.08 rosin=0.14 volume=-8 | farechoes | sway | Long slides
+Springs and a big box | - | mute=0.1 vibrato=.35 slide=.4 place=0.42 hand=0.06 press=0.42 rosin=0.1 volume=-11.5 | spring | tune | A tune
 Bear in a cave | - | mute=0.1 swell=.7 vibrato=.15 vibratoRate=4.1 hand=0.1 press=0.38 body=0.78 volume=-7.5 | cave | double | Swelling double stops
 Song above the timbers | - | string=G_string vibrato=.4 mute=0.1 sympathy=0.25 hand=0.07 rosin=0.14 volume=-7 | plate | highsong | The G string sings
 Tide in the undercroft | - | attack=.6 mute=0.1 vibrato=.1 hand=0.05 press=0.4 rosin=0.1 volume=-8 | tides | double | Two low strings
@@ -152,7 +152,7 @@ Plucks from a tower | - | stroke=Plucked release=2 wood=Clear vibratoRate=4.4 vo
 Big plate, one finger | - | stroke=Plucked release=2.4 sympathy=0.65 volume=-13.5 | longplate | lowplucks | Deep plucks
 Freighter, outbound | - | mute=0.1 attack=.4 vibrato=.1 hand=0.07 press=0.4 rosin=0.06 volume=-7 | infog | lowlong | One deep note
 Leaves the light on | - | release=2.6 mute=0.1 attack=.3 vibrato=.2 place=0.42 hand=0.05 rosin=0.14 volume=-9 | longtails | sway | Slow notes let go late
-Far star, low string | - | mute=0.1 vibrato=.3 vibratoRate=4.1 hand=0.08 press=0.38 volume=-11 | farstar | lowsway | Two deep notes
+Far star, low string | - | mute=0.1 vibrato=.3 vibratoRate=4.1 hand=0.08 press=0.38 volume=-8 | farstar | lowsway | Two deep notes
 The walls say it again | - | attack=.4 mute=0.1 vibrato=.2 sympathy=0.25 hand=0.06 press=0.45 rosin=0.06 body=1 volume=-11.5 | space | tenth | A tenth in open space
 Aftershade | - | attack=.3 release=.8 mute=0.1 hand=0.1 rosin=0.14 volume=-8 | darkswell | lowlong | One deep note
 Low choir, one member | - | mute=0.1 vibrato=.35 place=0.35 hand=0.07 press=0.42 rosin=0.1 volume=-10.5 | ooh | tune | A tune
@@ -183,7 +183,7 @@ Star in the G string | - | leftHand=Harmonics string=G_string attack=.2 release=
 Bow turned to stone | - | attack=1.6 release=3 mute=0.25 vibrato=0 hand=0.07 press=0.4 rosin=0.06 volume=-7 | stretched | lowfifth | A low fifth, slowly there
 Snow on the double bass | - | leftHand=Harmonics mute=0.35 attack=1 release=2 speed=0.55 hand=0.05 rosin=0.14 volume=-4 | trail | harm | Muted harmonics
 Green ice | Iron at the bridge | mute=0.4 attack=.6 press=.45 hand=0.08 volume=-13 | shifting | dlong | Near the bridge, covered
-Seal under the floe | - | mute=0.35 swell=.8 attack=.6 vibrato=.1 sympathy=0.6 hand=0.06 press=0.45 rosin=0.06 body=1 | onwater | sway | Small covered swells
+Seal under the floe | - | mute=0.35 swell=.8 attack=.6 vibrato=.1 sympathy=0.6 hand=0.06 press=0.45 rosin=0.06 body=1 volume=-10 | onwater | sway | Small covered swells
 High cold G | - | string=G_string mute=0.35 attack=.8 vibrato=.15 hand=0.1 rosin=0.14 volume=-7 | octhalo | highlong | The top string, covered
 One bright crack | - | leftHand=Harmonics attack=.15 release=2.4 speed=0.45 hand=0.07 press=0.42 rosin=0.1 volume=-1.5 | evaporate | harmtwo | Harmonics
 `,
@@ -201,7 +201,7 @@ Two against the tide | - | stroke=Plucked release=.9 mute=0.1 wolf=0 volume=-16.
 Gate, gate, gate | - | stroke=Short_strokes mute=0.15 string=E_string speed=0.55 hand=0.06 press=0.4 rosin=0.06 volume=-5.5 | darkecho | lowrepeat | One low note, short
 Slow round for bass | - | leftHand=Clean_slurs mute=0.1 vibrato=.1 hand=0.1 rosin=0.14 volume=-10.5 | round | arpslow | A slow round
 Pump in the meadow | - | stroke=Plucked release=.6 mute=0.15 wolf=0.05 touch=0.8 volume=-15 | throb | lowrepeat | A muffled plucked pulse
-Reply from the cellar | - | leftHand=Fresh_bow attack=.08 mute=0.1 vibrato=.1 hand=0.05 press=0.45 rosin=0.06 volume=-14 | answer | fournotes | Four bows and a pause
+Reply from the cellar | - | leftHand=Fresh_bow attack=.08 mute=0.1 vibrato=.1 hand=0.05 press=0.45 rosin=0.06 volume=-9.5 | answer | fournotes | Four bows and a pause
 Freight, evenly | - | stroke=Plucked release=.8 string=E_string volume=-13 | trail | walk | A low plucked line
 Heartbeat in wool | - | stroke=Plucked release=.6 mute=0.35 attack=.05 wolf=0 speed=0.4 string=E_string place=.2 volume=-15 | booth | lowrepeat | A heavily muted pulse
 Bass keeps the tally | - | stroke=Reads_the_line mute=0.1 vibrato=.1 touch=0.5 hand=0.1 press=0.38 body=0.78 volume=-6.5 | weave | arpslow | The bow chosen by the figure
@@ -210,11 +210,11 @@ Same step, new stair | - | stroke=Short_strokes mute=0.15 wolf=0.05 hand=0.05 pr
 Slow bright rungs | - | leftHand=Clean_slurs mute=0.15 string=G_string vibrato=.05 hand=0.08 press=0.42 rosin=0.06 | octhop | higharps | High slurs
 Barrels on a ramp | Thrown bow | mute=0.15 strokeRate=5 touch=0.8 speed=0.55 hand=0.06 volume=-8.5 | slowing | fournotes | Bows that bounce to rest
 Rope, knot, rope | - | stroke=Plucked slide=.7 release=1.2 wolf=0 volume=-13 | heads | walk | Plucks that slide
-Dredging on the E string | - | stroke=Reads_the_line string=E_string mute=0.1 vibrato=.1 hand=0.07 press=0.4 rosin=0.06 volume=-14 | warmecho | lowrepeat | One low note, bowed to and fro
+Dredging on the E string | - | stroke=Reads_the_line string=E_string mute=0.1 vibrato=.1 hand=0.07 press=0.4 rosin=0.06 volume=-9 | warmecho | lowrepeat | One low note, bowed to and fro
 Strings left open | - | leftHand=Clean_slurs sympathy=1 vibrato=0 hand=0.05 rosin=0.14 volume=-11.5 | ringing | arpslow | Slurs that ring on
 Patient hammer | - | stroke=Short_strokes mute=0.2 attack=.04 wolf=0.05 touch=0.5 hand=0.08 press=0.38 volume=-4.5 | recall | fournotes | Four short notes, again
 Nods along | - | stroke=Plucked mute=0.15 room=.12 speed=0.4 wood=Dark place=.55 release=.45 volume=-17 | silk | walk | A soft walk, near
-Slow bows over a canal | - | leftHand=Fresh_bow attack=.12 swell=.6 mute=0.1 vibrato=.15 hand=0.1 rosin=0.14 volume=-15 | drift | arpslow | Slow single bows
+Slow bows over a canal | - | leftHand=Fresh_bow attack=.12 swell=.6 mute=0.1 vibrato=.15 hand=0.1 rosin=0.14 volume=-9.5 | drift | arpslow | Slow single bows
 Cogs in warm oil | - | stroke=Plucked release=1 mute=0.1 body=1 wolf=0 volume=-13.5 | ripple | arpslow | Slow round plucks
 `,
   },
@@ -256,8 +256,8 @@ Wind under the bridge | - | stroke=Tremolo strokeRate=6 mute=0.35 attack=.8 vibr
 Fog, low register | - | stroke=Tremolo strokeRate=4.5 mute=0.25 attack=1 hand=0.06 rosin=0.14 volume=-6.5 | mist | sway | Slow bows
 Storm in the next county | - | stroke=Tremolo strokeRate=9 mute=0.45 attack=.6 hand=0.1 press=0.4 rosin=0.1 volume=-1.5 | nextdoor | lowfifth | Low trembling
 Ground shivers | - | stroke=Tremolo strokeRate=7 string=E_string mute=0.3 attack=.8 place=0.3 hand=0.07 press=0.42 rosin=0.06 body=0.95 volume=-5 | crypt | elong | The open E trembles
-High slides in cold air | - | slide=.9 mute=0.2 attack=.5 vibrato=.1 hand=0.05 volume=-7 | pendulum | highsway | High slow slides
-Glass drops, wind backs | - | attack=1.2 swell=.8 mute=0.2 hand=0.08 press=0.45 rosin=0.1 | sinking | double | Low strings that lean in
+High slides in cold air | - | slide=.9 mute=0.2 attack=.5 vibrato=.1 hand=0.05 volume=-5.5 | pendulum | highsway | High slow slides
+Glass drops, wind backs | - | attack=1.2 swell=.8 mute=0.2 hand=0.08 press=0.45 rosin=0.1 volume=-10.5 | sinking | double | Low strings that lean in
 Polar wind, far | - | stroke=Tremolo strokeRate=6 leftHand=Harmonics attack=.7 vibratoRate=4.2 hand=0.06 press=0.4 rosin=0.06 volume=-1 | winter | harmtwo | Trembling harmonics
 Heavy rain, soft roof | - | stroke=Thrown_bow mute=0.4 strokeRate=6 place=0.35 hand=0.1 rosin=0.14 volume=-12 | copies | scatter | Bows let fall
 Dark front, slow | - | stroke=Tremolo strokeRate=5.5 mute=0.3 attack=1.1 hand=0.07 press=0.38 volume=-1.5 | bank | lowfifth | A slow dark tremble
@@ -282,13 +282,13 @@ Rumble, thinning out | - | stroke=Tremolo strokeRate=5 mute=0.35 attack=.4 relea
     ...STYLES.lines,
     rows: `
 Bass has the last word | Slow solo | stroke=Reads_the_line vibratoDelay=0.35 hand=0.05 press=0.42 rosin=0.1 volume=-10 | hall | tune | A slow tune, plainly sung
-Low song, warm room | - | stroke=Reads_the_line string=A_string vibrato=.35 vibratoRate=4.6 hand=0.08 press=0.38 | parlour | lowtune | A low tune
+Low song, warm room | - | stroke=Reads_the_line string=A_string vibrato=.35 vibratoRate=4.6 hand=0.08 press=0.38 volume=-10 | parlour | lowtune | A low tune
 Asks the wall a question | - | stroke=Reads_the_line vibrato=.35 wolf=0 hand=0.06 rosin=0.14 | answer | tune | A tune with pauses
-Down the lane at dusk | Chamber bass | stroke=Reads_the_line vibratoDelay=0.5 touch=0.8 hand=0.1 press=0.4 rosin=0.1 volume=-10 | warmecho | waltz | A chamber waltz
+Down the lane at dusk | Chamber bass | stroke=Reads_the_line vibratoDelay=0.5 touch=0.8 hand=0.1 press=0.4 rosin=0.1 volume=-8.5 | warmecho | waltz | A chamber waltz
 Song through a blanket | Muted night | stroke=Reads_the_line vibratoRate=4.2 hand=0.07 press=0.42 rosin=0.06 body=0.95 volume=-12 | silk | tune | A muted tune
 As high as it dares | High solo song | stroke=Reads_the_line hand=0.05 volume=-10 | longplate | highsong | A high song
 Song across the firth | - | stroke=Reads_the_line vibrato=.3 vibratoDelay=0.28 wolf=0.05 hand=0.08 press=0.45 rosin=0.1 | farechoes | lowtune | A low tune
-Heard you the first time | - | stroke=Reads_the_line slide=.6 vibrato=.4 mute=0.1 vibratoRate=5 hand=0.06 press=0.4 rosin=0.06 | farstar | waltz | A waltz with slides
+Heard you the first time | - | stroke=Reads_the_line slide=.6 vibrato=.4 mute=.4 vibratoRate=5 hand=0.06 press=0.4 rosin=0.06 place=.45 | farstar | waltz | A waltz with slides
 Bare boards | - | stroke=Reads_the_line vibrato=0 slide=0 touch=0.6 hand=0.1 rosin=0.14 volume=-11 | room | tune | No vibrato, no slides
 Tail lights on the moor | - | stroke=Reads_the_line vibrato=.4 mute=0.1 vibratoDelay=0.35 hand=0.07 press=0.38 | trail | highsong | A high song, trailing off
 Giant with a small song | - | stroke=Reads_the_line body=1 mute=0.1 vibrato=.3 vibratoRate=4.6 wolf=0 hand=0.05 press=0.45 rosin=0.06 volume=-14 | drawn | highsong | A small high song
@@ -300,11 +300,11 @@ Lullaby for an ox | Muted night | stroke=Reads_the_line vibratoRate=3.2 vibratoD
 Slow barn doors | - | stroke=Reads_the_line swell=.95 vibratoRate=5 hand=0.08 press=0.42 rosin=0.06 | bloom | lowtune | Each bow swells
 Deep voice, no words | - | stroke=Reads_the_line vibrato=.35 slide=.4 mute=0.1 hand=0.06 volume=-10 | ooh | lowtune | A voice below the choir
 Tune kept in a pocket | - | stroke=Reads_the_line vibrato=.35 mute=0.1 vibratoDelay=0.35 wolf=0 touch=0.6 hand=0.1 press=0.45 rosin=0.1 volume=-11 | recall | tune | A tune that turns up again
-Tune with ballast | - | stroke=Reads_the_line swell=.7 vibrato=.3 mute=0.1 vibratoRate=4.6 hand=0.07 press=0.4 rosin=0.06 volume=-7.5 | seaswell | lowtune | A low tune that rolls
+Tune with ballast | - | stroke=Reads_the_line swell=.7 vibrato=.3 mute=0.1 vibratoRate=4.6 hand=0.07 press=0.4 rosin=0.06 volume=-6 | seaswell | lowtune | A low tune that rolls
 To the river's floor | - | stroke=Reads_the_line string=E_string hand=0.05 rosin=0.14 volume=-10.5 | undertow | lowtune | The lowest string has the tune
-Tenor on loan | High solo song | stroke=Reads_the_line mute=0.15 vibratoDelay=0.5 hand=0.08 press=0.38 | muffled | highsong | A high song
-Knows the steps by foot | - | stroke=Reads_the_line vibratoDelay=.5 vibrato=.35 mute=0.1 vibratoRate=4.2 wolf=0.05 hand=0.06 press=0.45 rosin=0.06 body=1 volume=-12.5 | tight | waltz | A waltz known by heart
-Late sun on the hull | - | stroke=Reads_the_line vibrato=.4 wood=Warm touch=0.8 hand=0.1 rosin=0.14 | summer | highsong | A warm high song
+Tenor on loan | High solo song | stroke=Reads_the_line mute=0.15 vibratoDelay=0.5 hand=0.08 press=0.38 volume=-10 | muffled | highsong | A high song
+Knows the steps by foot | - | stroke=Reads_the_line vibratoDelay=.5 vibrato=.35 mute=.45 vibratoRate=4.2 wolf=0.05 hand=0.06 press=0.45 rosin=0.06 body=1 volume=-12.5 place=.3 | tight | waltz | A waltz known by heart
+Late sun on the hull | - | stroke=Reads_the_line vibrato=.4 wood=Warm touch=0.8 hand=0.1 rosin=0.14 volume=-8 | summer | highsong | A warm high song
 The tune, turned over | - | stroke=Reads_the_line vibrato=.35 mute=0.1 vibratoDelay=0.28 hand=0.07 press=0.42 rosin=0.1 | mirror | waltz | A waltz and its reflection
 `,
   },

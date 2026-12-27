@@ -3,13 +3,15 @@
 //   SET_BENCH=<instrument id> [SET_ONLY=<part of an id>] pnpm vitest run src/dsp/factory/sets/__tests__/bench.test.ts
 //     every preset of one set, with what it breaks in capitals: its words or its patch, its levels on
 //     its own preview, its nearest neighbour in the set and in the bank, a name that is taken, and
-//     what the set breaks as a whole. Only a preset whose patch or phrase changed is rendered again.
+//     what the set breaks as a whole. Only a preset whose patch or phrase
+//     changed is rendered again, and all of them when the instrument's build did.
 //     Written to tmp/bench/<id>.txt, with the level each preset's volume is off by in
 //     tmp/bench/<id>.trim.json. SET_NAMES=<file> is a list of names that are taken: [name, id][].
 //     SET_SHARD=2/4 renders the second of four shares and stops, so that four can go at once; a run
 //     without it then takes up what they left. SET_AUDIO=<folder> keeps each preview it renders
 //     there, as stereo 16 bit samples with no header.
 
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -83,6 +85,11 @@ describe('set bench', () => {
         ...FACTORY_PRESETS.filter(({ instrument }) => instrument.deviceId === asked),
         ...setPresets(SET),
       ]
+      // What was measured of an older build of the instrument is measured again.
+      const wasm = join('src/dsp/wasm', `${asked}.wasm`)
+      const built = existsSync(wasm)
+        ? createHash('sha256').update(readFileSync(wasm)).digest('hex').slice(0, 12)
+        : ''
       const file = join(DIR, `${asked}.prints.json`)
       const kept = read<Record<string, Kept>>(file, {})
       const shareFile = (n: number) => join(DIR, `${asked}.prints.${n}.json`)
@@ -112,7 +119,7 @@ describe('set bench', () => {
           counts.taken += 1
         }
         problemsOf.set(preset.id, problems)
-        const stamp = JSON.stringify([patchSettings(preset), previewPhrase(preset)])
+        const stamp = JSON.stringify([patchSettings(preset), previewPhrase(preset), built])
         const known = kept[preset.id]
         let entry: Kept | undefined =
           known?.stamp === stamp ? { ...known, name: preset.name } : undefined
