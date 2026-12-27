@@ -181,7 +181,7 @@ class Player {
   }
   bool lightly() const { return way_kind_ == kPlucked || trembles_; }
   float rounder() const { return (lightly() ? kLightRounder : kRounder)[group_]; }
-  float round_hz(bool harmonics) const { return (lightly() ? kLightRound : kRound)[group_] * (harmonics ? 0.4f : 1.0f - 0.5f * height() + (trembles_ || rests() ? 0.0f : 0.35f) * glass_); }
+  float round_hz(bool harmonics) const { return (lightly() ? kLightRound : kRound)[group_] * (harmonics ? 0.4f : 1.0f - 0.5f * height() + (trembles_ || rests() ? 0.0f : 2.3f) * glass_); }
   bool rests() const { return way_kind_ == kThrown || way_kind_ == kPlucked; }  // left to ring by itself
   bool brief() const { return way_kind_ == kShort || way_kind_ == kThrown; }
   bool is_short() const { return way_kind_ == kShort; }

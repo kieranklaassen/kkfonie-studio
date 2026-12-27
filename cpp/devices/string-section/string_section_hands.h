@@ -194,7 +194,7 @@ inline void Player::join(const Asked& ask, bool turns) {
   // Everybody gives a little behind the change and lets the new note come up, each in their
   // own time: so the group breathes from note to note and no gap is heard.
   const float time = smooth_step((plan_.pace - 0.14f) * 2.6f);
-  dip_ = 1.0f - db_to_gain((way_kind_ == kJoined ? -0.5f : -0.85f) * plan_.dip * (0.45f + 0.55f * time) * (0.6f + 0.8f * rng_.uniform()));
+  dip_ = 1.0f - db_to_gain((way_kind_ == kJoined ? -0.4f : -0.85f) * plan_.dip * (0.45f + 0.55f * time) * (0.6f + 0.8f * rng_.uniform()));
   dip_at_ = 0.01f + (0.012f + 0.036f * time) * (0.6f + 0.8f * rng_.uniform());
   dip_back_ = (0.045f + 0.12f * time) * (0.7f + 0.6f * rng_.uniform());
   // With a bow each there is a breath of air between two notes, longer when there is time.
@@ -223,7 +223,7 @@ inline void Player::join(const Asked& ask, bool turns) {
     new_bow(loose);
     since_turn_ = 0.0f;
     turning_ = true;
-    turn_long_ = (0.05f - 0.026f * runs) * std::exp(0.5f * loose * clamp(rng_.gaussian(), -1.2f, 1.6f) * 0.5f);
+    turn_long_ = ((way_kind_ == kJoined ? 0.042f : 0.05f) - 0.022f * runs) * std::exp(0.5f * loose * clamp(rng_.gaussian(), -1.2f, 1.6f) * 0.5f);
   }
 }
 

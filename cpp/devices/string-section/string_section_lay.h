@@ -178,7 +178,7 @@ inline void Player::lay(const Asked& ask, Strings& strings, int lane, int n, Fou
     // Drawn, it keeps its colour from soft to loud and from low to high, and is as loud to
     // the ear as if it had not.
     shelf += clamp((6.0f * smooth_step(2.0f - 4.0f * height()) - 4.0f) * past, -24.0f, 6.0f) + (trembles_ ? 0.0f : 7.0f) * near +
-             (trembles_ ? -1.0f : 5.0f) * board + (18.0f + 7.0f * flicker_) * glass_ + (way_kind_ == kEachBow ? 7.5f : 0.0f) + (trembles_ ? 16.0f : 0.0f);
+             (trembles_ ? -1.0f : 2.2f) * board + (18.0f + 7.0f * flicker_) * glass_ + (way_kind_ == kEachBow ? 7.5f : 0.0f) + (trembles_ ? 16.0f : 0.0f);
     const float bright = way_kind_ == kShort ? plain : db_to_gain(clamp(shelf, -34.0f, 30.0f)), ratio = hz / round_hz(ask.harmonics);
     // The very highest notes speak more readily than they are wanted, near the bridge above
     // all, and so do harmonics. Round C4 four groups have their best notes at once. The
