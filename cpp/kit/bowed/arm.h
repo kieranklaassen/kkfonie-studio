@@ -307,7 +307,10 @@ class RightArm {
       fed_share_ += ((fed_ ? 1.0f : 0.0f) - fed_share_) * k;
       if (!fed_ && fed_share_ < 1.0e-4f) fed_share_ = 0.0f;
       fed_now_ += (fed_to_ - fed_now_) * k;
-      touch = lerp(touch, fed_now_, fed_share_);
+      // As far down as a soft key goes, and only a finger that all but leaves the key goes under it.
+      const float under = 0.7f - fed_now_;
+      const float finger = ask.is->soft_far > 0.0f && under > 0.0f ? 0.7f - under * lerp(1.0f, 0.72f, smooth_step(fed_now_ * 11.0f)) : fed_now_;
+      touch = lerp(touch, finger, fed_share_);
       loud = lerp(loud, 1.35f * (fed_now_ - 0.7f), fed_share_);
       if (ask.is->soft_far > 0.0f) loud = kInSpeed * reaches(*ask.is, touch - 0.7f);
     }

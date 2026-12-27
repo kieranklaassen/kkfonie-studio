@@ -3,6 +3,8 @@ export const scenes = [
   {
     name: 'A soft, over the fingerboard',
     at: 0,
+    soft: 1.45,
+    loose: true,
     bpm: 54,
     wait: 0.5,
     shape: [
@@ -47,6 +49,8 @@ export const scenes = [
   {
     name: 'C plucked',
     at: 100,
+    soft: 1.35,
+    bar: 3,
     bpm: 138,
     wait: 0.7,
     shape: [
@@ -123,6 +127,8 @@ export const scenes = [
   {
     name: 'H home',
     at: 308,
+    soft: 1.45,
+    loose: true,
     bpm: 52,
     shape: [
       [0, 0.85],
@@ -138,6 +144,8 @@ export const scenes = [
   {
     name: 'I whistled, on fingers that only touch',
     at: 332,
+    soft: 1.45,
+    loose: true,
     bpm: 60,
     wait: 0.3,
     shape: [
@@ -1415,3 +1423,46 @@ add(
   'D2/4',
   { ...pluck, release: 3 },
 )
+
+// Who is a breath ahead of the others and who is behind them, in seconds.
+export const lead = {
+  v1: 0,
+  sv: -0.006,
+  v2: 0.006,
+  va: 0.008,
+  sa: 0,
+  vc: 0.002,
+  sc: -0.002,
+  cb: -0.008,
+  sb: -0.006,
+}
+export const desk = {
+  // level, place from left to right, how much of it goes to the hall
+  L: {
+    v1: [-1.5, 0, -6],
+    v2: [0, 0, -6],
+    va: [1.5, 0, -5.5],
+    vc: [2, 0, -6.5],
+    cb: [3, 0, -9],
+    sv: [-5, -0.22, -5],
+    sa: [-3, 0.1, -5],
+    sc: [-4, 0.2, -5.5],
+    sb: [-3, 0.35, -9.5],
+  },
+  // the hand of whoever recorded it, on the quiet scenes, and on scene G, which goes from one
+  // player to everybody: a beat, and dB from there on
+  ride: [
+    [0, 5],
+    [32, 4.5],
+    [100, 3.5],
+    [148, 6.5],
+    [180, 2.5],
+    [212, 4],
+    [244, 5],
+    [292, 1.5],
+    [299, 0.5],
+    [304.5, -1.5],
+    [308, 7],
+    [332, 7],
+  ],
+}

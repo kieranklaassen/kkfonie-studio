@@ -1,32 +1,21 @@
 // The nine stems into one hall and one level. node mix.mjs stems out.wav
 import { readWav, wav, device, R } from './player.mjs'
-import { scenes, LOW } from './score.mjs'
+import { voices, desk } from './piece.mjs'
 import { when } from './perform.mjs'
 const [, , dir, out] = process.argv,
   db = (x) => 10 ** (x / 20)
-// level, place from left to right, how much of it goes to the hall
-const L = {
-  v1: [-1.5, 0, -6],
-  v2: [0, 0, -6],
-  va: [1.5, 0, -5.5],
-  vc: [2, 0, -6.5],
-  cb: [3, 0, -9],
-  sv: [-5, -0.22, -5],
-  sa: [-3, 0.1, -5],
-  sc: [-4, 0.2, -5.5],
-  sb: [-3, 0.35, -9.5],
-}
-// the hand of whoever recorded it, on the quiet scenes
-const ride = { A: 5, B: 4.5, C: 3.5, D: 6.5, E: 2.5, F: 4, G: 5, H: 7, I: 7 }
-// and on scene G, which goes from one player to everybody
-const within = [
-  [292, 1.5],
-  [299, 0.5],
-  [304.5, -1.5],
-]
+const {
+  L,
+  ride,
+  walls: WALLS = 1.25,
+  hall: HALL = 1.75,
+  grip = 6,
+  ratio = 2.2,
+  target = -18,
+} = desk
 let m, w
 for (const [k, [own, pan, send]] of Object.entries(L)) {
-  const g = own - (k[0] === 's' ? 0 : LOW)
+  const g = own - (voices[k].set.volume ?? 0)
   const p = readWav(`${dir}/${k}.wav`),
     n = p[0].length
   m ??= [new Float32Array(n), new Float32Array(n)]
@@ -34,7 +23,7 @@ for (const [k, [own, pan, send]] of Object.entries(L)) {
   const l = db(g) * Math.cos(((1 + pan) * Math.PI) / 4) * 1.414,
     r = db(g) * Math.sin(((1 + pan) * Math.PI) / 4) * 1.414,
     s = db(send),
-    late = Math.round((k[0] === 's' ? 0.001 : 0.006) * R)
+    late = Math.round((voices[k].id === 'string-section' ? 0.006 : 0.001) * R)
   let hl = 0,
     hr = 0
   const a = Math.exp((-2 * Math.PI * 130) / R)
@@ -53,9 +42,6 @@ for (const [k, [own, pan, send]] of Object.entries(L)) {
 }
 const n = m[0].length,
   h = await device('fdn-reverb', 'w')
-// how much of the walls and of the hall is heard
-const WALLS = 1.25,
-  HALL = 1.75
 // What the walls and the floor give back first, before the hall itself is heard. Without it
 // the players stand in one place and the hall in another.
 const walls = [
@@ -114,10 +100,7 @@ const bell = (c, f0, q, g) => {
 for (const c of m) {
   bell(c, 230, 0.7, 0.6)
 }
-const at = [
-  ...scenes.map((s) => [when(s.at) - 0.6, ride[s.name[0]]]),
-  ...within.map(([beat, d]) => [when(beat) - 0.2, d]),
-].sort((a, b) => a[0] - b[0])
+const at = ride.map(([beat, d]) => [when(beat) - 0.4, d])
 let g = at[0][1],
   k = 0
 const slow = 1 - Math.exp(-1 / (0.45 * R))
@@ -130,38 +113,45 @@ for (let i = 0; i < n; i++) {
 }
 // Everybody through one desk: it takes hold of what is loud, slowly enough to let a bow
 // begin, and gives the soft places back what that leaves.
-const desk = await device('glue-desk', 'w')
+const glue = await device('glue-desk', 'w')
 for (const [key, v] of Object.entries({
   place: 'Sum',
   amount: 0.5,
-  threshold: -34,
-  ratio: 2.5,
+  threshold: -20 - grip,
+  ratio,
   attack: 28,
   release: 0.35,
   auto: 0.7,
 }))
-  desk.set(key, v)
-const loudest = (c) => {
-  let top = 0
-  for (const one of c) for (const x of one) top = Math.max(top, Math.abs(x))
-  return top
+  glue.set(key, v)
+// How loud it is where it plays: the mean of what is less than 10 dB under the mean of all that sounds.
+const plays = (c) => {
+  const long = Math.round(0.4 * R),
+    P = []
+  for (let t = 0; t + long <= n; t += long) {
+    let e = 0
+    for (let i = t; i < t + long; i++) e += c[0][i] ** 2 + c[1][i] ** 2
+    if (e / long > 1e-7) P.push(e / long)
+  }
+  const mean = (x) => x.reduce((a, b) => a + b, 0) / x.length,
+    all = mean(P)
+  return 10 * Math.log10(mean(P.filter((x) => x > 0.1 * all)))
 }
-const lift = 0.7 / loudest(m)
+// The desk always gets it at one level, so it takes hold `grip` dB under where the piece plays.
+const lift = db(-20 - plays(m))
 for (let t = 0; t < n; t += 128) {
   const c = Math.min(128, n - t),
-    sides = [desk.d.device_in_left(), desk.d.device_in_right()]
+    sides = [glue.d.device_in_left(), glue.d.device_in_right()]
   sides.forEach((p, k) => {
-    const to = desk.v(p, c)
+    const to = glue.v(p, c)
     for (let i = 0; i < c; i++) to[i] = m[k][t + i] * lift
   })
-  desk.d.device_process(c)
-  m[0].set(desk.v(desk.d.device_out_left(), c), t)
-  m[1].set(desk.v(desk.d.device_out_right(), c), t)
+  glue.d.device_process(c)
+  m[0].set(glue.v(glue.d.device_out_left(), c), t)
+  m[1].set(glue.v(glue.d.device_out_right(), c), t)
 }
 // And the last peaks are held 3 ms ahead of time, so nothing is cut off.
-const LIFT = 7,
-  top = loudest(m),
-  up = (0.89 / top) * db(LIFT),
+const up = db(target - plays(m)),
   ahead = Math.round(0.003 * R),
   back = 1 - Math.exp(-1 / (0.15 * R))
 const need = new Float32Array(n)

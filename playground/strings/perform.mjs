@@ -1,5 +1,5 @@
 import { parse, tempo, curve, clamp, rng } from './player.mjs'
-import { scenes, voices, END } from './score.mjs'
+import { scenes, voices, END, lead } from './piece.mjs'
 export const when = tempo(scenes),
   SECONDS = when(END) + 2
 // names of the ways in the devices
@@ -24,17 +24,6 @@ const WAYS = {
   },
 }
 const smooth = (x) => ((x = clamp(x, 0, 1)), x * x * (3 - 2 * x))
-const lead = {
-  v1: 0,
-  sv: -0.006,
-  v2: 0.006,
-  va: 0.008,
-  sa: 0,
-  vc: 0.002,
-  sc: -0.002,
-  cb: -0.008,
-  sb: -0.006,
-}
 // Where a line leans and where it lets go, from -1 to 1: from one breath to the next it goes to
 // its highest and longest note, leaves it more slowly than it came, and its last note dies away.
 function phrased(list, at) {
@@ -76,11 +65,12 @@ export function perform(name, choicesOf) {
   for (const s of [...v.segs].sort((a, b) => a.at - b.at)) {
     // No two voices swell as one: each comes to its top a little sooner or later than written, and breathes by itself.
     const list = parse(s.text),
-      line = s.way === 'long' ? phrased(list, s.at) : () => 0,
+      scene = scenes.findLast((c) => c.at <= s.at + 1e-6),
+      line = s.way === 'long' || s.way === 'reads' ? phrased(list, s.at) : () => 0,
       heard = curve(s.dyn),
-      soft = s.at < 32 || s.at >= 308 ? 1.45 : s.at >= 100 && s.at < 148 ? 1.35 : 1,
+      soft = scene.soft ?? 1,
       ph = [r.u() * 6.3, r.u() * 6.3, r.u() * 6.3],
-      slow = s.way === 'long' || s.way === 'tremble' ? 1 : 0.4
+      slow = s.way === 'long' || s.way === 'reads' || s.way === 'tremble' ? 1 : 0.4
     const dyn = (x) => {
       const own = slow * (0.6 * Math.sin(x * 0.55 + ph[0]) + 0.4 * Math.sin(x * 1.31 + ph[1])),
         v = heard(clamp(x + 0.25 * own, s.dyn[0][0], s.dyn.at(-1)[0])) * (1 + 0.17 * line(x))
@@ -147,10 +137,9 @@ export function perform(name, choicesOf) {
       // the first of four is leant on and a little long, a high note a little stronger, the last of a line lighter
       const beat = a - scenes.findLast((c) => c.at <= a + 1e-6).at,
         on = Math.abs(beat - Math.round(beat)) < 0.01,
-        strong = on ? (Math.round(beat) % (s.at >= 100 && s.at < 148 ? 3 : 4) === 0 ? 1 : 0.4) : 0
-      const t = when(a) + lead[name] + off + (len < 0.2 ? (on ? 0 : 0.003) : 0)
-      const late =
-        long && len > 0.9 ? 0.03 * Math.abs(r.g()) * (s.at < 32 || s.at >= 308 ? 2 : 1) : 0
+        strong = on ? (Math.round(beat) % (scene.bar ?? 4) === 0 ? 1 : 0.4) : 0
+      const t = when(a) + (lead[name] ?? 0) + off + (len < 0.2 ? (on ? 0 : 0.003) : 0)
+      const late = long && len > 0.9 ? 0.03 * Math.abs(r.g()) * (scene.loose ? 2 : 1) : 0
       const same = next?.keys.length === 1 && n.keys.length === 1 && next.keys[0] === n.keys[0]
       let end = when(a + n.sounds)
       if (long)

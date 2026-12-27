@@ -68,7 +68,7 @@ export function tempo(sections) {
       ],
     ),
   )
-  const end = sections.at(-1).at + 80
+  const end = sections.at(-1).at + 400
   for (let i = 0; i < end / step; i++) {
     const b = i * step
     let k = sections.length - 1

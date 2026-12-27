@@ -1,5 +1,5 @@
 // Where each scene and each line of the written piece begins and ends.
-import { scenes, voices } from './score.mjs'
+import { scenes, voices } from './piece.mjs'
 import { parse } from './player.mjs'
 import { when, SECONDS } from './perform.mjs'
 for (const s of scenes) console.log(s.name, when(s.at).toFixed(1))
