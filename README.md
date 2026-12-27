@@ -130,12 +130,14 @@ Splice's own server, signed in as you:
 
 **Bring your agent. Any agent.** This repo says what it is looking for before you spend a token.
 
-| We are looking for                      | Show us                                                                          | Our promise                                  |
-| --------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------- |
-| Bug fixes                               | `pnpm check` passes, and a test that fails before the change and passes after it | A human looks within 7 days (3 for the team) |
-| Better docs                             | `pnpm lint && pnpm test` passes                                                  | A human looks within 7 days (3 for the team) |
-| Faster DSP, rendering, tests, or builds | `pnpm check` passes, and the number before and after, measured the same way      | A human looks within 7 days (3 for the team) |
-| Fresh dependencies, from the team       | `pnpm check` passes                                                              | A human looks within 3 days                  |
+| We are looking for                               | Show us                                                                                    | Our promise                                                       |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| Bug fixes                                        | `pnpm check` passes, and a test that fails before the change and passes after it           | A human looks within 7 days (3 for the team)                      |
+| Better docs                                      | `pnpm lint && pnpm test` passes                                                            | A human looks within 7 days (3 for the team)                      |
+| Faster DSP, rendering, tests, or builds          | The repository's saved checks pass, and the number before and after, measured the same way | A human looks within 7 days; from the team, merged once it passes |
+| Simpler code that sounds the same, from the team | The repository's saved checks pass                                                         | Merged once it passes                                             |
+| Repairs of a failing `main`, from the team       | The repository's saved checks pass                                                         | Merged once it passes                                             |
+| Fresh dependencies, from the team                | `pnpm check` passes                                                                        | A human looks within 3 days                                       |
 
 Not on the list? Then it's a no, and you know before you start. [Read the terms](compound.yaml)
 

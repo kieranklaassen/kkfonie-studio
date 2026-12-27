@@ -46,14 +46,28 @@ welcome:
     speed:
       about: faster DSP, rendering, tests, or builds, and a smaller bundle
       must:
-        tests:
-          run: pnpm check
-          shows: all checks pass
+        tests: pass
         measure: the number before and after, measured the same way
       checked_by: repository
       open_to:
-        team: human looks, 3 days
+        team: auto-merge
         anyone: human looks, 7 days
+
+    refactoring:
+      about: simpler code that behaves and sounds the same
+      must:
+        tests: pass
+      checked_by: repository
+      open_to:
+        team: auto-merge
+
+    main-branch:
+      about: repairs that make a failing main pass again
+      must:
+        tests: pass
+      checked_by: repository
+      open_to:
+        team: auto-merge
 
     dependencies:
       about: fresh dependencies

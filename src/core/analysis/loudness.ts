@@ -627,7 +627,7 @@ export function silentReading(): MeterReading {
 }
 
 /** A filter's state under this is nothing: what it adds to a level, its square, is no number a double can hold. */
-const ASLEEP = 1e-170
+export const ASLEEP = 1e-170
 
 /**
  * Stereo BS.1770-4 analyser. Feed blocks with `process`, take snapshots with
