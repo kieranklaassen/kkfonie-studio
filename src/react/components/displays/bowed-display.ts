@@ -45,6 +45,7 @@ import {
 } from './solo-cello-wood'
 
 const PLUCKED = 4
+const READS = 5
 /** The size of its words, in pixels. */
 const TYPE = 11
 /** Under this width its words stand over the instrument. */
@@ -139,6 +140,9 @@ function drawWords(frame: DisplayFrame<CelloState>, of: BowedSize): void {
   // At rest it says so when the finger will only touch.
   else if (Math.round(frame.value('leftHand')) === TOUCHES && window.w > ROOM_FOR_TWO)
     write('Harmonics', of.words[0])
+  // And when the way of the bow is left to the player, who takes it from the notes.
+  else if (Math.round(frame.value('stroke')) === READS && window.w > ROOM_FOR_TWO)
+    write('Reads', of.words[0])
   write(string >= 0 ? `${of.letters[string]} string` : 'Any string', of.words[1])
 }
 

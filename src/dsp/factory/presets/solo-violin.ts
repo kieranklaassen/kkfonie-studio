@@ -353,7 +353,7 @@ export const SOLO_VIOLIN_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'solo-violin',
       preset: 'Still and plain',
-      params: { room: 0.12, volume: -13 },
+      params: { room: 0.12, volume: -10.5 },
     },
     effects: [{ deviceId: 'ambient-eq', preset: 'Open', params: { body: 1, air: -3 } }],
     preview: PLAIN_STEPS,
@@ -392,7 +392,7 @@ export const SOLO_VIOLIN_PRESETS: readonly FactoryPreset[] = [
         release: 0.7,
         vibrato: 0.34,
         room: 0.24,
-        volume: -16.5,
+        volume: -11,
       },
     },
     effects: [
@@ -410,7 +410,7 @@ export const SOLO_VIOLIN_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'solo-violin',
       preset: 'Glass at the bridge',
-      params: { hand: 0.3, room: 0.22, wood: 2, volume: -7 },
+      params: { hand: 0.3, room: 0.22, wood: 2, volume: 0.5 },
     },
     effects: [
       { deviceId: 'ambient-eq', preset: 'Open', params: { presence: -2, air: -6, highCut: 7500 } },
@@ -517,7 +517,7 @@ export const SOLO_VIOLIN_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'solo-violin',
       preset: 'Whisper',
-      params: { attack: 0.35, rosin: 0.3, release: 0.7, room: 0.16, volume: -9 },
+      params: { attack: 0.35, rosin: 0.3, release: 0.7, room: 0.16, volume: -7 },
     },
     effects: [{ deviceId: 'ambient-eq', preset: 'Shaded', params: { air: -3, highCut: 7000 } }],
     preview: ALONE,

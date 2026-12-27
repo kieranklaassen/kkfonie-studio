@@ -295,7 +295,7 @@ export const SOLO_CELLO_PRESETS: readonly FactoryPreset[] = [
         release: 1.1,
         vibrato: 0.35,
         room: 0.2,
-        volume: -12.5,
+        volume: -16.5,
       },
     },
     effects: [
@@ -339,7 +339,7 @@ export const SOLO_CELLO_PRESETS: readonly FactoryPreset[] = [
         hand: 0.12,
         swell: 0.2,
         room: 0.12,
-        volume: -2.5,
+        volume: -6,
       },
     },
     effects: [{ deviceId: 'ambient-eq', preset: 'Shaded', params: { air: -3, highCut: 6500 } }],
@@ -374,7 +374,7 @@ export const SOLO_CELLO_PRESETS: readonly FactoryPreset[] = [
         vibrato: 0.5,
         vibratoDelay: 0.3,
         room: 0.1,
-        volume: -12.5,
+        volume: -15,
       },
     },
     effects: [
@@ -457,7 +457,7 @@ export const SOLO_CELLO_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'solo-cello',
       preset: 'Short strokes',
-      params: { press: 0.48, release: 0.28, room: 0.14, hand: 0.2 },
+      params: { press: 0.48, release: 0.28, room: 0.14, hand: 0.2, volume: -11 },
     },
     effects: [{ deviceId: 'hall-reverb', preset: 'Tight chamber', params: { mix: 0.1 } }],
     preview: QUICK,

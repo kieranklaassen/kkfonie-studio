@@ -465,7 +465,7 @@ export const STRING_SECTION_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'string-section',
       preset: 'Out of nowhere',
-      params: { place: 0.35, tuning: 0.5, swell: 0.65, room: 0.4, volume: -4 },
+      params: { place: 0.35, tuning: 0.5, swell: 0.65, room: 0.4, volume: 0 },
     },
     effects: [{ deviceId: 'ambient-eq', preset: 'Warm', params: { highCut: 7000 } }],
     preview: FOG,
