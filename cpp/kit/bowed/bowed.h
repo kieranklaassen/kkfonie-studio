@@ -70,6 +70,11 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
   // Keys that go down within this long of each other are fingers of one chord; a
   // later one, while another is held, is the same finger on its way.
   static constexpr float kGathers = 0.06f;
+  // How long a string is under the bow before the bow may roll on to others: as long as the
+  // low two of a chord of four are.
+  static constexpr float kSpeaks = 0.09f;
+  // What it costs to take a string from a finger that is down on it.
+  static constexpr float kHeld = 70.0f;
 
   void init(float sample_rate);
   void set_param(int id, float value);
@@ -153,6 +158,8 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
     bool free = true;       // nobody has a finger on it
     bool left = false;      // the finger has gone over to another string
     long began = 0;         // when its key came to it
+    bool came = false;      // that key took the finger over from another one
+    bool fell_apart = false;  // it is of a chord whose fingers did not fall at once
     float over = 0.0f;      // seconds the bow has lain on it that ought to be elsewhere
     bool taken = false;     // the bow comes over to it from another one and has not got there
     float comes = 1.0f;     // how far it has
@@ -191,7 +198,7 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
   // Seconds the bow comes later to a string of a chord with so many of its strings under it: it
   // rolls over, two and two, and only a firm one takes three at once.
   static float rolls(int count, int under, float hard) {
-    if (count == 4) return under > 1 ? 0.09f : 0.0f;
+    if (count == 4) return under > 1 ? kSpeaks : 0.0f;
     return count == 3 && under == 2 ? 0.075f - 0.055f * smooth_step((hard - 0.5f) * 3.0f) : 0.0f;
   }
   static float pulled(Pull& pull, float* flesh);

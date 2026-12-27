@@ -188,6 +188,7 @@ inline void Bowed<Of>::wake() {
     voice.left = false;
     voice.light = voice.over = 0.0f;
     voice.began = 0;
+    voice.came = voice.fell_apart = false;
   }
   leans_ = still_leans_ = leans_a_ = leans_hz_ = 0.0f;
   rough_ = scrape_ = under_ = lower_ = rumble_ = breath_ = 0.0f;
