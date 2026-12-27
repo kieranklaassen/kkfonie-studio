@@ -10,7 +10,7 @@ autonomous_rules:
   - Apart from repairing a red main, only simplify, refactor or speed up code where AFG identifies the opportunity itself. Leave existing branches, pull requests and issues alone, including the release pull request.
   - Change one area at a time and name the existing tests that cover its behavior.
   - For simplification or refactoring, explain which change becomes easier in a frequently edited area and why. Fewer lines are not required.
-  - For speed work, measure the same whole render, test run or build repeatedly before and after. Report both results and land only when that whole run gets faster by more than its baseline variation. A faster step inside a run that is not measurably faster does not land.
+  - For speed work, measure the same whole render, test run or build repeatedly before and after. Time at least ten pairs, old and new in turn, with the number of pairs fixed before the first. Report both results and land only when the mean of that whole run gets faster by more than two standard deviations of the old runs. A faster step inside a run that is not measurably faster does not land.
   - Preserve behavior, public exports, rendered audio, the score format and device ABI contracts. Skip features and dependency updates, and fix bugs only to repair a red main.
   - Leave pro-ui/ unchanged. Apart from repairing a red main, leave committed WASM and generated Faust sources, and tests unchanged.
 autonomous_landing_steps:
