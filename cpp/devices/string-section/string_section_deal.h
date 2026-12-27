@@ -38,11 +38,11 @@ inline void StringSection::note_on(int note_id, float frequency, float gain) {
     last_on_ = now_;
     bool held = false;
     for (int k = 0; k < kKeys; ++k) held = held || (k != place && keys_[k].id >= 0);
-    reads_.hear(gain, gap, held, held ? 0.0f : static_cast<float>(now_ - last_up_) / sample_rate());
+    reads_.hear(kit::hz_to_midi(kit::clamp(frequency, 24.0f, 4200.0f)), gain, gap, held, held ? 0.0f : static_cast<float>(now_ - last_up_) / sample_rate());
     if (reading_) {
       const int stroke = reads_.stroke();
       using namespace string_section;
-      ask_.way = stroke == bowed::kShort ? kShort : stroke == bowed::kThrown ? kThrown : reads_.slurs() ? kJoined : kEachBow;
+      ask_.way = stroke == bowed::kShort ? kShort : stroke == bowed::kThrown && !reads_.full() ? kThrown : reads_.goes_on() ? kJoined : kEachBow;
     }
   }
   string_section::Key& key = keys_[place];

@@ -17,7 +17,13 @@ const L = {
   sb: [-3, 0.35, -9.5],
 }
 // the hand of whoever recorded it, on the quiet scenes
-const ride = { A: 5, B: 4.5, C: 3.5, D: 6.5, E: 2.5, F: 4, G: 2, H: 5, I: 7 }
+const ride = { A: 5, B: 4.5, C: 3.5, D: 6.5, E: 2.5, F: 4, G: 5, H: 5, I: 7 }
+// and on scene G, which goes from one player to everybody
+const within = [
+  [292, 1.5],
+  [299, 0.5],
+  [304.5, -1.5],
+]
 let m, w
 for (const [k, [own, pan, send]] of Object.entries(L)) {
   const g = own - (k[0] === 's' ? 0 : LOW)
@@ -105,7 +111,10 @@ const bell = (c, f0, q, g) => {
 for (const c of m) {
   bell(c, 230, 0.7, 0.6)
 }
-const at = scenes.map((s) => [when(s.at) - 0.6, ride[s.name[0]]])
+const at = [
+  ...scenes.map((s) => [when(s.at) - 0.6, ride[s.name[0]]]),
+  ...within.map(([beat, d]) => [when(beat) - 0.2, d]),
+].sort((a, b) => a[0] - b[0])
 let g = at[0][1],
   k = 0
 const slow = 1 - Math.exp(-1 / (0.45 * R))

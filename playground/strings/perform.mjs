@@ -8,6 +8,7 @@ const WAYS = {
     long: 'Long and joined',
     each: 'A bow for each',
     short: 'Short bows',
+    reads: 'Reads the line',
     throw: 'Thrown bows',
     tremble: 'Tremolo',
     pluck: 'Plucked',

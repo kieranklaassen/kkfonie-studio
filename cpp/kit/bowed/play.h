@@ -50,7 +50,7 @@ inline void Bowed<Of>::note_on(int note_id, float frequency, float gain) {
     // What the bow goes on from is held until the next finger is down, and all else ends here.
     for (Key& key : keys_) {
       if (key.id < 0 || key.leaves == 0) continue;
-      if (reads_.goes_on() && !key.waiting) key.leaves = now_ + static_cast<long>(0.03f * sample_rate());
+      if ((reads_.goes_on() || reads_.turns()) && !key.waiting) key.leaves = now_ + static_cast<long>(0.03f * sample_rate());
       else let_go(key.id);
     }
   }
@@ -385,6 +385,10 @@ inline void Bowed<Of>::move(int v, Key& key) {
     voices_[to].taken = sustains();
     voices_[to].hand.carry(voice.hand, join);
     voices_[to].arm.take(ask_, join, hands_);
+    if (reading() && reads_.turns()) {
+      voices_[to].arm.turns(ask_, hands_);
+      voices_[to].arm.lightly();
+    }
     for (Key& other : keys_) {
       if (other.id >= 0 && other.string == v) other.string = to;
     }
@@ -398,7 +402,7 @@ inline void Bowed<Of>::move(int v, Key& key) {
   Roll roll;
   roll.draw(ask_.tension, ask_.pace, ask_.vibrato_delay, note_of(key.hz), voice.hand.rolling(), ask_.hand, Of::kIs, hands_);
   voice.hand.move(there, there == 0.0f || voice.light >= 1.0f, 0.1f * ask_.hand * hands_.gaussian(), join, roll);
-  voice.arm.next(ask_, key.gain, join, hands_, join.far < 0.3f);
+  voice.arm.next(ask_, key.gain, join, hands_, join.far < 0.3f || (reading() && reads_.turns()));
   strike(voice);
   newest_ = v;
   if (!sustains()) {

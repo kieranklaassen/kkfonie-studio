@@ -165,7 +165,9 @@ class Bowed : public kit::DeviceBase<kKnobs + (Of::kIs.woods > 1 ? 1 : 0)> {
     // In a run a stroke with a bow to itself is no louder than the slurs beside it.
     if (reading() && stroke() == kThrown) voice.arm.holds_back(kit::db_to_gain(-3.0f));
     constexpr float kMuch[] = {1.0f, 0.5f, 0.4f, 0.8f, 0.0f};
-    voice.arm.strike(kMuch[stroke()] * reads_.accent() * kit::min(3.3333f * ask_.hand, 1.0f), ask_.pace);
+    // Low down a string that is leant on at a quick turn of the bow only scrapes.
+    const float much = reading() && reads_.turns() ? 0.3f : 1.0f;
+    voice.arm.strike(much * kMuch[stroke()] * reads_.accent() * kit::min(3.3333f * ask_.hand, 1.0f), ask_.pace);
   }
   void start(int voice, Key& key, float wait, bool joined, float way, bool rolling);
   void move(int voice, Key& key);

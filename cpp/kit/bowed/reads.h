@@ -42,6 +42,8 @@ class Reads {
     }
     const float far = std::fabs(note - last_), quick = min(gap, pace_);
     last_ = note;
+    // Where the line lies, which one high note does not change.
+    lies_ += (note - lies_) * (first ? 1.0f : 0.2f);
     ++notes_;
     // Four to a group, or three where the accents say so. A group begins after a
     // rest, on an accent and where a longer note has gone before.
@@ -61,6 +63,8 @@ class Reads {
 
     stroke_ = kLong;
     goes_on_ = held;
+    turns_ = false;
+    full_ = true;
     leads_ = in_group_ == 0;
     if (held || first) {
       if (!held) drawn_ = 0.0f;
@@ -72,21 +76,25 @@ class Reads {
     } else if (lasted_ < 0.32f && share_ < 0.68f) {
       stroke_ = kShort;
     }
-    if (stroke_ != kLong) return;
+    full_ = stroke_ == kLong;
+    if (!full_) return;
     drawn_ += gap;
     if (rest > 0.012f + 0.05f * gap || share_ < 0.92f) {
       drawn_ = 0.0f;
       return;  // it was let go of on purpose
     }
-    const bool near = far > 0.3f && far < (quick < kRuns && usual_ > 0.5f ? 2.5f : 4.5f);
     if (quick < kRuns) {
-      const int under = usual_ < 0.5f ? group_ : 2;
-      goes_on_ = near && in_group_ > 0 && in_group_ < under && accent_ < 0.4f;
-      // A quick note with a bow to itself is thrown.
-      if (!goes_on_ && !(in_group_ == 0 && near)) stroke_ = kThrown;
+      // A quick note with a bow to itself is thrown. Low down a string has no time to come
+      // round under a stick that falls, nor at each turn of the bow: there a whole group goes
+      // under one bow, thirds and all, and where it turns the bow stays on the string.
+      const bool slow = quick * 440.0f * std::exp2((lies_ - 69.0f) * (1.0f / 12.0f)) < kComesRound, whole = slow || usual_ < 0.5f;
+      const bool near = far > 0.3f && far < (whole ? 4.5f : 2.5f);
+      goes_on_ = near && in_group_ > 0 && in_group_ < (whole ? group_ : 2) && accent_ < 0.4f;
+      if (!goes_on_ && !slow && !(in_group_ == 0 && near)) stroke_ = kThrown;
+      turns_ = !goes_on_ && slow;
     } else {
       // The softer, the slower the bow, and the longer it lasts.
-      goes_on_ = near && accent_ < 0.4f && drawn_ + gap < lerp(2.6f, 0.7f, clamp((usual_ - 0.25f) * 2.0f, 0.0f, 1.0f));
+      goes_on_ = far > 0.3f && far < 4.5f && accent_ < 0.4f && drawn_ + gap < lerp(2.6f, 0.7f, clamp((usual_ - 0.25f) * 2.0f, 0.0f, 1.0f));
     }
     if (!goes_on_) drawn_ = 0.0f;
   }
@@ -96,14 +104,18 @@ class Reads {
   float accent() const { return max(accent_, leads_ && pace_ < kRuns ? 0.3f : 0.0f); }
   int stroke() const { return stroke_; }
   bool goes_on() const { return goes_on_; }  // under the bow of the note before
+  bool turns() const { return turns_; }      // the bow turns under it and stays on the string
+  // Held for all of its time: a desk of players keeps such a note on the string, however quick.
+  bool full() const { return full_; }
   bool leads() const { return leads_; }      // the first of its group
 
  private:
   static constexpr float kRuns = 0.2f;  // seconds from note to note under which a line is a run
+  static constexpr float kComesRound = 26.0f;  // periods
   float usual_ = 0.65f, plain_ = 0.65f, accent_ = 0.0f, share_ = 0.95f, lasted_ = 0.6f, pace_ = 0.6f;
-  float last_ = 60.0f, before_ = 0.6f, drawn_ = 0.0f;
+  float last_ = 60.0f, lies_ = 60.0f, before_ = 0.6f, drawn_ = 0.0f;
   int notes_ = 0, stroke_ = kLong, group_ = 4, in_group_ = 0, since_accent_ = 0, last_apart_ = 0;
-  bool goes_on_ = false, leads_ = false;
+  bool goes_on_ = false, turns_ = false, full_ = true, leads_ = false;
 };
 
 }  // namespace bowed

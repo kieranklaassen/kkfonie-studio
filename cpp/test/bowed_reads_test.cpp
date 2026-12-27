@@ -143,6 +143,7 @@ static void bowings() {
   is("a loud run: two slurred, two on their own", bowing(scale, 0.115f, 0.75f), "n-ttn-ttn-tt");
   is("a soft run: four to a bow", bowing(scale, 0.115f, 0.4f), "n---n---n---");
   is("broken chords: a bow each, thrown", bowing(chord, 0.115f, 0.7f), "nttttttttttt");
+  is("a loud run low down: four to a bow, on the string", bowing({38, 40, 41, 43, 45, 46, 48, 50}, 0.115f, 0.75f), "n---n---");
   is("the same note again: a bow each", bowing(same, 0.115f, 0.7f), "nttttttttttt");
   is("a run that is slurred by the hand stays slurred", bowing(scale, 0.115f, 0.75f, 1.2f), "n-----------");
   is("an accent begins a bow", bowing(scale, 0.115f, 0.62f, 1.0f, {0.25f, 0.0f, 0.0f}), "n-tn-tn-tn-t");

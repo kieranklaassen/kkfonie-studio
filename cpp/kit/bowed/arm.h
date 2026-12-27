@@ -97,6 +97,8 @@ class RightArm {
     struck_for_ = clamp(0.4f * pace, 0.035f, 0.13f);
     struck_at_ = 0.0f;
   }
+  // Quick and low down the hand does not lean in behind a turn.
+  void lightly() { lightly_ = true; }
   float struck() const { return struck_; }
   // One of a run of thrown strokes: they are nearly alike, and each is off the string sooner.
   void holds_back(float share) {
@@ -128,12 +130,16 @@ class RightArm {
     // The same note again is no slur: only the bow can say it a second time.
     const bool spent = hair_ > hair_long_ * (0.36f + 0.5f * hand * rng.bipolar());
     if (stroke_ == kLong && !turning_ && !lifting_ && (spent || again)) {
-      turn(rng, hand);
-      turns_in_ *= 0.75f;
-      caught_ = 0.1f;
-      sunk_ *= 0.3f;  // the turn is breath enough
-      noise_ = max(noise_, 0.5f);
+      turns(ask, rng);
     }
+  }
+  // Where one note ends and the next begins.
+  void turns(const Asked& ask, Rng& rng) {
+    turn(rng, ask.hand);
+    turns_in_ *= 0.75f;
+    caught_ = 0.1f;
+    sunk_ *= 0.3f;  // the turn is breath enough
+    noise_ = max(noise_, 0.5f);
   }
   // What a join does to the bow.
   void take(const Asked& ask, const Join& join, Rng& rng) {
@@ -459,6 +465,7 @@ class RightArm {
     hair_ = 0.0f;
     since_turn_ = 0.0f;
     turning_ = true;
+    lightly_ = false;
     // One change of bow is hardly heard, and at the next the hand lets it be heard.
     turns_in_ = turns_least_ * std::exp(min(3.3333f * hand, 2.0f) * 0.4f * clamp(rng.gaussian(), -1.1f, 1.7f));
     odd_ = 1.0f + 0.5f * hand * rng.bipolar();
@@ -614,7 +621,7 @@ class RightArm {
       if (t >= 1.0f) turning_ = false;
     } else if (since_turn_ < since_) {
       // The hand leans in behind the turn until the hair has hold again.
-      *lay *= 1.0f + 0.5f * std::exp(-(since_turn_ - turn_seconds) / (5.0f * period));
+      *lay *= 1.0f + (lightly_ ? 0.0f : 0.5f) * std::exp(-(since_turn_ - turn_seconds) / (5.0f * period));
     }
     *draw = start + (going - start) * up;
     if (since_ >= seconds || start * way_ <= 0.0f) {
@@ -736,7 +743,7 @@ class RightArm {
   float hair_long_ = 0.66f;  // metres, some two feet
   float quiet_ = 1.0f, floats_ = 1.0f, alike_ = 1.0f;
   float back_ = 0.0f, lies_ = 0.0f;  // which way a short stroke goes, 1 down and -1 up, and what that does to its place
-  bool runs_ = false;
+  bool lightly_ = false, runs_ = false;
   float turns_at_ = 1.0f, eased_ = 0.3f, caught_ = 0.0f, lasts_ = 1.0f;  // when it turns next, the bite of that, and how long a stroke is against the usual
   bool springs_ = false, sprung_ = false, stopped_ = false;
   float slows_ = 1.0f, turns_least_ = 0.027f, heals_ = 0.03f;
