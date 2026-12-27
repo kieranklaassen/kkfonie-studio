@@ -55,6 +55,22 @@ inline Seen watched(const Knobs& knobs, const std::vector<Event>& events, double
   return seen;
 }
 
+// Keys struck alike, each with a bow of its own: the hand lets no two be quite the same, but
+// they are of one loudness, and the bow's way home over its hair is hardly heard.
+inline void keys_alike_sound_alike() {
+  for (float hand : {0.0f, 0.3f}) {
+    std::vector<Event> events;
+    for (int i = 0; i < 24; ++i) events.push_back(on(i, 1 + i, up + 48.0f, 0.6f)), events.push_back(off(i + 0.8, 1 + i));
+    const Stereo s = play({{kHand, hand}}, events, 24.0);
+    std::vector<double> loud;
+    double mean = 0.0, wide = 0.0;
+    for (int i = 0; i < 24; ++i) loud.push_back(level(s.left, i + 0.3, i + 0.8)), mean += loud.back() / 24.0;
+    for (double l : loud) wide += (l - mean) * (l - mean) / 24.0;
+    wide = std::sqrt(wide);
+    EXPECT(wide < (hand > 0.0f ? 2.3 : 0.9) && (hand == 0.0f || wide > 0.6), SAY("hand %.1f: keys struck alike lie %.1f dB about their mean", hand, wide));
+  }
+}
+
 inline void one_person(float hair) {
   Seen worst;
   for (uint32_t seed = 1; seed <= 24; ++seed) {
@@ -90,6 +106,7 @@ inline void one_person(float hair) {
   EXPECT(worst.apart < 0.12, SAY("it lies on strings that are no neighbours for %.3f s at most, as it goes over", worst.apart));
   // One hard chord upon another may keep three of them down a little longer.
   EXPECT(worst.many < 0.6 && worst.crowd < 0.13, SAY("on three strings for %.2f s and on four for %.2f s", worst.many, worst.crowd));
+  keys_alike_sound_alike();
 }
 
 // A note starts as a player starts it: the string goes round once a period almost at once,
