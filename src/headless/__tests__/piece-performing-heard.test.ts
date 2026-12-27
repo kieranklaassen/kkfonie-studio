@@ -41,16 +41,23 @@ describe('a chord as the hand of its instrument plays it', () => {
   /** How much less there may be of a note than where all of them are struck at one instant, in dB. */
   const LESS = 12
   /**
-   * A bow draws two of four on and lets the two it came from ring. Fingers that fall a little
-   * apart may lie another way than those that fall at once, and then a note that is drawn there
-   * rings here, some 15 dB under it.
+   * The open strings of those with one bow: a chord of theirs has a finger on each, as a hand can
+   * reach. The bow draws two of the four on and lets the two it came from ring, so those are
+   * listened for as it goes over them as well.
    */
-  const LESS_OF_ONE_BOW = 16
-  const ONE_BOW = ['double-bass', 'solo-cello', 'solo-viola', 'solo-violin']
+  const STRINGS: Record<string, number[]> = {
+    'double-bass': [28, 33, 38, 43],
+    'solo-cello': [36, 43, 50, 57],
+    'solo-viola': [48, 55, 62, 69],
+    'solo-violin': [55, 62, 69, 76],
+  }
 
   it.each(Object.values(PLAYED_BY).flat())('has each of its notes on %s', async (sound) => {
     const down = sound === 'string-bass' ? 12 : 0
-    const chord = CHORD.slice(0, voicesOf(sound)).map((note) => note - down)
+    const strings = STRINGS[sound]
+    const chord = strings
+      ? strings.map((open, n) => open + [2, 4, 6, 7][n])
+      : CHORD.slice(0, voicesOf(sound)).map((note) => note - down)
     const levels = async (performing: JsonValue): Promise<number[]> => {
       const left = await heard(
         { sound },
@@ -58,13 +65,17 @@ describe('a chord as the hand of its instrument plays it', () => {
         performing,
       )
       // Two of them can beat with each other, so each counts for the most there is of it.
-      return chord.map((note) => Math.max(...LISTENS_AT.map((sec) => toneAt(left, note, sec, 0.4))))
+      return chord.map((note) =>
+        Math.max(
+          ...(strings ? [0.1, 0.15, 0.2].map((sec) => toneAt(left, note, sec, 0.2)) : []),
+          ...LISTENS_AT.map((sec) => toneAt(left, note, sec, 0.4)),
+        ),
+      )
     }
     const atOnce = await levels(false)
-    const most = ONE_BOW.includes(sound) ? LESS_OF_ONE_BOW : LESS
     for (const performing of [true, { spread: 2 }]) {
       const less = (await levels(performing)).map((level, n) => atOnce[n] - level)
-      expect(less, JSON.stringify(performing)).toSatisfy((all: number[]) => Math.max(...all) < most)
+      expect(less, JSON.stringify(performing)).toSatisfy((all: number[]) => Math.max(...all) < LESS)
     }
   })
 })
