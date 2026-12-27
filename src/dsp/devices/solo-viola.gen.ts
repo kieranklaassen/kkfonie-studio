@@ -122,7 +122,7 @@ export const SOLO_VIOLA_PARAMS = {
     name: 'Vibrato delay',
     min: 0.03,
     max: 3,
-    default: 0.2,
+    default: 0.28,
     taper: 'log',
     unit: 's',
     description:
@@ -366,7 +366,7 @@ export const SOLO_VIOLA_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLA_DEVICE, {
   fingers: true,
   experimental: true,
   presets: {
-    'Slow solo': {},
+    'Slow solo': { volume: -11.5 },
     'Between two others': {
       vibrato: 0.25,
       speed: 0.4,
@@ -377,6 +377,7 @@ export const SOLO_VIOLA_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLA_DEVICE, {
       touch: 0.85,
       release: 0.28,
       rosin: 0.2,
+      volume: -11.5,
     },
     'Autumn song': {
       wood: 2,
@@ -388,6 +389,7 @@ export const SOLO_VIOLA_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLA_DEVICE, {
       press: 0.58,
       attack: 0.17,
       room: 0.36,
+      volume: -10.5,
     },
     'Veiled C string': {
       string: 1,
@@ -411,7 +413,7 @@ export const SOLO_VIOLA_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLA_DEVICE, {
       room: 0.1,
       wood: 1,
       sympathy: 0.8,
-      volume: -10.5,
+      volume: -12,
     },
     'Near the bridge': {
       place: 0.8,
@@ -421,7 +423,7 @@ export const SOLO_VIOLA_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLA_DEVICE, {
       attack: 0.1,
       release: 0.4,
       room: 0.24,
-      volume: -7,
+      volume: -9.5,
     },
     'Broken glass': {
       place: 1,
@@ -432,7 +434,7 @@ export const SOLO_VIOLA_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLA_DEVICE, {
       release: 1,
       room: 0.5,
       hand: 0.5,
-      volume: -4,
+      volume: -8,
     },
     'Breath on the board': {
       place: 0,
@@ -454,7 +456,7 @@ export const SOLO_VIOLA_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLA_DEVICE, {
       release: 0.9,
       place: 0.24,
       room: 0.3,
-      volume: -10,
+      volume: -12.5,
     },
     'Round under a finger': {
       stroke: 4,
@@ -487,7 +489,7 @@ export const SOLO_VIOLA_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLA_DEVICE, {
       mute: 0.35,
       room: 0.45,
       release: 0.35,
-      volume: -10.5,
+      volume: -12.5,
     },
     'Thrown bow': {
       stroke: 2,
@@ -496,6 +498,7 @@ export const SOLO_VIOLA_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLA_DEVICE, {
       press: 0.54,
       release: 0.8,
       room: 0.24,
+      volume: -10.5,
     },
     'Dry short bows': {
       stroke: 1,
@@ -506,7 +509,7 @@ export const SOLO_VIOLA_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLA_DEVICE, {
       room: 0.06,
       rosin: 0.6,
       place: 0.56,
-      volume: -5,
+      volume: -7,
     },
     'Pale harmonics': {
       leftHand: 3,
@@ -516,7 +519,7 @@ export const SOLO_VIOLA_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLA_DEVICE, {
       sympathy: 0.9,
       room: 0.52,
       press: 0.42,
-      volume: -11.5,
+      volume: -13,
     },
     'Open drone': {
       leftHand: 2,
@@ -530,6 +533,7 @@ export const SOLO_VIOLA_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLA_DEVICE, {
       place: 0.24,
       rosin: 0.6,
       room: 0.42,
+      volume: -11,
     },
   },
 })

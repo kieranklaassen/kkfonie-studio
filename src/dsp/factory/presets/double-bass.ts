@@ -485,7 +485,7 @@ export const DOUBLE_BASS_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'double-bass',
       preset: 'Thunder tremolo',
-      params: { press: 0.46, place: 0.34, mute: 0.4, wood: 2, room: 0.24 },
+      params: { press: 0.46, place: 0.34, mute: 0.4, wood: 2, room: 0.24, volume: -10 },
     },
     effects: [{ deviceId: 'hall-reverb', preset: 'Room', params: { mix: 0.12 } }],
     preview: FAR_THUNDER,

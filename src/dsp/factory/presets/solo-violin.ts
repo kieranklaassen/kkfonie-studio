@@ -545,7 +545,7 @@ export const SOLO_VIOLIN_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'solo-violin',
       preset: 'Short and firm',
-      params: { press: 0.56, place: 0.42, wood: 0, room: 0.12, volume: -13 },
+      params: { press: 0.56, place: 0.42, wood: 0, room: 0.12, volume: -11.5 },
     },
     effects: [{ deviceId: 'hall-reverb', preset: 'Tight chamber', params: { mix: 0.09 } }],
     preview: NEAT,

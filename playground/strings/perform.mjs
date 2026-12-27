@@ -76,6 +76,8 @@ export function perform(name, choicesOf) {
   const key = solo
     ? { dyn: 'swell', way: 'stroke', strokes: 'strokeRate' }
     : { dyn: 'swell', way: 'way', strokes: 'strokes' }
+  // The hand begins to roll sooner than the devices do by themselves.
+  if (solo) steps.push([0, 'vibratoDelay', 0.2])
   for (const [k, x] of Object.entries(v.set)) steps.push([0, k, x])
   let off = 0
   const put = (k, t, x) => (K[k] ??= []).push([t, x])
