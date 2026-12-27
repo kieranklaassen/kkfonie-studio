@@ -41,6 +41,7 @@ inline void Bowed<Of>::note_on(int note_id, float frequency, float gain) {
     const float rest = held ? 0.0f : static_cast<float>(now_ - last_up_) / sample_rate();
     line_.hear(note_of(frequency), gain, gap, rest);
     ask_.tension = line_.tension();
+    ask_.tells = line_.tells();
     reads_.hear(note_of(frequency), gain, gap, held, rest);
     // What the bow goes on from is held until the next finger is down, and all else ends here.
     for (Key& key : keys_) {
@@ -231,8 +232,12 @@ inline void Bowed<Of>::give_strings() {
       tried[i] = v;
       sum += price[i][v];
     }
-    // Two strings that are no neighbours do not lie under one bow.
-    if (fits && count == 2 && stroke() != kPlucked) sum += 6.0f * (std::abs(tried[0] - tried[1]) - 1);
+    // Strings that are no neighbours do not lie under one bow, and it does not jump over one.
+    if (fits && count > 1 && stroke() != kPlucked) {
+      int low = kStrings, high = 0;
+      for (int i = 0; i < count; ++i) low = low < tried[i] ? low : tried[i], high = high > tried[i] ? high : tried[i];
+      sum += 6.0f * static_cast<float>(high - low + 1 - count);
+    }
     if (fits && sum < least) {
       least = sum;
       for (int i = 0; i < count; ++i) best[i] = tried[i];

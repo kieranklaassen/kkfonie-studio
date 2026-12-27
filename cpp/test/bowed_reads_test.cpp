@@ -140,16 +140,22 @@ static void is(const char* what, const std::string& got, const std::string& mean
 // How a violinist bows what is written without a bowing.
 static void bowings() {
   const std::vector<int> scale = {62, 64, 65, 67, 69, 70, 72, 74, 76, 77, 79, 81}, chord = {62, 65, 69, 74, 77, 81, 77, 74, 69, 65, 62, 57}, same(12, 69), slow = {69, 71, 72, 74, 72, 71, 69, 67};
-  is("a loud run: two slurred, two on their own", bowing(scale, 0.115f, 0.75f), "n-ttn-ttn-tt");
+  // As quick as sixteenths go in a lively piece the hair stays on the string. Only what is
+  // quicker than that leaves it by itself: a bow that bounces under a line tears it.
+  is("a loud run: two slurred, two on their own", bowing(scale, 0.115f, 0.75f), "n-nnn-nnn-nn");
+  is("a quicker one: those on their own are thrown", bowing(scale, 0.085f, 0.75f), "n-ttn-ttn-tt");
   is("a soft run: four to a bow", bowing(scale, 0.115f, 0.4f), "n---n---n---");
-  is("broken chords: a bow each, thrown", bowing(chord, 0.115f, 0.7f), "nttttttttttt");
+  is("broken chords: a bow each, to and fro on the string", bowing(chord, 0.115f, 0.7f), "nnnnnnnnnnnn");
+  is("quicker ones: thrown, once the bow has set out", bowing(chord, 0.085f, 0.7f), "n-tttttttttt");
   is("a loud run low down: four to a bow, on the string", bowing({38, 40, 41, 43, 45, 46, 48, 50}, 0.115f, 0.75f), "n---n---");
-  is("the same note again: a bow each", bowing(same, 0.115f, 0.7f), "nttttttttttt");
+  is("the same note again: a bow each", bowing(same, 0.115f, 0.7f), "nnnnnnnnnnnn");
   is("a run that is slurred by the hand stays slurred", bowing(scale, 0.115f, 0.75f, 1.2f), "n-----------");
-  is("an accent begins a bow", bowing(scale, 0.115f, 0.62f, 1.0f, {0.25f, 0.0f, 0.0f}), "n-tn-tn-tn-t");
-  is("a melody in quarter notes: two to a bow", bowing(slow, 0.5f, 0.6f), "n-n-n-n-");
-  is("a soft melody: longer bows", bowing(slow, 0.5f, 0.35f), "n---n---");
-  is("wide steps in a melody: a bow each", bowing({60, 67, 72, 64, 71, 62}, 0.5f, 0.6f), "nnnnnn");
+  is("an accent begins a bow", bowing(scale, 0.115f, 0.62f, 1.0f, {0.25f, 0.0f, 0.0f}), "n-nn-nn-nn-n");
+  // A melody goes on under one bow for as long as the bow lasts, whatever the steps.
+  is("a melody in quarter notes: as long as the bow lasts", bowing(slow, 0.5f, 0.6f), "n----n--");
+  is("a soft melody: longer bows", bowing(slow, 0.5f, 0.35f), "n-----n-");
+  is("wide steps in a melody: under one bow as well", bowing({60, 67, 72, 64, 71, 62}, 0.5f, 0.6f), "n----n");
+  is("a leap of more than a sixth: a new one", bowing({60, 72, 71, 60, 62, 64}, 0.5f, 0.6f), "nn-n--");
   is("notes let go of early stay apart", bowing(scale, 0.5f, 0.6f, 0.45f), "nsssssssssss");
 }
 

@@ -19,6 +19,7 @@
 // - There is no copy of anything, no chorus and no envelope: a chord is loud
 //   because the bows go fast and beats because no two people are quite in tune.
 
+#include "../../kit/bowed/phrase.h"
 #include "../../kit/bowed/reads.h"
 #include "../../kit/kit.h"
 #include "params.gen.h"
@@ -94,6 +95,8 @@ class StringSection : public kit::DeviceBase<string_section::kNumParams> {
   Unit units_[kMostUnits];
   int unit_count_ = 0, playing_ = 0;
   float middle_[string_section::kGroups] = {};
+  bowed::Phrase phrases_[string_section::kGroups];  // where the line of a group is
+  long told_[string_section::kGroups] = {};         // and when it last heard a key of it
   float ways_[string_section::kGroups] = {};
   int strokes_[string_section::kGroups] = {};
   long turned_[string_section::kGroups] = {};  // when the bow of a group last turned

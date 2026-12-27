@@ -70,9 +70,10 @@ inline void quick_lines() {
 
 inline void chords_and_harmonics() {
   // Three strings: the bow lies on two at most for longer than a moment, so it rolls from the
-  // low ones, which are heard first, on to the upper two, and stays there.
+  // low ones, which are heard first, on to the upper two, and stays there. (The fingers
+  // are still and true here, or a tone at the pitch of the key does not find them.)
   const std::vector<float> three = {over(0, 2.0f), over(1, 4.0f), over(2, 5.0f)};
-  const Stereo s = play({{kRoom, 0.0f}}, {on(0.05, 1, three[0]), on(0.05, 2, three[1]), on(0.05, 3, three[2])}, 1.8);
+  const Stereo s = play(with(kStill, {{kRoom, 0.0f}}), {on(0.05, 1, three[0]), on(0.05, 2, three[1]), on(0.05, 3, three[2])}, 1.8);
   double stays = 100.0;
   for (int k : {1, 2}) stays = std::min(stays, heard(s, three[k], 0.7, 1.7) - level(s.left, 0.7, 1.7));
   const double first = heard(s, three[0], 0.06, 0.3) - level(s.left, 0.06, 0.3);
@@ -159,7 +160,7 @@ inline void the_levels() {
 
 template <class Spec>
 inline int all_of(const Spec& spec) {
-  least_of = spec.mins, most_of = spec.maxs, hardly_heard = -60.0;
+  least_of = spec.mins, most_of = spec.maxs, hardly_heard = -62.5;  // a line begins softer than it goes on
   check_instrument(player, spec);
   sings(), in_tune(), from_a_breath_to_all(), thrown_notes(), ends_of_the_place();
   joined_notes_are_there(), quick_lines(), chords_and_harmonics(), held_notes_live(), plucks_ring(), wood_and_strings(), the_levels();

@@ -100,6 +100,8 @@ inline void StringSection::wake() {
   returns_in_ = 0.0f;
   for (int g = 0; g < kGroups; ++g) {
     middle_[g] = 0.0f;
+    phrases_[g].reset();
+    told_[g] = now_ - static_cast<long>(sample_rate());
     ways_[g] = -1.0f;
     strokes_[g] = 0;
     turned_[g] = now_;

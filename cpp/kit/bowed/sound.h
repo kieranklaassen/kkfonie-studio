@@ -141,6 +141,7 @@ inline void Bowed<Of>::wake() {
   line_.reset();
   reads_.reset();
   ask_.tension = 0.0f;
+  ask_.tells = 1.0f;
   slid_ = false;
   last_far_ = 0.0f;
   hands_.seed(0x5E110u + 7919u * order_);

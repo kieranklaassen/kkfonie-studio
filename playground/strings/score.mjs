@@ -1439,16 +1439,19 @@ export const lead = {
 export const desk = {
   // level, place from left to right, how much of it goes to the hall
   L: {
-    v1: [-1.5, 0, -6],
-    v2: [0, 0, -6],
-    va: [1.5, 0, -5.5],
-    vc: [2, 0, -6.5],
-    cb: [3, 0, -9],
-    sv: [-5, -0.22, -5],
-    sa: [-3, 0.1, -5],
-    sc: [-4, 0.2, -5.5],
-    sb: [-3, 0.35, -9.5],
+    v1: [-1.5, 0, -6, 4.4],
+    v2: [0, 0, -6, 5.2],
+    va: [1.5, 0, -5.5, 5.6],
+    vc: [2, 0, -6.5, 4.8],
+    cb: [3, 0, -9, 6.4],
+    sv: [-5, -0.22, -5, 4.2],
+    sa: [-3, 0.1, -5, 4.6],
+    sc: [-4, 0.2, -5.5, 4.2],
+    sb: [-3, 0.35, -9.5, 5],
   },
+  walls: 1.4,
+  hall: 1.7,
+  air: 3,
   // the hand of whoever recorded it, on the quiet scenes, and on scene G, which goes from one
   // player to everybody: a beat, and dB from there on
   ride: [

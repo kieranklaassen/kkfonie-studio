@@ -188,7 +188,7 @@ class RightArm {
     }
     plan(ask, rng, true);
     // However the line falls, the bow does not drop a joined note into a hole.
-    const float deep = ask.swell > 0.01f ? 0.5f * down_ / ask.swell + 3.0f * ask.tension * min(3.3333f * ask.hand, 1.0f) + 5.5f : 30.0f;
+    const float deep = ask.swell > 0.01f ? 0.5f * down_ / ask.swell + 3.0f * ask.tension * ask.tells * min(3.3333f * ask.hand, 1.0f) + 5.5f : 30.0f;
     from_db_ = clamp(from_db_, 0.0f, max(deep, 0.0f));
     if (join.plain) from_db_ = falls_db_ = dies_ = breath_db_ = 0.0f;
   }
@@ -583,9 +583,9 @@ class RightArm {
     peak_at_ = opens_in_ * std::exp2(0.7f * lean + 0.25f * loose * up + 0.55f * free * clamp(rng.gaussian(), -1.7f, 1.4f));
     falls_db_ = (drawn ? 2.7f + 1.8f * softly : 3.7f) * clamp(1.0f - 0.45f * lean - 0.2f * loose * up + 0.45f * loose * clamp(rng.gaussian(), -1.6f, 2.0f), 0.0f, 2.6f);
     // Behind the goal of a line the bow is let run out: some notes die under it.
-    dies_ = rng.uniform() < 0.14f * min(loose, 1.0f) * (1.0f - 1.6f * lean) ? 1.2f + 2.6f * rng.uniform() : 0.3f * loose * rng.uniform();
+    dies_ = rng.uniform() < 0.14f * min(loose, 1.0f) * (1.0f - 1.6f * lean) ? 1.0f + 1.6f * rng.uniform() : 0.3f * loose * rng.uniform();
     // And under it all the arm breathes once or twice over a long note.
-    breath_db_ = 2.1f * loose * (0.4f + 0.6f * rng.uniform());
+    breath_db_ = (joined && slurred_ ? 1.4f : 2.1f) * loose * (0.4f + 0.6f * rng.uniform());
     breath_ = rng.uniform();
     breath_step_ = 0.32f + 0.4f * rng.uniform();
   }
@@ -605,7 +605,10 @@ class RightArm {
     if (breath_ >= 1.0f) breath_ -= 1.0f;
     const float dying = min(dies_ * max(0.0f, t - 1.3f * open), 15.0f);
     const float swings = breath_db_ * (0.4f + 0.8f * SineTable::lookup(breath_)) * smooth_step(t * 0.8f - (slurred_ ? 0.4f : 0.2f));
-    const float down = 2.0f * ask.swell * hold * (from_db_ * (1.0f - opened) + (falls_db_ + (slurred_ ? 3.6f * min(3.3333f * ask.hand, 1.0f) : 0.0f)) * gone + dying + swings - 3.0f * ask.tension * min(3.3333f * ask.hand, 1.0f));
+    float down = 2.0f * ask.swell * hold * (from_db_ * (1.0f - opened) + (falls_db_ + (slurred_ ? 2.0f * min(3.3333f * ask.hand, 1.0f) : 0.0f)) * gone + dying + swings - 3.0f * ask.tension * ask.tells * min(3.3333f * ask.hand, 1.0f));
+    // However much comes together there, a bow that sings does not let a note go under.
+    const float least = kLetsGo * max(2.0f * ask.swell, 1.0f);
+    if (down > least) down = least + 3.0f * (1.0f - std::exp2((least - down) * 0.5f));
     // The arm has weight: it goes from where the last note left it.
     down_ += (down - down_) * (fresh_ ? 1.0f : min(1.0f, dt * 17.0f));
     fresh_ = false;
@@ -835,6 +838,7 @@ class RightArm {
     speed_ = weight_ = share_ = 0.0f;
   }
 
+  static constexpr float kLetsGo = 4.5f;      // dB: a bow that lets go further than this does it unwillingly
   static constexpr float kTakesHold = 0.01f;  // seconds until the hair has hold of a string
   static constexpr float kTrembles = 0.05f;  // metres to and fro
   static constexpr float kEnd = 0.985f;  // of the hair: nobody draws it to its last

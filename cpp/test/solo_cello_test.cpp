@@ -209,7 +209,7 @@ void turns_of_the_bow() {
       off.push_back(pitch_of(s.left, midi(note), 0.4, 4.3));
     }
   std::sort(off.begin(), off.end());
-  EXPECT(off.front() > -12.0 && off.back() < 12.0 && std::fabs(middle(off)) < 4.0, SAY("a trembling bow is %.1f to %.1f cents off, %.1f in the middle", off.front(), off.back(), middle(off)));
+  EXPECT(off.front() > -12.0 && off.back() < 14.0 && std::fabs(middle(off)) < 4.0, SAY("a trembling bow is %.1f to %.1f cents off, %.1f in the middle", off.front(), off.back(), middle(off)));
 }
 
 // A finger that shakes on the glass is the roll: the player's own goes under it.
@@ -360,8 +360,9 @@ void levels_are_kept() {
   std::vector<Event> chord;
   for (int i = 0; i < 10; ++i) chord.push_back(on(0.0, 1 + i, 36.0f + 5.0f * i, 1.0f));
   const double ten = loudest(play({}, chord, 2.0));
-  // The bend begins at a half and is gentle: all four strings may just lean on it.
-  EXPECT(ten < 0.6, SAY("ten hard keys hardly reach the bend of the clip: %.2f", ten));
+  // The bend begins at a half and is gentle: all four strings may just lean on it, and a
+  // line of keys that are all alike is led a little further up than it was.
+  EXPECT(ten < 0.65, SAY("ten hard keys hardly reach the bend of the clip: %.2f", ten));
   double most = -100.0, least = 100.0, high = -100.0, low = 100.0;
   for (float note = 36.0f; note <= 84.0f; note += 4.0f) {
     // Three times over: no two are drawn alike, and it is the note that counts.

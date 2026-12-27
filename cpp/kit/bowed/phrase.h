@@ -11,8 +11,8 @@ using namespace kit;
 // and lets go after it, and does so with everything at once: bow, vibrato, place
 // and time. Only what has been played so far is known here, never what comes, so
 // it is told from what a listener would tell it from as well: a key harder than
-// the last few, a note over the middle of the line, a line on its way up, and
-// how long the bow has been off the string.
+// the last few, a note over the middle of the line, a line on its way up, a note
+// from outside the key, and how long the bow has been off the string.
 class Phrase {
  public:
   void reset() { *this = Phrase(); }
@@ -24,9 +24,13 @@ class Phrase {
       middle_ = last_ = note;
       usual_ = min(strength, 0.75f);
     }
+    // How much of the shape is in the keys already.
+    if (notes_ > 0) differs_ += ((strength > last_strength_ ? strength - last_strength_ : last_strength_ - strength) - differs_) * 0.25f;
+    last_strength_ = strength;
     if (rest > 0.22f || notes_ == 0) {
       // A breath: what is behind is let go of, though not forgotten.
       tension_ *= 0.3f;
+      climb_ *= 0.3f;
       since_breath_ = 0;
       middle_ += (note - middle_) * 0.4f;
       last_ = note;
@@ -35,8 +39,12 @@ class Phrase {
     const float loud = clamp((strength - usual_) * 7.0f, -1.2f, 1.6f);
     const float high = clamp((note - middle_) * (1.0f / 7.0f), -1.0f, 1.2f);
     const float way = clamp((note - last_) * 0.25f, -1.0f, 1.0f);
-    const float goal = clamp(0.5f * loud + 0.4f * high + 0.25f * way, -1.0f, 1.0f);
-    tension_ += (goal - tension_) * 0.7f;
+    // Up step after step it grows, and down again it lets go.
+    climb_ += (way - climb_) * 0.3f;
+    // A phrase begins under what it comes to.
+    const float begins = since_breath_ == 0 ? 0.55f : (since_breath_ == 1 ? 0.3f : (since_breath_ == 2 ? 0.12f : 0.0f));
+    const float goal = clamp(0.5f * loud + 0.36f * high + 0.1f * way + 0.55f * climb_ + 0.35f * strange(note) - begins, -1.0f, 1.0f);
+    tension_ += (goal - tension_) * (since_breath_ == 0 ? 0.9f : 0.6f);
     middle_ += (note - middle_) * 0.18f;
     usual_ += (strength - usual_) * 0.2f;
     last_ = note;
@@ -46,10 +54,24 @@ class Phrase {
 
   // 1 on the note the line went to, 0 on its way, -1 where it has let go.
   float tension() const { return tension_; }
+  // How much is to be made of that: more where the keys come all alike, as they do when a part
+  // is written down and not played.
+  float tells() const { return 1.6f - 0.75f * clamp(differs_ * 9.0f - 0.1f, 0.0f, 1.0f); }
   float before() const { return before_; }  // seconds the note before was held
   bool opens() const { return since_breath_ < 2; }  // the first note after a breath
 
  private:
+  // From 0 to 1, a note that has hardly been heard among the last thirty or so.
+  float strange(float note) {
+    const int which = static_cast<int>(note + 0.5f) % 12, at = which < 0 ? which + 12 : which;
+    float all = 0.0f;
+    for (float& h : heard_) h *= 0.96f, all += h;
+    const float known = heard_[at];
+    heard_[at] += 1.0f;
+    // Before a few have gone by there is no key to be outside of.
+    return clamp((all - 6.0f) * 0.25f, 0.0f, 1.0f) * clamp(1.0f - 1.4f * known, 0.0f, 1.0f);
+  }
+  float heard_[12] = {}, climb_ = 0.0f, differs_ = 0.0f, last_strength_ = 0.65f;
   float tension_ = 0.0f, middle_ = 50.0f, usual_ = 0.65f, last_ = 50.0f, before_ = 0.7f;
   int notes_ = 0, since_breath_ = 0;
 };

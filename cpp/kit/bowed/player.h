@@ -25,6 +25,7 @@ struct Asked {
   float hand = 0.3f;
   float pace = 1.0f;           // seconds from note to note, as the line has gone lately
   float tension = 0.0f;        // where the line is: 1 at its goal, -1 where it has let go
+  float tells = 1.0f;          // and how much the arm makes of it
   // The rosin, for the law of the two edges.
   float grip_drop = 0.6f, soften = 3.0f, patchy = 0.07f;  // patchy: how unevenly it lies on the hair
 };
@@ -141,7 +142,7 @@ struct Join {
     noise = (1.0f + 2.6f * rng.uniform() + 0.35f * dip) * (kind < 0.35f ? 0.3f : 1.0f) * some;
     dip_at = max(0.004f, wait + (0.010f + 0.018f * time) * (0.7f + 0.6f * rng.uniform()) + 0.12f * (0.3f + 0.7f * time) * (rng.uniform() - 0.35f) * some);
     heals = (0.022f + 0.05f * time) * (0.7f + 0.6f * rng.uniform());
-    level = clamp((0.4f + 1.8f * time) * loose * rng.gaussian(), -4.2f, 3.8f);  // the notes of a run are even
+    level = clamp((0.35f + 0.9f * time) * loose * rng.gaussian(), -2.0f, 2.2f);  // the notes of a run are even
   }
 };
 

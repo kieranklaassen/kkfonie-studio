@@ -333,6 +333,12 @@ inline string_section::Gesture StringSection::gesture(int group, const string_se
   const float height = middle_[group] > 0.0f ? key.note - middle_[group] : 0.0f;
   const float lean = clamp(4.0f * (key.gain - usual_) + 0.06f * height + 0.03f * goes, -1.0f, 1.0f);
   usual_ += 0.1f * (key.gain - usual_);
+  // Keys of one chord are one step of the line.
+  const float since = static_cast<float>(now_ - told_[group]) / sample_rate();
+  if (since > 0.04f) {
+    phrases_[group].hear(key.note, key.gain, since, !sounds && (rested_ || sustains()) ? min(since, 0.5f) : 0.0f);
+    told_[group] = now_;
+  }
   middle_[group] = middle_[group] > 0.0f ? middle_[group] + 0.25f * (key.note - middle_[group]) : key.note;
   const float slow = smooth_step((pace_ - 0.12f) * 1.5f);
   g.pace = pace_;
@@ -420,6 +426,8 @@ inline string_section::Gesture StringSection::gesture(int group, const string_se
     g.falls_db += 0.8f * much * g.back;
     g.lean_db += 0.7f * much * g.back;
   }
+  // The whole group goes with the line, and more so where its keys come all alike.
+  g.lean_db += (sustains() ? 2.2f : 1.4f) * (phrases_[group].tension() * phrases_[group].tells() + (sustains() ? 0.3f : 0.0f)) * min(loose, 1.0f);
   if (bowed_long(ask_.way)) g.struck = reads_.accent() * 0.6f * min(loose, 1.0f);
   g.way = ways_[group];
   return g;
