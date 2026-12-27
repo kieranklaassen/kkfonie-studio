@@ -375,7 +375,7 @@ export const DOUBLE_BASS_DESCRIPTOR = wasmDeviceDescriptor(DOUBLE_BASS_DEVICE, {
       sympathy: 0.2,
       vibrato: 0.25,
       room: 0.12,
-      volume: -5,
+      volume: -1,
     },
     'Let it ring warm': {
       stroke: 4,
@@ -398,7 +398,7 @@ export const DOUBLE_BASS_DESCRIPTOR = wasmDeviceDescriptor(DOUBLE_BASS_DEVICE, {
       vibrato: 0.1,
       room: 0.1,
       wood: 1,
-      volume: -10.5,
+      volume: -5.5,
     },
     Foundation: {
       vibrato: 0.06,
@@ -425,7 +425,7 @@ export const DOUBLE_BASS_DESCRIPTOR = wasmDeviceDescriptor(DOUBLE_BASS_DEVICE, {
       place: 0.2,
       wood: 2,
       room: 0.44,
-      volume: -7.5,
+      volume: -5,
     },
     'High solo song': {
       string: 4,
@@ -448,7 +448,7 @@ export const DOUBLE_BASS_DESCRIPTOR = wasmDeviceDescriptor(DOUBLE_BASS_DEVICE, {
       swell: 0.35,
       room: 0.12,
       slide: 0.2,
-      volume: -8,
+      volume: -10.5,
     },
     Gravel: {
       rosin: 1,
@@ -460,7 +460,7 @@ export const DOUBLE_BASS_DESCRIPTOR = wasmDeviceDescriptor(DOUBLE_BASS_DEVICE, {
       swell: 0.15,
       room: 0.08,
       leftHand: 1,
-      volume: 2.5,
+      volume: -10.5,
     },
     'Iron at the bridge': {
       place: 1,
@@ -481,7 +481,7 @@ export const DOUBLE_BASS_DESCRIPTOR = wasmDeviceDescriptor(DOUBLE_BASS_DEVICE, {
       vibrato: 0.12,
       release: 1.1,
       room: 0.42,
-      volume: -12,
+      volume: -8.5,
     },
     'Muted night': {
       mute: 0.8,
@@ -520,7 +520,7 @@ export const DOUBLE_BASS_DESCRIPTOR = wasmDeviceDescriptor(DOUBLE_BASS_DEVICE, {
       release: 0.3,
       room: 0.14,
       rosin: 0.55,
-      volume: -3.5,
+      volume: -1,
     },
     'Far harmonics': {
       leftHand: 3,

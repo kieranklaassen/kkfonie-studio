@@ -487,7 +487,7 @@ export const SOLO_VIOLA_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLA_DEVICE, {
       mute: 0.35,
       room: 0.45,
       release: 0.35,
-      volume: -6.5,
+      volume: -10.5,
     },
     'Thrown bow': {
       stroke: 2,

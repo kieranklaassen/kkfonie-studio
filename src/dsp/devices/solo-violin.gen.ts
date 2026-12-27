@@ -415,7 +415,7 @@ export const SOLO_VIOLIN_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLIN_DEVICE, {
       release: 0.7,
       room: 0.42,
       hand: 0.45,
-      volume: -11,
+      volume: -2.5,
     },
     'Over the board': {
       place: 0,
@@ -446,7 +446,7 @@ export const SOLO_VIOLIN_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLIN_DEVICE, {
       sympathy: 0.15,
       room: 0.08,
       vibrato: 0.2,
-      volume: -10.5,
+      volume: -7.5,
     },
     'Plucked and ringing': {
       stroke: 4,
