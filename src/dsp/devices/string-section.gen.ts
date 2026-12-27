@@ -22,7 +22,7 @@ export const STRING_SECTION_PARAMS = {
     id: 1,
     name: 'Way to play',
     min: 0,
-    max: 5,
+    max: 6,
     default: 0,
     taper: 'linear',
     unit: '',
@@ -33,6 +33,7 @@ export const STRING_SECTION_PARAMS = {
       'Thrown bows',
       'Tremolo',
       'Plucked',
+      'Reads the line',
     ],
     description:
       'What the bows do with a key: join it to the last, turn for each, bite and stop, fall and bounce off so that it rings, tremble, or let fingers pluck.',
@@ -428,7 +429,7 @@ export const STRING_SECTION_DESCRIPTOR = wasmDeviceDescriptor(STRING_SECTION_DEV
     'The strings of an orchestra: forty players with a bow and an instrument each, who share out the keys, breathe together and never do the same thing twice.',
   fingers: true,
   presets: {
-    'Warm film pad': {},
+    'Warm film pad': { volume: 0 },
     Chorale: {
       seats: 1,
       swell: 0.5,
@@ -450,7 +451,7 @@ export const STRING_SECTION_DESCRIPTOR = wasmDeviceDescriptor(STRING_SECTION_DEV
       release: 1.6,
       width: 1,
       room: 0.5,
-      volume: 3,
+      volume: 6,
     },
     'Low doom': {
       part: 5,
@@ -462,7 +463,7 @@ export const STRING_SECTION_DESCRIPTOR = wasmDeviceDescriptor(STRING_SECTION_DEV
       release: 1.2,
       tuning: 0.6,
       slide: 0.6,
-      volume: 3,
+      volume: 1,
     },
     'Pulse of short bows': { way: 2, attack: 0.02, apart: 0.3, swell: 0.75, room: 0.2, volume: 5 },
     'Thrown and ringing': { way: 3, swell: 0.47, room: 0.25, apart: 0.4, volume: 9 },
@@ -476,6 +477,7 @@ export const STRING_SECTION_DESCRIPTOR = wasmDeviceDescriptor(STRING_SECTION_DEV
       vibrato: 0,
       attack: 0.2,
       touch: 0.9,
+      volume: 0,
     },
     'Muted night': {
       mute: 1,
@@ -484,9 +486,17 @@ export const STRING_SECTION_DESCRIPTOR = wasmDeviceDescriptor(STRING_SECTION_DEV
       attack: 0.4,
       release: 1.2,
       breath: 0.8,
-      volume: 4,
+      volume: 2.5,
     },
-    Harmonics: { fingers: 1, seats: 1, swell: 0.6, attack: 0.35, release: 1, room: 0.45 },
+    Harmonics: {
+      fingers: 1,
+      seats: 1,
+      swell: 0.6,
+      attack: 0.35,
+      release: 1,
+      room: 0.45,
+      volume: 0,
+    },
     'The big tune': {
       swell: 0.95,
       vibrato: 0.8,
@@ -495,7 +505,7 @@ export const STRING_SECTION_DESCRIPTOR = wasmDeviceDescriptor(STRING_SECTION_DEV
       basses: 1,
       breath: 0.65,
       release: 0.5,
-      volume: -7,
+      volume: -5,
     },
     'Over the board': {
       place: 0.02,
@@ -505,9 +515,9 @@ export const STRING_SECTION_DESCRIPTOR = wasmDeviceDescriptor(STRING_SECTION_DEV
       release: 0.9,
       press: 0.35,
       apart: 0.7,
-      volume: 2,
+      volume: 4,
     },
-    'Cellos alone': { part: 4, swell: 0.75, vibrato: 0.65, slide: 0.5, room: 0.25, volume: 3 },
+    'Cellos alone': { part: 4, swell: 0.75, vibrato: 0.65, slide: 0.5, room: 0.25, volume: 1 },
     'Five soloists': {
       seats: 0,
       swell: 0.6,
@@ -515,7 +525,7 @@ export const STRING_SECTION_DESCRIPTOR = wasmDeviceDescriptor(STRING_SECTION_DEV
       width: 0.5,
       room: 0.12,
       slide: 0.45,
-      volume: 3,
+      volume: 5.5,
     },
     'A bow for each': {
       way: 1,

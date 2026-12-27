@@ -13,7 +13,7 @@ inline void Bowed<Of>::note_on(int note_id, float frequency, float gain) {
   if (!(gain >= 0.0f)) gain = 0.7f;
   frequency = kit::clamp(frequency, lowest_hz_, Of::kIs.highest_hz);
   gain = kit::clamp(gain, 0.02f, 1.0f);
-  note_off(note_id);  // a key that comes twice has been up between
+  let_go(note_id);  // a key that comes twice has been up between
   if (Key* twice = find(note_id)) *twice = Key();  // and at one moment it is the last that is meant
   if (!live_) {
     ++order_;
@@ -29,17 +29,26 @@ inline void Bowed<Of>::note_on(int note_id, float frequency, float gain) {
     }
     if (key.order < place->order) place = &key;
   }
-  if (place->id >= 0) note_off(place->id);
+  if (place->id >= 0) let_go(place->id);
   // How the line goes: keys of one chord do not count.
   const float gap = static_cast<float>(now_ - last_on_) / sample_rate();
   if (gap > kGathers) {
-    ask_.pace += 0.6f * (kit::clamp(gap, 0.08f, 1.6f) - ask_.pace);
+    // A run is one from its second note on.
+    ask_.pace += (gap < 0.5f * ask_.pace ? 0.9f : 0.6f) * (kit::clamp(gap, 0.08f, 1.6f) - ask_.pace);
     last_on_ = now_;
     bool held = false;
-    for (const Key& key : keys_) held = held || (key.id >= 0 && !key.brief);
+    for (const Key& key : keys_) held = held || (key.id >= 0 && !key.brief && key.leaves == 0);
     const float rest = held ? 0.0f : static_cast<float>(now_ - last_up_) / sample_rate();
     line_.hear(note_of(frequency), gain, gap, rest);
     ask_.tension = line_.tension();
+    ask_.tells = line_.tells();
+    reads_.hear(note_of(frequency), gain, gap, held, rest);
+    // What the bow goes on from is held until the next finger is down, and all else ends here.
+    for (Key& key : keys_) {
+      if (key.id < 0 || key.leaves == 0) continue;
+      if ((reads_.goes_on() || reads_.turns()) && !key.waiting) key.leaves = now_ + static_cast<long>(0.03f * sample_rate());
+      else let_go(key.id);
+    }
   }
   *place = Key();
   place->id = note_id;
@@ -54,9 +63,23 @@ template <class Of>
 inline void Bowed<Of>::note_off(int note_id) {
   if (note_id < 0) return;
   Key* key = find(note_id);
+  if (!key || key->leaves > 0) return;
+  last_up_ = now_;
+  if (reading() && stroke() == kLong && !key->waiting) {
+    // It may be only the moment between two notes of one bow.
+    const float lasted = static_cast<float>(now_ - key->born) / sample_rate();
+    key->leaves = now_ + 1 + static_cast<long>(kit::min(0.012f + 0.05f * lasted, 0.04f) * sample_rate());
+    return;
+  }
+  let_go(note_id);
+}
+
+template <class Of>
+inline void Bowed<Of>::let_go(int note_id) {
+  Key* key = note_id < 0 ? nullptr : find(note_id);
   if (!key) return;
   const int v = key->string;
-  last_up_ = now_;
+  const bool brief = reading() && stroke() == kLong && static_cast<float>(now_ - key->born) < 0.14f * sample_rate();
   // The hand has not moved yet: it plays the key first and leaves it then.
   if (key->waiting) {
     key->brief = true;
@@ -67,7 +90,7 @@ inline void Bowed<Of>::note_off(int note_id) {
   // Another key still held under this finger: the hand goes back to it.
   Key* back = nullptr;
   for (Key& other : keys_) {
-    if (other.id >= 0 && !other.brief && other.string == v && (!back || other.order > back->order)) back = &other;
+    if (other.id >= 0 && !other.brief && other.leaves == 0 && other.string == v && (!back || other.order > back->order)) back = &other;
   }
   if (back && sustains()) {
     move(v, *back);
@@ -78,6 +101,8 @@ inline void Bowed<Of>::note_off(int note_id) {
   }
   voices_[v].key = -1;
   voices_[v].arm.let_go();
+  // It was read as a long note and turns out to be a short one: the bow is off at once.
+  if (brief && !voices_[v].arm.slurred_on()) voices_[v].arm.leave(0.03f);
 }
 
 template <class Of>
@@ -133,9 +158,11 @@ inline float Bowed<Of>::cost(int v, float hz, bool can_take_held) const {
   // the end of the board there is nothing to press it on.
   if (v == chosen && up > -15.0f && (!Of::kIs.springs || up < Of::kIs.board_up)) sum -= 90.0f;
   if (voice.key >= 0) {
-    sum += can_take_held ? 70.0f : 1000.0f;
+    sum += can_take_held ? kHeld : 1000.0f;
   } else if (voice.arm.on()) {
-    sum += 2.0f;
+    // The same note again is a stroke back on the same string.
+    const bool again = (stroke() == kShort || stroke() == kThrown) && std::fabs(semitones(v, voice.hz) - up) < 0.3f;
+    sum += again ? -4.0f : 2.0f;
   }
   return sum;
 }
@@ -185,6 +212,23 @@ inline void Bowed<Of>::give_strings() {
   }
   if (count == 0) return;
 
+  // The fingers of one chord fall a little apart. Those that are down hardly sound yet, so with
+  // each that comes the hand finds the place for all of them, under the bow they have. A finger
+  // that came from another note sounds already.
+  const int fell = count;
+  int lies[kStrings];
+  long since = now_;
+  if (sustains()) {
+    for (int v = 0; v < kStrings && count < kStrings; ++v) {
+      Key* key = voices_[v].key >= 0 && bowed(v) && !voices_[v].came ? find(voices_[v].key) : nullptr;
+      if (!key || static_cast<float>(now_ - key->born) >= kGathers * sample_rate()) continue;
+      since = key->born < since ? key->born : since;
+      lies[count] = v;
+      waiting[count++] = key;
+    }
+  }
+  const bool late = count > fell;
+
   // Every way to lay the keys on the strings, and the cheapest of them.
   int best[kStrings] = {0, 1, 2, 3}, tried[kStrings];
   float least = 1.0e30f, price[kStrings][kStrings];
@@ -192,6 +236,11 @@ inline void Bowed<Of>::give_strings() {
   for (int i = 0; i < count; ++i) {
     ways *= kStrings;
     for (int v = 0; v < kStrings; ++v) price[i][v] = cost(v, waiting[i]->hz, true);
+  }
+  // A string that one of the chord has is free for another of it, and a finger rather stays.
+  for (int i = fell; i < count; ++i) {
+    for (int j = 0; j < count; ++j) price[j][lies[i]] -= kHeld;
+    for (int v = 0; v < kStrings; ++v) price[i][v] += v == lies[i] ? 0.0f : 3.0f;
   }
   for (int way = 0; way < ways; ++way) {
     int rest = way, used = 0;
@@ -205,6 +254,12 @@ inline void Bowed<Of>::give_strings() {
       tried[i] = v;
       sum += price[i][v];
     }
+    // Strings that are no neighbours do not lie under one bow, and it does not jump over one.
+    if (fits && count > 1 && stroke() != kPlucked) {
+      int low = kStrings, high = 0;
+      for (int i = 0; i < count; ++i) low = low < tried[i] ? low : tried[i], high = high > tried[i] ? high : tried[i];
+      sum += 6.0f * static_cast<float>(high - low + 1 - count);
+    }
     if (fits && sum < least) {
       least = sum;
       for (int i = 0; i < count; ++i) best[i] = tried[i];
@@ -213,9 +268,11 @@ inline void Bowed<Of>::give_strings() {
 
   // One bow for all of them, the other way than the last. Two strings lie under
   // the hair together; for a third the bow has to roll over, low to high.
-  way_ = -way_;
+  float hardest = 0.0f;
+  for (int i = 0; i < count; ++i) hardest = kit::max(hardest, waiting[i]->gain);
   bool idle = true;
   for (const Voice& voice : voices_) idle = idle && !voice.arm.on();
+  const Bow::Next bow = late ? Bow::Next{bow_.way(), bow_.at(), 1.0f, false} : bow_for(hardest);
   if (idle || stroke() == kPlucked) ask_.among = share_of(count);
   // There is one bow: where it goes to other strings it leaves the last ones, and
   // they ring on without it.
@@ -224,12 +281,61 @@ inline void Bowed<Of>::give_strings() {
       if (voices_[v].key < 0 && voices_[v].arm.lifting()) voices_[v].arm.leave(0.03f);
     }
   }
+  for (int i = fell; i < count; ++i) {
+    if (best[i] == lies[i]) continue;
+    voices_[lies[i]].key = -1;
+    voices_[lies[i]].arm.leave(0.006f);
+    voices_[lies[i]].left = true;
+  }
   for (int i = 0; i < count; ++i) {
+    if (i >= fell && best[i] == lies[i]) continue;
     int under = 0;
     for (int j = 0; j < count; ++j) under += best[j] < best[i] ? 1 : 0;
-    float wait = stroke() == kPlucked ? 0.016f * static_cast<float>(under) : (count > 2 && under > 1 ? 0.05f : 0.0f);
+    float wait = stroke() == kPlucked ? 0.016f * static_cast<float>(under) : rolls(count, under, hardest);
+    wait = kit::max(0.0f, wait - static_cast<float>(now_ - since) / sample_rate());
     wait += 0.014f * ask_.hand * hands_.uniform();
-    start(best[i], *waiting[i], wait, false, way_, false);
+    start(best[i], *waiting[i], wait, false, bow, false);
+  }
+  for (int i = 0; late && i < count; ++i) voices_[best[i]].fell_apart = true;
+}
+
+// Where the bow lies. Two strings that are neighbours it can draw for as long as it is
+// drawn, three only for a moment and only firmly, and what else is held is let ring under its
+// finger: a chord of four is two and two. It stays with the newest note, of a chord with the
+// highest, and goes back to what is still held when that is let go of.
+template <class Of>
+inline void Bowed<Of>::one_bow() {
+  if (stroke() == kPlucked) return;
+  int first = -1;
+  for (int v = 0; v < kStrings; ++v) {
+    if (bowed(v) && (first < 0 || voices_[v].began + static_cast<long>(kGathers * sample_rate()) > voices_[first].began)) first = v;
+  }
+  if (first < 0) {
+    if (!sustains()) return;
+    for (int v = 0; v < kStrings; ++v) {
+      if (voices_[v].key >= 0 && !voices_[v].arm.on() && !voices_[v].plucked) first = v;
+    }
+    const Key* key = first < 0 ? nullptr : find(voices_[first].key);
+    if (!key || key->brief || key->leaves > 0) return;
+    Voice& back = voices_[first];
+    back.arm.begin(ask_, stroke(), Bow::Next{bow_.way(), bow_.at(), 1.0f, false}, key->gain, 0.0f, false, hands_);
+    if (back.felt.pressed) back.arm.feed(back.felt.press);
+    newest_ = first;
+    return;
+  }
+  const int with = first + 1 < kStrings && bowed(first + 1) ? first + 1 : (first > 0 && bowed(first - 1) ? first - 1 : first);
+  for (int v = 0; v < kStrings; ++v) {
+    Voice& voice = voices_[v];
+    if (!voice.arm.on() || v == first || v == with || voices_[first].arm.waiting() || voices_[with].arm.waiting()) {
+      voice.over = 0.0f;
+      continue;
+    }
+    // Each finger of a chord has its moment under the bow before it rolls on, or a string that
+    // was touched a little before the others would never have spoken.
+    if (voice.fell_apart && static_cast<float>(now_ - voice.began) < kSpeaks * sample_rate()) continue;
+    voice.over += dt_;
+    const bool three = std::abs(v - first) == 2 && std::abs(with - first) == 1 && std::abs(v - with) == 1;
+    if (voice.over > (three ? 0.02f + 0.16f * smooth_step((voice.arm.strength() - 0.5f) * 3.0f) : 0.004f)) voice.arm.leave(0.045f), voice.over = -10.0f;
   }
 }
 
@@ -271,7 +377,7 @@ inline float Bowed<Of>::reach(int v, float hz) {
 // A key of its own on a string of its own.
 // `rolling` says that the hand comes from a note it rolled on.
 template <class Of>
-inline void Bowed<Of>::start(int v, Key& key, float wait, bool joined, float way, bool rolling) {
+inline void Bowed<Of>::start(int v, Key& key, float wait, bool joined, const Bow::Next& bow, bool rolling) {
   Voice& voice = voices_[v];
   if (voice.key >= 0) {
     for (Key& old : keys_) {
@@ -289,7 +395,9 @@ inline void Bowed<Of>::start(int v, Key& key, float wait, bool joined, float way
   voice.free = false;
   Roll roll;
   roll.draw(ask_.tension, ask_.pace, ask_.vibrato_delay, note_of(key.hz), rolling, ask_.hand, Of::kIs, hands_);
-  voice.hand.place(up, up == 0.0f || voice.light >= 1.0f, 0.13f * ask_.hand * hands_.gaussian(), roll);
+  Aim aim;
+  aim.draw(last_far_, up, ask_.hand, hands_);
+  voice.hand.place(up, up == 0.0f || voice.light >= 1.0f, aim, roll);
   // What a bow usually takes off the pitch is in the finger already.
   float flat = Of::kIs.flat + Of::kIs.flat_hz * key.hz - Of::kIs.flat_low * kit::clamp(Of::kIs.flat_low_note - note_of(key.hz), 0.0f, 16.0f);
   if (stroke() == kPlucked) flat = 0.0f;
@@ -297,13 +405,18 @@ inline void Bowed<Of>::start(int v, Key& key, float wait, bool joined, float way
   voice.hand.expect(flat);
   voice.ear.reset();
   voice.ear_time = 0.0f;
-  voice.arm.begin(ask_, stroke(), way, key.gain, wait, joined, hands_);
+  voice.arm.begin(ask_, stroke(), bow, key.gain, wait, joined, hands_);
+  strike(voice);
   if (voice.felt.pressed) voice.arm.feed(voice.felt.press);
   if (!joined && Of::kIs.springs && stroke() == kLong && ask_.pace < 0.32f) {
     voice.arm.runs();
     voice.comes = 0.999f;
     voice.taken = true;
   }
+  voice.began = now_;
+  voice.came = joined;
+  voice.fell_apart = false;
+  voice.over = 0.0f;
   newest_ = v;
 }
 
@@ -342,17 +455,22 @@ inline void Bowed<Of>::move(int v, Key& key) {
   }
   if (to != v) {
     // The keys under the old finger come along, or there would be no way back.
-    const float way = voice.arm.way();
+    const Bow::Next on = {voice.arm.way(), voice.arm.hair() * Of::kIs.hair, 1.0f, false};
     voice.key = -1;
     voice.arm.leave(0.012f, 0.004f + 0.008f * hands_.uniform());
     voice.left = true;
-    start(to, key, 0.0f, true, way, voice.hand.rolling());
+    start(to, key, 0.0f, true, sustains() ? on : bow_for(key.gain), voice.hand.rolling());
     // The bow goes on in its stroke. A pluck or a stroke for each key begins anew.
     if (sustains()) voices_[to].arm.carry(voice.arm);
     voices_[to].comes = 0.999f;
     voices_[to].taken = sustains();
     voices_[to].hand.carry(voice.hand, join);
     voices_[to].arm.take(ask_, join, hands_);
+    if (reading() && reads_.turns()) {
+      voices_[to].arm.turns(ask_, hands_);
+      voices_[to].arm.rolls_over();
+      voices_[to].arm.lightly();
+    }
     for (Key& other : keys_) {
       if (other.id >= 0 && other.string == v) other.string = to;
     }
@@ -365,12 +483,18 @@ inline void Bowed<Of>::move(int v, Key& key) {
   if (under(v) > 0.0f) voice.hand.count_from(12.0f * std::log2(from_open / voice.open_hz));
   Roll roll;
   roll.draw(ask_.tension, ask_.pace, ask_.vibrato_delay, note_of(key.hz), voice.hand.rolling(), ask_.hand, Of::kIs, hands_);
-  voice.hand.move(there, there == 0.0f || voice.light >= 1.0f, 0.1f * ask_.hand * hands_.gaussian(), join, roll);
-  voice.arm.next(ask_, key.gain, join, hands_);
+  Aim aim;
+  aim.draw(goes, there, ask_.hand, hands_);
+  voice.hand.move(there, there == 0.0f || voice.light >= 1.0f, aim, join, roll);
+  voice.arm.next(ask_, key.gain, join, hands_, join.far < 0.3f || (reading() && reads_.turns()));
+  strike(voice);
+  voice.began = now_;
+  voice.came = true;
+  voice.fell_apart = false;
   newest_ = v;
   if (!sustains()) {
-    way_ = -way_;
-    voice.arm.begin(ask_, stroke(), way_, key.gain, 0.0f, false, hands_);
+    voice.arm.begin(ask_, stroke(), bow_for(key.gain), key.gain, 0.0f, false, hands_);
+    strike(voice);
   }
   if (voice.felt.pressed) {
     voice.arm.feed(voice.felt.press);

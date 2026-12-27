@@ -259,7 +259,7 @@ export const DOUBLE_BASS_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'double-bass',
       preset: 'Slow solo',
-      params: { room: 0.14, volume: -18 },
+      params: { room: 0.14, volume: -15.5 },
     },
     effects: [{ deviceId: 'hall-reverb', preset: 'Tight chamber', params: { mix: 0.1 } }],
     preview: LOW_AND_SLOW,
@@ -440,7 +440,7 @@ export const DOUBLE_BASS_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'double-bass',
       preset: 'Iron at the bridge',
-      params: { hand: 0.35, room: 0.24, wood: 2, volume: -14 },
+      params: { hand: 0.35, room: 0.24, wood: 2, volume: -9 },
     },
     effects: [
       { deviceId: 'ambient-eq', preset: 'Open', params: { presence: -2, air: -5, highCut: 7000 } },
@@ -471,7 +471,7 @@ export const DOUBLE_BASS_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'double-bass',
       preset: 'Muted night',
-      params: { attack: 0.24, release: 0.7, room: 0.16, volume: -14 },
+      params: { attack: 0.24, release: 0.7, room: 0.16, volume: -16.5 },
     },
     effects: [{ deviceId: 'hall-reverb', preset: 'Tight chamber', params: { mix: 0.1 } }],
     preview: LARGE_CRADLE,
@@ -485,7 +485,7 @@ export const DOUBLE_BASS_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'double-bass',
       preset: 'Thunder tremolo',
-      params: { press: 0.46, place: 0.34, mute: 0.4, wood: 2, room: 0.24 },
+      params: { press: 0.46, place: 0.34, mute: 0.4, wood: 2, room: 0.24, volume: -10 },
     },
     effects: [{ deviceId: 'hall-reverb', preset: 'Room', params: { mix: 0.12 } }],
     preview: FAR_THUNDER,

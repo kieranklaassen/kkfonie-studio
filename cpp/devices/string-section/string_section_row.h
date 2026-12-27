@@ -88,7 +88,7 @@ class Row {
       const Key* key = held >= 0 ? &keys[held] : nullptr;
       player.step(ask, key ? &key->felt : nullptr, key ? key->gain : 0.7f, dt);
       busy = busy || player.sounds() || player.rings();
-      const int p = static_cast<int>(&player - players), drawn = player.rests() ? 0 : (player.is_short() ? 2 : 1);
+      const int p = static_cast<int>(&player - players), drawn = player.is_thrown() ? kThrownWood[group_] : (player.rests() ? 0 : (player.is_short() ? 2 : 1));
       if (player.sounds() && drawn != drawn_[p]) takes_wood(p, drawn);
       if (player.asks_wood()) tell(p);
     }
@@ -114,7 +114,7 @@ class Row {
       round_a_[p] = std::exp(-kTwoPi * players[p].round_hz(ask.harmonics) / rate_);
       // Drawn hair is hoarse rather than sharp, and nothing of it is heard under the note; a
       // pluck or a landing bow is left as it is.
-      const float hoarse = players[p].rests() ? 1.0f : kTwoPi * kRub / (rate_ + kTwoPi * kRub);
+      const float hoarse = players[p].rests() ? 1.0f : kTwoPi * kRub[group_][players[p].brief() ? 1 : 0] / (rate_ + kTwoPi * kRub[group_][players[p].brief() ? 1 : 0]);
       const float thin = players[p].rests() ? 0.0f : kTwoPi * players[p].hz / (rate_ + kTwoPi * players[p].hz);
       thin_[p] += (thin - thin_[p]) * (still ? 1.0f : 0.35f);
       hoarse_[p] += (hoarse - hoarse_[p]) * (still ? 1.0f : 0.35f);
@@ -269,7 +269,7 @@ class Row {
     }
     for (int k = 0; k < kWoodRows; ++k) {
       const float hz = woods_[0].stands[k][p];
-      woods_[2].plain[k][p] = woods_[0].plain[k][p] * db_to_gain(outline(kLeanAt, kLean[group_], hz));
+      woods_[2].plain[k][p] = woods_[0].plain[k][p] * db_to_gain(outline(kLeanAt[group_], kLean[group_], hz));
       woods_[2].veiled[k][p] = woods_[0].veiled[k][p];
       woods_[2].stands[k][p] = hz;
       woods_[2].narrow[k][p] = woods_[0].narrow[k][p];

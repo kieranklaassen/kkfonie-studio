@@ -399,7 +399,14 @@
     {
       "key": "stroke",
       "name": "Stroke",
-      "choices": ["Long bow", "Short strokes", "Thrown bow", "Tremolo", "Plucked"],
+      "choices": [
+        "Long bow",
+        "Short strokes",
+        "Thrown bow",
+        "Tremolo",
+        "Plucked",
+        "Reads the line"
+      ],
       "default": 0,
       "description": "What the right hand does with a key: draws the bow, bites and stops the string, throws the bow so that it rings after each touch, trembles, or plucks."
     },
@@ -596,7 +603,9 @@
     }
   ],
   "presets": {
-    "Slow solo": {},
+    "Slow solo": {
+      "volume": -11.5
+    },
     "Between two others": {
       "vibrato": 0.25,
       "speed": 0.4,
@@ -606,7 +615,8 @@
       "room": 0.16,
       "touch": 0.85,
       "release": 0.28,
-      "rosin": 0.2
+      "rosin": 0.2,
+      "volume": -11.5
     },
     "Autumn song": {
       "wood": 2,
@@ -617,7 +627,8 @@
       "speed": 0.62,
       "press": 0.58,
       "attack": 0.17,
-      "room": 0.36
+      "room": 0.36,
+      "volume": -10.5
     },
     "Veiled C string": {
       "string": 1,
@@ -641,7 +652,7 @@
       "room": 0.1,
       "wood": 1,
       "sympathy": 0.8,
-      "volume": -10.5
+      "volume": -12
     },
     "Near the bridge": {
       "place": 0.8,
@@ -651,7 +662,7 @@
       "attack": 0.1,
       "release": 0.4,
       "room": 0.24,
-      "volume": -7.0
+      "volume": -9.5
     },
     "Broken glass": {
       "place": 1,
@@ -662,7 +673,7 @@
       "release": 1,
       "room": 0.5,
       "hand": 0.5,
-      "volume": -4.0
+      "volume": -8
     },
     "Breath on the board": {
       "place": 0,
@@ -684,7 +695,7 @@
       "release": 0.9,
       "place": 0.24,
       "room": 0.3,
-      "volume": -10.0
+      "volume": -12.5
     },
     "Round under a finger": {
       "stroke": 4,
@@ -717,7 +728,7 @@
       "mute": 0.35,
       "room": 0.45,
       "release": 0.35,
-      "volume": -6.5
+      "volume": -12.5
     },
     "Thrown bow": {
       "stroke": 2,
@@ -725,7 +736,8 @@
       "leftHand": 2,
       "press": 0.54,
       "release": 0.8,
-      "room": 0.24
+      "room": 0.24,
+      "volume": -10.5
     },
     "Dry short bows": {
       "stroke": 1,
@@ -736,7 +748,7 @@
       "room": 0.06,
       "rosin": 0.6,
       "place": 0.56,
-      "volume": -5.0
+      "volume": -7
     },
     "Pale harmonics": {
       "leftHand": 3,
@@ -746,7 +758,7 @@
       "sympathy": 0.9,
       "room": 0.52,
       "press": 0.42,
-      "volume": -11.5
+      "volume": -13
     },
     "Open drone": {
       "leftHand": 2,
@@ -759,7 +771,8 @@
       "press": 0.62,
       "place": 0.24,
       "rosin": 0.6,
-      "room": 0.42
+      "room": 0.42,
+      "volume": -11
     }
   },
   "origin": {

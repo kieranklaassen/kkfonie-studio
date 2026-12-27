@@ -23,13 +23,13 @@ constexpr bowed::Instrument a_double_bass() {
   it.turns_soft = 5.6f, it.turns_loud = 2.1f;
   it.soft_far = 20.0f, it.loud_far = 3.0f, it.leans_press = 0.1f, it.leans_roll = 2.8f;
   it.touches = 0.05f, it.touches_more = 2.6f, it.rings = 2.6f, it.springs = true;
-  it.moves = 0.8f, it.opens = 1.0f, it.sways_least = 0.5f, it.roll_floats = 1.7f;
+  it.moves = 0.8f, it.opens = 0.25f, it.brightens = -5.0f, it.brightens_to = 0.4f, it.sways_least = 0.5f, it.roll_floats = 1.7f;
   it.plain_edge = 24.0f, it.thins = 0.75f, it.pads = 0.3f;
 
   it.spans = 3.0f, it.easy_up = 7.0f, it.board_up = 26.0f, it.high_costs = 1.3f, it.high_costs_top = 0.2f, it.open_costs = 14.0f;
   it.way_near = 0.046f, it.way_step = 0.04f, it.way_leap = 0.018f;
   it.slide_least = 0.13f, it.slide_more = 0.14f, it.slide_far = 0.014f;
-  it.roll = 0.62f, it.roll_low = 43.0f, it.roll_low_span = 14.0f, it.roll_narrows = 0.45f, it.roll_slows = 0.15f;
+  it.roll = 0.8f, it.roll_low = 43.0f, it.roll_low_span = 14.0f, it.roll_narrows = 0.45f, it.roll_slows = 0.15f;
   it.flat = 9.0f, it.flat_hz = 0.04f, it.flat_low = 0.2f, it.flat_low_note = 45.0f;
   it.trembles = 17.0f, it.trembles_low = 1.0f, it.trembles_low_note = 43.0f, it.trembles_high = 0.05f, it.trembles_high_hz = 200.0f;
 

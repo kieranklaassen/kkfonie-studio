@@ -7,6 +7,7 @@ using Played = livemix::SoloViola;
 }
 
 #include "bowed_lines.h"
+#include "bowed_person.h"
 
 using namespace bowed_measure;
 
@@ -29,6 +30,8 @@ int main() {
   spec.max_peak = 1.01f;
   all_of(spec);
   edges(solo_viola::Viola::kIs, kin.lowest, kin.open[0]);
+  one_person(solo_viola::Viola::kIs.hair);
+  starts_speak(kin.lowest);
   low_notes_are_veiled();
   return finish("solo-viola");
 }

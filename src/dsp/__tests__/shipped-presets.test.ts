@@ -14,11 +14,17 @@
 //
 // which adds what is missing and never changes what is there.
 //
-// One change was made by hand: the Compressor's four presets carry more
+// Two changes were made by hand. The first: the Compressor's four presets carry more
 // Make-up than they shipped with (Gentle 2 → 5.51 dB, Voice 4 → 11.85, Glue
 // 1 → 2.35, Limit 0 → 3.42), from when the device began to take the browser
 // node's own make-up off again. The numbers moved so that the sound of each
 // name did not.
+//
+// And a second one: the Volume of the presets of the four bowed soloists and
+// the string section, from when their bow was built anew and played some of
+// them up to 15 dB louder and others softer. Each was moved by what the new
+// bow had changed, so that every name is as loud as it shipped, within 2 dB
+// (the section's short bows are 4 dB softer, for their peaks).
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'

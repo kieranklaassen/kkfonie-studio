@@ -19,6 +19,8 @@
 // - There is no copy of anything, no chorus and no envelope: a chord is loud
 //   because the bows go fast and beats because no two people are quite in tune.
 
+#include "../../kit/bowed/phrase.h"
+#include "../../kit/bowed/reads.h"
 #include "../../kit/kit.h"
 #include "params.gen.h"
 #include "string_section_row.h"
@@ -72,7 +74,7 @@ class StringSection : public kit::DeviceBase<string_section::kNumParams> {
   bool takes(int index, float note, float* shift) const;
   static float deeper(float note) { return note - 12.0f > 23.5f ? -12.0f : 0.0f; }
   float moves(const Unit& unit, int key) const;
-  string_section::Gesture gesture(int group, const string_section::Key& key, float goes);
+  string_section::Gesture gesture(int group, const string_section::Key& key, float goes, bool sounds);
   void cue(string_section::Player& player, int key, const string_section::Gesture& gesture);
   string_section::Player& player(int index) { return rows_[index >> 2].players[index & 3]; }
   const string_section::Player& player(int index) const { return rows_[index >> 2].players[index & 3]; }
@@ -84,7 +86,7 @@ class StringSection : public kit::DeviceBase<string_section::kNumParams> {
   string_section::Stage stage_;
   string_section::Room room_;
   string_section::Asked ask_;
-  kit::Rng hands_;
+  kit::Rng hands_, bows_;
   kit::ControlClock clock_;
   kit::IdleGate idle_;
   kit::Smoother volume_, room_mix_, mute_;
@@ -93,15 +95,21 @@ class StringSection : public kit::DeviceBase<string_section::kNumParams> {
   Unit units_[kMostUnits];
   int unit_count_ = 0, playing_ = 0;
   float middle_[string_section::kGroups] = {};
+  bowed::Phrase phrases_[string_section::kGroups];  // where the line of a group is
+  long told_[string_section::kGroups] = {};         // and when it last heard a key of it
   float ways_[string_section::kGroups] = {};
   int strokes_[string_section::kGroups] = {};
+  long turned_[string_section::kGroups] = {};  // when the bow of a group last turned
   // How each group takes the swell: a little behind, and with a tide of its own.
   string_section::Wander tides_[string_section::kGroups], lags_[string_section::kGroups];
   float swells_[string_section::kGroups] = {};
+  bool rested_ = false;  // a stroke that comes later than the row before it had them
   float dt_ = 1.0f / 750.0f, pace_ = 1.0f, usual_ = 0.65f;
   float muted_ = 0.0f, seats_gain_ = 1.0f;
   float returns_in_ = 0.0f;  // seconds until the keys that are held are dealt again, or 0
-  long now_ = 0, last_on_ = 0;
+  long now_ = 0, last_on_ = 0, last_up_ = 0;
+  bowed::Reads reads_;
+  bool reading_ = false;  // the way is told from the keys and not by the knob
   uint32_t count_ = 0;
   bool live_ = false, dealt_ = true, again_ = false, slept_ = true;
 };

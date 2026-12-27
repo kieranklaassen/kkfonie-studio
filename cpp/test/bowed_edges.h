@@ -21,7 +21,7 @@ inline void a_bow_that_waits_keeps_its_weight(const Instrument& is) {
     rng.seed(seed);
     RightArm arm;
     for (float wait : {0.0f, 0.064f, 0.064f}) {
-      arm.begin(ask, kLong, 1.0f, 0.8f, wait, false, rng);
+      arm.begin(ask, kLong, bowed::Bow::Next{}, 0.8f, wait, false, rng);
       bool whole = true;
       for (int i = 0; i < 600; ++i) {
         arm.step(ask, is.strings[3].impedance, 0.1f, 1.0f / is.highest_hz, 1, 0.0f, 1.0f / 1500.0f, rng);

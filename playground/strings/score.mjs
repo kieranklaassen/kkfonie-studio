@@ -3,6 +3,8 @@ export const scenes = [
   {
     name: 'A soft, over the fingerboard',
     at: 0,
+    soft: 1.45,
+    loose: true,
     bpm: 54,
     wait: 0.5,
     shape: [
@@ -47,6 +49,8 @@ export const scenes = [
   {
     name: 'C plucked',
     at: 100,
+    soft: 1.35,
+    bar: 3,
     bpm: 138,
     wait: 0.7,
     shape: [
@@ -123,6 +127,8 @@ export const scenes = [
   {
     name: 'H home',
     at: 308,
+    soft: 1.45,
+    loose: true,
     bpm: 52,
     shape: [
       [0, 0.85],
@@ -131,20 +137,40 @@ export const scenes = [
       [14, 1.0],
       [18, 0.82],
       [22, 0.66],
-      [24, 0.6],
+      [22.5, 0.62],
+      [23.6, 0.7],
+    ],
+  },
+  {
+    name: 'I whistled, on fingers that only touch',
+    at: 332,
+    soft: 1.45,
+    loose: true,
+    bpm: 60,
+    wait: 0.3,
+    shape: [
+      [0, 0.92],
+      [4, 1],
+      [12, 1.04],
+      [18, 0.98],
+      [24, 0.9],
+      [28, 0.75],
+      [32, 0.6],
     ],
   },
 ]
-export const END = 334
+export const END = 364
 const p = 0.22,
   mp = 0.36,
   mf = 0.5,
   f = 0.7,
   ff = 0.88,
   fff = 1
+// Forty players at their loudest want room over them; the mix gives it back.
+export const LOW = -9
 const S = (part) => ({
   id: 'string-section',
-  set: { part, seats: part === 'Basses' ? 'Four each' : 'Eight each' },
+  set: { part, seats: part === 'Basses' ? 'Four each' : 'Eight each', volume: LOW },
   segs: [],
 })
 export const voices = {
@@ -160,7 +186,7 @@ export const voices = {
 }
 const add = (v, at, way, dyn, text, more = {}) =>
   voices[v].segs.push({ at, way, dyn: dyn.map(([b, d]) => [at + b, d]), text, ...more })
-const tasto = { place: 0.12, mute: 0.25, vibrato: 0.18, press: 0.4, attack: 0.5, release: 0.9 }
+const tasto = { place: 0.19, mute: 0.15, vibrato: 0.36, press: 0.45, attack: 0.5, release: 0.9 }
 
 // A. Everybody under a cloth: chords that come and go like breath, over the fingerboard.
 add(
@@ -253,16 +279,16 @@ add(
   12,
   'long',
   [
-    [0, 0.1],
-    [2, 0.3],
-    [4, 0.2],
-    [8, 0.34],
-    [11, 0.42],
-    [16, 0.2],
-    [20, 0.05],
+    [0, 0.2],
+    [2, 0.4],
+    [4, 0.34],
+    [8, 0.45],
+    [11, 0.52],
+    [16, 0.34],
+    [20, 0.1],
   ],
   '-/2 D4/.75 E4/.75 G4/2.5, -/.5 C5/1.5 A4/.5 F4/.5 G4/2.5, -/.5 E4/1 D4/.5 C#4/1 D4/3.6,',
-  { place: 0.19, mute: 0.15, vibrato: 0.3, press: 0.42, attack: 0.2 },
+  { place: 0.4, mute: 0, vibrato: 0.5, press: 0.5, attack: 0.16, release: 0.4 },
 )
 
 // B. One long tune, first the cellos, then everybody; joined, to the top and down again.
@@ -317,7 +343,7 @@ add(
     [32, 0.5],
   ],
   tuneB,
-  { ...sing, vibrato: 0.5 },
+  { ...sing, vibrato: 0.5, place: 0.24 },
 )
 add(
   'cb',
@@ -358,8 +384,8 @@ add(
     [34, 0.42],
     [40, 0.5],
     [44, 0.6],
-    [49, 0.9],
-    [53, 0.92],
+    [49, 0.72],
+    [53, 0.76],
     [58, 0.6],
     [63, 0.35],
     [68, 0.05],
@@ -385,9 +411,9 @@ add(
     [38, 0.55],
     [42, 0.5],
     [46, 0.72],
-    [49.5, 0.97],
-    [53, 0.98],
-    [57, 0.75],
+    [49.5, 0.84],
+    [53, 0.86],
+    [57, 0.7],
     [62, 0.42],
     [66, 0.12],
     [68, 0.05],
@@ -408,9 +434,9 @@ add(
     [9, 0.7],
     [13, 0.5],
     [16, 0.72],
-    [18, 0.96],
-    [22, 1],
-    [25, 0.85],
+    [18, 0.88],
+    [22, 0.92],
+    [25, 0.8],
     [28, 0.6],
     [32, 0.3],
     [35.5, 0.04],
@@ -423,11 +449,11 @@ add(
   80,
   'long',
   [
-    [0, 0.6],
-    [2, 0.8],
-    [6, 0.95],
-    [9, 0.8],
-    [12, 0.6],
+    [0, 0.34],
+    [2.5, 0.66],
+    [6, 0.86],
+    [9, 0.74],
+    [12, 0.56],
     [16, 0.35],
     [19.5, 0.06],
   ],
@@ -447,8 +473,8 @@ add(
     [9, 0.56],
     [13, 0.44],
     [16, 0.7],
-    [19, 0.86],
-    [21.5, 0.96],
+    [19, 0.8],
+    [21.5, 0.88],
     [24, 0.8],
     [27, 0.86],
     [29, 0.6],
@@ -643,7 +669,7 @@ add(
 )
 
 // E. Thrown: feathers first, then stones.
-const fly = { place: 0.36, mute: 0, vibrato: 0.15, press: 0.46, attack: 0.02, release: 0.5 }
+const fly = { place: 0.4, mute: 0, vibrato: 0.15, press: 0.46, attack: 0.02, release: 0.5 }
 const eD = 'D5/.25> A4 D5 F5 E5 D5 C5 A4',
   eB = 'Bb4> F4 Bb4 D5 F5 D5 C5 Bb4',
   eC = 'C5> G4 C5 E5 G5 E5 D5 C5',
@@ -860,35 +886,35 @@ add(
   215,
   'long',
   [
-    [0, 0.05],
+    [0, 0.2],
     [3, 0.5],
-    [5, 0.3],
+    [5, 0.34],
     [7, 0.55],
     [10, 0.4],
-    [14, 0.6],
-    [17, 0.75],
-    [20, 0.9],
-    [22.5, 1],
-    [24, 0.7],
-    [28, 0.1],
+    [14, 0.55],
+    [17, 0.66],
+    [20, 0.78],
+    [22.5, 0.88],
+    [24, 0.66],
+    [28, 0.12],
   ],
   'D3/1.5 Eb3/.5 D3/2.5, -/.5 F3/.75 Ab3/.75~ G3/2 E3/1 Eb3/1.5, -/.5 | A3/1 Bb3/.5 Db4/1.5~ C4/1 A3/1 | D4/.75 Eb4/.75 Gb4/1.5~ F4/.5 Ab4/1.5~ G4/.5 A4/2~ D4/3,',
   {
     ...sing,
     placeTo: [
-      [215, 0.95],
-      [220, 0.85],
-      [225, 0.5],
-      [230, 0.3],
-      [237, 0.35],
-      [241, 0.1],
+      [215, 0.5],
+      [220, 0.46],
+      [225, 0.4],
+      [230, 0.36],
+      [237, 0.4],
+      [241, 0.26],
     ],
     vibratoTo: [
-      [215, 0.05],
-      [221, 0.25],
-      [230, 0.7],
-      [237, 0.85],
-      [242, 0.1],
+      [215, 0.3],
+      [221, 0.4],
+      [230, 0.62],
+      [237, 0.8],
+      [242, 0.3],
     ],
   },
 )
@@ -906,7 +932,7 @@ const run = {
 add(
   'sv',
   244,
-  'long',
+  'reads',
   [
     [0, 0.7],
     [3, 0.55],
@@ -922,7 +948,7 @@ add(
 add(
   'sv',
   260,
-  'throw',
+  'reads',
   [
     [0, 0.5],
     [8, 0.85],
@@ -935,7 +961,7 @@ add(
 add(
   'sa',
   276,
-  'long',
+  'reads',
   [
     [0, 0.75],
     [4, 0.95],
@@ -947,14 +973,14 @@ add(
 add(
   'sc',
   284,
-  'long',
+  'reads',
   [
     [0, 0.8],
-    [5, 1],
-    [8, 0.95],
+    [5, 0.92],
+    [8, 0.9],
   ],
   'C3/.25> D3 E3 F3 G3 A3 Bb3 C4 D4> C4 Bb3 A3 G3 F3 E3 D3 | C#3> E3 G3 Bb3 A3 G3 E3 C#3 A2> C#3 E3 G3 A3> C#4 E4 G4',
-  { ...run, vibrato: 0.45 },
+  { ...run, press: 0.46, vibrato: 0.45 },
 )
 add(
   'sb',
@@ -1010,7 +1036,7 @@ const up = (o) => at(all1, o),
 add(
   'v1',
   292,
-  'long',
+  'reads',
   [
     [0, 0.7],
     [3.8, 1],
@@ -1023,7 +1049,7 @@ add(
 add(
   'v2',
   292,
-  'long',
+  'reads',
   [
     [0, 0.7],
     [3.8, 1],
@@ -1036,7 +1062,7 @@ add(
 add(
   'va',
   292,
-  'long',
+  'reads',
   [
     [0, 0.7],
     [3.8, 1],
@@ -1049,7 +1075,7 @@ add(
 add(
   'vc',
   292,
-  'long',
+  'reads',
   [
     [0, 0.7],
     [3.8, 1],
@@ -1062,13 +1088,13 @@ add(
 add(
   'cb',
   292,
-  'each',
+  'long',
   [
-    [0, 0.85],
-    [8, 1],
+    [0, 0.7],
+    [8, 0.8],
   ],
   'D2/1> A1 D2 A1 | Bb1> G1 A1> A1>',
-  { ...bite, attack: 0.04 },
+  { ...bite, press: 0.34, attack: 0.08 },
 )
 const shake = {
   place: 0.5,
@@ -1137,14 +1163,16 @@ add(
   'D2/1> C2 Bb1 G1 A1/1',
   { ...sing, press: 0.56, attack: 0.04, vibrato: 0.4 },
 )
-const hammer = { ...bite, press: 0.58, release: 0.5, vibrato: 0.6, attack: 0.02 }
+const hammer = { ...bite, press: 0.42, release: 0.5, vibrato: 0.6, attack: 0.03 }
+// Low strings speak when they are drawn, not when they are pressed.
+const heave = { ...hammer, press: 0.32, attack: 0.05 }
 add(
   'v1',
   305,
   'each',
   [
-    [0, 1],
-    [3, 1],
+    [0, 0.82],
+    [3, 0.82],
   ],
   'D5+A5/.42>, -/.58 C#5+A5/.42>, -/.58 D5+D6/.8>, -/.2',
   hammer,
@@ -1154,8 +1182,8 @@ add(
   305,
   'each',
   [
-    [0, 1],
-    [3, 1],
+    [0, 0.82],
+    [3, 0.82],
   ],
   'A4+F5/.42>, -/.58 G4+E5/.42>, -/.58 A4+F#5/.8>, -/.2',
   hammer,
@@ -1165,33 +1193,33 @@ add(
   305,
   'each',
   [
-    [0, 1],
-    [3, 1],
+    [0, 0.74],
+    [3, 0.74],
   ],
   'A3+F4/.42>, -/.58 A3+E4/.42>, -/.58 A3+D4/.8>, -/.2',
-  hammer,
+  heave,
 )
 add(
   'vc',
   305,
   'each',
   [
-    [0, 1],
-    [3, 1],
+    [0, 0.74],
+    [3, 0.74],
   ],
   'D2+A2/.42>, -/.58 A2+E3/.42>, -/.58 D2+A2/.8>, -/.2',
-  hammer,
+  heave,
 )
 add(
   'cb',
   305,
   'each',
   [
-    [0, 1],
-    [3, 1],
+    [0, 0.74],
+    [3, 0.74],
   ],
   'D2/.42>, -/.58 A1/.42>, -/.58 D2/.8>, -/.2',
-  hammer,
+  heave,
 )
 
 // H. Home: the cloth again, a last look at the tune, whistles and one pluck.
@@ -1256,23 +1284,22 @@ add(
   308,
   'long',
   [
-    [1, 0.15],
-    [4, 0.45],
-    [6, 0.35],
+    [1, 0.27],
+    [4, 0.46],
+    [6, 0.4],
     [8, 0.5],
-    [12, 0.25],
-    [15, 0.05],
+    [12, 0.35],
+    [15, 0.1],
   ],
   '-/1.5 A4/1.5 D5/.6 E5/.6 F#5/2.4 E5/.5 D5/.9, B4/1 D5/1 C#5/2.2, -/.4 D5/4,',
   {
     ...sing,
-    place: 0.24,
-    mute: 0.1,
+    place: 0.48,
     vibratoTo: [
-      [308, 0.3],
-      [313, 0.55],
-      [320, 0.3],
-      [324, 0.03],
+      [308, 0.35],
+      [313, 0.7],
+      [320, 0.5],
+      [324, 0.2],
     ],
   },
 )
@@ -1281,10 +1308,10 @@ add(
   320,
   'long',
   [
-    [0, 0.04],
-    [4, 0.2],
-    [8, 0.12],
-    [11.5, 0.02],
+    [0, 0.08],
+    [4, 0.4],
+    [8, 0.3],
+    [11.5, 0.05],
   ],
   'D6/4 A6/7.2,',
   { ...tasto, place: 0.3, fingers: 'Harmonics' },
@@ -1300,3 +1327,145 @@ add(
   '-/1.5 D2/2.5',
   { ...pluck, release: 3 },
 )
+
+// I. The tune once more, and nobody presses a string down. The solo violin has it, the solo
+// cello climbs through what is in one string, and the desks hold what is in theirs.
+const touched = {
+  place: 0.34,
+  mute: 0,
+  vibrato: 0.2,
+  press: 0.5,
+  attack: 0.12,
+  release: 1.1,
+  slide: 0,
+  fingers: 'Harmonics',
+}
+const breathes = [
+  [0, 0.2],
+  [2, 0.45],
+  [4, 0.3],
+  [6, 0.5],
+  [8, 0.35],
+  [11, 0.62],
+  [16, 0.4],
+  [19, 0.58],
+  [24, 0.4],
+  [28, 0.1],
+]
+add(
+  'sv',
+  332,
+  'long',
+  [
+    [0, 0.4],
+    [4.5, 0.62],
+    [8, 0.45],
+    [11, 0.75],
+    [16, 0.5],
+    [20, 0.65],
+    [28, 0.2],
+  ],
+  '-/2 A5/1 D6/.5 E6/.5 F#6/2.5 E6/.5 D6/.9, -/.1 | B5/1 D6/1 A6/1.5 F#6/.5 E6/1.8, -/.2 | F#6/1 E6/.5 D6/.5 B5/1 A5/1 D6/4,',
+  touched,
+)
+add(
+  'sc',
+  332,
+  'long',
+  [
+    [0, 0.45],
+    [8, 0.6],
+    [14, 0.7],
+    [22, 0.55],
+    [28, 0.3],
+  ],
+  'D4/.5 A4/.5 D5/.9, -/6.1 | G4/.5 D5/.5 G5/.9, -/2.1 | A4/.5 E5/.5 A5/.9, -/2.1 | -/4 | D4/.5 A4/.5 D5/.5 F#5/.5 A5/2.8,',
+  touched,
+)
+add(
+  'v1',
+  334,
+  'long',
+  breathes,
+  'A5/3 F#6/2.9, -/.1 | G5/2 B5/2 | E6/3.9, -/.1 | D6/4 | D6+A6/5.8,',
+  touched,
+)
+add(
+  'v2',
+  334,
+  'long',
+  breathes,
+  'D5/3 A5/2.9, -/.1 | D5/2 G5/2 | A5/3.9, -/.1 | B5/4 | A5/5.8,',
+  touched,
+)
+add(
+  'va',
+  333,
+  'long',
+  breathes,
+  'A4/4 D5/2.9, -/.1 | B4/2 D5/2 | E5/3.9, -/.1 | G4/4 | D5/6,',
+  touched,
+)
+add('vc', 332, 'long', breathes, 'D4/8 | G3/3.9, -/.1 | A4/3.9, -/.1 | G4/4 | D4/7,', touched)
+add('cb', 332, 'long', breathes, 'D2/7.9, -/.1 | G2/3.9, -/.1 | A2/3.9, -/.1 | G2/4 | D2/7,', {
+  ...tasto,
+  press: 0.5,
+  vibrato: 0.2,
+})
+add(
+  'sb',
+  356,
+  'pluck',
+  [
+    [0, 0.42],
+    [4, 0.42],
+  ],
+  'D2/4',
+  { ...pluck, release: 3 },
+)
+
+// Who is a breath ahead of the others and who is behind them, in seconds.
+export const lead = {
+  v1: 0,
+  sv: -0.006,
+  v2: 0.006,
+  va: 0.008,
+  sa: 0,
+  vc: 0.002,
+  sc: -0.002,
+  cb: -0.008,
+  sb: -0.006,
+}
+export const desk = {
+  // level, place from left to right, how much of it goes to the hall
+  L: {
+    v1: [-1.5, 0, -6, 4.4],
+    v2: [0, 0, -6, 5.2],
+    va: [1.5, 0, -5.5, 5.6],
+    vc: [2, 0, -6.5, 4.8],
+    cb: [3, 0, -9, 6.4],
+    sv: [-5, -0.22, -5, 4.2],
+    sa: [-3, 0.1, -5, 4.6],
+    sc: [-4, 0.2, -5.5, 4.2],
+    sb: [-3, 0.35, -9.5, 5],
+  },
+  walls: 1.4,
+  hall: 1.7,
+  air: 3,
+  // the hand of whoever recorded it, on the quiet scenes, and on scene G, which goes from one
+  // player to everybody: a beat, and dB from there on
+  ride: [
+    [0, 5],
+    [32, 4.5],
+    [100, 3.5],
+    [148, 6.5],
+    [180, 2.5],
+    [212, 4],
+    [244, 5],
+    [292, 1.5],
+    [299, 0.5],
+    [304.5, -1.5],
+    [308, 7],
+    [332, 7],
+  ],
+}

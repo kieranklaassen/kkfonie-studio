@@ -297,7 +297,7 @@ export const SOLO_VIOLA_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'solo-viola',
       preset: 'Slow solo',
-      params: { room: 0.14, volume: -13 },
+      params: { room: 0.14, volume: -15.5 },
     },
     effects: [{ deviceId: 'hall-reverb', preset: 'Tight chamber', params: { mix: 0.12 } }],
     preview: INSIDE_A_SIXTH,
@@ -393,7 +393,7 @@ export const SOLO_VIOLA_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'solo-viola',
       preset: 'Near the bridge',
-      params: { room: 0.14, volume: -12 },
+      params: { room: 0.14, volume: -8 },
     },
     effects: [
       { deviceId: 'ambient-eq', preset: 'Open', params: { low: 1, air: -5, highCut: 9000 } },
@@ -409,7 +409,7 @@ export const SOLO_VIOLA_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'solo-viola',
       preset: 'Broken glass',
-      params: { hand: 0.35, room: 0.24, wood: 2, volume: -5.5 },
+      params: { hand: 0.35, room: 0.24, wood: 2, volume: 0 },
     },
     effects: [
       { deviceId: 'ambient-eq', preset: 'Open', params: { presence: -2, air: -6, highCut: 7500 } },
@@ -426,7 +426,7 @@ export const SOLO_VIOLA_PRESETS: readonly FactoryPreset[] = [
     instrument: {
       deviceId: 'solo-viola',
       preset: 'Breath on the board',
-      params: { attack: 0.3, room: 0.2, volume: -19.5 },
+      params: { attack: 0.3, room: 0.2, volume: -12 },
     },
     effects: [{ deviceId: 'hall-reverb', preset: 'Tight chamber', params: { mix: 0.13 } }],
     preview: MIST,

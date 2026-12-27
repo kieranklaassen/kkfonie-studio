@@ -49,6 +49,8 @@ inline void StringSection::apply(int id) {
       break;
     case kWay: {
       const int way = static_cast<int>(x + 0.5f);
+      reading_ = way == kReads;
+      if (reading_) break;
       again_ = again_ || (live_ && way != ask_.way);
       ask_.way = way;
       break;
@@ -87,15 +89,22 @@ inline void StringSection::wake() {
   for (kit::Smoother* s : smoothers) s->snap(s->target);
   clock_.counter = 0;
   hands_.seed(0x57A6Eu + 7919u * count_);
+  bows_.seed(0xB0157u + 6101u * count_);
   pace_ = 1.0f;
+  rested_ = false;
   usual_ = 0.0f;
+  reads_.reset();
+  last_up_ = now_ - static_cast<long>(sample_rate());
   last_on_ = now_ - static_cast<long>(sample_rate());
   again_ = false;
   returns_in_ = 0.0f;
   for (int g = 0; g < kGroups; ++g) {
     middle_[g] = 0.0f;
+    phrases_[g].reset();
+    told_[g] = now_ - static_cast<long>(sample_rate());
     ways_[g] = -1.0f;
     strokes_[g] = 0;
+    turned_[g] = now_;
     tides_[g] = lags_[g] = string_section::Wander();
     swells_[g] = ask_.swell;
   }

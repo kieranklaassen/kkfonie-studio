@@ -31,7 +31,9 @@ export const GROUPS: readonly GroupSeen[] = [
   { key: 'cellos', name: 'Cellos', part: 4, low: 36, reach: 40, hold: 'knees' },
   { key: 'basses', name: 'Basses', part: 5, low: 28, reach: 34, hold: 'stands' },
 ]
-export const WAYS = ['Joined', 'Each bow', 'Short', 'Thrown', 'Tremolo', 'Plucked'] as const
+export const WAYS = [
+  ...(['Joined', 'Each bow', 'Short', 'Thrown', 'Tremolo', 'Plucked', 'Reads'] as const),
+] as const
 
 /** How many of a group play at this setting of Seats: one, four or eight. */
 export const playersOf = (seats: number): number => [1, 4, 8][clamp(Math.round(seats), 0, 2)]

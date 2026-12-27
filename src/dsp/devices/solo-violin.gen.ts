@@ -10,11 +10,11 @@ export const SOLO_VIOLIN_PARAMS = {
     id: 0,
     name: 'Stroke',
     min: 0,
-    max: 4,
+    max: 5,
     default: 0,
     taper: 'linear',
     unit: '',
-    choices: ['Long bow', 'Short strokes', 'Thrown bow', 'Tremolo', 'Plucked'],
+    choices: ['Long bow', 'Short strokes', 'Thrown bow', 'Tremolo', 'Plucked', 'Reads the line'],
     description:
       'What the right hand does with a key: draws the bow, bites and stops the string, throws the bow so that it rings after each touch, trembles, or plucks.',
   },
@@ -376,7 +376,7 @@ export const SOLO_VIOLIN_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLIN_DEVICE, {
       room: 0.2,
       place: 0.3,
       rosin: 0.2,
-      volume: -7.5,
+      volume: -9.5,
     },
     'Chamber voice': {
       wood: 1,
@@ -415,7 +415,7 @@ export const SOLO_VIOLIN_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLIN_DEVICE, {
       release: 0.7,
       room: 0.42,
       hand: 0.45,
-      volume: -11,
+      volume: -3.5,
     },
     'Over the board': {
       place: 0,
@@ -437,7 +437,7 @@ export const SOLO_VIOLIN_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLIN_DEVICE, {
       rosin: 0.12,
       release: 0.6,
       room: 0.3,
-      volume: -11,
+      volume: -12.5,
     },
     'Plucked, dry': {
       stroke: 4,
@@ -446,7 +446,7 @@ export const SOLO_VIOLIN_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLIN_DEVICE, {
       sympathy: 0.15,
       room: 0.08,
       vibrato: 0.2,
-      volume: -10.5,
+      volume: -8,
     },
     'Plucked and ringing': {
       stroke: 4,
@@ -513,6 +513,7 @@ export const SOLO_VIOLIN_DESCRIPTOR = wasmDeviceDescriptor(SOLO_VIOLIN_DEVICE, {
       sympathy: 0.8,
       room: 0.5,
       press: 0.44,
+      volume: -10.5,
     },
     'Drone of two': {
       leftHand: 2,

@@ -10,7 +10,7 @@ namespace bowed_measure {
 
 // When each note of a line has come: ms until it has `share` of the power it settles at.
 struct Came {
-  std::vector<double> half, most, off;
+  std::vector<double> there, half, most, off;
 };
 inline Came comes(const Knobs& knobs, const std::vector<float>& line, double each, double lasts) {
   std::vector<Event> events;
@@ -30,24 +30,27 @@ inline Came comes(const Knobs& knobs, const std::vector<float>& line, double eac
       while (t < each && now(t) < full - under) t += 0.002;
       return 1000.0 * t;
     };
-    out.half.push_back(when(3.0)), out.most.push_back(when(1.0));
+    out.there.push_back(when(6.0)), out.half.push_back(when(3.0)), out.most.push_back(when(1.0));
     out.off.push_back(std::fabs(pitch_of(s.left, midi(line[i]), from + 0.4 * each, from + 0.95 * each)));
   }
   return out;
 }
 
-// A joined note is there at once, never twice in the same way.
+// A joined note is there at once, never twice in the same way. It is heard within 6 dB of
+// what it comes to with its key; the bow of a real player sinks four or five behind a
+// change, and is itself again a fifth of a second later.
 inline void joined_notes_are_there() {
   std::vector<float> steps, leaps;
   const float way[] = {0, 2, 3, 5, 7, 5, 3, 2, 4, 5, 3, 2, 0, 2, 4, 5, 7, 8, 7, 5}, far[] = {0, 5, 0, 7, 3, 10, 5, 12, 7, 2, 9, 4, 12, 7, 3, 8, 0, 5, 10, 5};
   for (float v : way) steps.push_back(over(2, 2.0f + v));
   for (float v : far) leaps.push_back(over(1, 2.0f + v));
   const Came step = comes({}, steps, 0.5, 0.56), leap = comes({}, leaps, 0.5, 0.56);
-  std::vector<double> all = step.half;
+  std::vector<double> all = step.half, there = step.there;
   all.insert(all.end(), leap.half.begin(), leap.half.end());
-  std::sort(all.begin(), all.end());
-  EXPECT(middle(step.half) < 60.0 && middle(leap.half) < 60.0 && all[all.size() * 9 / 10] < 150.0,
-         SAY("a joined note has half its power after %.0f ms over a step and %.0f over a leap, nine in ten after %.0f", middle(step.half), middle(leap.half), all[all.size() * 9 / 10]));
+  there.insert(there.end(), leap.there.begin(), leap.there.end());
+  std::sort(all.begin(), all.end()), std::sort(there.begin(), there.end());
+  EXPECT(middle(step.there) < 40.0 && middle(leap.there) < 40.0 && there[there.size() * 9 / 10] < 110.0 && all[all.size() * 9 / 10] < 230.0,
+         SAY("a joined note is there after %.0f ms over a step and %.0f over a leap, nine in ten after %.0f, and has half its power after %.0f", middle(step.there), middle(leap.there), there[there.size() * 9 / 10], all[all.size() * 9 / 10]));
   EXPECT(all[all.size() * 3 / 4] - all[all.size() / 4] > 5.0, SAY("and no two are alike: %.0f to %.0f ms for the middle half", all[all.size() / 4], all[all.size() * 3 / 4]));
 }
 
@@ -66,12 +69,15 @@ inline void quick_lines() {
 }
 
 inline void chords_and_harmonics() {
-  // Two and three strings, rolled from the low one up.
+  // Three strings: the bow lies on two at most for longer than a moment, so it rolls from the
+  // low ones, which are heard first, on to the upper two, and stays there. (The fingers
+  // are still and true here, or a tone at the pitch of the key does not find them.)
   const std::vector<float> three = {over(0, 2.0f), over(1, 4.0f), over(2, 5.0f)};
-  const Stereo s = play({{kRoom, 0.0f}}, {on(0.05, 1, three[0]), on(0.05, 2, three[1]), on(0.05, 3, three[2])}, 1.8);
-  double least = 100.0;
-  for (float note : three) least = std::min(least, heard(s, note, 0.7, 1.7) - level(s.left, 0.7, 1.7));
-  EXPECT(least > -14.0, SAY("each of three notes is %.1f dB under the whole or more", least));
+  const Stereo s = play(with(kStill, {{kRoom, 0.0f}}), {on(0.05, 1, three[0]), on(0.05, 2, three[1]), on(0.05, 3, three[2])}, 1.8);
+  double stays = 100.0;
+  for (int k : {1, 2}) stays = std::min(stays, heard(s, three[k], 0.7, 1.7) - level(s.left, 0.7, 1.7));
+  const double first = heard(s, three[0], 0.06, 0.3) - level(s.left, 0.06, 0.3);
+  EXPECT(stays > -14.0 && first > -14.0, SAY("of three notes the low one is %.1f dB under the whole as the chord begins, and the upper two %.1f or more as it is held", first, stays));
   // The finger only touches: an octave over the string there is one pure partial.
   const float node = over(1, 12.0f);
   const Stereo light = play(with(kStill, {{kLeftHand, 3.0f}}), {on(0.0, 1, node)}, 1.6), firm = play(kStill, {on(0.0, 1, node)}, 1.6);
@@ -154,7 +160,7 @@ inline void the_levels() {
 
 template <class Spec>
 inline int all_of(const Spec& spec) {
-  least_of = spec.mins, most_of = spec.maxs, hardly_heard = -60.0;
+  least_of = spec.mins, most_of = spec.maxs, hardly_heard = -62.5;  // a line begins softer than it goes on
   check_instrument(player, spec);
   sings(), in_tune(), from_a_breath_to_all(), thrown_notes(), ends_of_the_place();
   joined_notes_are_there(), quick_lines(), chords_and_harmonics(), held_notes_live(), plucks_ring(), wood_and_strings(), the_levels();

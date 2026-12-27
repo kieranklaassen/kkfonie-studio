@@ -10,11 +10,11 @@ export const SOLO_CELLO_PARAMS = {
     id: 0,
     name: 'Stroke',
     min: 0,
-    max: 4,
+    max: 5,
     default: 0,
     taper: 'linear',
     unit: '',
-    choices: ['Long bow', 'Short strokes', 'Thrown bow', 'Tremolo', 'Plucked'],
+    choices: ['Long bow', 'Short strokes', 'Thrown bow', 'Tremolo', 'Plucked', 'Reads the line'],
     description:
       'What the right hand does with a key: draws the bow for as long as it is held, bites and lets ring, throws the bow so it bounces, trembles, or plucks.',
   },
@@ -132,13 +132,13 @@ export const SOLO_CELLO_PARAMS = {
     id: 11,
     name: 'Left hand',
     min: 0,
-    max: 2,
+    max: 3,
     default: 0,
     taper: 'linear',
     unit: '',
-    choices: ['Sings', 'Clean slurs', 'Fresh bow'],
+    choices: ['Sings', 'Clean slurs', 'Fresh bow', 'Harmonics'],
     description:
-      'What a key does while another is held: a line that is joined another way each time, a finger that simply falls in the same bow, or a new note with a new bow.',
+      'What the fingers do: join a line in another way each time, simply fall in one bow, take a new bow for each key, or only touch the string at the points where it whistles.',
   },
   slide: {
     id: 12,
@@ -365,6 +365,7 @@ export const SOLO_CELLO_DESCRIPTOR = wasmDeviceDescriptor(SOLO_CELLO_DEVICE, {
       vibrato: 0.1,
       sympathy: 0.8,
       room: 0.42,
+      volume: -11.5,
     },
     'Bridge whisper': {
       place: 0.95,
@@ -375,7 +376,7 @@ export const SOLO_CELLO_DESCRIPTOR = wasmDeviceDescriptor(SOLO_CELLO_DEVICE, {
       hand: 0.5,
       release: 0.9,
       room: 0.4,
-      volume: -12,
+      volume: -16.5,
     },
     'Over the board': {
       place: 0.04,
@@ -395,7 +396,7 @@ export const SOLO_CELLO_DESCRIPTOR = wasmDeviceDescriptor(SOLO_CELLO_DEVICE, {
       sympathy: 0.25,
       room: 0.12,
       vibrato: 0.3,
-      volume: -6,
+      volume: -4,
     },
     'Ringing pluck': {
       stroke: 4,
@@ -406,7 +407,7 @@ export const SOLO_CELLO_DESCRIPTOR = wasmDeviceDescriptor(SOLO_CELLO_DEVICE, {
       room: 0.5,
       vibrato: 0.45,
       vibratoDelay: 0.08,
-      volume: -6,
+      volume: -3,
     },
     'Tremolo cue': {
       stroke: 3,
@@ -416,7 +417,7 @@ export const SOLO_CELLO_DESCRIPTOR = wasmDeviceDescriptor(SOLO_CELLO_DEVICE, {
       release: 0.3,
       vibrato: 0.15,
       room: 0.45,
-      volume: -10,
+      volume: -13.5,
     },
     'Short strokes': {
       stroke: 1,
@@ -425,7 +426,7 @@ export const SOLO_CELLO_DESCRIPTOR = wasmDeviceDescriptor(SOLO_CELLO_DEVICE, {
       release: 0.5,
       leftHand: 2,
       room: 0.3,
-      volume: -10.5,
+      volume: -12,
     },
     'Thrown bow': {
       stroke: 2,
@@ -435,7 +436,7 @@ export const SOLO_CELLO_DESCRIPTOR = wasmDeviceDescriptor(SOLO_CELLO_DEVICE, {
       release: 0.6,
       leftHand: 2,
       room: 0.28,
-      volume: -10,
+      volume: -11.5,
     },
     'Double stops': {
       leftHand: 2,
@@ -447,7 +448,7 @@ export const SOLO_CELLO_DESCRIPTOR = wasmDeviceDescriptor(SOLO_CELLO_DEVICE, {
       room: 0.42,
       place: 0.26,
       attack: 0.16,
-      volume: -11,
+      volume: -14,
     },
     'Muted lullaby': {
       mute: 0.65,
@@ -469,7 +470,7 @@ export const SOLO_CELLO_DESCRIPTOR = wasmDeviceDescriptor(SOLO_CELLO_DEVICE, {
       swell: 0.2,
       release: 0.8,
       room: 0.3,
-      volume: -11.5,
+      volume: -14,
     },
     'Broad song': {
       speed: 0.78,
@@ -502,7 +503,7 @@ export const SOLO_CELLO_DESCRIPTOR = wasmDeviceDescriptor(SOLO_CELLO_DEVICE, {
       vibrato: 0.2,
       leftHand: 1,
       room: 0.08,
-      volume: -9.5,
+      volume: -16,
     },
     'Sliding hand': {
       slide: 1,

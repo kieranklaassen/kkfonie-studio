@@ -40,6 +40,13 @@ describe('a chord as the hand of its instrument plays it', () => {
   const LISTENS_AT = [0.3, 0.7, 1.1, 1.5, 1.9, 2.3, 2.7]
   /** How much less there may be of a note than where all of them are struck at one instant, in dB. */
   const LESS = 12
+  /**
+   * A bow draws two of four on and lets the two it came from ring. Fingers that fall a little
+   * apart may lie another way than those that fall at once, and then a note that is drawn there
+   * rings here, some 15 dB under it.
+   */
+  const LESS_OF_ONE_BOW = 16
+  const ONE_BOW = ['double-bass', 'solo-cello', 'solo-viola', 'solo-violin']
 
   it.each(Object.values(PLAYED_BY).flat())('has each of its notes on %s', async (sound) => {
     const down = sound === 'string-bass' ? 12 : 0
@@ -54,9 +61,10 @@ describe('a chord as the hand of its instrument plays it', () => {
       return chord.map((note) => Math.max(...LISTENS_AT.map((sec) => toneAt(left, note, sec, 0.4))))
     }
     const atOnce = await levels(false)
+    const most = ONE_BOW.includes(sound) ? LESS_OF_ONE_BOW : LESS
     for (const performing of [true, { spread: 2 }]) {
       const less = (await levels(performing)).map((level, n) => atOnce[n] - level)
-      expect(less, JSON.stringify(performing)).toSatisfy((all: number[]) => Math.max(...all) < LESS)
+      expect(less, JSON.stringify(performing)).toSatisfy((all: number[]) => Math.max(...all) < most)
     }
   })
 })

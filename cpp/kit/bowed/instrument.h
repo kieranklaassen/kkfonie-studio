@@ -70,6 +70,9 @@ struct Instrument {
   // How far the arm goes from where it means to be over a held note, in tenths of a
   // second to some seconds: speed, weight and place each by itself. 0 is not at all.
   float moves = 0.0f;
+  float brightens = 0.0f, brightens_to = 0.85f;  // dB of edge a stroke has more for its strength, and where it has none more or less
+  float mellows = 0.0f;  // dB less of edge a long stroke has than a short one, which is over before the string rings with all of its partials
+  float yields = 1.0f;   // how deep the bow sinks at a change of note
   float opens = 0.0f;        // how many times longer a slow note takes to come out of the air
 
   // The hand: semitones that lie under it, how far up a string is still easy and

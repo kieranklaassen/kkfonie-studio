@@ -28,6 +28,7 @@ struct Key {
 struct Gesture {
   float from_db = 6.0f;   // how far under its best the note begins
   float opens = 0.4f;     // seconds until it is there
+  float eases = 1.0f;     // how much longer a soft bow takes to get going, against a middling one
   float falls_db = 3.0f;  // and how far it sinks after
   float breath_db = 1.0f, breath_rate = 0.3f, breath = 0.0f;  // the slow breathing under a held note
   float roll_waits = 0.25f, roll_wide = 1.0f, roll_rate = 1.0f;
@@ -38,7 +39,11 @@ struct Gesture {
   float pace = 1.0f;      // seconds from note to note
   float shift = 0.0f;     // semitones from the key: the basses under a chord
   float length = 1.0f;    // of a short stroke, against its usual one
+  float back = 0.0f;      // of a short stroke: 1 down, with the weight of the arm at once, -1 up, where it comes late
+  float rises = 1.0f, lies = 0.0f, bites = 1.0f;  // and how quickly it is there, where it lies and how it takes hold
   float lean_db = 0.0f;   // of a row of strokes the first is leant on
+  bool turns = false;     // whether the bow turns with it
+  float struck = 0.0f;    // an accent: for a moment faster, heavier and nearer to the bridge
   float late = 0.0f;      // seconds the whole group comes after the others
 };
 
@@ -58,6 +63,7 @@ struct Wander {
   float pace = 1.0f;
 };
 
+inline bool bowed_long(int way) { return way == kJoined || way == kEachBow; }
 enum Cue { kNothing = 0, kStarts, kJoins, kTurnsTo };
 
 // One player: two hands, an ear and a chair. Everything here goes on at the pace of
@@ -123,7 +129,7 @@ class Player {
     stops_in_ = -1.0f;
   }
   // How high up it plays for its group, from 0 to 1 an octave further.
-  float height() const { return clamp((hz_to_midi(hz) - kRounder[group_]) * (1.0f / 12.0f), 0.0f, 1.0f); }
+  float height() const { return clamp((hz_to_midi(hz) - rounder()) * (1.0f / 12.0f), 0.0f, 1.0f); }
   void hush() { hushed_ = true; }
   void stop(float seconds) {
     hushed_ = true;
@@ -140,6 +146,7 @@ class Player {
   int wanted_key() const { return cue_ != kNothing ? cue_key_ : key; }
   int key_after(float dt) const { return cue_ != kNothing && cue_in_ <= dt ? cue_key_ : key; }  // a note begins as hard as its own key
   bool free() const { return cue_ == kNothing && (!on_ || lifting_ || stops_in_ >= 0.0f); }
+  int group() const { return group_; }
   bool leaves() const { return lifting_ && away_ > 0.07f; }  // for good: what comes now is a new note
   float late() const { return late_; }
   float note() const { return static_cast<float>(kKinds[group_].open[string_]) + at_; }
@@ -164,10 +171,22 @@ class Player {
   bool bows() const { return on_ && std::fabs(speed_) > 0.0f; }
   int string() const { return string_; }
   // Under this many hertz the tone is left as it is, over it lifted or taken away.
-  float round_hz(bool harmonics) const { return kRound[group_] * (harmonics ? 0.4f : 1.0f - 0.5f * height() + (trembles_ || rests() ? 0.0f : 0.35f) * glass_); }
+  // What the player knows of a note, in dB; a string that is plucked or trembles is left alone.
+  float knows() const {
+    if (lightly()) return 0.0f;
+    const float at = clamp(0.5f * (hz_to_midi(hz) - kKinds[group_].open[0]), 0.0f, static_cast<float>(kLearnt) - 1.01f);
+    const int k = static_cast<int>(at);
+    const float* known = kKnows[brief() ? 1 : 0][group_];
+    return lerp(known[k], known[k + 1], at - static_cast<float>(k));
+  }
+  bool lightly() const { return way_kind_ == kPlucked || trembles_; }
+  float rounder() const { return (lightly() ? kLightRounder : kRounder)[group_]; }
+  float round_hz(bool harmonics) const { return (lightly() ? kLightRound : kRound)[group_] * (harmonics ? 0.4f : 1.0f - 0.5f * height() + (trembles_ || rests() ? 0.0f : 2.3f) * glass_); }
   bool rests() const { return way_kind_ == kThrown || way_kind_ == kPlucked; }  // left to ring by itself
+  bool brief() const { return way_kind_ == kShort || way_kind_ == kThrown; }
   bool is_short() const { return way_kind_ == kShort; }
-  bool slides() const { return travel_ < 1.0f && travel_step_ < 14.0f; }
+  bool is_thrown() const { return way_kind_ == kThrown; }
+  bool slides() const { return travel_ < 1.0f && slid_; }  // and not the time a finger takes to fall
   Rng& rng() { return rng_; }
 
   int key = -1;        // whose note this is
@@ -184,11 +203,13 @@ class Player {
 
  private:
   static constexpr float kHair = 0.62f;  // metres of it
+  static constexpr float kBreath = 0.3f;  // seconds in which a bow is fetched back
 
   void begin(const Asked& ask);
   void join(const Asked& ask, bool turns);
   void leans();
   void watch_bow(float dt);
+  float goes_on() const;
   void new_bow(float loose);
   void accent(float db, float seconds);
   int choose_string(float note, bool stays);
@@ -211,10 +232,11 @@ class Player {
   Gesture cue_gesture_, plan_;
   // The right arm.
   bool on_ = false, lifting_ = false, turning_ = false, trembles_ = false, choked_ = false, snaps_ = false, heard_turn_ = false;
-  float hair_at_ = 0.5f;  // only to be looked at
+  float hair_at_ = 0.5f;  // where the string lies on it, from the hand
+  float idle_ = 9.0f;     // seconds since the bow was on the string
   int way_kind_ = kJoined;
   float way_ = 1.0f, towards_ = 1.0f, since_ = 0.0f, since_turn_ = 0.0f, note_age_ = 0.0f, hair_ = 0.0f, turned_from_ = 0.0f, turn_long_ = 0.05f;
-  float speed_ = 0.0f, weight_ = 0.0f, away_ = 0.0f, attack_ = 0.1f, dynamic_ = 0.0f, down_ = 0.0f, arch_ = 1.0f, fade_ = 1.0f, bite_ = 0.0f, scratch_ = 0.5f;
+  float speed_ = 0.0f, weight_ = 0.0f, away_ = 0.0f, attack_ = 0.1f, dynamic_ = 0.0f, down_ = 0.0f, arch_ = 1.0f, fade_ = 1.0f, along_ = 0.0f, hit_ = 0.0f, bite_ = 0.0f, scratch_ = 0.5f;
   float own_from_ = 1.0f, own_opens_ = 1.0f, own_falls_ = 1.0f, own_breath_ = 0.0f, breath_ = 0.0f, own_db_ = 0.0f;
   float dip_ = 0.0f, dip_at_ = 0.01f, dip_back_ = 0.03f, dip_left_ = 0.0f, changing_ = 0.0f;
   float beat_left_ = 0.0f, beat_long_ = 0.1f, odd_ = 1.0f, waver_ = 0.0f, waver_to_ = 0.0f, waver_left_ = 0.0f;
@@ -251,8 +273,11 @@ class Player {
   float place_ = 0.1f, told_hz_ = 0.0f, told_ring_ = 0.0f, told_edge_ = 0.0f, lag_ = 3.0f;
   int told_string_ = -1;
   bool asks_wood_ = false, hushed_ = false;
+  bool slid_ = false;
   float even_db_ = 0.0f;
-  float gain_ = 0.0f, sharp_ = 0.0f, rasp_ = 0.0f;
+  float gain_ = 0.0f, sharp_ = 0.0f, rasp_ = 0.0f, aired_ = 0.0f;
+  bool slurs_ = false;       // this note goes on in the bow of the one before
+  float falls_in_ = 0.007f;  // seconds a finger takes to press the string down
 };
 
 }  // namespace string_section

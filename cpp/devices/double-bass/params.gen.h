@@ -2,7 +2,7 @@
 //
 // Parameter ids and ranges of Double Bass, shared with
 // src/dsp/devices/double-bass.gen.ts:
-//    0  stroke: 0 Long bow, 1 Short strokes, 2 Thrown bow, 3 Tremolo, 4 Plucked, default 0
+//    0  stroke: 0 Long bow, 1 Short strokes, 2 Thrown bow, 3 Tremolo, 4 Plucked, 5 Reads the line, default 0
 //    1  strokeRate: 3..14 Hz, default 8.5
 //    2  press: 0..1, default 0.5
 //    3  speed: 0..1, default 0.5
@@ -61,7 +61,7 @@ enum Param : int {
 };
 
 inline constexpr float kParamMin[kNumParams] = {0.0f, 3.0f, 0.0f, 0.0f, 0.0f, 0.02f, 0.03f, 0.0f, 0.0f, 3.0f, 0.03f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -48.0f};
-inline constexpr float kParamMax[kNumParams] = {4.0f, 14.0f, 1.0f, 1.0f, 1.0f, 3.0f, 6.0f, 1.0f, 1.0f, 8.0f, 3.0f, 3.0f, 1.0f, 4.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 2.0f, 6.0f};
+inline constexpr float kParamMax[kNumParams] = {5.0f, 14.0f, 1.0f, 1.0f, 1.0f, 3.0f, 6.0f, 1.0f, 1.0f, 8.0f, 3.0f, 3.0f, 1.0f, 4.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 2.0f, 6.0f};
 inline constexpr float kParamDefault[kNumParams] = {0.0f, 8.5f, 0.5f, 0.5f, 0.4f, 0.16f, 0.5f, 0.5f, 0.4f, 4.6f, 0.35f, 0.0f, 0.35f, 0.0f, 0.45f, 0.15f, 0.35f, 0.86f, 0.0f, 0.28f, 0.7f, 0.3f, 0.0f, -9.0f};
 
 }  // namespace double_bass

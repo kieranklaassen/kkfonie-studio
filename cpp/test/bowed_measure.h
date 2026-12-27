@@ -39,7 +39,7 @@ using Knobs = std::vector<std::pair<int, float>>;
 
 // Renders with the events on the grid of the blocks, and reads the meters.
 struct Watch {
-  std::vector<float> slips, finger;
+  std::vector<float> slips, finger, hair;
 };
 inline Stereo play(const Knobs& knobs, const std::vector<Event>& events, double seconds, float rate = kRate, int block = 32,
             Watch* watch = nullptr) {
@@ -70,6 +70,7 @@ inline Stereo play(const Knobs& knobs, const std::vector<Event>& events, double 
     if (watch) {
       watch->slips.push_back(player.meter(6));
       watch->finger.push_back(player.meter(4));
+      watch->hair.push_back(player.meter(0));
     }
   }
   return out;
@@ -139,6 +140,29 @@ inline double pitch_of(const std::vector<float>& x, double hz, double from, doub
   return sum / weights;
 }
 
+// How far a note is off by its own period: the lag at which the sound is most like itself.
+// While a heavy string's wave still takes shape its partials turn against one another, and
+// each of them alone would tell another pitch.
+inline double by_its_period(const std::vector<float>& x, double hz, double from, double to) {
+  double best = -1.0, off = 0.0;
+  const auto like = [&](double by) {
+    const double lag = kRate / (hz * std::exp2(by / 1200.0));
+    const int whole = static_cast<int>(lag);
+    const double part = lag - whole;
+    double both = 0.0, one = 0.0, two = 0.0;
+    for (size_t i = at(from); i < at(to) - static_cast<size_t>(lag) - 2; i += 2) {
+      const double later = x[i + whole] * (1.0 - part) + x[i + whole + 1] * part;
+      both += x[i] * later, one += static_cast<double>(x[i]) * x[i], two += later * later;
+    }
+    return both / std::sqrt(one * two + 1.0e-30);
+  };
+  for (double by = -80.0; by <= 80.0; by += 1.0) {
+    const double v = like(by);
+    if (v > best) best = v, off = by;
+  }
+  return off;
+}
+
 // How the player goes about a line, note by note: how loud each is, how wide and
 // how fast the hand rolls on it and when it begins.
 struct Told {
@@ -150,7 +174,16 @@ inline std::vector<Told> told(const Knobs& knobs, const std::vector<float>& line
     events.push_back(on(each * i, 1 + static_cast<int>(i), line[i], gains[i % gains.size()]));
     events.push_back(off(each * (i + 1) + 0.05, 1 + static_cast<int>(i)));
   }
-  const Stereo s = play(with({{kRoom, 0.0f}}, knobs), events, each * line.size());
+  Watch watch;
+  const Stereo s = play(with({{kRoom, 0.0f}}, knobs), events, each * line.size(), kRate, 32, &watch);
+  // Where the bow turns the wave turns over with it, which is no roll of the hand.
+  std::vector<double> turned;
+  double was = 0.0;
+  for (size_t i = 1; i < watch.hair.size(); ++i) {
+    const double now = watch.hair[i] - watch.hair[i - 1];
+    if (now * was < 0.0) turned.push_back(i * 32.0 / kRate);
+    if (now != 0.0) was = now;
+  }
   std::vector<Told> out;
   for (size_t i = 0; i < line.size(); ++i) {
     const double from = each * i, hz = midi(line[i]);
@@ -158,11 +191,18 @@ inline std::vector<Told> told(const Knobs& knobs, const std::vector<float>& line
     t.loud = level(s.left, from + 0.1, from + each - 0.03);
     t.first = level(s.left, from + 0.06, from + 0.2) - t.loud, t.last = level(s.left, from + each - 0.2, from + each - 0.02) - t.loud;
     std::vector<double> bends;
-    for (double u = 0.12; u < each - 0.1; u += 0.02) bends.push_back(cents(pitch(s.left, hz, from + u, from + u + 0.07), hz));
+    // A finger that rolls over to the note beside it is up to 80 ms on its way, as real
+    // cellists are, so the roll is looked for after that.
+    for (double u = 0.2; u < each - 0.1; u += 0.02) {
+      const bool turns = std::any_of(turned.begin(), turned.end(), [&](double at) { return at > from + u - 0.05 && at < from + u + 0.1; });
+      if (!turns) bends.push_back(pitch_of(s.left, hz, from + u, from + u + 0.07));
+      else if (!bends.empty()) bends.push_back(bends.back());
+      else bends.push_back(0.0);
+    }
     for (size_t k = 0; k + 11 < bends.size(); ++k) {
       const auto two = std::minmax_element(bends.begin() + k, bends.begin() + k + 11);
       const double wide = *two.second - *two.first;
-      if (wide > 9.0 && t.begins > 8.0) t.begins = 0.12 + 0.02 * k;
+      if (wide > 9.0 && t.begins > 8.0) t.begins = 0.2 + 0.02 * k;
       t.wide = std::max(t.wide, wide);
     }
     out.push_back(t);
