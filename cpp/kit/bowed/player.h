@@ -141,7 +141,7 @@ struct Join {
     noise = (1.0f + 2.6f * rng.uniform() + 0.35f * dip) * (kind < 0.35f ? 0.3f : 1.0f) * some;
     dip_at = max(0.004f, wait + (0.010f + 0.018f * time) * (0.7f + 0.6f * rng.uniform()) + 0.12f * (0.3f + 0.7f * time) * (rng.uniform() - 0.35f) * some);
     heals = (0.05f + 0.13f * time) * (0.7f + 0.6f * rng.uniform());
-    level = clamp(2.2f * loose * rng.gaussian(), -4.2f, 3.8f);
+    level = clamp((1.1f + 1.1f * time) * loose * rng.gaussian(), -4.2f, 3.8f);  // the notes of a run are even
   }
 };
 

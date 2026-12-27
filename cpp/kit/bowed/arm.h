@@ -27,6 +27,7 @@ class RightArm {
     hair_long_ = ask.is->hair;
     turns_least_ = ask.is->turns_in;
     slows_ = ask.is->turn_eases;
+    const bool other = stroke_ != stroke;
     stroke_ = stroke;
     way_ = way;
     strength_ = strength;
@@ -45,7 +46,7 @@ class RightArm {
     strength_to_ = strength;
     noise_ = changing_ = own_ = own_to_ = 0.0f;
     plan(ask, rng, false);
-    fresh_ = !joined && from_ == 0.0f;
+    fresh_ = !joined && (from_ == 0.0f || other);
     walk_left_[0] = walk_left_[1] = 0.3f;
     // No two starts are alike: this one a little more from the string, the next
     // a little more out of the air.

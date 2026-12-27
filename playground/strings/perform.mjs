@@ -137,7 +137,7 @@ export function perform(name, choicesOf) {
         long = s.way === 'long' || s.way === 'tremble',
         M = n.marks,
         quick = clamp(len / 0.35, 0.3, 1)
-      off = 0.3 * off + (solo ? 0.0125 : 0.009) * clamp(r.g(), -2.2, 2.2) * (0.6 + 0.4 * quick)
+      off = 0.3 * off + (solo ? (len < 0.2 ? 0.007 : 0.0125) : 0.009) * clamp(r.g(), -2.2, 2.2) * (0.6 + 0.4 * quick)
       // the first of four is leant on and a little long, a high note a little stronger, the last of a line lighter
       const beat = a - scenes.findLast((c) => c.at <= a + 1e-6).at,
         on = Math.abs(beat - Math.round(beat)) < 0.01,
@@ -165,7 +165,7 @@ export function perform(name, choicesOf) {
         const begins = !list[i - 1]?.keys.length || bows.has(i - 1),
           alone = begins && bows.has(i) && len < 0.25
         if (alone) end = when(a) + 0.62 * len
-        steps.push([t - 0.004, key.way, alone ? WAYS[kind].short : way])
+        steps.push([t - 0.004, key.way, alone ? WAYS[kind].throw : way])
       }
       const prev = list[i - 1]?.keys[0],
         leap = prev && n.keys[0] ? clamp((n.keys.at(-1) - prev) / 12, -0.6, 0.8) : 0
@@ -198,6 +198,7 @@ export function perform(name, choicesOf) {
               ),
         }
         if (inside && list[i - 1].keys[0] !== n.keys[0]) o.joins = before
+        if (bows.has(i) && len < 0.25) o.turns = true
         if (solo && s.way === 'long' && len > 0.3) {
           // one line of touch: the phrase, and in it each note leans and lets go a little
           // A note that comes out of another one has its sound already, and hands it on.
@@ -231,6 +232,11 @@ export function perform(name, choicesOf) {
     if (Math.abs(total - (s.len ?? total)) > 1e-6) throw Error('length')
     s.total = total
   }
+  // Where the bow changes in a quick line the last note is let go of before the next begins, however early that comes.
+  notes.forEach((o, i) => {
+    const next = notes[i + 1]
+    if (o.turns && next) o.end = Math.max(o.t + 0.04, Math.min(o.end, next.t - 0.008))
+  })
   // A joined note is there before the last one is let go of, however late it comes.
   for (const o of notes) if (o.joins) for (const p of o.joins) p.end = Math.max(p.end, o.t + 0.05)
   const knobs = Object.entries(K).map(([k, pts]) => {
