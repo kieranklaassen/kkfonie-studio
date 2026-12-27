@@ -203,11 +203,13 @@ class Player {
 
  private:
   static constexpr float kHair = 0.62f;  // metres of it
+  static constexpr float kBreath = 0.3f;  // seconds in which a bow is fetched back
 
   void begin(const Asked& ask);
   void join(const Asked& ask, bool turns);
   void leans();
   void watch_bow(float dt);
+  float goes_on() const;
   void new_bow(float loose);
   void accent(float db, float seconds);
   int choose_string(float note, bool stays);
@@ -230,7 +232,8 @@ class Player {
   Gesture cue_gesture_, plan_;
   // The right arm.
   bool on_ = false, lifting_ = false, turning_ = false, trembles_ = false, choked_ = false, snaps_ = false, heard_turn_ = false;
-  float hair_at_ = 0.5f;  // only to be looked at
+  float hair_at_ = 0.5f;  // where the string lies on it, from the hand
+  float idle_ = 9.0f;     // seconds since the bow was on the string
   int way_kind_ = kJoined;
   float way_ = 1.0f, towards_ = 1.0f, since_ = 0.0f, since_turn_ = 0.0f, note_age_ = 0.0f, hair_ = 0.0f, turned_from_ = 0.0f, turn_long_ = 0.05f;
   float speed_ = 0.0f, weight_ = 0.0f, away_ = 0.0f, attack_ = 0.1f, dynamic_ = 0.0f, down_ = 0.0f, arch_ = 1.0f, fade_ = 1.0f, along_ = 0.0f, hit_ = 0.0f, bite_ = 0.0f, scratch_ = 0.5f;

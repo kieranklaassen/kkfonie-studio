@@ -145,6 +145,23 @@ struct Join {
   }
 };
 
+// Where a finger comes down, beside the place it means. The most of it the ear mends at
+// once, some of it nobody mends: a player's notes lie some cents apart from one another,
+// the farther up the more, and half a step is taken narrow.
+struct Aim {
+  float lands = 0.0f;  // semitones beside the note at first
+  float stays = 0.0f;  // and what is left of that
+
+  // `far` is the way there in semitones, up or down, and `up` how high on the string.
+  void draw(float far, float up, float hand, Rng& rng) {
+    const float loose = min(hand * 3.3333f, 2.0f), way = far < 0.0f ? -far : far;
+    const float high = 1.0f + 0.02f * clamp(up, 0.0f, 24.0f);
+    const float narrow = way > 0.5f && way < 1.5f ? (far > 0.0f ? -0.03f : 0.04f) : 0.0f;
+    stays = min(loose, 1.0f) * narrow + 0.07f * loose * high * clamp(rng.gaussian(), -1.8f, 1.8f);
+    lands = stays + (way > 2.6f ? 0.15f : 0.1f) * loose * high * clamp(rng.gaussian(), -2.0f, 2.0f);
+  }
+};
+
 // The left hand on one string: where the finger is, where it is going, how it
 // rolls and what the ear makes it mend. All of it in semitones over the open
 // string's own pitch.
@@ -153,7 +170,7 @@ class LeftHand {
   void reset() { *this = LeftHand(); }
 
   // Puts a finger down for a note of its own.
-  void place(float semitones, bool open, float miss, const Roll& roll) {
+  void place(float semitones, bool open, const Aim& aim, const Roll& roll) {
     at_ = from_ = to_ = semitones;
     travel_ = 1.0f;
     travel_step_ = 0.0f;
@@ -162,7 +179,8 @@ class LeftHand {
     far_ = wait_ = 0.0f;
     falls_ = false;
     open_ = open;
-    miss_ = open ? 0.0f : miss;
+    miss_ = open ? 0.0f : aim.lands;
+    stays_ = open ? 0.0f : aim.stays;
     since_ = 0.0f;
     turn_ = 0.0f;
     rolled_ = 0.0f;
@@ -172,11 +190,12 @@ class LeftHand {
   }
 
   // Moves the sounding finger along the string, or lets the next one fall.
-  void move(float semitones, bool open, float miss, const Join& join, const Roll& roll) {
+  void move(float semitones, bool open, const Aim& aim, const Join& join, const Roll& roll) {
     from_ = at_;
     to_ = semitones;
     open_ = open;
-    miss_ = open ? 0.0f : miss;
+    miss_ = open ? 0.0f : aim.lands;
+    stays_ = open ? 0.0f : aim.stays;
     travel_ = 0.0f;
     wait_ = join.wait;
     // A finger that has no way to go still needs a moment to press the string.
@@ -224,7 +243,11 @@ class LeftHand {
         at_ = from_ + (to_ - from_) * smooth_step(std::exp2(0.63f * std::log2(travel_)));
       }
     }
-    miss_ *= 1.0f - dt / (0.11f + 0.1f * ask.hand);
+    // It creeps while it lies there, a few cents to and fro in a second or two.
+    creeps_ += (3.2f * rng.bipolar() - creeps_) * min(1.0f, dt * 25.0f);
+    crept_ += (0.12f * ask.hand * creeps_ - crept_) * min(1.0f, dt * 2.5f);
+    const float beside = open_ ? 0.0f : stays_ + crept_;
+    miss_ += (beside - miss_) * min(1.0f, dt / (0.11f + 0.1f * ask.hand));
     // The roll: narrow at first, and each turn a little unlike the last.
     const float grown = open_ ? 0.0f : smooth_step((since_ - plan_.waits) / plan_.grows);
     // A hand on its way rolls less, and one that is dragged does not.
@@ -244,7 +267,7 @@ class LeftHand {
       }
       // A hand is never quite where a clean wave would have it.
       wander_ += (rng.bipolar() - wander_) * min(1.0f, dt * 30.0f);
-      const float width = ask.is->roll * ask.vibrato * rolled_ * width_ * (1.0f + depth_drift_) * (0.5f + 0.42f * strength) * (0.76f + 0.4f * warm) * clamp(1.0f + ask.is->leans_roll * leant, 0.12f, 1.6f);
+      const float width = ask.is->roll * ask.vibrato * (1.5f - 0.5f * ask.vibrato) * rolled_ * width_ * (1.0f + depth_drift_) * (0.5f + 0.42f * strength) * (0.76f + 0.4f * warm) * (0.75f + 0.5f * smooth_step((since_ - plan_.waits) * 0.8f)) * clamp(1.0f + ask.is->leans_roll * leant, 0.12f, 1.6f);
       const float sway = SineTable::lookup(turn_);
       // Quicker up than down, and a little more of it under the note than over.
       const float roll = sway + 0.12f * SineTable::lookup(2.0f * turn_);
@@ -287,7 +310,7 @@ class LeftHand {
   Roll plan_;
   float width_ = 1.0f, rate_ = 1.0f;
   float at_ = 0.0f, from_ = 0.0f, to_ = 0.0f, travel_ = 1.0f, travel_step_ = 0.0f, wait_ = 0.0f;
-  float miss_ = 0.0f, mend_ = 0.0f, since_ = 0.0f, turn_ = 0.0f, rolled_ = 0.0f, bend_ = 0.0f;
+  float miss_ = 0.0f, stays_ = 0.0f, creeps_ = 0.0f, crept_ = 0.0f, mend_ = 0.0f, since_ = 0.0f, turn_ = 0.0f, rolled_ = 0.0f, bend_ = 0.0f;
   float rate_drift_ = 0.0f, depth_drift_ = 0.0f;
   float far_ = 0.0f, wander_ = 0.0f;
   bool fall_ = false, falls_ = false, fits_ = false, open_ = true;

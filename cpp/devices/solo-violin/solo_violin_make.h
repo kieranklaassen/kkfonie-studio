@@ -29,7 +29,7 @@ constexpr bowed::Instrument a_violin() {
   it.spans = 5.0f, it.easy_up = 10.0f, it.board_up = 30.0f, it.high_costs = 0.9f, it.high_costs_top = 0.05f, it.open_costs = 32.0f;
   it.way_near = 0.034f, it.way_step = 0.028f, it.way_leap = 0.010f;
   it.slide_least = 0.08f, it.slide_more = 0.1f, it.slide_far = 0.010f;
-  it.roll = 0.57f, it.roll_low = 60.0f, it.roll_low_span = 10.0f, it.roll_narrows = 0.25f, it.roll_slows = 0.08f;
+  it.roll = 1.1f, it.roll_low = 60.0f, it.roll_low_span = 10.0f, it.roll_narrows = 0.25f, it.roll_slows = 0.08f;
   it.flat = 6.0f, it.flat_hz = 0.01f, it.flat_low = 0.0f, it.flat_low_note = 60.0f;
   it.trembles = 14.0f, it.trembles_low = 0.5f, it.trembles_low_note = 62.0f, it.trembles_high = 0.015f, it.trembles_high_hz = 700.0f;
 
@@ -46,7 +46,7 @@ constexpr bowed::Instrument a_violin() {
   it.lows = 11;
   const float low[] = {278.0f, 398.0f, 448.0f, 482.0f, 550.0f, 640.0f, 735.0f, 830.0f, 905.0f, 1000.0f, 1090.0f};
   for (int k = 0; k < it.lows; ++k) it.low_hz[k] = low[k];
-  it.low_q = 6.89f, it.low_q_more = 2.0f, it.space = 18.0f, it.space_more = 0.009f;
+  it.low_q = 13.0f, it.low_q_more = 1.7f, it.space = 18.0f, it.space_more = 0.009f;
   it.crowd_q = 97.79f, it.crowd_q_loose = 24.0f, it.crowd_q_more = 0.005f, it.crowd_uneven = 2.14f;
   const float at[] = {120.0f, 196.0f, 240.0f, 290.0f, 400.0f, 560.0f, 840.0f, 1250.0f, 1750.0f, 2350.0f, 3050.0f, 3900.0f, 5100.0f, 9000.0f};
   const float db[] = {-40.0f, -22.0f, -3.6f, 0.5467f, -8.4f, 0.248f, -3.4f, -12.6f, -21.9f, -17.5f, -11.5f, -4.0f, -15.0f, -25.0f};
@@ -57,7 +57,7 @@ constexpr bowed::Instrument a_violin() {
   it.wood[2] = {0.955f, 0x0DA2Cu, 2.5f, 1.0f, -6.0f};
   it.beams_from = 500.0f, it.beams_over = 2500.0f, it.sways_from = 300.0f, it.sways_over = 900.0f;
   it.box_hz = 240.0f, it.box_q = 0.8f, it.bare_low = 5450.0f, it.bare_high = 263.6f;
-  it.near_hz = 5000.0f, it.near = 0.45f, it.air_hz = 10000.0f, it.air = 3.0f, it.saddle_hz = 1.564e+04f;
+  it.near_hz = 5000.0f, it.near = 0.32f, it.air_hz = 10000.0f, it.air = 2.2f, it.saddle_hz = 1.564e+04f;
   it.rasp = 0.06318f, it.rumble = 5.87f, it.rumble_hz = 660.0f, it.rasp_climbs = 0.0f, it.mute_hz = 7500.0f, it.mute_range = 0.12f;
   it.evens = 0.55f, it.output = 0.5f, it.enough = 1.5f;
 

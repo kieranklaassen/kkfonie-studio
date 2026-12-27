@@ -2,67 +2,43 @@
 import { readWav, wav, device, R } from './player.mjs'
 import { voices, desk } from './piece.mjs'
 import { when } from './perform.mjs'
+import { stand } from './stage.mjs'
 const [, , dir, out] = process.argv,
   db = (x) => 10 ** (x / 20)
 const {
   L,
   ride,
-  walls: WALLS = 1.25,
+  walls: WALLS = 1.1,
   hall: HALL = 1.75,
   grip = 6,
   ratio = 2.2,
   target = -18,
+  far: FAR = 1,
 } = desk
 let m, w
-for (const [k, [own, pan, send]] of Object.entries(L)) {
+for (const [k, [own, pan, send, far]] of Object.entries(L)) {
   const g = own - (voices[k].set.volume ?? 0)
   const p = readWav(`${dir}/${k}.wav`),
     n = p[0].length
   m ??= [new Float32Array(n), new Float32Array(n)]
   w ??= [new Float32Array(n), new Float32Array(n)]
-  const l = db(g) * Math.cos(((1 + pan) * Math.PI) / 4) * 1.414,
-    r = db(g) * Math.sin(((1 + pan) * Math.PI) / 4) * 1.414,
-    s = db(send),
-    late = Math.round((voices[k].id === 'string-section' ? 0.006 : 0.001) * R)
+  stand(p, m, { pan, far: far * FAR, walls: WALLS, gain: db(g) })
+  const s = db(g + send),
+    late = Math.round((0.014 + 0.001 * far) * R),
+    a = Math.exp((-2 * Math.PI * 130) / R)
   let hl = 0,
     hr = 0
-  const a = Math.exp((-2 * Math.PI * 130) / R)
-  for (let i = 0; i < n; i++) {
-    const x = p[0][i] * l,
-      y = p[1][i] * r
-    m[0][i] += x
-    m[1][i] += y
+  for (let i = 0; i + late < n; i++) {
+    const x = p[0][i] * (1 - 0.5 * pan),
+      y = p[1][i] * (1 + 0.5 * pan)
     hl = x + (hl - x) * a
     hr = y + (hr - y) * a
-    if (i + late < n) {
-      w[0][i + late] += (x - hl) * s
-      w[1][i + late] += (y - hr) * s
-    }
+    w[0][i + late] += (x - hl) * s
+    w[1][i + late] += (y - hr) * s
   }
 }
 const n = m[0].length,
   h = await device('fdn-reverb', 'w')
-// What the walls and the floor give back first, before the hall itself is heard. Without it
-// the players stand in one place and the hall in another.
-const walls = [
-  [13.7, 0.27, 21.3, 0.23, 31.9, 0.2, 41.3, 0.16, 55.7, 0.14, 73.1, 0.1],
-  [16.1, 0.26, 24.7, 0.22, 29.3, 0.19, 46.1, 0.16, 59.9, 0.13, 78.5, 0.096],
-]
-const soft = Math.exp((-2 * Math.PI * 5500) / R)
-for (const c of [0, 1]) {
-  let y = 0
-  const near = w[c],
-    far = w[1 - c]
-  for (let i = 0; i < n; i++) {
-    let x = 0
-    for (let k = 0; k < walls[c].length; k += 2) {
-      const at = i - Math.round((walls[c][k] / 1000) * R)
-      if (at >= 0) x += walls[c][k + 1] * (k % 4 ? far : near)[at]
-    }
-    y = x + (y - x) * soft
-    m[c][i] += WALLS * y
-  }
-}
 for (let t = 0; t < n; t += 128) {
   const c = Math.min(128, n - t)
   h.v(h.d.device_in_left(), c).set(w[0].subarray(t, t + c))

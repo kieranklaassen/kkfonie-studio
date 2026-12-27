@@ -94,7 +94,12 @@ inline void Player::begin(const Asked& ask) {
   towards_ = way_;
   since_ = since_turn_ = note_age_ = 0.0f;
   // Nobody has as much hair left as another when a chord begins.
+  // With no breath in between the arm cannot fetch the bow, and it goes on from where it is.
   hair_ = kHair * (0.02f + 1.4f * ask.hand * rng_.uniform());
+  if (idle_ < kBreath && bowed_long(way_kind_)) {
+    const float carried = max(idle_ - 0.07f, 0.0f) * 2.4f, was = goes_on();
+    hair_ = was + clamp(hair_ - was, -carried, carried);
+  }
   new_bow(2.0f * ask.hand);
   behind_ = 0.02f + 0.5f * ask.apart * rng_.uniform();
   takes_ = 1.0f + 2.0f * ask.hand * (0.45f * rng_.uniform() - 0.25f);
@@ -214,7 +219,7 @@ inline void Player::join(const Asked& ask, bool turns) {
     // it only sinks where the hair turns.
     heard_turn_ = runs > 0.5f;
     if (!heard_turn_) towards_ = -towards_;
-    hair_ = kHair * 0.03f;
+    hair_ = goes_on();
     new_bow(loose);
     since_turn_ = 0.0f;
     turning_ = true;
@@ -344,7 +349,11 @@ inline void Player::hand(const Asked& ask, float dt) {
   }
 }
 
-// Keeps the place along the hair for the readings, and changes nothing that is heard. A
+// How much of its hair a stroke begins with behind it: what the other way left. A player who
+// has little left saves it, so there is always some.
+inline float Player::goes_on() const { return kHair * clamp(way_ > 0.0f ? hair_at_ : 1.0f - hair_at_, 0.02f, 0.6f); }
+
+// Keeps the place along the hair, for the next stroke and for the readings. A
 // long bow is counted by its hair, a short one by the way it goes; and a bow in the air
 // comes back to its middle.
 inline void Player::watch_bow(float dt) {
@@ -356,6 +365,7 @@ inline void Player::watch_bow(float dt) {
     hair_at_ += on_ ? speed_ * dt / 0.65f : (0.5f - hair_at_) * min(1.0f, 4.0f * dt);
   }
   hair_at_ = clamp(hair_at_, 0.01f, 0.99f);
+  idle_ = on_ && !lifting_ ? 0.0f : idle_ + dt;
 }
 
 inline void Player::arm(const Asked& ask, float gain, float dt) {

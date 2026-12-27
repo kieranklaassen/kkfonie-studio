@@ -1,16 +1,16 @@
 // What a written piece is made with. A piece is a file that exports what `book` gives back.
 const PARTS = {
-  v1: ['First violins', -1.5, -6, 0],
-  v2: ['Second violins', 0, -6, 0.006],
-  va: ['Violas', 1.5, -5.5, 0.008],
-  vc: ['Cellos', 2, -6.5, 0.002],
-  cb: ['Basses', 3, -9, -0.008],
+  v1: ['First violins', -1.5, -6, 0, 4.4],
+  v2: ['Second violins', 0, -6, 0.006, 5.2],
+  va: ['Violas', 1.5, -5.5, 0.008, 5.6],
+  vc: ['Cellos', 2, -6.5, 0.002, 4.8],
+  cb: ['Basses', 3, -9, -0.008, 6.4],
 }
 const SOLOS = {
-  violin: ['solo-violin', -5, -5, -0.006],
-  viola: ['solo-viola', -3, -5, 0.002],
-  cello: ['solo-cello', -4, -5.5, -0.002],
-  bass: ['double-bass', -3, -9.5, -0.006],
+  violin: ['solo-violin', -5, -5, -0.006, 4.2],
+  viola: ['solo-viola', -3, -5, 0.002, 4.6],
+  cello: ['solo-cello', -4, -5.5, -0.002, 4.2],
+  bass: ['double-bass', -3, -9.5, -0.006, 5],
 }
 /**
  * `players`: { v1: {}, q1: { solo: 'violin', pan: -0.4 }, ... }. A name of PARTS is that group of the
@@ -21,7 +21,7 @@ export function book({ scenes, end, players, ride = [[0, 0]], ...desk }) {
     lead = {},
     L = {}
   for (const [name, p] of Object.entries(players)) {
-    const [what, own, send, late] = p.solo ? SOLOS[p.solo] : PARTS[name]
+    const [what, own, send, late, far] = p.solo ? SOLOS[p.solo] : PARTS[name]
     voices[name] = p.solo
       ? { id: what, set: p.set ?? {}, segs: [] }
       : {
@@ -36,7 +36,7 @@ export function book({ scenes, end, players, ride = [[0, 0]], ...desk }) {
           segs: [],
         }
     lead[name] = late
-    L[name] = [own + (p.level ?? 0), p.pan ?? 0, send + (p.hall ?? 0)]
+    L[name] = [own + (p.level ?? 0), p.pan ?? 0, send + (p.hall ?? 0), p.far ?? far]
   }
   /** who, from which beat, which way, [[beat, how loud]...], the notes, more knobs */
   const add = (who, at, way, dyn, text, more = {}) => {

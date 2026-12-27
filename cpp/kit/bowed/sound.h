@@ -275,7 +275,7 @@ inline void Bowed<Of>::step_voice(int v) {
     voice.slide = 0.5f;
     voice.held = 1.0f;
     voice.open_hz = make.open_hz;
-    voice.hand.place(0.0f, true, 0.0f, Roll());
+    voice.hand.place(0.0f, true, Aim(), Roll());
     voice.hand.expect(0.0f);
   }
 

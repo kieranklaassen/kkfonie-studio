@@ -90,11 +90,14 @@ class Reads {
       const bool slow = quick * 440.0f * std::exp2((lies_ - 69.0f) * (1.0f / 12.0f)) < kComesRound, whole = slow || usual_ < 0.5f;
       const bool near = far > 0.3f && far < (whole ? 4.5f : 2.5f);
       goes_on_ = near && in_group_ > 0 && in_group_ < (whole ? group_ : 2) && accent_ < 0.4f;
-      if (!goes_on_ && !slow && !(in_group_ == 0 && near)) stroke_ = kThrown;
-      turns_ = !goes_on_ && slow;
+      // Only a very quick note with a bow to itself leaves the string. The others are drawn to
+      // and fro on it.
+      const bool leaves = quick < kLeaves && !slow && !(in_group_ == 0 && near);
+      if (!goes_on_ && leaves) stroke_ = kThrown;
+      turns_ = !goes_on_ && !leaves;
     } else {
       // The softer, the slower the bow, and the longer it lasts.
-      goes_on_ = far > 0.3f && far < 4.5f && accent_ < 0.4f && drawn_ + gap < lerp(2.6f, 0.7f, clamp((usual_ - 0.25f) * 2.0f, 0.0f, 1.0f));
+      goes_on_ = far > 0.3f && far < 9.5f && accent_ < 0.4f && drawn_ + gap < lerp(3.6f, 1.7f, clamp((usual_ - 0.25f) * 1.6f, 0.0f, 1.0f));
     }
     if (!goes_on_) drawn_ = 0.0f;
   }
@@ -111,6 +114,7 @@ class Reads {
 
  private:
   static constexpr float kRuns = 0.2f;  // seconds from note to note under which a line is a run
+  static constexpr float kLeaves = 0.115f;  // and under which a bow for one note springs
   static constexpr float kComesRound = 26.0f;  // periods
   float usual_ = 0.65f, plain_ = 0.65f, accent_ = 0.0f, share_ = 0.95f, lasted_ = 0.6f, pace_ = 0.6f;
   float last_ = 60.0f, lies_ = 60.0f, before_ = 0.6f, drawn_ = 0.0f;

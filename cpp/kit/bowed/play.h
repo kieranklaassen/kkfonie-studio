@@ -356,7 +356,9 @@ inline void Bowed<Of>::start(int v, Key& key, float wait, bool joined, const Bow
   voice.free = false;
   Roll roll;
   roll.draw(ask_.tension, ask_.pace, ask_.vibrato_delay, note_of(key.hz), rolling, ask_.hand, Of::kIs, hands_);
-  voice.hand.place(up, up == 0.0f || voice.light >= 1.0f, 0.13f * ask_.hand * hands_.gaussian(), roll);
+  Aim aim;
+  aim.draw(last_far_, up, ask_.hand, hands_);
+  voice.hand.place(up, up == 0.0f || voice.light >= 1.0f, aim, roll);
   // What a bow usually takes off the pitch is in the finger already.
   float flat = Of::kIs.flat + Of::kIs.flat_hz * key.hz - Of::kIs.flat_low * kit::clamp(Of::kIs.flat_low_note - note_of(key.hz), 0.0f, 16.0f);
   if (stroke() == kPlucked) flat = 0.0f;
@@ -439,7 +441,9 @@ inline void Bowed<Of>::move(int v, Key& key) {
   if (under(v) > 0.0f) voice.hand.count_from(12.0f * std::log2(from_open / voice.open_hz));
   Roll roll;
   roll.draw(ask_.tension, ask_.pace, ask_.vibrato_delay, note_of(key.hz), voice.hand.rolling(), ask_.hand, Of::kIs, hands_);
-  voice.hand.move(there, there == 0.0f || voice.light >= 1.0f, 0.1f * ask_.hand * hands_.gaussian(), join, roll);
+  Aim aim;
+  aim.draw(goes, there, ask_.hand, hands_);
+  voice.hand.move(there, there == 0.0f || voice.light >= 1.0f, aim, join, roll);
   voice.arm.next(ask_, key.gain, join, hands_, join.far < 0.3f || (reading() && reads_.turns()));
   strike(voice);
   voice.began = now_;
