@@ -31,7 +31,7 @@ import {
   type LaunchQuantize,
 } from '../core/session/launch'
 import { type ScoreScene } from '../core/session/Scene'
-import { LAUNCH_MODES, type ScoreSlot, type SlotClip } from '../core/session/Slot'
+import { LAUNCH_MODES, slotClipOf, type ScoreSlot, type SlotClip } from '../core/session/Slot'
 import { DEFAULT_BPM, type TempoSegment } from '../core/time/TempoMap'
 
 /**
@@ -1405,25 +1405,13 @@ export function normaliseSource(source: ScoreSource): ScoreSource {
 
 /** Slot clip fields in a fixed order; `loop` and `reversed` only when true, `chance` only below 1, warp, semitones, turns and placement only when set. */
 export function normaliseSlotClip(clip: SlotClip): SlotClip {
-  const out: SlotClip = {
-    sourceId: clip.sourceId,
-    offsetSec: clip.offsetSec,
-    durationSec: clip.durationSec,
-    fadeInSec: clip.fadeInSec,
-    fadeOutSec: clip.fadeOutSec,
-    fadeCurve: clip.fadeCurve,
-    gainDb: clip.gainDb,
-  }
-  if (clip.loop) out.loop = true
-  if (clip.warp !== undefined)
-    out.warp = clip.warp.map((m) => ({ sourceSec: m.sourceSec, beat: m.beat }))
-  if (clip.semitones !== undefined) out.semitones = clip.semitones
-  if (clip.reversed) out.reversed = true
-  if (clip.chance !== undefined && clip.chance < 1) out.chance = clip.chance
-  if (clip.turns !== undefined) out.turns = normaliseTurns(clip.turns)
-  if (clip.pan !== undefined) out.pan = clip.pan
-  if (clip.lowpassHz !== undefined) out.lowpassHz = clip.lowpassHz
-  if (clip.spaceDb !== undefined) out.spaceDb = clip.spaceDb
+  // `slotClipOf` has the list of fields a slot keeps, so it is not repeated
+  // here. It asks for a whole clip but reads neither the id nor the start,
+  // the two a slot's clip lacks, so the cast is safe.
+  const out = slotClipOf(clip as Clip)
+  // It hands the warp markers on as they are; a score holds its own copies.
+  if (out.warp !== undefined)
+    out.warp = out.warp.map((m) => ({ sourceSec: m.sourceSec, beat: m.beat }))
   return out
 }
 
