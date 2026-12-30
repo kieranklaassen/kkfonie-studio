@@ -385,7 +385,7 @@ function recordingLines(things: readonly BakedThing[]): string[] {
   return lines.length === 0
     ? []
     : [
-        'recordings that did not come with Live Mix. Whoever ships the game has to be allowed to hand them out:',
+        'recordings that did not come with Kkfonie Studio. Whoever ships the game has to be allowed to hand them out:',
         ...lines,
         '',
       ]

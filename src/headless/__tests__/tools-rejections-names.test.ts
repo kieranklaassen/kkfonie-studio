@@ -708,7 +708,7 @@ describe('a name without a version that something made here shares with the pack
       expect(await idsIn(host)).toEqual(['owl@1'])
       const call = '{"said":"never again","reject":["owl"]}'
       expect(said).toBe(
-        `owl@1 "Owl" is not offered again ("never again"). It is owl as that comes with Live Mix, which is still offered: keep_verdict ${call} rejects it too.`,
+        `owl@1 "Owl" is not offered again ("never again"). It is owl as that comes with Kkfonie Studio, which is still offered: keep_verdict ${call} rejects it too.`,
       )
       // The call does what is said of it.
       await say(host, JSON.parse(call) as Said)

@@ -653,7 +653,7 @@ describe('the sound that is meant', () => {
     const only = "Only the person's own sounds can be labelled"
     for (const name of ['felt-piano', 'footstep-gravel', 'tape: Hot glue']) {
       const text = await told(name)
-      expect(text).toContain(`"${name}" comes with Live Mix`)
+      expect(text).toContain(`"${name}" comes with Kkfonie Studio`)
       expect(text).toContain(only)
     }
     const made = await told('harbour-at-six')

@@ -76,7 +76,7 @@ export function missingIn(found: Found, told: readonly SearchHit[], { text = '' 
     // A word that the program does not know is named with the others that nothing meets.
     if (told.length === 0 && readWords(text).families.length === 0) return none
     const isInBoth = bank?.isAny === true && bank.unused.includes(lacks.thing)
-    const where = `${library}${isInBoth ? ' or in what comes with Live Mix' : ''}`
+    const where = `${library}${isInBoth ? ' or in what comes with Kkfonie Studio' : ''}`
     const { untold } = lacks
     // A name that tells nothing may be that of the thing itself.
     const known = untold

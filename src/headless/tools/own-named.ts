@@ -128,8 +128,8 @@ async function notMadeHere(
 
 /** What a part of a piece would play by a name before it came to an instrument that was made here. */
 export async function takenBy(name: string, works?: MadeWorks): Promise<string | undefined> {
-  if (bankSound(name)) return 'a sound that comes with Live Mix'
-  if (recipeNamed(name)) return 'a sound effect that comes with Live Mix'
+  if (bankSound(name)) return 'a sound that comes with Kkfonie Studio'
+  if (recipeNamed(name)) return 'a sound effect that comes with Kkfonie Studio'
   const made = works && (await soundMade(name, works))
   return made && 'a sound that was made here'
 }
