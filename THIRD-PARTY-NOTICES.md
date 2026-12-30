@@ -277,13 +277,14 @@ with the same words as the [licence of Kkfonie Studio](./LICENSE). No model goes
 
 ## How a pianist plays
 
-When a piece is played by a hand, how hard, how early and how long each note is struck follows
-figures in `touch.ts`, `timing.ts` and `bend.ts` of `src/headless/music/performing`. Many of them
-were measured in [The Vienna 4x22 Piano Corpus](https://doi.org/10.21939/4X22) by Werner Goebl
-(1999), which is under the
-[Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/).
-We worked the figures out from its performances and changed some of them. None of its recordings or
-files is in Kkfonie Studio. `docs/performing.md` says which figures come from it.
+Werner Goebl recorded 22 pianists playing four excerpts for
+[The Vienna 4x22 Piano Corpus](https://doi.org/10.21939/4X22) (1999), licensed under
+[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+
+We measured when the pianists struck each note, how hard they struck it and how long they held it.
+`src/headless/music/performing` uses those measurements to vary touch, timing and tempo.
+`docs/performing.md` lists the figures we used and the adjustments we made. Kkfonie Studio
+includes none of the corpus files.
 
 ## The visuals
 

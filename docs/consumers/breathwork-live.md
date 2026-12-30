@@ -1,8 +1,7 @@
 # Consumer guide: Breathwork Live
 
-Breathwork Live is a private app. A voice guides you while music plays under it, also on an
-iPhone with the screen locked. If your app has a voice over music, set the studio up the same
-way. The [adaptive session recipe](../recipes/adaptive-session.md) has the code.
+In Breathwork Live, the music gets quieter when someone speaks. To do the same in your app,
+put the music on its own bus. The [adaptive session recipe](../recipes/adaptive-session.md) has the code.
 
 ## Setting it up
 
@@ -11,19 +10,18 @@ way. The [adaptive session recipe](../recipes/adaptive-session.md) has the code.
   goes on when the screen locks ([getting started](../getting-started.md#5-ios-element-output-mode-and-activation)).
 - Add streamed sounds before you call `engine.activateOutput()`. That call unlocks them with the
   same tap.
-- Send the music to a bus with a ducker, and the voice past that bus. In the bus, the voice would
-  turn itself down.
-- Key the ducker in `voice.onAttach`, so it still follows the voice after a reconnect.
+- Add a ducker to the music bus. Keep the voice off that bus or it will turn itself down too.
+- Use `voice.onAttach` to tell the ducker which voice to follow each time it connects.
 - Mute the `<audio>` element of a WebRTC voice. Otherwise you hear the voice twice.
 
 ## Long sessions
 
-Set `samples.budgetBytes`, or every decoded track stays in memory. Breathwork Live uses 256 MiB.
-If your app decides itself what plays next, call `AudioTrack.play`, pass `retainSamples: false`
-and hold the samples you still need.
+Set `samples.budgetBytes` to limit how much decoded audio the engine keeps in memory. When a
+new sample puts it over budget, the engine drops the least recently used samples first. It
+keeps anything pinned or held for playback.
 
 ## Checking it
 
-The mocks in `@kieranklaassen/kkfonie-studio/testing` run the whole graph in Node. The rest you
-check on a real iPhone: lock the screen, let the voice reconnect, and play a session of full
-length. The [iPhone checks](../iphone-memory-and-element-source.md) have the steps for memory.
+Test the routing in Node with `@kieranklaassen/kkfonie-studio/testing`. On a real iPhone,
+lock the screen and check that you still hear both tracks. Reconnect the voice and check that
+the music gets quieter again. For a full session, [check memory use](../iphone-memory-and-element-source.md).
