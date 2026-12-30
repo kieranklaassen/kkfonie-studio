@@ -196,12 +196,14 @@ jobs:
 
       # The build directory holds the fetched JUCE and its compiled modules,
       # which only change with the host's own CMake files and sources.
+      # CMake takes no build that was made in another folder, and the folder has
+      # the name of the repository, so that is in the key.
       - name: Cache the host build
         uses: actions/cache@v4
         with:
           path: tmp/plugin-host
-          key: plugin-host-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('native/host/CMakeLists.txt', 'native/host/cmake/**', 'native/host/Source/**', 'native/host/test/plugins/**', 'native/host/test/trouble/**', 'native/host/test/link/**', 'native/shell.mjs') }}
-          restore-keys: plugin-host-${{ runner.os }}-${{ runner.arch }}-
+          key: plugin-host-${{ github.event.repository.name }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('native/host/CMakeLists.txt', 'native/host/cmake/**', 'native/host/Source/**', 'native/host/test/plugins/**', 'native/host/test/trouble/**', 'native/host/test/link/**', 'native/shell.mjs') }}
+          restore-keys: plugin-host-${{ github.event.repository.name }}-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Build the host and its test plug-ins
         run: pnpm host:build
