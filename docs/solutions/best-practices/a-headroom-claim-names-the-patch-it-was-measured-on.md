@@ -153,6 +153,6 @@ Coloured Noise shows the other side. Every one of its thirty bank presets has Vo
 
 - [Take each trait out of the device and see that its harness fails](./mutation-check-a-measuring-harness.md): a harness that passes says nothing about what it never renders. There it was a voice left switched off; here it is the presets.
 - [A device's noise gets quieter as the sample rate rises unless it is scaled](../logic-errors/noise-level-falls-with-sample-rate.md): a trait measured at one sample rate and taken as proven at all of them.
-- [The beat and breath devices: what measurement says is weak](../../devices.md#the-beat-and-breath-devices-what-measurement-says-is-weak): the rows and the paragraph that carry the figures.
+- [The beat and breath devices: what measurement says is weak](../../devices.md#beat-and-breath-devices): the rows and the paragraph that carry the figures.
 - [Room for a full pool](../../recipes/beat-and-breath-family.md#room-for-a-full-pool): the family's rule.
 - The devices, the weak rows and the changed comments are on the family's branch, which was not merged as of this writing.

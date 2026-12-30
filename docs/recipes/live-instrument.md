@@ -1,12 +1,19 @@
 # Recipe: a live instrument with MIDI
 
-A performer paints clips onto a looping timeline, plays a synth from a MIDI
-keyboard, plugs in a guitar and monitors it through the same mix, and maps
-knobs to anything — the shape of a live performance tool, a looper or a
-small DAW. The README's
-[Faust device example](../../README.md#a-faust-device-on-an-insert-modulated-by-an-lfo)
-is the insert-and-modulate part on its own; this is the whole instrument.
-ambient-live runs this shape ([consumer guide](../consumers/ambient-live.md)).
+You paint clips onto a looping timeline, play a synth from a MIDI keyboard,
+plug in a guitar and hear it through the same mix, and map knobs to
+anything. This is the shape of a live performance tool, a looper or a small
+DAW. The
+[Faust device example](../examples.md#a-faust-device-on-an-insert-modulated-by-an-lfo)
+shows the insert and modulation part on its own.
+
+The steps are one file, in order. Your app supplies the dropped file's bytes
+and a way to save a file:
+
+```ts
+declare const fileBytes: ArrayBuffer // an audio file the user dropped
+declare function save(blob: Blob): void
+```
 
 ## 1. A looping engine with the smallest buffer
 
@@ -22,33 +29,36 @@ const engine = createEngine({
   master: { gain: 0.8, meter: true },
   samples: { peaks: true }, // waveforms for the timeline (512 buckets)
   loop: { enabled: true, lengthSec: 32 }, // the canvas the timeline paints onto
-  tickMs: 40, // scheduler period; 200 ms lookahead
+  tickMs: 40, // scheduler period
 })
 ```
 
-## 2. Three tracks into one plate
+## 2. Three tracks and one plate
 
 ```ts
-import { createPlateReverb, createFeltPiano } from '@kieranklaassen/kkfonie-studio/dsp'
+import {
+  createFeltPiano,
+  createHallReverb,
+  createPlateReverb,
+} from '@kieranklaassen/kkfonie-studio/dsp'
 
 const plate = await createPlateReverb(context, { params: { mix: 0.35 } })
-engine.master.addInsert(plate) // the global reverb law: dry·(1−mix) + wet·mix
+engine.master.addInsert(plate) // dry·(1−mix) + wet·mix
 
-const piano = await createFeltPiano(context, { params: { polyphony: 12 } }) // kkfonie's Felt, a NoteDevice
+const piano = await createFeltPiano(context, { params: { polyphony: 12 } }) // a NoteDevice
 const synth = engine.addInstrumentTrack('synth', { device: piano })
 const clips = engine.addAudioTrack('clips', { lookaheadSec: 0.2 })
-const input = engine.addLiveInputTrack('input') // node-free until a stream arrives
+const input = engine.addLiveInputTrack('input') // makes no nodes until a stream arrives
 ```
 
-An app's own instrument works the same way: any object satisfying
-`NoteDevice` (`input`, `output`, `params`, `setParam`, `bypass`, `noteOn`,
-`noteOff`, `dispose`) — a WASM sample-voice synth of your own, for example,
-hosted by the library's `WasmDevice` machinery.
+Your own instrument works the same way: any object that is a `NoteDevice`
+(`input`, `output`, `params`, `setParam`, `getParam`, `bypass`,
+`latencySec`, `noteOn`, `noteOff`, `dispose`).
 
 ## 3. Paint clips onto the loop
 
 ```ts
-const loaded = await engine.samples.load('42', fileBytes) // decoded once; peaks for the waveform
+const loaded = await engine.samples.load('42', fileBytes) // decoded once, with peaks
 clips.clips.add({
   id: 'region-1',
   sourceId: '42',
@@ -63,30 +73,36 @@ clips.clips.add({
 engine.transport.start()
 ```
 
-The scheduler hands each clip start to the graph inside the lookahead window,
-wrapping into the next loop pass, joins a clip mid-way when the transport
-lands inside it (a seek, a throttled tab), and never double-fires — the
-`clipId:iteration:startSec` key. `TimelineView` from the kit draws
-`sounding`/`upcoming` from the same window function ([react](../react.md)).
+The scheduler hands each start to the graph in time, wraps into the next
+pass, joins a clip partway when the transport lands inside it, and never
+plays a start twice ([time](../concepts/time.md)). `TimelineView` in the UI
+kit draws what is sounding and coming up ([react](../react.md)).
 
 ## 4. Keys
 
 ```ts
-import { MidiInput, controlEventsFromMidi, isMapped } from '@kieranklaassen/kkfonie-studio'
+import {
+  ControlSurface,
+  MidiInput,
+  controlEventsFromMidi,
+  isMapped,
+} from '@kieranklaassen/kkfonie-studio'
+import { noteFrequency } from '@kieranklaassen/kkfonie-studio/dsp'
 
+const surface = new ControlSurface({ engine, levelMax: 1.5 }) // mapped in step 6
 const midi = new MidiInput() // navigator.requestMIDIAccess
 await midi.open()
 midi.onMessage((message) => {
   if (message.type === 'note-on' && !isMapped(surface.table, controlEventsFromMidi(message)[0])) {
-    synth.noteOn(message.note, 440 * 2 ** ((message.note - 69) / 12), message.velocity / 127)
+    piano.noteOn(message.note, noteFrequency(message.note), message.velocity / 127)
   } else if (message.type === 'note-off') {
-    synth.noteOff(message.note)
+    piano.noteOff(message.note)
   }
 })
 ```
 
-A pad that is mapped to a control (step 6) never reaches the synth — that is
-what `isMapped` is for.
+A pad mapped to a control in step 6 never reaches the synth; that is what
+`isMapped` is for.
 
 ## 5. Plug in a guitar
 
@@ -94,49 +110,42 @@ what `isMapped` is for.
 const stream = await navigator.mediaDevices.getUserMedia({
   audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
 })
-input.attach(stream) // monitored through the same mix; nothing buffers it
-input.strip.setMute(true) // monitor off (ramped); setMute(false) to hear it
+input.attach(stream) // heard through the same mix; nothing buffers it
+input.strip.setMute(true) // monitoring off; setMute(false) to hear it
 input.strip.addInsert(await createHallReverb(context, { params: { mix: 0.2 } }))
-engine.ioLatency() // { baseSec, outputSec, inputSec, totalSec } — what the browser adds
+engine.ioLatency() // { baseSec, outputSec, inputSec, totalSec }: what the browser adds
 ```
 
-The browser's voice processing would colour and delay an instrument, hence
-the three constraints off. Measure the actual round trip with a chirp through
-the input and a cross-correlation on the capture (21.6 ms in-graph loopback
-in headless Chrome; the probe and the real-machine method are in the
-[ambient-live consumer guide](../consumers/ambient-live.md#latency)).
-`engine.alignLatency()` never delays a live input, so monitoring stays
-immediate while clip and instrument tracks line up with the master's plugins.
+Turn the browser's voice processing off as above, or it colours and delays
+the instrument. To measure the real round trip, play a chirp through the
+input and cross-correlate the capture. `engine.alignLatency()` never delays
+a live input, so monitoring stays immediate.
 
 ## 6. Map the knobs
 
 ```ts
-import { ControlSurface } from '@kieranklaassen/kkfonie-studio'
-
-const surface = new ControlSurface({ engine, levelMax: 1.5 })
 surface.registerDevice('plate', plate) // → { kind: 'device', device: 'plate', param: 'mix' | 'decay' | … }
-surface.connect(midi) // every MIDI event → surface.handle
+surface.connect(midi) // every MIDI event goes to surface.handle
 
-surface.beginLearn({ kind: 'device', device: 'plate', param: 'mix' }) // turn a knob: bound
-surface.beginLearn({ kind: 'strip', track: 'input', control: 'mute' }, { mode: 'toggle' }) // hit a pad: monitor on/off
+surface.beginLearn({ kind: 'device', device: 'plate', param: 'mix' }) // turn a knob to bind it
+surface.beginLearn({ kind: 'strip', track: 'input', control: 'mute' }, { mode: 'toggle' }) // a pad: monitoring on and off
 surface.map({
   source: { kind: 'cc', controller: 74, channel: 1 },
-  target: { kind: 'master' },
-  pickup: true,
-}) // soft takeover
+  target: { kind: 'master', control: 'level' },
+  pickup: true, // soft takeover
+})
 surface.persist(localStorage, { key: 'my-app:midi-map' }) // versioned JSON, restored on load
 ```
 
-Every write ramps through the engine's own setters; a knob learned onto a
-parameter that a lane automates overrides it with cancel-and-hold until
-`surface.release(target)`. An app with an older mapping table of its own can
-migrate it ([control-surface](../concepts/control-surface.md)). OSC works the
-same way through `OscInput({ url: 'ws://…' })`.
+Every write ramps. A knob on a parameter that a lane automates holds it until
+`surface.release(target)`. OSC works the same way through
+`new OscInput({ url: 'ws://…' })`
+([control surfaces](../concepts/control-surface.md)).
 
 ## 7. Bounce the loop
 
 ```ts
-import { renderOffline, wavBlob } from '@kieranklaassen/kkfonie-studio'
+import { createRecorder, renderOffline, wavBlob } from '@kieranklaassen/kkfonie-studio'
 
 const bounce = await renderOffline({
   durationSec: 32,
@@ -149,16 +158,20 @@ const bounce = await renderOffline({
   },
 })
 save(wavBlob(bounce.audio, { bitDepth: 24 }))
+bounce.engine.dispose()
+
+// Live input is not in a bounce; record it instead.
+const take = await createRecorder(context, input.strip)
+take.start()
 ```
 
-Live input is not in a bounce (nothing to render); record it instead:
-`createRecorder(context, input)` → `stop()` → a new clip source
+`take.stop()` gives the audio for a new clip source
 ([render](../concepts/render.md#recording)).
 
 ## 8. UI
 
-`LiveMixProvider` + `MixerView`, `DeviceChainView` for the plate and the
-input chain, `TimelineView` over `clips`, `useLearn(surface, target)` on each
-knob for the learn button — or your own components over `useStrip`,
-`useDeviceParam`, `useSchedule` and `useMeter`, with the `ambientWater`
-token set to keep the app's palette ([react](../react.md)).
+Use `LiveMixProvider` with `MixerView`, `DeviceChainView` for the plate and
+the input chain, `TimelineView` over `clips`, and `useLearn(surface, target)`
+on each knob for its learn button. Or build your own components on
+`useStrip`, `useDeviceParam`, `useSchedule` and `useMeter`
+([react](../react.md)).

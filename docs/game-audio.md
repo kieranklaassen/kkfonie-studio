@@ -1,25 +1,23 @@
 # The sound of a game
 
-A game says what happens in it, and where. `@kieranklaassen/kkfonie-studio/game` decides
-what of that is heard, when and how loud, out of one document: the bank.
+`@kieranklaassen/kkfonie-studio/game` plays the sound of a game in a web page. The
+game calls sounds by name, and one JSON document, the bank, says what each name
+sounds like, how many may play at once, when the music changes and how loud it all
+is.
 
-So the code of a game holds names and no sound. A foot comes down:
-`audio.play('step')`. The player walks out into a storm:
-`audio.ambience('outside')`. Which of five steps that is, how many may sound at
-once, how far the music steps back for a win and where it may change is in the bank.
-A bank is JSON, and it is changed without touching the game.
+A foot comes down: `audio.play('step')`. The player walks out into a storm:
+`audio.ambience('outside')`. You change the bank without touching the game.
 
-The engine runs in a page and plays files that were made ahead. `make_sound` and
-`make_music` make them one by one ([the
-tools](./headless.md#three-ways-in-one-list-of-tools)), and a bake makes all of a
-bank at once ([below](#bake-and-rehearse)). With nothing else of the package it is
-395 KB minified and 128 KB gzipped.
+The engine plays files that were made ahead. `make_sound` and `make_music` make
+them one at a time ([the tools](./headless.md#three-ways-in-one-list-of-tools)),
+and a bake makes a whole bank at once ([bake and rehearse](#bake-and-rehearse)).
+On its own the engine is 395 KB minified and 128 KB gzipped.
 
 ## One sound in a page
 
-Install the package in the folder of your game, beside its `package.json`, since a
-page finds it only from there ([more on installing it](./headless.md#install-it)).
-Then make a door into the folder that your page is served from:
+Install the package in the folder of your game, beside its `package.json`
+([more on installing](./headless.md#install-it)). Then make a door sound into the
+folder your page is served from:
 
 ```sh
 npm install --allow-git=root github:kieranklaassen/kkfonie-studio
@@ -27,7 +25,7 @@ export PATH="$PWD/node_modules/.bin:$PATH"
 kkfonie-studio make-sound from=door-creak --out public
 ```
 
-The file is `public/door-creaks/door-creaks@1.wav`. A page with one button plays it:
+That writes `public/door-creaks/door-creaks@1.wav`. A page with one button plays it:
 
 <!-- example: examples/headless/one-sound.ts -->
 
@@ -46,26 +44,23 @@ document.querySelector('button')?.addEventListener('click', () => audio.play('do
 await audio.prepare()
 ```
 
-The first press lets the sound begin. That takes a moment, so its own click may come
-too early and be dropped. From the second press on the door is heard. A browser lets
-no page sound before a press, and what is asked for until then is dropped. `frames`
-says how much of the file is the sound, and a file that is shorter ends where it
-ends.
+A browser lets no page make sound before a press, and drops what is asked for
+until then. The first press wakes the audio, which takes a moment, so the click of
+that same press is often dropped. From the second press on you hear the door.
+`frames` says how much of the file is the sound.
 
-The mix loads three small files of the package by itself: two worklets and a
-WebAssembly module. A bundler that follows `new URL(…, import.meta.url)` takes them
-along ([how that is set up](./getting-started.md#2-vite)). One that does not, as
-`esbuild` by itself, leaves them where they are: put the folders `wasm` and `worklets`
-out of `dist` in the package beside the script that it makes. Where a page cannot have
-them, plainer nodes do their work and `state()` says so ([more on
-that](#a-page-without-worklets)).
+The mix loads three small files of the package: two worklets and a WebAssembly
+module. A bundler that follows `new URL(…, import.meta.url)` takes them along
+([Vite setup](./getting-started.md#2-vite)). One that does not, such as plain
+`esbuild`, leaves them behind: copy the folders `wasm` and `worklets` out of the
+package's `dist` next to the script it makes. Without them plainer nodes do the
+work and `state()` says so ([a page without worklets](#a-page-without-worklets)).
 
-When something is not heard, `audio.state()` says why ([what it
-tells](#what-it-tells)).
+When something is not heard, `audio.state()` says why ([what it tells](#what-it-tells)).
 
 ## A whole game
 
-A game about a hut in the mountains, all of whose sound is called by a name:
+A game about a hut in the mountains:
 
 <!-- example: examples/headless/in-a-game.ts -->
 
@@ -105,8 +100,7 @@ export const step = (who: string, x: number, metres: number, weight: number): vo
 ```
 
 This is its bank as a person or a model writes it. Save it as `mountain-hut.json`.
-It says what each thing is to be made from, with sounds and instruments that come
-with the package, so it can be made anywhere.
+Every sound and instrument in it comes with the package.
 
 <!-- example: examples/banks/mountain-hut.json -->
 
@@ -218,12 +212,12 @@ with the package, so it can be made anywhere.
 }
 ```
 
-The `bank.json` that the page above fetches is what a [bake](#bake-and-rehearse)
-makes of this one. While a bank is still being written, a page can also make all but
-the music of it itself ([how](#before-there-are-files)), and one file of `make_music`
-can be the music ([how](#phrases)).
+The `bank.json` the page fetches is what a [bake](#bake-and-rehearse) makes of this
+one. While you are still writing a bank, a page can make all but the music itself
+([before there are files](#before-there-are-files)), and one file of `make_music`
+can be the music ([phrases](#phrases)).
 
-What comes of the bank:
+What this bank does:
 
 - A step is one of five, and never one of the last two that were heard. The same
   walker is heard again after 0.22 s at the earliest, and three steps sound at once
@@ -237,10 +231,11 @@ What comes of the bank:
 
 ## The bank
 
-One format serves twice. As it is written, a thing says what to make it from:
-`sound`, `piece` or `file`. A bake makes that and writes the same bank with `files`
-in its place, and that is what a game ships. The engine plays what has files, and
-what has none only where the page [makes it itself](#before-there-are-files).
+A bank is written in one form and shipped in another. As written, each thing says
+what to make it from: `sound`, `piece` or `file`. A bake makes it and writes the
+same bank with `files` in place of that. The game ships the baked bank. The engine
+plays what has files, and what has none only when the page
+[makes it itself](#before-there-are-files).
 
 <!-- fields: GameBank -->
 
@@ -258,12 +253,12 @@ what has none only where the page [makes it itself](#before-there-are-files).
 | `mix`      | How loud each of the four groups is, and how high all of it may come ([the mix](#the-mix))                 |         |
 
 Everything but `format`, `title` and `mix` is a map from names to things. The names
-are yours, and they are what the game calls. A name starts with a letter or a digit,
-ends with one of them or with `_`, `'` or `+`, and holds letters, digits, spaces and
-`- _ . ' & +`, 48 characters at most.
+are yours, and the game calls them. A name starts with a letter or a digit, ends
+with one of those or with `_`, `'` or `+`, holds letters, digits, spaces and
+`- _ . ' & +`, and is 48 characters at most.
 
-A level is in dB, from -60 to 24, and 0 unless given. Only that of a [line](#speech)
-is another: a bake measures it.
+A level is in dB, from -60 to 24, and 0 unless given. Only a [line](#speech) differs:
+a bake measures it.
 
 ### What a thing is made from
 
@@ -277,12 +272,12 @@ Sounds, stings and the beds of an ambience have these three:
 | `variations` | How many different ones to make of it, 1 to 32                                                                                                             | 1, and in a bake as many as its recipe says |
 | `files`      | What a bake made of it: one file for each variation, 32 at most                                                                                            | -                                           |
 
-One of `sound` and `files` is needed. The engine does not look inside `sound`:
-whoever makes the files does.
+You need `sound` or `files`. The engine never looks inside `sound`: whoever makes
+the files does.
 
-A thing is made softer or louder with its `level` in the bank. The `level` of a layer
-inside a recipe only shifts how much there is of that layer beside the others, since a
-recipe is brought to one peak as a whole ([how](./sound-recipes.md#how-a-sound-is-made)).
+To make a thing softer or louder, set its `level` in the bank. The `level` of a
+layer inside a recipe only changes that layer against the others, since a recipe is
+brought to one peak as a whole ([how](./sound-recipes.md#how-a-sound-is-made)).
 
 ### A file
 
@@ -296,14 +291,13 @@ recipe is brought to one peak as a whole ([how](./sound-recipes.md#how-a-sound-i
 | `sampleRate` | Needed. The rate `start` and `frames` are counted at, 3,000 to 768,000               |
 | `made`       | A hash of what it was made from. A bake leaves the file alone while that is the same |
 
-A path stays inside the folder of the bank. One that begins with a slash, goes up
-with `..`, or holds a backslash, `:`, `?` or `#` is refused, so a bank that came
-from a stranger fetches nothing from elsewhere.
+A path stays inside the bank's folder. One that starts with a slash, goes up with
+`..`, or holds a backslash, `:`, `?` or `#` is refused, so a bank from a stranger
+fetches nothing from elsewhere.
 
 ### How a bank is read
 
-`createGameAudio` takes a bank as it came out of JSON and reads it with `readBank`,
-which a program can call by itself:
+`createGameAudio` reads the bank with `readBank`, which you can call yourself:
 
 <!-- example: examples/headless/read-a-bank.ts -->
 
@@ -321,8 +315,8 @@ for (const issue of issues) console.log(issueLine(issue))
 console.log(`left to play: ${Object.keys(value?.sounds ?? {}).join(', ')}`)
 ```
 
-Every mistake is told at once. An issue has `path`, which is its place, `message`,
-`kind` and, where a name is close, `near`. `issueLine` makes a sentence of it:
+Every mistake is told at once. An issue has `path`, `message`, `kind` and, where a
+name is close, `near`. `issueLine` makes a sentence of it:
 
 ```
 sounds.step.sond: there is no "sond" here. Nearest: sound.
@@ -331,27 +325,24 @@ sounds.door.level: a level in dB goes from -60 to 24: 40 was brought to 24
 left to play: door
 ```
 
-`value` holds what could be read all the same: one mistyped name is no reason for
-silence. A thing that could not be read is left out, and so is one that asks for a
-dial, a layer or a sound that is not there, since without its condition it would be
-heard all the time.
+`value` holds what could be read anyway, so one typo does not silence the game. A
+thing that could not be read is left out. So is one that asks for a dial, layer or
+sound that is not there, since without its condition it would play all the time.
 
-A number out of its range is brought to the nearest end, with the kind `mended`,
-where it says how loud or how many: a level, `wet`, `room`, `under`, `voices`,
-`priority`, `variations`, and also `pan` and the measures of a place. Everywhere
-else it is `wrong` and not taken. A `gap`, a `muffle` or a `chance` is then as if it
-had not been given, and a dial begins at 0. A layer or a moment is left out with its
-mark in `when`, a moment with its `every`, and a phrase, a file, a note or a turn
-with any of its numbers.
+A number out of range for how loud or how many is brought to the nearest end, with
+the kind `mended`: a level, `wet`, `room`, `under`, `voices`, `priority`,
+`variations`, `pan` and the measures of a place. Any other number out of range is
+`wrong` and dropped. A `gap`, `muffle` or `chance` then counts as not given, and a
+dial starts at 0. A layer or moment with a bad mark in `when` is left out, as is a
+moment with a bad `every`, and a phrase, file, note or turn with any bad number.
 
 `value` is `null` when there is no bank at all, when it has more than 1,000,000
-values, is deeper than 32, or has a key over 100 characters or a text over 50,000,
-and when a key is `__proto__`, `constructor` or `prototype`.
+values, is nested deeper than 32, has a key over 100 characters or a text over
+50,000, or has a key `__proto__`, `constructor` or `prototype`.
 
 ## Sounds
 
-`sounds` are asked for by `play`, once each, or by `hold`, for as long as a thing
-goes on.
+`sounds` are played once with `play`, or kept going with `hold`.
 
 <!-- fields: BankSound -->
 
@@ -367,27 +358,24 @@ goes on.
 
 ### What is played, and what is dropped
 
-A crowd walks, a shelf of glasses falls: ten cues can come in one frame. Each goes
-through three rules, in this order.
+Ten cues can come in one frame. Each goes through three rules, in this order:
 
-1. **The gap.** The same sound of the same `id` came less than `gap` ago: it is
+1. The gap: if the same sound with the same `id` played less than `gap` ago, it is
    dropped.
-2. **Its own voices.** As many of it sound as may: it takes the place of the
-   quietest of them, or is dropped when it would be the quietest itself.
-3. **All voices.** 32 sounds are heard at once at most. One more takes the place of
-   the quietest among those with the lowest `priority`, or is dropped when that is
-   itself.
+2. Its own voices: if as many of it play as may, it replaces the quietest, or is
+   dropped when it would be the quietest itself.
+3. All voices: at most 32 sounds play at once. One more replaces the quietest of
+   those with the lowest `priority`, or is dropped when that is itself.
 
-How loud a sound is counts where it is heard, with its distance and its strength.
-What makes way is gone in 0.05 s. What is dropped is not played later: a door that
-falls shut two seconds late is worse than one that nobody hears.
+Loudness counts where it is heard, with distance and strength. What makes way fades
+out in 0.05 s. A dropped sound is never played later.
 
 ### Variations
 
-The last two that were heard are left out of each draw. With three variations the
-one that has waited longest comes, with two they take turns. What is often heard,
-such as a step, needs five or more. The draws come from the `seed` of
-`createGameAudio`: the same seed and the same calls play the same.
+The last two variations heard are left out of each draw. With three the one that
+waited longest comes, and with two they take turns. Give what is heard often, such
+as a step, five or more. The draws come from the `seed` of `createGameAudio`: the
+same seed and the same calls play the same.
 
 ### Where a sound is
 
@@ -410,46 +398,41 @@ A sound with `"placed": true` is heard from where the game says it is:
 | 16 m            | -14 dB   | 6,300 Hz  | 2.2 times     |
 | 32 m and beyond | -17.5 dB | 5,000 Hz  | 2.2 times     |
 
-A wall takes 3 dB more, and the low-pass is at 3,400 Hz then. Distance and wall
-together take 18 dB at most, so nobody misses what happens. The last column is how
-much more of a sound the room gets than its level alone would give: what is far away
-is heard as room.
+A wall takes 3 dB more and puts the low-pass at 3,400 Hz. Distance and wall together
+take 18 dB at most. The last column is how much more of the sound goes into the
+room than its level alone gives, so what is far away sounds like room.
 
-A sound at the edge of the picture is panned to 0.6 and one that is out of sight to
-0.7. Nothing goes all the way to one side.
+A sound at the edge of the picture is panned to 0.6, and one out of sight to 0.7.
 
-A strength of 0.5 takes 3.7 dB and one of 0.1 takes 8.6 dB. No strength takes more than
-10.5 dB, and at 0 nothing plays. So what is to come up out of nothing, or to die away, is
-said with a `level`, which goes as far down as -60 dB.
+A strength of 0.5 takes 3.7 dB and 0.1 takes 8.6 dB. No strength takes more than
+10.5 dB, and at 0 nothing plays. To fade a sound in from nothing or out to nothing,
+use `level`, which goes down to -60 dB.
 
 ### Sounds that go on
 
-`hold('fire', 'hut-fire', { distance: 3 })` starts a sound for one thing, which the
-second name calls, or moves it. Say it again at least every second. With every
-picture that is drawn is fine.
+`hold('fire', 'hut-fire', { distance: 3 })` starts a sound for one thing, named by
+the second argument, or moves it. Say it again at least once a second. Every frame
+is fine.
 
-- It comes in with a time constant of 0.35 s: two thirds of the way are done by
-  then. Held again meanwhile at the same level, it goes on with 0.45 s. It gets louder
-  with 0.35 s, softer with 0.45 s and to another place with 0.4 s.
-- It ends 0.3 s after `letGo('fire', 'hut-fire')`, or when it is said with a
-  `strength` of 0.004 or less, or when nothing was said of it for 1.6 s. So a thing
-  that left the game without a word is not heard for ever.
-- What is said of a thing takes the place of all that was said of it before. A game
-  draws how loud it gets over time with the `level` that it says each time, and the sound
-  follows with the time constants above. In a [script](#bake-and-rehearse) a `level` of two
-  numbers is a line from the one to the other.
-- It begins somewhere inside its round, and two things of one sound at different places
-  in it, so that they are not in step. What has a beginning of its own, such as a motor
-  that starts, is a sound that is played, and the held one comes after it.
-- To take the place of another sound of its own `priority` it has to be 3 dB louder.
-  One of a lower `priority` makes way for it however loud that is.
-- The file goes round as it is. One that is no loop has a seam: a recipe with
-  `"loop": true` and `seconds` has none.
+- It fades in with a time constant of 0.35 s. It gets louder with 0.35 s, softer
+  with 0.45 s, and moves with 0.4 s.
+- It ends 0.3 s after `letGo('fire', 'hut-fire')`, when you hold it with a
+  `strength` of 0.004 or less, or when nothing was said of it for 1.6 s.
+- Each call replaces everything said of that thing before. To shape its level over
+  time, send a new `level` each call. In a [script](#bake-and-rehearse) a `level` of
+  two numbers is a line from one to the other.
+- It starts somewhere inside its loop, and two things of one sound start at
+  different places, so they are not in step. For a sound with a start of its own,
+  such as a motor starting, `play` the start and `hold` the loop after it.
+- To replace another sound of the same `priority` it has to be 3 dB louder. A sound
+  of lower `priority` always makes way for it.
+- The file loops as it is. A recipe with `"loop": true` and `seconds` loops without
+  a seam.
 
 ## Music
 
 A piece plays for as long as it is wished for: `audio.music('evening')`, and
-`audio.music(null)` for silence. A game may say it with every picture.
+`audio.music(null)` for silence. You may call it every frame.
 
 <!-- fields: BankMusic -->
 
@@ -463,34 +446,34 @@ A piece plays for as long as it is wished for: `audio.music('evening')`, and
 | `parts`   | For live music: who plays the notes                                                                        | 32      |
 | `player`  | The name of a player that the game brings                                                                  |         |
 
-One of `piece`, `phrases` and `player` is needed.
+You need one of `piece`, `phrases` and `player`.
 
-A piece that was made can have a change beside its name, written as
+A piece that was made can have a change beside its name, written the way
 [`make_music` takes one](./pieces.md#changing-a-piece):
-`{ "from": "harbour-at-six@2", "change": { "form": "A B A" } }`. A rehearsal keeps all of
-that piece in the bank, so the next change there names only what is different in it, with no
-`from`. A bank that is baked by itself stays as it was written. What is written beside
-`from` and `change` there, such as a `form`, is laid on the piece last.
+`{ "from": "harbour-at-six@2", "change": { "form": "A B A" } }`. A rehearsal keeps
+the whole piece in the bank, so the next change there names only what differs,
+with no `from`. A bank baked by itself stays as written. Anything written beside
+`from` and `change`, such as a `form`, is applied to the piece last.
 
 ### Where music changes
 
-Music that did as it was told would stop and start with every step over a threshold.
-So a wish counts once it has held for 0.8 s. The music that plays then finishes its
-phrase and fades with a time constant of 0.45 s, and 1.2 s after that the next
-begins. In the last 2.5 s of a phrase there is no way back. A phrase that is longer
-than the wish can wait, 22 s, is left in its middle.
+A wish counts once it has held for 0.8 s, so music does not flip with every step
+over a threshold. The music that plays then finishes its phrase and fades with a
+time constant of 0.45 s, and the next begins 1.2 s later. In the last 2.5 s of a
+phrase the change is fixed. If the phrase is longer than 22 s, the change comes in
+its middle.
 
-The first music, after silence, begins with the next turn of the engine, which comes ten
-times a second. Music that cannot be had is silence, and is tried again after 30 s.
+After silence, the first music starts with the next turn of the engine, which runs
+ten times a second. Music that cannot be had is silence, and is tried again after
+30 s.
 
-So sections of two to eight bars make a piece that follows a game. In one of a
-minute a change comes late, or in the middle.
+So write a piece for a game in sections of two to eight bars. With sections of a
+minute, a change comes late or in the middle.
 
 ### At once, or in a time of its own
 
-A door falls shut and the storm is outside, or a light goes out and the music with it.
-What turns on a moment like that is said with the seconds that the change is to take,
-from 0 up:
+For a moment like a door falling shut or a light going out, give the change a time
+in seconds, from 0 up:
 
 ```ts
 audio.room('hut', { over: 0 })
@@ -498,25 +481,26 @@ audio.ambience(null, { over: 0 })
 audio.music('dark', { over: 1.5 })
 ```
 
-- **`0` is as soon as it can be without a click**, which is 10 ms.
-- **Music waits for nothing then**, not for the end of its phrase and not for the 0.8 s
-  that a wish has to hold. What plays goes to nothing in a straight line in that time, its
-  layers with it, and what comes after it begins there, 0.05 s from now at the soonest. Its
-  first note is as loud as it is, and does not swell in. Load it
-  [ahead](#loading-and-memory): one that is not there yet begins when it is, and what plays
-  goes on until then.
-- **Said again with `over`**, a wish for music that still waits for the end of a phrase
-  waits no longer. For the ambience and the room the same name again changes nothing.
-- **What was on its way out already**, from a change before, goes in this time too where it
-  would take longer. Only music that has gone down by itself for more than 1.35 s is left to
-  that, since it is 26 dB down by then.
-- **Music asked for without `over`** does not take back a change that has one and is still
-  going on. What was to come begins, and goes where its phrase ends.
-- **A room that is left** still rings out with what it was given, also with `0`.
+- `0` means as soon as possible without a click, which is 10 ms.
+- Music with `over` waits for nothing: not for the end of its phrase, and not for
+  the 0.8 s. What plays fades to nothing in a straight line over that time, layers
+  and all, and the new music starts there, 0.05 s from now at the soonest, at full
+  level. Load it [ahead](#loading-and-memory): music that is not loaded yet starts
+  when it is, and the old music plays on until then.
+- A wish already waiting for the end of a phrase stops waiting when it is said again
+  with `over`. For ambience and room the same name again changes nothing.
+- Anything already fading out from an earlier change goes in this time too, when
+  that is sooner. Music that has faded by itself for more than 1.35 s is left alone,
+  since it is 26 dB down by then.
+- Music asked for without `over` does not undo a change with `over` that is still
+  going on. It starts, and changes where its phrase ends.
+- A room you leave still rings out with what it was given, also with `0`.
 
-A change without `over` takes the time that it always does.
+Without `over`, a change takes its usual time.
 
 ### Layers
+
+Layers are parts of a piece that come and go with the dials:
 
 ```json
 {
@@ -542,37 +526,38 @@ A change without `over` takes the time that it always does.
 | `chance` | From 0 to 1, how likely it is to come in at a phrase that wants it. 1 unless given                                                                           |
 | `swell`  | How long it takes to come in, in seconds, from 0 to 10. 1.5 unless given                                                                                     |
 
-Layers are asked for once a phrase, about a second before it begins, and take 1.5 s
-to go. Two come in at one phrase at most: first those with no chance in them, then
-whoever has been away longest.
+Layers are chosen once a phrase, about a second before it begins, and take 1.5 s to
+leave. At most two come in at one phrase: first those with no chance in them, then
+whichever has been away longest.
 
-A layer plays from the first beat of the phrase on, and what it plays in its first 1.5 s
-lies under its swell. Only with the first phrase of its music is it there at once. A note
-that is struck on the first beat has faded before the swell is over. Its loudest 50 ms were
-10 to 14 dB softer for it on a piano, and 36 dB softer for a tick of a clock. So a layer
-that begins with a stroke has `"swell": 0`, and is there at once. Or its first bar is a
-rest, or an upbeat to the second. Music that is [played from notes](#music-from-notes) has
-no swell: each layer begins with its first note.
+A layer plays from the first beat of the phrase, and its first 1.5 s are under its
+swell. Only in the first phrase of its music is it there at once. A note struck on
+the first beat has faded before the swell is over: its loudest 50 ms were 10 to
+14 dB softer on a piano, and 36 dB softer for a clock tick. So give a layer that
+starts with a hit `"swell": 0`, or start it with a rest or an upbeat. Music
+[played from notes](#music-from-notes) has no swell: each layer starts with its
+first note.
 
 A layer with a `chance` under 1 is a visitor. It stays for two to four phrases,
-leaves by itself, and is away for two at least.
+leaves by itself, and stays away for at least two.
 
-What comes in over parts that are as loud as it is makes the music little louder, and
-all that was there is still heard. For another mood something has to go: a calm layer
-with `"when": { "danger": [0, 0.5] }`, and one with `"when": { "danger": 0.5 }` that
-takes its place. The [skill](#bake-and-rehearse) has such a piece. Its danger is 7 dB
-louder than its calm. With two of its parts laid over two others it was 3 dB. A layer has
-no level of its own: its parts have theirs in the [piece](./pieces.md).
+Adding a layer over parts that are as loud makes the music only a little louder. For
+another mood something has to go: a calm layer with `"when": { "danger": [0, 0.5] }`
+and a layer with `"when": { "danger": 0.5 }` that replaces it. The
+[skill](#bake-and-rehearse) has such a piece. Its danger is 7 dB louder than its
+calm, where laying two parts over two others gave 3 dB. A layer has no level of its
+own: its parts have theirs in the [piece](./pieces.md).
 
-`main` is what everything outside the layers is called, so no layer has that name.
+`main` is the name for everything outside the layers, so no layer can be called
+that.
 
 ### Phrases
 
-A phrase is a stretch of music that is played whole. A bake writes them, one for
-each section of the piece, and a person can too. This is one file of `make_music`,
-of the piece above with the title "Evening", as the whole of the music. A piece with
-`"loop": true` is as long as its bars, and what rings on at its end is laid over its
-beginning. So it goes round as one phrase:
+A phrase is a stretch of music played whole. A bake writes one for each section of
+the piece, and you can write them too. This is one file of `make_music`, of a piece
+titled "Evening", as the whole of the music. A piece with `"loop": true` is exactly
+as long as its bars, with its ringing end laid over its start, so it loops as one
+phrase:
 
 ```json
 {
@@ -606,21 +591,20 @@ beginning. So it goes round as one phrase:
 | `files`   | `main` is always there, and each layer is under its own name. All of them begin together, on one frame                       |
 | `notes`   | For live music, under the name of each part: a list of its [notes](#music-from-notes), 10,000 at most                        |
 
-One of `files` and `notes` is needed. A phrase whose files have not come is left
-out, and the next one plays.
+You need `files` or `notes`. A phrase whose files have not loaded is skipped.
 
-After the last phrase comes the first, also where the piece has no `"loop"`. It does so
-too where that is `false`, and the answers of a bake and of a rehearsal say so then. A piece
-that is to end, with its last chord ringing out, gets a section with nothing in it at its
-end, as long as that chord rings, and the game asks for no music there. As a
-[sting](#stings) a piece is played once. So where
-the closed hat of a kit ends the open one ([its drums](./pieces.md#the-drums-of-a-kit)),
-one at the start of a piece ends the open one at its end.
+After the last phrase comes the first, also for a piece with no `"loop"` or with
+`"loop": false`, and the answers of a bake and a rehearsal say so then. For a piece
+that is to end on a ringing chord, end it with an empty section as long as the
+chord rings, and have the game ask for no music there. As a [sting](#stings) a
+piece plays once. Where the closed hat of a kit cuts the open one
+([its drums](./pieces.md#the-drums-of-a-kit)), one at the start of a piece cuts the
+open one at its end.
 
 ### Music from notes
 
-With `"live": true` nothing is fetched but instruments, and a dial can turn a
-control of one in the middle of a phrase. Each part says what plays it:
+With `"live": true` nothing is fetched but instruments, and a dial can turn an
+instrument's control in the middle of a phrase. Each part says what plays it:
 
 <!-- example: examples/headless/live-music.ts -->
 
@@ -687,11 +671,11 @@ await audio.prepare()
 | `layer`         | The layer it is in. It counts before the `parts` of a layer                                                                                                                                                          | The one that names it |
 | `turns`         | What the dials turn on it, 32 at most                                                                                                                                                                                | None                  |
 
-A device in a patch has `deviceId`, and `preset`, `params` and `bypass` where they
-are wanted. A note maker in the patch, `maker`, is read and not played: the notes go
-straight to the instrument, and nothing says so. A patch with a `tuning` is played in it, on C
-([the tunings](./tuning.md)). The notes that a bake writes of a piece that is tuned are at their
-pitches already, such as 63.86, and its patches have none.
+A device in a patch has `deviceId`, and `preset`, `params` and `bypass` where
+wanted. A note maker (`maker`) in the patch is read and ignored: the notes go
+straight to the instrument. A patch with a `tuning` plays in it, on C
+([the tunings](./tuning.md)). A bake writes the notes of a tuned piece at their
+pitches already, such as 63.86, and its patches have no tuning.
 
 <!-- fields: BankTurn -->
 
@@ -711,33 +695,32 @@ pitches already, such as 63.86, and its patches have none.
 | `note`          | Needed. A MIDI note, 0 to 127: 60 is middle C. It need not be whole |
 | `velocity`      | Needed. How hard it is played, 0 to 1                               |
 
-A control moves every 20 ms, and a note is sent within 5 ms of its time. One that is
-more than 0.15 s late, because the page stood still, is not played. A layer that
-leaves is not faded: its notes stop coming, and the last ones ring out.
+A control moves every 20 ms, and a note is sent within 5 ms of its time. A note more
+than 0.15 s late, because the page stalled, is skipped. A layer that leaves is not
+faded: its notes stop, and the last ones ring out.
 
-The game engine has no instruments of its own: they are several times its size. A
-game hands in what finds them, as the example does. That brings a page to 1,390 KB
-minified, 398 KB gzipped, whether it takes one device out of `/dsp` or all of them,
-and each device fetches its WebAssembly when it is first played.
+The engine has no instruments of its own. The game hands in what finds them, as the
+example does. That brings a page to 1,390 KB minified, 398 KB gzipped, whether it
+takes one device out of `/dsp` or all of them. Each device fetches its WebAssembly
+when it first plays.
 
-A part whose device cannot be had is left out and said. When none is left, the music
-is silence.
+A part whose device cannot be had is left out and reported. When none is left, the
+music is silence.
 
 A bake takes the notes from the `piece`. Under a [pedal](./pieces.md#the-sustain-pedal)
-each is as long as it rings there, or one round of the piece at most. What a game does
-not do while it runs is left out, and the answer names it: the effects of a group and of
-the mix, the spaces, `duck`, `range`, and what `moves` in a section or over the whole
-piece. How hard a note is struck is kept, so `dynamics` are heard but for how a held
-note grows and falls. Whatever is left out of a part, it is as loud as its role and its
-`level` have it in the piece.
+each note is as long as it rings there, one round of the piece at most. What the
+game cannot do live is left out, and the answer names it: group and mix effects,
+spaces, `duck`, `range`, and `moves` in a section or over the piece. Velocities stay,
+so `dynamics` are heard, but a held note does not swell or fade. Each part is as loud
+as its role and `level` make it in the piece.
 
 ### A player of your own
 
 `"player": "radio"` has the music played by something the game hands in under that
-name: `createGameAudio({ bank, players: { radio } })`. It is a function that is
-given `engine` (`engine.context` is the audio context), `out` (where its sound
-goes), `room` (what goes in there is heard in the room), `name`, `music` and `seed`,
-and answers with a player, or with a promise of one:
+name: `createGameAudio({ bank, players: { radio } })`. It is a function that gets
+`engine` (`engine.context` is the audio context), `out` (where its sound goes),
+`room` (what goes there is heard in the room), `name`, `music` and `seed`, and
+returns a player or a promise of one:
 
 <!-- fields: MusicPlayer -->
 
@@ -749,13 +732,15 @@ and answers with a player, or with a promise of one:
 | `end(at)`                            | Nothing begins at `at` or later. What sounds then rings out                                                                                |
 | `dispose()`                          | It is over                                                                                                                                 |
 
-A player that throws is taken out, and the rest goes on. A [rehearsal](#bake-and-rehearse)
-has none of the game's code, so this music is missing there, and the report says why.
+A player that throws is taken out, and the rest goes on. A
+[rehearsal](#bake-and-rehearse) does not have the game's code, so this music is
+missing there, and the report says why.
 
 ## Stings
 
-A short piece over the music, such as a find or a win: `audio.sting('found')`. The
-music steps back under it and goes on where it would have been.
+A sting is a short piece over the music, such as a find or a win:
+`audio.sting('found')`. The music steps back under it and goes on where it would
+have been.
 
 <!-- fields: BankSting -->
 
@@ -766,26 +751,24 @@ music steps back under it and goes on where it would have been.
 | `level`                        | -60 to 24 dB, 0 unless given                             |
 | `under`                        | How far the music steps back, 0 to 60 dB, 9 unless given |
 
-It begins 0.05 s after the next turn of the engine, which comes ten times a second.
-It does not wait for a beat of the music, so a sting that has a pulse of its own
-does not sit on it. A short one with no pulse is safest. As a sting a piece is played
-once, so a hand that [performs](./performing.md) it slows down for its end. In the music
-it does not.
+It starts 0.05 s after the next engine turn, which comes ten times a second. It does
+not wait for a beat, so a sting with a pulse of its own will not sit on the music's.
+Short stings with no pulse work best. As a sting a piece plays once, so a hand that
+[performs](./performing.md) it slows down for its end. In the music it does not.
 
-With a `sound` in place of a piece it is a blow that stands alone: the music goes back
-by `under` dB for it, which it does for none of the `sounds`.
+With a `sound` in place of a piece, the music still steps back by `under` dB, which
+it does for none of the `sounds`.
 
-The music comes back with a time constant of 0.6 s. Of two stings at once both are
-heard, and the music stays back for the longer one. It does so for all of a sting,
-which goes on until it is 60 dB under its loudest. Under a
-[pedal](./pieces.md#the-sustain-pedal) that is long: a chord on a piano in a bar of
-three seconds was over after 3.1 s, and with `"pedal": "chords"` after 8.8 s. The answer
-of a bake says so then.
+The music comes back with a time constant of 0.6 s. Two stings at once are both
+heard, and the music stays back for the longer one, until it is 60 dB under its
+peak. Under a [pedal](./pieces.md#the-sustain-pedal) that can be long: a piano chord
+in a three-second bar lasted 3.1 s, and 8.8 s with `"pedal": "chords"`. The answer of
+a bake tells you then.
 
 ## Ambience
 
-One ambience is on at a time: `audio.ambience('outside')`, or `null` for none. From
-one to the next takes four seconds, or [a time of its own](#at-once-or-in-a-time-of-its-own).
+One ambience is on at a time: `audio.ambience('outside')`, or `null` for none. The
+change takes four seconds, or [a time you give](#at-once-or-in-a-time-of-its-own).
 
 <!-- fields: BankAmbience -->
 
@@ -810,16 +793,16 @@ one to the next takes four seconds, or [a time of its own](#at-once-or-in-a-time
 | `when`            | When it comes at all, by dials, written as for a layer                               |
 | `level`           | dB on top of what the sound has, 0 unless given                                      |
 
-Each draws its own waits, and its clock runs only while it is wanted: an owl that
-waits for the night has not used up its wait during the day, and one of a place that
-is left goes on with its wait when the place is on again. The first wait is anything
-from nothing to the most, so that a place does not begin with silence. A sound that
-is `placed` comes from another side each time, one metre away, so its distance is up
-to its `level`.
+Each moment draws its own waits, and its clock runs only while it is wanted: an owl
+that waits for night has not used up its wait during the day, and a moment of a
+place you left picks up its wait when the place is on again. The first wait is
+anywhere from nothing to the most, so a place does not start with silence. A moment
+that is `placed` comes from a new side each time, one metre away, so its `level`
+sets how far it sounds.
 
 ## Rooms
 
-`audio.room('cellar')` puts whoever listens into a room, and `null` into none.
+`audio.room('cellar')` puts the listener in a room, and `null` in none.
 
 <!-- fields: BankRoom -->
 
@@ -829,27 +812,26 @@ to its `level`.
 | `wet`    | How much of it is heard, -60 to 24 dB, 0 unless given                    |
 | `muffle` | From 0 to 1, how much its walls keep out of the ambience. 0 unless given |
 
-What is heard in it: sounds that are `placed`, the placed moments of the ambience, a
-line that is said from somewhere, and the parts of live music with a `room`. Music
-from files, stings and beds are not.
+The room is heard on sounds that are `placed`, placed moments of the ambience, a
+line said from a place, and live-music parts with a `room`. Music from files,
+stings and beds are not in the room.
 
-From one room to the next takes four seconds, or [a time of its
-own](#at-once-or-in-a-time-of-its-own), and what the first one was given rings out in it.
-Somebody who turns round in the door is back at once. Where there was no
-room before, the new one rings at once, and its walls close in four seconds. Only a
-room that is named before the first press, or within 0.2 s of it, has its walls from
-the beginning.
+A change of room takes four seconds, or [a time you give](#at-once-or-in-a-time-of-its-own),
+and the old room rings out. Turning back in the door is instant. Coming from no
+room, the new one rings at once and its walls close in over four seconds. Only a
+room named before the first press, or within 0.2 s of it, has its walls from the
+start.
 
-A `muffle` of 0.5 takes 6 dB off the ambience and puts a low-pass at 900 Hz on it,
-and 1 takes 21 dB, with the low-pass at 300 Hz.
+A `muffle` of 0.5 takes 6 dB off the ambience with a low-pass at 900 Hz, and 1
+takes 21 dB with the low-pass at 300 Hz.
 
 The places, each with the seconds it takes to fall by 60 dB: `box` 0.12, `car` 0.15,
 `closet` 0.2, `small room` 0.35, `living room` 0.5, `workshop` 0.8, `tiled room`
 1.1, `wooden barn` 1.1, `forest` 1.2, `corridor` 1.3, `outdoors` 1.4, `garage` 1.5,
 `street` 1.6, `stone cellar` 1.8, `hall` 2.2, `sewer` 2.6, `tunnel` 3.2, `canyon` 4,
-`church` 4.5, `cave` 4.5 and `cathedral` 7.5. A sound effect can be made in the same
-ones ([places](./sound-recipes.md#places)), and `SPACES` has all their measures. A
-sound that already has a place in its recipe is heard in both.
+`church` 4.5, `cave` 4.5 and `cathedral` 7.5. Sound effects use the same ones
+([places](./sound-recipes.md#places)), and `SPACES` has all their measures. A sound
+with a place in its own recipe is heard in both.
 
 A place of your own is written with these:
 
@@ -871,22 +853,20 @@ A place of your own is written with these:
 
 ## Dials
 
-A dial is a number from 0 to 1 that stands for something in the game: danger, night,
-how hard it rains. `audio.dial('storm', 0.8)` turns it. Layers, beds, moments and
-the controls of live music go by it.
+A dial is a number from 0 to 1 that stands for something in the game: danger,
+night, how hard it rains. `audio.dial('storm', 0.8)` turns it. Layers, beds, moments
+and live-music controls follow it.
 
-A game sets it in steps, and it glides there: two thirds of the way in a second.
-What is in already leaves only when its dial has gone 0.05 past the mark, so a dial
-that trembles on a mark changes nothing. Before the first press it jumps, since
-nobody has heard it anywhere else.
+Set it in steps and it glides there, two thirds of the way in a second. What is in
+leaves only once its dial is 0.05 past the mark, so a dial that trembles on a mark
+changes nothing. Before the first press it jumps.
 
-A value outside 0 to 1 is brought inside. `state().dials` tells where each of them
-is on its way.
+A value outside 0 to 1 is clamped. `state().dials` tells where each dial is on its
+way.
 
 ## Speech
 
-`audio.say('welcome')` has a line said, in its turn. Two people who speak at once
-are not understood, so one line is heard at a time.
+`audio.say('welcome')` queues a line. One line is heard at a time.
 
 <!-- fields: BankLine -->
 
@@ -898,35 +878,33 @@ are not understood, so one line is heard at a time.
 | `text`  | What is said, 2,000 characters at most. Only people read it                                             |
 | `level` | -60 to 40 dB. A bake measures it. Left out, the engine measures the recording and brings it to -19 LUFS |
 
-One of `file` and `files` is needed.
+You need `file` or `files`.
 
-- **The queue.** Between two lines there is a breath: 0.35 s for one speaker, 0.6 s
-  between two. Six wait at most. One waits 30 s for its turn and 2.5 s for its file,
-  and is then dropped. A line that is being said or waits already is not asked for
-  twice.
-- **`urgent: true`** goes ahead of all that wait but other urgent ones. It lets a
-  line finish that is over within 2.5 s or is urgent itself, and cuts any other.
-- **Silence** at both ends of a recording is not played: it begins 60 ms before the
-  first word and ends 150 ms after the last.
-- **The rest steps back**: the music by 9 dB and the ambience by 6, through all the
-  pauses of a line. They begin to come back about 0.8 s after it. Effects do not
-  step back.
-- **A place**: with `x`, `distance` or `behind` it is heard from there, and never
-  more than 6 dB softer. Without them it is a narrator's.
-- **`audio.hush()`** ends what is being said in 0.4 s, and forgets what waits.
+- Between two lines there is a pause: 0.35 s for one speaker, 0.6 s between two.
+  At most six wait. A line waits 30 s for its turn and 2.5 s for its file, then is
+  dropped. A line that is playing or waiting is not queued twice.
+- `urgent: true` goes ahead of everything waiting except other urgent lines. It
+  lets a line finish that ends within 2.5 s or is urgent itself, and cuts any other.
+- Silence at both ends of a recording is skipped: it starts 60 ms before the first
+  word and ends 150 ms after the last.
+- The music steps back by 9 dB and the ambience by 6 dB for the whole line, pauses
+  included, and they start coming back about 0.8 s after it. Effects do not step
+  back.
+- With `x`, `distance` or `behind` the line is heard from there, never more than
+  6 dB softer. Without them it is a narrator's.
+- `audio.hush()` ends the line in 0.4 s and clears the queue.
 
 ## The mix
 
-The four groups are `music` (stings among it), `ambience`, `effects` and `voice`.
+There are four groups: `music` (stings included), `ambience`, `effects` and `voice`.
 
-`mix` in the bank sets their levels for good. `audio.volume('music', 0.5)` is for
-the player's own settings, for a group or for `'all'`, from 0 to 1. It is heard as
-its square: 0.5 is 12 dB down. A volume that is set before the first press holds
-from the beginning.
+`mix` in the bank sets their levels. `audio.volume('music', 0.5)` is for the
+player's settings, for a group or for `'all'`, from 0 to 1. It is heard as its
+square: 0.5 is 12 dB down. A volume set before the first press holds from the start.
 
-Music that is turned down there makes room for a voice, and in a bank with no line nobody speaks.
-So a bake and a rehearsal have it among what is [to be put right](#bake-and-rehearse) where the
-music is 6 dB or more under the rest and no line is in the bank.
+Music turned down in the mix makes room for a voice. In a bank with no lines, a bake
+and a rehearsal report it as [something to fix](#bake-and-rehearse) when the music is
+6 dB or more under the rest.
 
 <!-- fields: BankMix -->
 
@@ -935,10 +913,10 @@ music is 6 dB or more under the rest and no line is in the bank.
 | `music`, `ambience`, `effects`, `voice` | The level of that group, -60 to 24 dB, 0 unless given                        |
 | `ceiling`                               | The true peak over which nothing comes out, -6 to -0.5 dBTP, -1 unless given |
 
-A limiter at the end keeps the whole under the `ceiling`, and one of its own keeps the voice
-under -4 dBTP, so that a shout does not turn the music down. Under a `ceiling` lower than
-that it does. What comes in over the ceiling is held down with all else that sounds then,
-so where a lower one is asked for, turn the groups down as well.
+A limiter at the end keeps the whole under the `ceiling`, and a limiter of its own
+keeps the voice under -4 dBTP, so a shout does not duck the music. Under a `ceiling`
+lower than that it does. Whatever goes over the ceiling is held down with everything
+else playing then, so with a lower ceiling turn the groups down too.
 
 ## `createGameAudio`
 
@@ -963,7 +941,7 @@ Nothing is loaded or made before `prepare` or `wake`.
 
 ### What a game calls
 
-No call throws, whatever goes wrong, and none has to wait for another.
+No call throws, whatever goes wrong, and no call has to wait for another.
 
 <!-- fields: GameAudio -->
 
@@ -987,20 +965,18 @@ No call throws, whatever goes wrong, and none has to wait for another.
 
 ### Before the first press, and out of sight
 
-`wake()` from the first press lets the sound out within 0.35 s. What a game wished
-for before that, its music, its ambience and its room, begins then. A `play`, a
-`sting` or a `say` before that is dropped, and one in the very press that wakes the
-sound mostly comes too early as well.
-
-With `pause()` nothing is heard and no time passes, and what is asked for once is
-dropped. A page that nobody looks at is paused by itself, and goes on when it is
-seen again. With `mute(true)` time goes on, and what is asked for once is dropped as
+`wake()` from the first press lets the sound out within 0.35 s. The music, ambience
+and room the game wished for before that start then. A `play`, `sting` or `say`
+before that is dropped, and one in the waking press itself is usually too early as
 well.
 
-A browser can stop the sound of a page and never start it again. A context that does
-not run within 1.5 s of being asked gets the next press as well, and is then made
-anew, with the music, the ambience, the room, the dials and the volumes as they
-were.
+After `pause()` nothing is heard, no time passes, and one-off sounds are dropped. A
+page that is hidden pauses by itself and resumes when it is seen. After
+`mute(true)` time goes on, and one-off sounds are dropped as well.
+
+A browser can stop a page's audio and never restart it. A context that does not run
+within 1.5 s of being asked tries again on the next press, and is then made anew,
+with the music, ambience, room, dials and volumes as they were.
 
 ### What it tells
 
@@ -1020,50 +996,50 @@ were.
 | `missing`           | What could not be had, each as a sentence. What was wrong in the bank comes first                                                                      |
 | `bytes`             | Decoded sound that is held                                                                                                                             |
 
-A name that the bank does not have is silence, and stands in `missing`:
+A name the bank does not have is silence, and stands in `missing`:
 `The bank has no sound called "stpe".`
 
-`onEvent` is told `{ at, what, name, why }` for each thing: `played`, `dropped`
+`onEvent` gets `{ at, what, name, why }` for each thing: `played`, `dropped`
 (with `why`), `held`, `let go`, `music`, `music over`, `layer in`, `layer out`,
-`sting`, `ambience`, `room`, `line` and `line over`. With `music over` a piece begins
-to fade. Its layers go with it, and are not told of. It is told once, and no more where the
-piece is then let go of sooner than that. `at` is when it is heard, which can be a second
-from now. It may call the next thing at once.
+`sting`, `ambience`, `room`, `line` and `line over`. `music over` is when a piece
+starts to fade. Its layers go with it and are not reported. It is told once, and not
+again when the piece is let go sooner than that. `at` is when it is heard, which can
+be a second from now. The handler may call the engine straight away.
 
 ### Loading and memory
 
-A minute of decoded sound in two channels is 23 MB, so a game cannot hold all it
-has. Up to `budgetBytes` are kept, and what was used longest ago goes first. The
-next time that is asked for, it is fetched again.
+A minute of decoded stereo is 23 MB, so a game cannot keep everything decoded. Up to
+`budgetBytes` is kept, and what was used longest ago goes first. It is fetched again
+the next time it is asked for.
 
-What sounds, the beds that are on, and the music that plays or is wished for never
-go. With long music that alone can be more than `budgetBytes`, and a quarter of it
-is kept for the rest even then. Lines take a quarter at most, but for those that
-wait or are being said.
+What is playing, the beds that are on, and the music that plays or is wished for
+are never dropped. With long music that alone can be more than `budgetBytes`, and a
+quarter is still kept for the rest. Lines take a quarter at most, apart from those
+waiting or playing.
 
-A sound that is not there yet when it is asked for is dropped as `missing`, and is
-loaded for the next time. So load ahead:
+A sound that is not loaded when it is asked for is dropped as `missing`, and loaded
+for next time. So load ahead:
 
-- `prepare()` loads the music and the ambience that are wished for, or the first of
-  the bank, makes the rooms, and loads sounds and stings in the order of the bank up
-  to a quarter of `budgetBytes`.
-- `prepare({ sounds, stings, music, lines, ambience, rooms })` loads what is in these
-  lists of names, and makes the rooms. Call it again before each level.
+- `prepare()` loads the music and ambience that are wished for, or else the first of
+  each in the bank, makes the rooms, and loads sounds and stings in bank order up to
+  a quarter of `budgetBytes`.
+- `prepare({ sounds, stings, music, lines, ambience, rooms })` loads what these
+  lists name, and makes the rooms. Call it again before each level.
 
-A room that was made ahead still holds the page for a moment when somebody steps into
-it, since the browser has its own part to do then. For a `cathedral`, the longest,
-that was about a third of what the step takes without, in Chromium 158.
+Even a room made ahead stalls the page for a moment when you step into it, since the
+browser does its own part then. For `cathedral`, the longest, that was about a third
+of the stall without preparing, in Chromium 158.
 
-A piece begins as soon as its first phrase is there, and the rest comes four files
-at a time. A line that is asked for waits 2.5 s for its file.
+A piece starts as soon as its first phrase is loaded, and the rest loads four files
+at a time. A line waits 2.5 s for its file.
 
-A file that could not be had is said once, and asked for again after 30 s at the
+A file that cannot be had is reported once, and tried again after 30 s at the
 earliest.
 
 ### Before there are files
 
-A bank that is still being written can be heard without a bake. `render` makes a
-sound in the page, out of its recipe:
+While you write a bank you can hear it without a bake. `render` makes each sound in
+the page from its recipe:
 
 <!-- example: examples/headless/unbaked-bank.ts -->
 
@@ -1102,13 +1078,12 @@ It serves sounds, stings with a `sound`, and beds. Music that was not baked is
 silence:
 `The music "evening" cannot be played: it has no phrases to play, so it was not baked yet.`
 
-It brings the recipes and what makes them into the page, which loads 3.2 MB of code
-for it.
+It adds 3.2 MB of code to the page.
 
 ### Without a page
 
-A test of a game can ask in Node what is played and what is dropped. What a page has
-by itself is handed in: a context, a clock, and what makes the sounds.
+A test can ask in Node what a game plays and drops. Hand in what a page has by
+itself: a context, a clock, and what makes the sounds.
 
 <!-- example: examples/headless/game-in-a-test.ts -->
 
@@ -1153,8 +1128,7 @@ const { played, dropped, missing } = audio.state()
 console.log({ played, dropped, missing })
 ```
 
-`node game-in-a-test.ts` prints this ([what it runs
-in](./headless.md#the-same-from-code)):
+`node game-in-a-test.ts` prints this ([what it runs in](./headless.md#the-same-from-code)):
 
 ```
 {
@@ -1167,30 +1141,33 @@ in](./headless.md#the-same-from-code)):
 }
 ```
 
-It has to be the stand-in for an offline context. The one for a live context,
-`createMockContext`, lacks what a game listens for: `prepare` breaks off on it and
-has nothing ready, so a sound is `missing` when it is first asked for, and in the
-loop above all three times.
+Use the stand-in for an offline context. The one for a live context,
+`createMockContext`, lacks what the game listens for: `prepare` gives up on it, so
+every sound is `missing` the first time it is asked for, and in the loop above all
+three times.
 
-To have the sound of it as well, import `@kieranklaassen/kkfonie-studio/node`, take a
-`HeadlessContext` of `@kieranklaassen/kkfonie-studio/headless` for the context, move the
-clock in a `suspend` of it every tenth of a second, and render real sounds. What
-`startRendering` answers with is what the game would play.
+To hear it as well, import `@kieranklaassen/kkfonie-studio/node`, use a
+`HeadlessContext` of `@kieranklaassen/kkfonie-studio/headless` as the context, move
+the clock in a `suspend` of it every tenth of a second, and render real sounds.
+`startRendering` then gives what the game would play.
 
 ### A page without worklets
 
-Browsers have audio worklets only on a page that came over https or from the machine
-itself. On any other, plain nodes turn the music down under a voice and hold the
-loud moments, less exactly, and `missing` says so. Instruments of live music that
-run in a worklet cannot be had there.
+Browsers allow audio worklets only on pages served over https or from the same
+machine. Elsewhere, plain nodes duck the music under a voice and limit the peaks,
+less exactly, and `missing` says so. Live-music instruments that run in a worklet
+are not available there.
 
 ## Bake and rehearse
 
-Two tools make a bank into a game's files, and play it before there is a game. How an
-agent goes about it, and what makes the music of a game work, is in the skill
-[make-game-audio](https://github.com/kieranklaassen/kkfonie-studio/tree/main/skills/make-game-audio).
+Two tools work on a bank: `bake_game_audio` makes it into the files a game ships,
+and `rehearse_game_audio` plays it with a script before there is a game. The skill
+[make-game-audio](https://github.com/kieranklaassen/kkfonie-studio/tree/main/skills/make-game-audio)
+says how an agent uses them and what makes game music work.
 
-`bake_game_audio` makes everything in a bank into one folder, which the game ships:
+### Bake
+
+`bake_game_audio` makes everything in a bank into one folder:
 
 ```sh
 kkfonie-studio bake-game-audio bank=mountain-hut.json --out public
@@ -1250,177 +1227,67 @@ audio.sting('found')
 | `tidy`                     | `true` takes away the files of earlier bakes that this bank does not name, once it is baked                                    |
 | `stop`                     | `true` ends the bake in `from`                                                                                                 |
 
-- **The folder** has `bank.json`, which the game reads, `bake.json`, which the next
-  bake reads, `how-to-play.md`, which is the code of the answer for whoever writes the
-  game, and `sounds`, `ambience`, `stings`, `lines` and `music`. The code is written again
-  when the names in the bank are others. A file of that name that you put there or changed
-  stays as it is, and the answer does not name it then. From the first
-  bake that was done on, it is the same one at each bake of that title, and no other
-  title is baked into it. A file that is made anew keeps its name. A browser that holds
-  on to the one before plays that with the new bank, so give each version of a game an
-  address of its own, in `base`. All of it can go out with the game: what a recording of
-  yours is called, and where it lies, is not in there.
+- **The folder** holds `bank.json`, which the game reads, `bake.json`, which the
+  next bake reads, `how-to-play.md`, the code from the answer, and the folders
+  `sounds`, `ambience`, `stings`, `lines` and `music`. `how-to-play.md` is
+  rewritten when the bank's names change, unless you wrote or changed it yourself.
+  Each title always bakes into the same folder, and only that title. A remade file
+  keeps its name, so a browser that cached the old one plays it with the new bank:
+  give each version of a game its own address in `base`. The folder holds no names
+  or paths of your own recordings, so all of it can ship.
 - **A second bake makes only what changed.** A level, a dial or a room costs
-  nothing. After an update of kkfonie-studio it makes everything anew, once, for another build
-  can make a sound otherwise. Nothing that a bake did not make is written over. A bake
-  knows its own files by their names alone: one that somebody changed by hand is written
-  over when its sound is made anew, and goes with `"tidy"` once nothing uses it. A file
-  under a name of its own stays.
-- **Files that are not used any more** stay, and are named. With `"tidy": true` they go
-  once the bank is baked, and the answer says how many went and what they weighed. Only what
-  `bake.json` names as written by a bake goes, and only out of the folder of this title.
-  `bank.json`, `bake.json` and `how-to-play.md` never go, and what is a link by now stays and is named.
-  Where a bake did not come to its end nothing goes, since the bank from before still plays
-  them.
-- **By the name of a rehearsal** with no version its newest one is baked, and the
-  answer says which that was. While a newer one is being made, wait for that first,
-  or bake the one before it by its version.
-- **A piece** becomes a phrase for each of its sections, 256 at most, and a file for
-  each layer. The layers are added up in the game, so a compressor, a drive, a tape or a
-  limiter that parts of several layers share is left out, and named. Of a
-  [ready chain](./pieces.md#a-chain-by-name) its EQ and its width are left then, and
-  music in one layer keeps all of it. The limiter at the end of a piece is in no file,
-  and what it held down stands out again in the game. So the piece above asks for -16
-  LUFS: the louder it is asked, the more that limiter holds, and the louder it is in
-  the game without it. More than 2 dB of that is told. A section that comes again
-  unchanged is one file, played as it was the first time. It is another one where the
-  sections around it do something else to it: to a note that is written on into the
-  next one, to an open hat that a closed one ends there, or with strokes that a part of
-  it has a `duck` for. What only a room, an echo or a slow release has left of it by
-  then is moved as it was after the first of them.
-  In a piece with `"performing"` most of its returns are takes of their own, each with a
-  file. What a hand plays goes as deep there as it does in the piece, and in live music
-  the `velocity` of each note has it.
-- **A phrase begins with its instruments at rest**, since a game can play it after any
-  other. In the piece they run on, and one plays another way where it does something to
-  what it still has in it, or where its waves go on by themselves. `turned-time` was up
-  to 17 dB louder or softer in a phrase, `climbing-gong` up to 12 dB, `magnet-piano` and
-  `ladder-bass` about 5 dB, and three in four of all instruments less than 2 dB. One of
-  recordings has nothing of that. The first tenth of a second of a phrase can be a little
-  louder as well: `sub-bass` by up to 2.4 dB, `ladder-bass` by up to 5.0 dB. A recording
-  of strings or of wind begins up to a quarter of a second before its beat, to be heard
-  on it, and the first notes of a phrase are without that.
-- **What [moves over the whole piece](./pieces.md#over-the-whole-piece)** goes on from
-  phrase to phrase, so a section that comes again is another file in each layer that
-  it moves. It is the same one where an LFO is at the same place of its round by then.
-  The next round of the piece plays the same files, so there all of it begins again:
-  what does not end where it began jumps back at that seam, and the answer names it.
-  Let it end where it begins, and give an LFO a round that goes into the beats of the
-  piece.
-- **What [moves in a section](./pieces.md#to-and-fro) ends with it**, in a game as in the
-  piece. A level that was taken down to -9 dB is back at 0 where the next section begins, and
-  a note that still sounds there comes up by those 9 dB. The answers name each place of more
-  than 6 dB, with what carries it over.
-- **What rings on after a phrase** is in its file, once for each layer, so many short
-  sections take more memory than a few long ones. Sixteen bars at 84 beats a minute, as
-  three layers with a hall, were 66.1 MB decoded as eight sections of two bars, and
-  54.2 MB as two of eight with the same notes.
-- **Under a [pedal](./pieces.md#the-sustain-pedal)** a phrase rings on over the one
-  that follows it in the form, until the pedal comes up there. What a phrase rings on
-  with is in its file, and with it what the sections after it do to that: one that
-  turns the part down turns down what still rings. So a section that comes again is
-  another file where the pedal comes up at another time after it, or where what still
-  rings is moved another way there. Two phrases of 8 s, on a piano whose recordings are
-  long, were 6.1 MB decoded with `"chords"`. With `"down"` each rang on for 13.7 s, and
-  they were 15.8 MB. A piece without `"loop"` goes round in a game too. Its pedal comes
-  up where the next round begins, so its last notes do not lie over the first, and a
-  hand that [performs](./performing.md) it does not slow down at its end. How loud the
-  phrases are is measured beside the piece without that slowing too.
-- **ffmpeg** writes Opus in WebM and MP3. Without it all is WAV, which is about nine
-  times as much for what would have been packed.
-- **What is worth a look** is named: a held sound or a bed that does not go round,
-  one that is far louder than the others, a section that is over 1 dB louder or softer
-  beside the rest than in its piece, a part that its instrument plays over 1 dB louder or
-  softer where a phrase begins with it at rest, a break that a dial leaves in music, a layer
-  that is silent, a line that is not there, and every recording that did not come with the
-  package, with the credit it asks for.
-- **What is to be put right** in the music comes before that, numbered, each with the change
-  that does it. That goes into the bank, also where the bank has the piece by its name.
-  Where somebody has to write more for it, the line says how many sections that takes and
-  where in the bank they go. First comes music with a hole in it: a dial can stand so that
-  next to nothing is left of one of its sections (`gap_in_music` below says how little). The
-  line says which parts need notes in that section. Where the ranges of two layers do not
-  meet, it has the change after which the first one stays in until the next one comes. Then
-  come [notes that do not go together](#notes-that-do-not-go-together). To be put right is
-  also a danger, by its name, that is less than 3 dB louder than the calm music: all pieces
-  come out equally loud, so the calm one gets a `level` 6 dB lower. It is music in which
-  nothing new comes after less than half a minute, in whatever order its form has its
-  sections, and music whose sections last for less than 20 s when each is counted once,
-  however long its form is. Beside other music it is a section of more than 8 s too, since a
-  piece is left where one ends. The change writes the same bars in shorter sections, and
-  plays what has 20 s or more of its own three times, the second time with one part at rest,
-  so no note in it is new. Of what has less, has layers or has no part that can rest, the
-  line has the change with an empty place for each section that is still to be written,
-  between those that are there. Music of less than 15 s in a bank with longer music may be a
-  tune that is heard once, where it is no danger by its name: its line says how it is
-  written under `stings` too, and it counts as the calm music only where there is no other.
-  It is as well a `mix` that makes room for a voice in a bank with no line: the change
-  brings the music up to the rest, or the rest back to 0 dB where it was turned up. And it
-  is music with the notes of an example of the guide, which shows only how a piece is
-  written. Four of them are told in full. Nothing is refused for them. What a bake says for
-  the person who gets the folder has a sentence for each that still stands, and how long the
-  music plays before nothing new comes. Where a layer goes by a dial it also has how long the
-  music takes at the most to follow one that is turned from 0 to 1 or back: until the dial has
-  glided past the mark, a second more, and the longest section. With sections of 4 s and a mark
-  at 0.5 that is 5.8 s. Of more than two layers that come at once the others come a section later,
-  and one that takes longer than a section to swell in goes only once it has. Both are in the
-  figure, and a layer with a `chance` is not. Held against the engine, two of 4,260 made-up banks
-  took longer than was told, by 0.4 s at most. Where the dial was turned back within 14 s, 17 of
-  1,100 did, by 1.6 s at most.
-  Some music is short for a reason, and hears nothing of its round: a piece that is written to
-  end, with `"loop": false` or with nothing in its last section, and music that is a menu, an
-  intro, an alarm or a win by its name. Nor is music that is a race, a party or an escape by
-  its name taken for a calm one.
-- **With mistakes** in the bank nothing is written, and all of them are told at
-  once.
-- `variations` that are left out come from the recipe there, and a part of live
-  music beside a `piece` needs no `patch`: the bake takes it from the piece.
+  nothing. After an update of kkfonie-studio it remakes everything once. A bake
+  overwrites only files it made, which it knows by name: a file of a bake's name
+  that you edited is overwritten when its sound is remade. A file with a name of
+  your own stays.
+- **Files that are no longer used** stay, and are listed. With `"tidy": true` they
+  are deleted once the bank is baked, and the answer says how many and how big. Only
+  files `bake.json` lists as baked go, only from this title's folder. `bank.json`,
+  `bake.json` and `how-to-play.md` never go, and a link stays and is listed. A bake
+  that did not finish deletes nothing.
+- **By the name of a rehearsal** with no version, the newest is baked, and the
+  answer says which. While a newer one is being made, wait for it, or name the
+  version before it.
+- **A piece** becomes a phrase per section, 256 at most, with a file per layer.
+  Some things in a piece cannot be split into phrases and layers exactly: shared
+  compressors and limiters, the final limiter, instruments that start each phrase at
+  rest, moves over the piece, ring-out and pedals. The answer names the places where
+  that changes the sound most.
+  [What a bake does to a piece](./game-audio-bake.md#what-a-bake-does-to-a-piece)
+  has the details.
+- **ffmpeg** writes Opus (in WebM) and MP3. Without it everything is WAV, about nine
+  times bigger.
+- What is worth a look and what is to be put right follow in the answer. To be put right
+  comes first, numbered, each with the change to the bank that fixes it: holes in the
+  music, notes that clash, a danger too close in level to the calm music, music that
+  repeats too soon, a mix that makes room for a voice nobody uses, and notes copied
+  from the guide. For the person who gets the folder the answer also says how long the
+  music plays before it repeats and how long it takes to follow a dial.
+  [What the answer asks you to fix](./game-audio-bake.md#what-the-answer-asks-you-to-fix)
+  has each rule.
+- **With mistakes** in the bank nothing is written, and all of them are told at once.
+- `variations` left out come from the recipe, and a live-music part beside a `piece`
+  needs no `patch`: the bake takes it from the piece.
 
-`rehearse_game_audio` plays a bank with a script of what happens, and answers with a WAV
-file, a picture and a report: when the music changed and why then, which layers came and
-went, how soon nothing new comes in the music, how loud it was with each set of them, how
-many of each sound were heard and how many were dropped and why, how far the rest was
-under each line, and what is missing. Nothing new comes once the last section that was not
-there before is over: in the form `A A B A B B` that is the third. What is to be put right in
-the bank's music is numbered after what is wrong with the sound, as a bake has it. Of a sound
-that an ambience calls `now_and_then` it says when it was heard, since no script does. How loud
-the music was is measured from 2 s after anything in it changed, and not under a line or a
-sting. A line is covered when all else together is less than 10 dB under it. That is told as a
-problem, with the change to the mix that turns the music and the ambience down as far as it
-takes. Where effects or stings are less than 13 dB under it, the answer says which to keep quiet
-while somebody speaks, or to give a lower `level`: turned down in the mix, they would be softer
-all the time.
+### Rehearse
 
-No peak of a game comes out over the `ceiling` of its [mix](#the-mix), -1 dBTP unless
-given: the limiter at its end holds down what would, and everything that sounds at the same
-time with it. The answer says how far it held
-the three strongest peaks down and when, what was loud then by its names in the bank,
-and for how long there were such peaks in all. Up to 6 dB that is a line under the
-loudness of the groups. Over that it is a problem, and what is named there takes a
-lower `level`, or all four groups are turned down alike.
+`rehearse_game_audio` plays a bank with a script of what the game does, and answers
+with a WAV file, a picture and a report. The report says when the music changed and
+why, which layers came and went, how soon the music repeats, how loud each group
+was, how many of each sound played or were dropped and why, how far the rest was
+under each line, which peaks the final limiter held down, the three loudest moments
+and who made them, how long each loop lasts, and what is missing. Things to put right
+in the music are numbered after the sound problems, as in a bake.
+[Reading a rehearsal's report](./game-audio-bake.md#reading-a-rehearsals-report) says
+how each figure is taken.
 
-The three loudest moments are told with who made them: the groups that came near to the
-loudest of them just then, and what was heard in each by its names in the bank, what began
-last first. Of the beds of an ambience those are named that were loudest. A moment is 400 ms
-long here, which is what a meter calls momentary. The `loudest moment` in the line of the
-whole is told over 400 ms too, and before that over 50 ms, which is about as long as a tick.
-That one lies some dB higher. To ask what is heard at any other second, have a `stretch` of
-the script made around it, `[26, 27]`.
+A rehearsal loads everything its script asks for before it starts. In a page, a sound
+or sting that `prepare()` did not load is dropped as `missing` the first time, so name
+what a level needs in [`prepare({ ... })`](#loading-and-memory).
 
-What goes round, a bed or a sound that is held, is told with how long one round of it lasts
-and when the first whole one began. A bed begins with the start of its file, and a held
-sound somewhere inside of it. Of a sound with several variations it says which one went
-round. From this a crack that is heard in the rehearsal is found in the recipe: in a bed
-whose rounds last 12 s and begin at 0.1 s, what is heard at 30.6 s is 6.5 s into it.
-
-A rehearsal has all that its script asks for loaded before it begins. In a page a
-sound or a sting that `prepare()` did not load is not heard the first time, and is
-dropped as `missing`. So name in [`prepare({ ... })`](#loading-and-memory) what a level
-needs.
-
-Its report has the [codes](./headless.md#the-report) that any sound can have, but for
-those on how it ends, since a rehearsal stops when its time is over. Seven more are of a
-rehearsal alone. The last of them is a remark, and the others are problems:
+Its report has the [codes](./headless.md#the-report) any sound can have, except
+those about how it ends, since a rehearsal stops when its time is up. Seven more
+belong to a rehearsal. The last is a remark, and the others are problems:
 
 | Code           | What it says                                                                                               |
 | -------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -1432,20 +1299,12 @@ rehearsal alone. The last of them is a remark, and the others are problems:
 | `gap_in_music` | Music all but stops: the layers that a dial has in have no notes in some of its sections, or none is in    |
 | `as_made`      | Something came out otherwise than the bank or the script has it, such as a bed that does not go round      |
 
-A section of music is such a hole where it lies 7 dB further under the loudest one with the
-same layers in than it does by itself. What each dial would leave of the music, turned by itself
-to every place where layers come in or go, comes first in what is to be put right: all of it in
-the answer of a bake, and in that of a rehearsal what its script did not come to. So does a dial
-between the ranges of two layers that do not meet, where none is in and nothing is always there.
-What only two dials together leave is told by a rehearsal that turns both.
+A section counts as a hole when it is 7 dB further under the loudest section with the
+same layers than it is on its own ([more on holes](./game-audio-bake.md#holes-in-the-music)).
+When a rehearsal ends before requested music has started, or before a layer a dial let
+go has left, an `as_made` remark says how many `seconds` it takes to hear it.
 
-Two kinds can be meant, so a bake and a rehearsal only name them as worth a look: a break of less
-than 15 dB, in which each layer that is in still has a part that plays, and a section that would
-be as soft with every layer in. One in which the tune alone rests is not told.
-
-Where a rehearsal is over before music that was asked for has come, or before a layer that a
-dial let go has left, such a remark says with how many `seconds` that is heard. Where that
-would be more than 600, the most there are, it says to do that earlier in the script.
+The smallest rehearsal:
 
 <!-- example: examples/scripts/steps.json -->
 
@@ -1467,6 +1326,7 @@ kkfonie-studio rehearse-game-audio steps.json
 
 ```
 mountain-hut@1 is made.
+1 thing was made for it.
 file: /home/you/my-game/live-mix/mountain-hut/mountain-hut@1.wav
 picture: /home/you/my-game/live-mix/mountain-hut/mountain-hut@1.png
 script: 1 cue. To change it, send all of it in "script" beside "from".
@@ -1477,16 +1337,15 @@ filled in or mended:
 Mountain hut: no problem found. 11.0 s, 2 channels, 48 kHz
 ```
 
-The figures of the sound come after that, and then what happened:
+The sound figures come after that, and then what happened:
 
 ```
 sound | played | dropped
 step | 15 | -
 ```
 
-This script asks for everything in the bank of the hut: the player comes through the
-snow, goes in to the fire and then down into the cellar. Saved as
-`evening-walk.json`:
+This script uses everything in the hut's bank: the player walks through the snow,
+goes in to the fire and down into the cellar. Save it as `evening-walk.json`:
 
 <!-- example: examples/scripts/mountain-hut.json -->
 
@@ -1512,7 +1371,7 @@ snow, goes in to the fire and then down into the cellar. Saved as
 kkfonie-studio rehearse-game-audio bank=mountain-hut.json script=evening-walk.json
 ```
 
-Of the 41 s that come of it the report tells this among other things:
+Among other things, the report on its 41 s says:
 
 ```
 each group while it is heard, in LUFS: music -20.5, ambience -33.0, effects -22.4, voice silent, rooms -32.6
@@ -1545,8 +1404,8 @@ fire | 16 | 30 | 12 | 26.1
 ```
 
 `danger` was turned to 1 at 10 s, and the drums came in with the next phrase, at
-14.7. They made the music 1.5 dB louder ([why so little](#layers)). The bells have a
-`chance` of 0.5, and in the two phrases that began they were not drawn.
+14.7 s. They made the music 1.5 dB louder ([why so little](#layers)). The bells have
+a `chance` of 0.5, and they were not drawn in either phrase.
 
 | Input of `rehearse_game_audio` | What it is                                                                                         |
 | ------------------------------ | -------------------------------------------------------------------------------------------------- |
@@ -1558,7 +1417,7 @@ fire | 16 | 30 | 12 | 26.1
 | `from`, `change`               | A rehearsal that was made, and what is different in its bank                                       |
 | `check`, `picture`, `stop`     | As for [`make_music`](./headless.md#make_music-and-make_sound)                                     |
 
-A cue says when, in `at`, and one or more things that the game does then:
+A cue says when, in `at`, and one or more things the game does then:
 
 | Field of a cue                     | What it is                                                                                                                          |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
@@ -1579,10 +1438,10 @@ A cue says when, in `at`, and one or more things that the game does then:
 | `id`                               | With `play` and `hold`: which one it is, where there are several                                                                    |
 | `urgent`                           | With `say`: `true` has it go first                                                                                                  |
 
-A list of two at `x`, `distance`, `strength` or `level` is a move from the one to the
-other, on the way from `at` to `until`. It goes with `hold`, and with `play` that has
-`every`. Cues that hold a thing by one `id`, each from where the last of them ends, make a
-line with corners of it. Here a motor runs up, goes on, and dies away:
+A list of two at `x`, `distance`, `strength` or `level` is a move from the one to
+the other, from `at` to `until`. It works with `hold`, and with `play` that has
+`every`. Cues that hold one `id`, each starting where the last ends, draw a line with
+corners. Here a motor runs up, runs, and dies away:
 
 ```json
 [
@@ -1592,9 +1451,8 @@ line with corners of it. Here a motor runs up, goes on, and dies away:
 ]
 ```
 
-A scene that turns on a moment is said with `over`. Here a door falls shut on the storm, and
-later the music stops dead. The report says of such a change of music that it was given a
-time of its own:
+For a change at a precise moment use `over`. Here a door slams on the storm, and
+later the music stops dead:
 
 ```json
 [
@@ -1603,177 +1461,66 @@ time of its own:
 ]
 ```
 
-A rehearsal lasts 600 s at most and has at most 1,000 cues, which make at
-most 100,000 calls of the game's sound, and what is held is said again ten times a
-second. So a `hold` that is not over at a `reset` begins again after it. Without
-`seconds` a rehearsal ends 5 s after the last time that a cue names.
+A rehearsal lasts at most 600 s with at most 1,000 cues, which make at most 100,000
+calls. Held sounds are said again ten times a second, so a `hold` still going at a
+`reset` starts again after it. Without `seconds` a rehearsal ends 5 s after the last
+time a cue names.
 
-A script can be long, and one moment of it wrong. `"stretch": [31, 36]` has those five
-seconds heard as they are in the whole: the music, the ambience, what is held, the dials
-and the room are where they would be by then. The file begins at 31 s, and all that is
-told of it goes by the seconds of the script. `measure_audio` counts from the start of the
-file, as with any other, and says so. Whatever was played once and more than 36 s
-before the stretch is taken to be over, but for a recording and for what its recipe has go
-on for longer. Where a room of the script rings for more than 6 s, those 36 s are as much
-longer. Music that other music took the place of by then is over too. Nothing of that is
-made, so a stretch is there sooner where there is much of it. Every line that was asked for
-before is read, since one may have waited for another. The music that is heard in a stretch
-is made whole. A change is heard in the same stretch, until `"stretch": [0]` has all of the
-script heard again. What is different since the version before is told where both are of the
-same seconds. Where they are not the answer says so, since one moment of a rehearsal is not
-meant to be as loud as another, or as all of it.
+`"stretch": [31, 36]` plays just those five seconds, with music, ambience, held
+sounds, dials and room where they would be by then. The file starts at 31 s, and the
+report uses the script's seconds. Later changes play in the same stretch until
+`"stretch": [0]` plays the whole script again ([more on stretches](./game-audio-bake.md#stretches)).
 
 Each rehearsal is kept as a version of the bank's title, and `bake_game_audio` with
 `{"from": "mountain-hut@2"}` bakes what was rehearsed. Both need the same output
-folder for that: a rehearsal in `live-mix` is not found with `--out public`.
+folder: a rehearsal in `live-mix` is not found with `--out public`.
 
-A `change` names what is different in the bank by the names in there, and `null` takes a
-thing away. A piece and a sound that are written in the bank are changed as
-[`make_music`](./pieces.md#changing-a-piece) and `make_sound` change theirs: one knob of an
-effect that stands alone leaves the others as they are. Where the bank has a piece by its
-name, what is sent for `piece` is a change to that one, as in
-`{ "music": { "evening": { "piece": { "form": "A B A" } } } }`. It is a piece of its own, and
-takes the place of that name, where each of its parts has a sound, each of its sections a
-length, and it names nothing that only the other one has. The answer says which of the two
-it was read as. A change that names a piece under `from` once more begins at that piece
-again: what was changed in the one that stood there is gone, and the answer says so.
+A `change` names what differs in the bank by its names, and `null` removes a thing.
+A piece or sound written in the bank changes the way
+[`make_music`](./pieces.md#changing-a-piece) and `make_sound` change theirs. When the
+bank names a piece, what you send for `piece` is a change to that one, as in
+`{ "music": { "evening": { "piece": { "form": "A B A" } } } }`
+([more on changes](./game-audio-bake.md#changing-a-rehearsed-bank)).
 
 ### Notes that do not go together
 
-`make_music` holds the notes of a piece against each other before any of it is rendered. A
-piece in a bank is held to the same rules, and what is wrong with it is told in the same
-words: two parts a half step apart for several beats, a long note that neither the chord nor
-the key has, a drum that sounds a second note beside its own. Such a line begins with the
-place of the music, as in `music.harbour: "voice" rubs with "keys"`, and has the change with
-its place in the bank. Of one piece there are three at the most, the worst first, and the
-last one says how many more there are. They come after the holes and before all else that is
-to be put right. With `"check": true` a bake and a rehearsal tell them before anything is
-made, and a hole only shows once the music is.
-
-Looked at is all music of the bank, live or not, and each sting that is a piece. Where the
-bank has a piece by its name, what a person called fine of it stays fine, and the report of
-the finished piece counts as well, if this build of kkfonie-studio made it. That report has heard
-each part as a whole. A second note that a sound has over a few of its keys shows only there,
-and what it alone has comes after all that is told without it. Nothing of a report is told of a
-piece that is written into the bank or stands there with a change. So once the change of such a
-line is in the bank the line is gone, whether or not the fault is. The line says what to do:
-send the change to `make_music` first, and put the name of what that makes into the bank. The
-report of an older build is not told either, and nothing says so: `make_music` with
-`{ "from": "harbour-at-six@1", "change": {} }` makes the piece anew. A bake keeps what it found
-in `bake.json`, so for music that stands there no instrument is struck again.
-
-Only what is heard together is held against each other. In music with [layers](#layers) that
-is each set of layers that a place of the dials has in at once, with the parts that no layer
-names. What comes in by `chance` counts as in, unless that is 0. So a calm and a danger can
-each have a harmony of their own where their ranges lie apart. Ranges that touch in one
-value, as `[0, 0.5]` and `[0.5, 1]` do, are not apart, and `[0, 0.45]` beside `[0.5, 1]` is
-not either: a layer that is in stays until the dial is 0.05 past its mark, so a dial that
-comes up to 0.5 and stands there has both in. Where notes rub for no other reason, no note
-has to be another one: the change beside the line ends the first range a hair more than that
-before the second, `[0, 0.4499]`. While the music plays no hole comes of it, since what is in
-stays until the other comes. Music that begins with the dial between the two has neither until
-that is turned to where one of them plays.
-
-Not looked at is what a game alone brings together: a layer that fades out while another one
-comes in, two pieces of music while one gives way to the other, a sting over the music, and a
-sound or a bed with a pitch of its own over it.
+A piece in a bank is checked by the same rules as in `make_music`, and a clash is
+told as in `music.harbour: "voice" rubs with "keys"`, with the change and its place in
+the bank. With `"check": true` a bake and a rehearsal tell them before anything is
+made. [Which notes are checked](./game-audio-bake.md#notes-that-do-not-go-together)
+says what counts as heard together.
 
 ### A second round
 
-What was made is held for as long as the program runs. So the next rehearsal makes only what
-is different in it, and a bake of what was just rehearsed packs and writes. The answers say
-how much that was:
+What was made is held for as long as the program runs. So the next rehearsal makes
+only what changed, and a bake of what was just rehearsed only packs and writes. The
+answers say how much that was:
 
 ```
 Of its 10 things 1 was made, and 9 were there from before.
 ```
 
-Two calls of `kkfonie-studio` on the command line are two programs, and between them nothing is
-held: there each rehearsal makes everything anew. A program that stays open is the quick way,
-which is [`kkfonie-studio mcp`](./mcp.md), or one of your own that hands the same `held` to each
-call ([its host](./headless.md#the-same-from-code)).
+Two `kkfonie-studio` calls on the command line are two programs, and nothing is held
+between them, so each rehearsal there remakes everything. For quick rounds keep one
+program open: [`kkfonie-studio mcp`](./mcp.md), or your own that passes the same
+`held` to each call ([its host](./headless.md#the-same-from-code)).
 
-| Processor time, in s                | The first round | One cue moved | One sound changed | A bake after that |
-| ----------------------------------- | --------------- | ------------- | ----------------- | ----------------- |
-| The hut, 41 s with 10 things        | 12.5            | 3.6           | 3.6               | 0.3               |
-| A fuller scene, 30 s with 32 things | 82.4            | 3.0           | 2.9               | 4.4               |
-
-That was with one thread, and the bakes wrote WAV, so the time of packing comes on top. What
-is left in a second round is the playing and the measuring, which take the longer the longer
-the script is and the more is heard in it. A change of a piece makes that piece anew, and one
-of a sound all of its variations. A `level`, a dial or a room costs nothing. What is held
-takes 1 GB at most, together with the pieces of `make_music`, and what was used longest ago
-goes first. Of a round that is what its music was made of, which only a change of that piece
-asks for again, and then the things themselves. What failed or was ended is not held.
+On the hut's bank a first rehearsal took 12.5 s of processor time, one with a cue
+moved or a sound changed 3.6 s, and a bake after that 0.3 s. A change of a piece
+remakes that piece, and a change of a sound all its variations. A `level`, a dial or
+a room costs nothing. What is held takes 1 GB at most, shared with the pieces of
+`make_music`, and what was used longest ago goes first. What failed or was stopped
+is not held.
 
 ## What it cannot do
 
-- It plays in a page. There is no version of it for a native engine.
-- Music changes where a phrase ends, or in the time that it is given, and a sting begins
-  where it is asked for. None of them waits for a beat.
-- Effects do not step back under speech, and music from files is not heard in the
-  room.
-- A sound has one place and no movement of its own, and no change of pitch with
-  speed. What moves is said again and again with `hold`.
-- It is a pan and a low-pass, and not the sound of a head: nothing is heard from
-  above or behind.
+- It plays in a web page. There is no version for a native engine.
+- Music changes where a phrase ends or in the time you give, and a sting starts when
+  it is asked for. None of them waits for a beat.
+- Effects do not duck under speech, and music from files is not heard in the room.
+- A sound has one place and no movement of its own, and no pitch change with speed.
+  Move a sound by saying `hold` again.
+- Placement is a pan and a low-pass. Nothing is heard from above or behind.
 - One line is said at a time, and one ambience and one room are on.
-
-## What was checked, and what was not tried
-
-Ran while this page was written, on a Linux container with 4 processors, with the
-package bundled from the sources of this version and not built as an install builds
-it:
-
-- The four examples in TypeScript were each opened as a page in Chromium 158, with
-  its rule about the first press left on, and pressed, moved and typed at by a
-  program. What came out was measured to be there, and `state()` told what this page
-  says: the door dropped as `silent` with the first press and played with the
-  second, the drums in with the next phrase, the calm layer gone where the phrase
-  ended.
-- `mountain-hut.json` was baked in 19 s of processor time, which took 45 s while the
-  machine was busy four times over. Baked again with two levels changed it took 1.6 s,
-  and the bank alone was written again. The rehearsal of its 41 s took 19 s of
-  processor time, which was 52 s then. The example played a folder of the same things
-  and the same sizes, which the tool had baked before it was joined to this version.
-- The example for a test ran in Node 22.23, and printed what stands under it.
-- The two pieces of code in the skill `make-game-audio`, the one of a game and the page
-  that tries a folder, were made into one file each and served by esbuild with the flags
-  that stand there, without `npx`, over the folder that a bake made of the bank in that
-  skill. In Chromium 158 a program pressed every button and turned the dial. Nothing was
-  missing, and the music played with its layer. With none of the small files of the
-  package beside it, it played as well, and `missing` said so.
-- The live music of the same skill played in Chromium 158 with nothing missing, with the
-  folders `wasm` and `worklets` beside the page. An earlier page with live music was made
-  out of the built package as well. Without those folders it was silent, and `missing`
-  named each file that was not there.
-- What the tables and the lists of this page say in dB, in Hz and in seconds of a
-  distance, a wall, a strength, a side, a change of music, one with a time of its own, a
-  sting, a line, a held sound, a dial on a bed, a volume, the walls of a room and the
-  ceiling was measured
-  in what the engine renders in Node, with tones for sounds.
-- The sizes are of the examples as one file each, made with esbuild out of the
-  package, which was laid out as an install lays it out. Made from the sources, the
-  first is 292 KB and 95 KB gzipped.
-- The times of [a second round](#a-second-round) are of one program in Node 22 that called
-  the two tools one after another. The hut's rounds were held against ones that made
-  everything anew: the samples and the reports were the same, and so were the files of the
-  bake, byte for byte. Of the fuller scene that was done for the first two.
-
-Held by tests: the examples are checked by the compiler, every bank on this page is
-read with nothing wrong in it, and each table has the fields of its shape in the
-code and no other (`src/__tests__/headless-docs.test.ts`). The behavior is held by
-the tests in `src/game/__tests__`, most of which render in Node, and what a bake and a
-rehearsal do by those in `src/headless/__tests__`. In a browser
-`browser-tests/specs/baked-bank.spec.ts` measures a baked bank: a phrase begins where
-its WAV begins, a bed goes round with no gap, and the music steps back for a line. What
-it plays out of Opus and MP3 files, the first of these among them, runs only on a computer
-with `ffmpeg`. The machines of the workflow have none, so those four tests are skipped there.
-
-Measured by whoever built the bake: 30 effects, 3 pieces of two minutes in three
-layers and 2 beds took 184 s and at most 1,855 MB, and made 82 files, 25.5 MB to
-fetch and 310 MB decoded. In Chromium 158 a phrase in Opus begins on the same frame
-as in WAV.
-
-Not tried: Safari and Firefox, a phone, a game with thousands of lines, a page that
-runs for hours. Nobody has listened to the examples.
+- Not tried: Safari, Firefox, a phone, a game with thousands of lines, and a page
+  that runs for hours.

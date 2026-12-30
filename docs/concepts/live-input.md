@@ -1,55 +1,39 @@
 # Live input and ducking
 
-A live input is a pass-through track (R16): any `MediaStream` (a microphone,
-a guitar interface, the coach's WebRTC voice) or any `AudioNode` gets inserts,
-sends, pan, fader, mute and solo like every other track — and **never crosses
-the lookahead path**. Nothing buffers it; the only latency is the browser's
-own.
+A live input track plays a microphone, an instrument interface or any
+`AudioNode` through the mixer, with inserts, sends, pan, fader, mute and
+solo. Nothing buffers it, so the only delay is the browser's own.
 
 ```ts
-const voice = engine.addLiveInputTrack('voice') // node-free until attached
+const voice = engine.addLiveInputTrack('voice') // makes no nodes until attached
 const stream = await navigator.mediaDevices.getUserMedia({
   audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
 })
 voice.attach(stream) // a second attach replaces the first
-voice.strip.setMute(true) // monitoring off: the strip's gate ramps, no click
-voice.sends.add(hall, { level: 0.26 }) // pre-fader, from the raw source (Phase 0 semantics)
+voice.strip.setMute(true) // monitoring off, without a click
+voice.sends.add(hall, { level: 0.26 }) // pre-fader, from the raw source
 voice.strip.sends.add(hall) // or post-fader, through the strip
-voice.onAttach((source) => ducker.key(source)) // re-key on every (re)connect
+voice.onAttach((source) => ducker.key(source)) // re-key on every connect
 voice.detach()
 engine.ioLatency() // { baseSec, outputSec, inputSec, totalSec }
 ```
 
-The browser's voice processing colours and delays an instrument, so
-ambient-live captures with the three constraints above off and opens its
-context with `latencyHint: 'interactive'`. Its measured round trip in headless
-Chrome is 21.6 ms through an in-graph loopback; the real-machine acceptance
-(≤ ~50 ms by feel) and the probe method are in ambient-live's
-`docs/live-input-latency.md` ([consumer guide](../consumers/ambient-live.md)).
-`engine.alignLatency()` never delays a live input unless asked
-(`{ liveInputs: true }`, which the offline renderer does), so monitoring stays
-immediate while everything else lines up.
+For an instrument, turn off the browser's voice processing as above and open
+the context with `latencyHint: 'interactive'`. `engine.alignLatency()` does
+not delay live inputs unless you pass `{ liveInputs: true }`, so monitoring
+stays immediate.
 
-## Voice-keyed ducking (R17)
+## Ducking under a voice
 
-The coach speaks, the music dips within the attack and recovers within the
-release when the coach stops; the breath guide on its own bus is unaffected
-when so configured (AE9). Two implementations, one contract
-(`SidechainDucker`: `key`, `unkey`, `stop`, `dispose`, `envelope`):
+A ducker turns a bus down while a key signal (a voice) is present, and lets
+it back up when the voice stops. Both kinds share one interface,
+`SidechainDucker`: `key`, `unkey`, `stop`, `dispose`, `envelope`.
 
-**Legacy (default, Phase 0).** `engine.addDucker(bus)` is Breathwork Live's
-main-thread envelope follower moved into a device with identical constants
-and `setTargetAtTime` calls: an analyser on the key polled every `ENV_POLL_MS`
-(60 ms) on the engine clock, writing the bus fader. Its recorded `AudioParam`
-events are byte-identical to the app's former engine — the parity harness
-depends on it — which is why it is still the default.
+The default, `engine.addDucker(bus)`, runs on the main thread: it reads the
+key every `ENV_POLL_MS` (60 ms) and writes the bus fader.
 
-**Worklet (opt-in, U17).** `mode: 'worklet'` swaps in the audio-thread
-`WorkletDucker`: a two-input `AudioWorkletNode` (signal, key) inserted
-post-fader into the bus, envelope and gain computed per sample with the same
-defaults (depth 0.68, attack 80 ms, release 800 ms, key scale 4, gain time
-constant 80 ms) plus a hold, no timers. Load the processor once per context
-from the dsp entry:
+The worklet ducker runs on the audio thread, per sample, with no timers. Load
+its processor once per context:
 
 ```ts
 import { loadDuckerProcessor } from '@kieranklaassen/kkfonie-studio/dsp'
@@ -57,25 +41,31 @@ import { loadDuckerProcessor } from '@kieranklaassen/kkfonie-studio/dsp'
 await loadDuckerProcessor(engine.context) // once, before the first worklet ducker
 const ducker = engine.addDucker(music, { mode: 'worklet', holdMs: 120 })
 voice.onAttach((source) => ducker.key(source))
-ducker.setParam('depth', 0.5) // params: depth, attackMs, holdMs, releaseMs, gainScale, timeConstant
+ducker.setParam('depth', 0.5)
 ```
 
-Measured against the legacy follower (0.5 RMS burst, 48 kHz): the same floor
-(0.32), trajectories within 0.045 after removing the poll's 0–60 ms
-observation latency, −6 dB at 134 ms (worklet) vs 166 ms (legacy). Two
-behavioural differences by design: worklet `unkey()` releases to unity
-(legacy freezes at the last target); worklet mode adds one node post-fader in
-the bus chain, so `bus.removeInsert(ducker)` before disposing it mid-session.
-`DuckerKernel` is the same DSP as a plain class over `Float32Array` blocks
-(offline renders, tests); `createWorkletDucker(ctx, options)` builds a
-standalone device for `bus.addInsert`; the registry lists it as `ducker`. Only
-the worklet ducker can run in an offline bounce — main-thread followers have
-no clock there ([render](./render.md)).
+| Parameter      | Range        | Default |
+| -------------- | ------------ | ------- |
+| `depth`        | 0 to 1       | 0.68    |
+| `attackMs`     | 1 to 2000    | 80      |
+| `holdMs`       | 0 to 5000    | 0       |
+| `releaseMs`    | 1 to 10000   | 800     |
+| `gainScale`    | 0.1 to 32    | 4       |
+| `timeConstant` | 0.001 to 1 s | 0.08    |
+
+How the worklet ducker differs:
+
+- `unkey()` releases to full level. The main-thread ducker stays where it
+  was.
+- It adds a node to the bus, so call `bus.removeInsert(ducker)` before you
+  dispose it mid-session.
+- Only the worklet ducker works in an offline render ([render](./render.md)).
+
+`DuckerKernel` is the same DSP as a plain class over `Float32Array` blocks.
+`createWorkletDucker(ctx, options)` makes a standalone device for
+`bus.addInsert`; the registry lists it as `ducker`.
 
 ## Recording a live input
 
-`createRecorder(ctx, source)` taps a track, bus or the master through the
-recorder worklet (sample-exact planar chunks) or `MediaRecorder` (compressed
-formats) without inserting anything into the audible path; `stop()` resolves
-audio to encode with `encodeWav` or to load into the `SampleStore` as a new
-clip (R23) — [render](./render.md#recording).
+`await createRecorder(ctx, voice.strip)` records a strip, a bus or the master without
+changing what you hear ([render](./render.md#recording)).

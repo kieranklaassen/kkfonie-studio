@@ -1,16 +1,52 @@
 # Recipe: an adaptive music session
 
-A voice — a narrator, a guide, a live host, an AI agent speaking — over
-adaptive music on a phone with the screen locked. The same shape fits a
-meditation app, an audio tour, a fitness class or a game's dialogue over its
-score. Reduced to the library calls: one engine, one output terminus, a duck
-bus keyed by the voice, a streaming ambience bed, a guide instrument, music
-clips the voice's agent can steer, and the agent API over all of it. The
-README's [adaptive loop](../../README.md#an-adaptive-loop-that-crossfades-two-layers-and-ducks-under-a-microphone)
-is the short version; this is the full session. Breathwork Live runs this
-shape in production ([consumer guide](../consumers/breathwork-live.md)).
+A voice over adaptive music, on a phone with the screen locked. The voice can
+be a narrator, a guide, a live host or a speaking AI agent; the same shape
+fits a meditation app, an audio tour, a fitness class or game dialogue. You
+build one engine, a music bus that ducks under the voice, a streamed ambience
+bed, a guide instrument, music clips that can be steered, and the agent API
+over all of it. The
+[adaptive loop example](../examples.md#an-adaptive-loop-that-crossfades-two-layers-and-ducks-under-a-microphone)
+is the short version.
 
-## 1. One engine per context, on the start gesture
+The steps are one file, in order. Your app supplies these:
+
+```ts
+import { type Clip, type NoteDevice } from '@kieranklaassen/kkfonie-studio'
+
+interface LibraryTrack {
+  id: number
+  url: string
+  durationSec: number
+  gainDb: number // a loudness trim per track
+}
+declare const plan: LibraryTrack[] // the music to play, in order
+declare const calmerPlan: LibraryTrack[] // what to play after a steer
+declare const breathGuide: NoteDevice // your guide instrument
+declare const realtime: {
+  // your voice agent's connection
+  onRemoteStream(listener: (stream: MediaStream) => void): void
+  update(session: { tools: unknown[] }): void
+  onToolCall(
+    listener: (call: { name: string; args: Record<string, unknown>; callId: string }) => void,
+  ): void
+  sendToolResult(callId: string, result: unknown): void
+  sendContext(snapshot: unknown): void
+}
+declare const conductor: {
+  // your session logic
+  onBreathPhase(listener: (phase: number) => void): void
+  extendSection(seconds: number): number
+  advanceSection(): number
+  setPace(direction: 'slower' | 'faster'): number
+  setMusicVolume(level: number): number
+  isSpeaking(): boolean
+  headroomSec(): number
+}
+declare const hud: { draw(shortTermLufs: number, truePeakDb: number): void }
+```
+
+## 1. One engine, on the start gesture
 
 ```ts
 import { createEngine, isIOSWebKit } from '@kieranklaassen/kkfonie-studio'
@@ -18,57 +54,62 @@ import { createEngine, isIOSWebKit } from '@kieranklaassen/kkfonie-studio'
 const context = new AudioContext()
 const engine = createEngine({
   context,
-  tickMs: 100, // scheduler period; 5 s lookahead makes 100 ms plenty
+  tickMs: 100, // scheduler period; with a 5 s lookahead, 100 ms is plenty
   output: {
-    mode: isIOSWebKit() ? 'element' : 'direct', // lock-screen playback on iPhone
+    mode: isIOSWebKit() ? 'element' : 'direct', // keeps playing with the iPhone locked
     mediaTitle: 'Evening session',
     mediaArtist: 'Your app',
   },
-  samples: { budgetBytes: 256 * 1024 * 1024 }, // decoded PCM cap; sounding voices are never cut
+  samples: { budgetBytes: 256 * 1024 * 1024 }, // cap on decoded audio; sounding voices are never cut
 })
 const music = engine.addBus('music') // everything that ducks under the voice sums here
-await engine.activateOutput() // element.play() + MediaSession, on this gesture only
+await engine.activateOutput() // element.play() and MediaSession, from this gesture
 ```
 
-Nothing in the app connects to `ctx.destination`; every path ends at
-`engine.output`, which is what makes lock-screen playback engine-wide.
+Never connect to `ctx.destination`. Every path ends at `engine.output`, which
+is what makes lock-screen playback work for the whole engine.
 
 ## 2. The voice, its hall and the ducker
 
 ```ts
-const ducker = engine.addDucker(music) // Phase 0 follower: depth 0.68, attack 80 ms, release 800 ms
-// or the audio-thread one: await loadDuckerProcessor(context); engine.addDucker(music, { mode: 'worklet' })
+import { createConvolverReverb } from '@kieranklaassen/kkfonie-studio'
 
-const voice = engine.addLiveInputTrack('voice', { destination: engine.output })
-voice.onAttach((source) => ducker.key(source)) // re-key on every (re)connect
+const ducker = engine.addDucker(music) // depth 0.68, attack 80 ms, release 800 ms
+// or on the audio thread: await loadDuckerProcessor(context); engine.addDucker(music, { mode: 'worklet' })
+
+const voice = engine.addLiveInputTrack('voice') // to the master, not the music bus
+voice.onAttach((source) => ducker.key(source)) // re-key on every connect
 const hall = engine.addReturnTrack('hall', {
-  device: createConvolverReverb(context), // generated hall impulse
-  destination: engine.output,
+  device: createConvolverReverb(context), // a generated hall impulse
 })
-voice.sends.add(hall) // a touch of space under the voice; the dry path stays full
+voice.sends.add(hall) // a little space under the voice
 
-realtime.onRemoteStream((stream) => voice.attach(stream)) // WebRTC remote voice (or an AudioNode)
+realtime.onRemoteStream((stream) => voice.attach(stream)) // a WebRTC voice, or attach an AudioNode
 ```
 
-The voice is deliberately **not** on the duck bus — the duck would silence it
-with the music. For a WebRTC voice the remote `<audio>` element stays muted;
-this path is how the voice reaches the speakers.
+Keep the voice off the music bus, or the duck turns it down with the music.
+For a WebRTC voice, keep the remote `<audio>` element muted; this track is
+how the voice reaches the speakers.
 
-## 3. Music the agent can steer
+## 3. Music you can steer
 
 ```ts
+import { STEER_CROSSFADE_SECONDS } from '@kieranklaassen/kkfonie-studio'
+
+const CROSSFADE_SECONDS = 8
+
 const tracks = engine.addAudioTrack('music', {
   destination: music,
   lookaheadSec: 5, // hand starts to the graph this far ahead
   preloadSec: 12, // start decoding this far ahead
 })
 
-// A plan: full library tracks chained with equal-power crossfades, LUFS trims in dB.
-function planClips(fromSec: number, plan: LibraryTrack[]): Clip[] {
+// Whole library tracks chained with equal-power crossfades.
+function planClips(fromSec: number, picks: LibraryTrack[]): Clip[] {
   let at = fromSec
-  return plan.map((track, i) => {
+  return picks.map((track, i) => {
     const clip: Clip = {
-      id: `${track.id}-${i}`,
+      id: `${track.id}-${at}-${i}`,
       sourceId: String(track.id),
       startSec: at,
       offsetSec: 0,
@@ -76,35 +117,42 @@ function planClips(fromSec: number, plan: LibraryTrack[]): Clip[] {
       fadeInSec: CROSSFADE_SECONDS,
       fadeOutSec: CROSSFADE_SECONDS,
       fadeCurve: 'equalPower',
-      gainDb: track.gainDb, // clamped to ±MAX_CLIP_GAIN_DB by the track
+      gainDb: track.gainDb, // the track clamps it to ±MAX_CLIP_GAIN_DB
     }
     at += track.durationSec - CROSSFADE_SECONDS
     return clip
   })
 }
 
-for (const track of plan) void engine.samples.load(String(track.id), track.url) // or let the scheduler preload
+for (const track of [...plan, ...calmerPlan]) void engine.samples.load(String(track.id), track.url)
 tracks.clips.set(planClips(0, plan))
 engine.transport.start()
 
-// Steer without truncating: everything from `now` is replaced, the sounding clip fades over
-// STEER_CROSSFADE_SECONDS, boundaries move by the difference (R6).
-tracks.clips.replaceFrom(engine.transport.position().positionSec, planClips(now, calmerPlan))
+// To steer: fade out what sounds and replace everything from now on.
+function steer(picks: LibraryTrack[]): void {
+  const now = engine.transport.position().positionSec
+  for (const voice of tracks.voices())
+    tracks.fadeOut(voice.key, engine.now(), STEER_CROSSFADE_SECONDS)
+  tracks.clips.replaceFrom(now, planClips(now, picks))
+}
+steer(calmerPlan)
 ```
 
-An app that already has its own playlist logic can drive `AudioTrack.play`
-itself (with `retainSamples: false`, holding decoded samples by hand); a new
-consumer uses clips as above and gets the scheduler's catch-up and late join
-for free.
+`replaceFrom` drops every clip that starts at or after `now` and never cuts
+a clip that is already sounding; `fadeOut` takes that one down while the
+first new clip fades in.
 
-## 4. A streaming ambience bed and a breath guide
+If your app has its own playlist logic, it can call `AudioTrack.play` itself.
+Then pass `retainSamples: false` and hold decoded samples by hand.
+
+## 4. A streamed ambience bed and a breath guide
 
 ```ts
-// The dawn bed: streamed, on the master (it never ducked), unlocked on the start gesture.
+import { ElementSource } from '@kieranklaassen/kkfonie-studio'
+
+// Streamed, on the master so it never ducks, unlocked from the gesture.
 const beds = engine.addElementTrack('ambience')
-const dawn = beds.addSource(
-  new ElementSource(context, { id: 'dawn', url: '/audio/ambient-dawn.mp3' }),
-)
+beds.addSource(new ElementSource(context, { id: 'dawn', url: '/audio/ambient-dawn.mp3' }))
 beds.clips.add({
   id: 'dawn',
   sourceId: 'dawn',
@@ -117,18 +165,27 @@ beds.clips.add({
   gainDb: -9.1,
   loop: true,
 })
-await beds.unlockAll() // before/with activateOutput(), from the gesture
+await beds.unlockAll() // from the gesture, with activateOutput()
 
-// The breath guide: an app-owned NoteDevice (noise → bandpass → gain) on an instrument track under the duck.
+// Your guide instrument, under the duck.
 engine.addInstrumentTrack('breath-guide', { device: breathGuide, destination: music })
 ```
 
-A breath-phase modulator makes the guide's inhale/exhale drive anything —
-the filter cutoff of the music, a reverb mix — with the same curve the UI
-draws (AE8): `const phase = new ExternalPhase(); engine.modulation.map(phase, deviceParamTarget(filter, 'frequency'), 0.6)`
-and `phase.setPhase(progress)` from the conductor ([automation](../concepts/automation.md#modulators)).
+To let the breath drive something else, such as the music's filter or a
+reverb mix, map an `ExternalPhase` onto it
+([automation](../concepts/automation.md#modulators)):
 
-## 5. Loudness that no operation can bypass
+```ts
+import { ExternalPhase, createFilter, deviceParamTarget } from '@kieranklaassen/kkfonie-studio'
+
+const filter = createFilter(context)
+music.addInsert(filter)
+const phase = new ExternalPhase()
+engine.modulation.map(phase, deviceParamTarget(filter, 'frequency'), 0.6)
+conductor.onBreathPhase((progress) => phase.setPhase(progress))
+```
+
+## 5. Loudness nothing can get past
 
 ```ts
 import { createTruePeakLimiter } from '@kieranklaassen/kkfonie-studio/dsp'
@@ -140,8 +197,8 @@ const lufs = await engine.master.installLufsMeter({ intervalMs: 50 })
 lufs.subscribe(({ shortTerm }) => hud.draw(shortTerm, lufs.truePeakDb))
 ```
 
-The limiter is a fixed master stage with no bypass; the meter also arms the
-agent rails' loudness ceilings.
+The limiter is a fixed master stage with no bypass. The meter also turns on
+the agent's loudness rails.
 
 ## 6. The voice as an agent
 
@@ -152,13 +209,10 @@ const agent = new AgentController({
   engine,
   roles: { voice: 'voice', music: 'music', ambience: 'ambience', breathGuide: 'breath-guide' },
   session: {
-    describe: () => conductor.describeForAgent(), // sections, now playing, pace
-    library: () => conductor.library(),
-    replaceUpcoming: (picks, maxDeltaSec) => conductor.replaceUpcoming(picks, maxDeltaSec),
-    extendSection: (s) => conductor.extendSection(s),
+    extendSection: (seconds) => conductor.extendSection(seconds),
     advanceSection: () => conductor.advanceSection(),
-    setBreathPace: (d) => conductor.setPace(d),
-    setMusicVolume: (level) => conductor.setMusicVolume(level), // keeps its own user-speech dip
+    setBreathPace: (direction) => conductor.setPace(direction),
+    setMusicVolume: (level) => conductor.setMusicVolume(level),
     isSpeaking: () => conductor.isSpeaking(),
     headroomSec: () => conductor.headroomSec(),
   },
@@ -173,19 +227,25 @@ realtime.onToolCall(({ name, args, callId }) =>
 setInterval(() => realtime.sendContext(agent.snapshot()), 5000)
 ```
 
-Without a `document`, the hooks-backed intents and `get_state` are the tool
-list; with a score document (a planner's output, see
-[agent-authored scores](../agent-authored-scores.md)) the whole operation
-vocabulary joins ([agent-api](../concepts/agent-api.md)). The README's
-[narrator example](../../README.md#an-ai-narrator-steering-the-mix-through-the-agent-api)
-is the score-backed variant.
+The session also takes `describe`, `library`, `replaceUpcoming`, `steer`,
+`setAmbience`, `setDuckDepth` and `fadeOut` hooks; each tool is listed only
+when it has one ([agent-api.md](../agent-api.md)). Without a `document`, the
+tools are the hook-backed intents and `get_state`. With a score document
+(for example one a model wrote, see
+[agent-authored scores](../agent-authored-scores.md)) every score operation
+is a tool too ([agent-api](../concepts/agent-api.md)). The
+[narrator example](../examples.md#an-ai-narrator-steering-the-mix-through-the-agent-api)
+is the score-backed version.
 
-## 7. Ending, interruptions, tests
+## 7. Ending, interruptions and tests
 
-`engine.stop({ fadeSec: 0.75 })` fades everything the engine owns (the agent's
-`fade_out` tool is bounded to 2..30 s); `engine.dispose()` at the end of the
-session, then `context.close()`. A phone call suspends the context; resume it
-on the next gesture and the transport's anchor keeps the position. Test the
-whole graph headless on the recording mocks
-([getting started §6](../getting-started.md#6-headless-tests)) — the
-recorded `AudioParam` events pin exactly this shape.
+```ts
+engine.stop({ fadeSec: 0.75 }) // fades everything the engine owns
+engine.dispose()
+await context.close()
+```
+
+The agent's `fade_out` tool takes 2 to 30 s. A phone call suspends the
+context; resume it on the next gesture and the transport keeps its position.
+You can test the whole graph in Node on the recording mocks
+([getting started](../getting-started.md)).

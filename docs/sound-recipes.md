@@ -1,12 +1,11 @@
 # Sound recipes
 
-A sound recipe is one JSON document that says what happens: a door is struck,
-water is poured, air is blown. The engine makes the sound from it, and no recording
-is needed.
+A sound recipe is a JSON document that describes a sound effect by what happens: a
+door is struck, water is poured, air is blown. The engine makes the sound from it, with
+no recording needed.
 
-This page has every field of that document, every kind of layer, the 236 recipes that
-ship, and what was measured of them. How the program is installed, run in a terminal
-and called from code is on [headless.md](./headless.md).
+This page has every field, every kind of layer and the 236 recipes that ship. How to
+install the program, run it and call it from code is on [headless.md](./headless.md).
 
 ## The shortest thing that works
 
@@ -34,17 +33,17 @@ Three knocks at a door, heard down a corridor. Save this as `three-knocks.json`:
 kkfonie-studio make-sound sound=three-knocks.json
 ```
 
-The answer names a WAV file of 1.7 s and a picture of it, and reports what was
-measured ([what is kept](./headless.md#what-is-kept-and-where)).
+You get a WAV file of 1.7 s, a picture of it and a report
+([what is kept](./headless.md#what-is-kept-and-where)).
 
-Most sounds are best begun from one that ships ([all of them](#the-recipes-that-ship)). This
-makes one of those as it is:
+Most sounds are easiest to start from one that ships ([all of them](#the-recipes-that-ship)).
+This makes one as it is:
 
 ```sh
 kkfonie-studio make-sound from=door-close
 ```
 
-It is kept under its title, which is "Door closes": `door-closes@1`.
+It is saved under its title, "Door closes", as `door-closes@1`.
 
 ## A whole one
 
@@ -96,17 +95,16 @@ An iron gate swings on a dry hinge and falls into its latch, four times over:
 kkfonie-studio make-sound sound=garden-gate.json
 ```
 
-- `layers` has the three things that happen. The names are your own. Each layer is of
-  one [kind](#the-kinds-of-layer), and what stands beside that says what the thing is
-  like: what it is made of, how large it is, how hard it is hit.
+- `layers` has the three things that happen. You choose the names. Each layer has a
+  [kind](#the-kinds-of-layer), and its other fields say what the thing is made of, how
+  large it is and how hard it is hit.
 - The hinge is `rubbed` for 1.4 s. A list of numbers is a [move](#moves): its speed goes
-  up and comes down again.
-- The bars are `struck` when that is over, and the latch right after them, twice.
+  up and down again.
+- The bars are `struck` when that ends, and the latch right after, twice.
 - `space` puts all of it outdoors.
-- `variations` asks for four. Each is a file of its own, no two are alike, and the loudest
-  moment of each is as loud as that of the first.
+- `variations` asks for four different files, each with the same loudest moment.
 
-All four recipes on this page are files of the repository:
+The four recipes on this page are in the repository:
 [three-knocks.json](../examples/sounds/three-knocks.json),
 [garden-gate.json](../examples/sounds/garden-gate.json),
 [pan-on-the-boil.json](../examples/sounds/pan-on-the-boil.json) and
@@ -114,17 +112,16 @@ All four recipes on this page are files of the repository:
 
 ## How a document is read
 
-As that of a piece is ([how](./pieces.md#how-a-document-is-read)): all at once, with
-what is wrong told apart from what was mended, and a number outside its range either
-brought in or refused. What is different:
+The same way as a piece ([how](./pieces.md#how-a-document-is-read)): all at once, with
+what is wrong told apart from what was mended. A number outside its range is either
+brought in or refused. The differences:
 
-- **A sound counts in seconds**, where a piece counts in beats.
-- **`null`** or `"off"` for a layer takes it out of the recipe that this one
-  [begins from](#starting-from-another-recipe).
-- **What was brought into range** is kept as it was read: 0, where `level` was 3. A piece
-  keeps the number you wrote.
-- **A document of more than 20,000 values or 150,000 characters** is refused whole. No
-  recipe comes near that.
+- A sound counts in seconds. A piece counts in beats.
+- `null` or `"off"` for a layer removes it from the recipe this one
+  [starts from](#starting-from-another-recipe).
+- A value that was brought into range is saved as it was read: 0 where `level` was 3. A
+  piece keeps the number you wrote.
+- A document of more than 20,000 values or 150,000 characters is refused.
 
 ## The document
 
@@ -150,7 +147,7 @@ brought in or refused. What is different:
 
 ## Layers
 
-What every layer has, whatever its kind. The handles of its kind stand beside these.
+Every layer has these fields, whatever its kind. The handles of its kind go beside them.
 
 <!-- fields: layer -->
 
@@ -171,14 +168,12 @@ What every layer has, whatever its kind. The handles of its kind stand beside th
 
 ### Moves
 
-Where a table says "or a move", a list of values can stand in place of one. The layer
-goes through them evenly while it lasts: `"speed": [0.15, 0.4, 0.25]`. In a loop it
-comes back to the first of them by itself. A pitch glides evenly in semitones, and a
-`vowel` moves through words.
+Where a table says "or a move", you can write a list of values in place of one. The
+layer goes through them evenly while it lasts: `"speed": [0.15, 0.4, 0.25]`. In a loop
+it comes back to the first. A pitch glides evenly in semitones, and a `vowel` moves
+through its letters.
 
-Every value is reached, however many there are, and is held for no time: from one to the
-next it goes in a straight line. A single dip among 60 values over three seconds is over in a
-tenth of a second, so a meter that looks at 50 ms at a time shows less of it. To hold a
+It goes in a straight line from each value to the next and holds none of them. To hold a
 value, write it twice or more.
 
 ### Again and again
@@ -195,20 +190,18 @@ value, write it twice or more.
 | `vary`    | 0 to 1                         | `0.3`                | brought in   | How unlike each other they are. At 1 a wait is up to 15 percent off and a level up to 3 dB                                                                              |
 | `spread`  | 0 to 1                         | `0`                  | brought in   | How far from side to side they stand                                                                                                                                    |
 
-While a layer repeats, its `pan` moves once over all the times it comes. Its `level`, its
-cuts and the handles of its kind move once in each. So a `level` of three values swells in
-every stroke, and what makes the strokes softer one by one is `fall`.
+While a layer repeats, its `pan` moves once over all the repeats. Its `level`, its cuts
+and the handles of its kind move once in each repeat. To make the strokes softer one by
+one, use `fall`.
 
-Where a layer hurries, with a `quicken` under 1, how many `times` it comes does not change
-how loud each of them is. It is measured while its waits are still at least 0.8 of the first,
-and the crowd at its end is louder than that. One that grows as it hurries, with a `fall`
-under 0, is at its `level` when it comes for the last time.
+With a `quicken` under 1, how many `times` it comes does not change how loud each one is.
+The level is measured while the waits are still at least 0.8 of the first, so the crowd
+at the end is louder. With a `fall` under 0 the last one is at the layer's `level`.
 
-**Layers that are to come together** need the same `every`, `quicken`, `vary` and
-`spread`: the ball and the floor it meets. In a loop all of them say how many `times`, or
-none does. Their waits and their sides are then drawn as one. For the same reason two
-things that have nothing to do with each other need an `every` that is not the same, or
-they call in step and from one side.
+Layers that must come together, such as a ball and the floor it hits, need the same
+`every`, `quicken`, `vary` and `spread`. In a loop either all of them set `times` or none
+does. Two layers that have nothing to do with each other need different `every`, or
+they come in step and from the same side.
 
 ## The kinds of layer
 
@@ -230,12 +223,12 @@ they call in step and from one side.
 | [`played`](#played)       | Notes on an instrument of the package.                                             | until it has rung out | as it came | none |
 | [`recorded`](#recorded)   | A sound of the person's library, or a file.                                        | 60 s at most          | as it came | none |
 
-- **With no `seconds`** a layer lasts as long as this column says. In a sound that says
-  itself how long it is, what goes on goes on to its end, unless it repeats.
-- **Width** is what `width` is when it is left out, here with all other handles left out
-  too. A larger thing that is struck or bursts is wider, and so are many voices.
-- **Room** is how much is heard of the few metres around it, a floor and a wall. It is
-  not a place. Nothing real is recorded with none of it, and what is electronic has none.
+- **With no `seconds`**: how long the layer lasts. In a sound that sets its own
+  `seconds`, a layer that goes on lasts to the end, unless it repeats.
+- **Width**: the default `width`, with every other handle left out. A larger thing that
+  is struck or bursts is wider, and so are many voices.
+- **Room**: how much of the few metres around it is heard, a floor and a wall. It is not
+  a [place](#places).
 
 In the tables below a number outside its range is brought in, and a word that is not
 listed is refused.
@@ -278,18 +271,14 @@ A cymbal is struck: a ping over a wash, a crash that opens up, a roll that swell
 | `roll`     | 0 to 30 seconds       | `0`      | How long two mallets roll on it, from nothing to full. 0 is one stroke |
 | `choke`    | 0 to 30 seconds       | `0`      | How long until a hand stops it. 0 is never                             |
 
-It has no `pitch`, because it has no note: it rings in several hundred tones at once, and none
-of them stands far enough over those around it to be taken for one. So it is in no key, and in
-none it is wrong. Which tones those are, how long each of them rings and how strongly it
-answers come from the `seed` of the recipe, the name of the layer and `size`, and stay the same
-in every variation. Another `seed` is another cymbal. Two layers or two recipes that share all
-three strike one cymbal at two places, as `ride-cymbal` and `ride-bell` do. No two strokes land
-on one spot, so each has another share of every tone.
+It has no `pitch`: it rings in several hundred tones at once and has no note, so it fits
+every key. The tones come from the recipe's `seed`, the layer's name and `size`, and stay
+the same in every variation. Another `seed` is another cymbal. Two layers or recipes that
+share all three strike one cymbal in two places, as `ride-cymbal` and `ride-bell` do.
 
-Struck on its `edge` it is loudest about a tenth of a second after the stroke, and the harder
-the brighter. A layer is brought to one loudness whatever its `strength` is, so write a soft
-stroke with a lower `level` as well. In a piece both follow from
-[how hard a step is](./pieces.md#cymbals).
+Struck on its `edge` it is loudest about a tenth of a second after the stroke. A layer is
+brought to one loudness whatever its `strength`, so give a soft stroke a lower `level` as
+well. In a piece both follow from [how hard a step is](./pieces.md#cymbals).
 
 ### Rubbed
 
@@ -307,16 +296,13 @@ Two things in contact that move: a scrape, a brush, a creak, a squeak, a saw.
 | `stick`     | 0 to 1, or a move                                                      | `0.2`    | From sliding to sticking and slipping, as a hinge does |
 | `ring`      | 0 to 1                                                                 | `0.4`    | From held still to free to ring                        |
 
-What sticks holds on, slips and holds on again. How often it slips goes up with the `speed`
-and down with the `pressure`, and a larger thing slips less often:
+What sticks holds, slips and holds again. It slips more often with more `speed`, less
+often with more `pressure`, and less often on a larger thing.
 
-- **A creak** is slow slips that are heard one by one. Move the `speed` between about 0.02
-  and 0.2, up and down again.
-- **A squeal** is one tone. Metal, glass and ceramic do it with a `stick` of 0.85 or more, a
-  `roughness` of 0.15 or less and a `speed` of about 0.3 to 0.9. The tone is one of the thing
-  itself. More speed pulls it up a little, and then it leaps to the next.
-- **Wood** never squeals like that. From a `size` of 0.5 on it creaks as slowly as the floor,
-  the chair or the door that it is a part of, and with tones as close. A peg squeaks by itself.
+- For a creak, move the `speed` between about 0.02 and 0.2, up and down again.
+- For a squeal, use metal, glass or ceramic with a `stick` of 0.85 or more, a `roughness`
+  of 0.15 or less and a `speed` of about 0.3 to 0.9.
+- Wood does not squeal. From a `size` of 0.5 it creaks slowly, like a floor or a door.
 
 ### Scattered
 
@@ -363,8 +349,8 @@ Air that moves: wind, a breath, a hiss, steam, a whoosh.
 | `gust`       | 0 to 1, or a move                     | `0.4`    | From steady to coming and going      |
 | `rush`       | 0 to 1, or a move                     | `0.3`    | From a soft stream to a torn one     |
 
-`pitch` is what it whistles on in the wind that is asked for, whatever its `speed`. A gust
-lifts the whistle, a lull lets it sink, and so does a `speed` that moves.
+`pitch` is the whistle at the `speed` you set. A gust lifts the whistle and a lull lowers
+it, and so does a `speed` that moves.
 
 ### Poured
 
@@ -400,8 +386,8 @@ What turns or beats without end: an engine, wings, a fan, a current.
 | `wobble`     | 0 to 1, or a move                   | `0.1`    | From steady to wavering                             |
 | `body`       | 0 to 1                              | `0.4`    | From bare to in a housing that rings                |
 
-What hums for less than three seconds sways about its own `pitch`, so a short one is no
-semitone beside it.
+A hum shorter than three seconds sways around its own `pitch`, so as a whole it stays on
+that pitch.
 
 ### Walking
 
@@ -418,10 +404,9 @@ Steps on a ground: one, or as many as its seconds hold.
 | `wet`    | 0 to 1                                                                                          | `0`      | From dry to soaked                                              |
 | `scuff`  | 0 to 1                                                                                          | `0.2`    | From a clean step to one that drags                             |
 
-With no `seconds` it is one step. With them it goes on at its `pace`. Each step has a thump
-of its own: its pitch, its length and how much of it there is. From 180 steps a minute on the
-foot comes down flatter the faster it goes, for one who runs has no time to roll from heel to
-toe. What is `wet` is heard as a duller step and the water that flies up after it.
+With no `seconds` it is one step. With them it walks at its `pace`, and each step differs a
+little. From 180 steps a minute the foot lands flatter, as in a run. `wet` gives a duller
+step with water splashing after it.
 
 ### Voiced
 
@@ -459,12 +444,10 @@ An electronic tone: for interfaces, alarms, lasers, magic, risers.
 | `voices`      | 0 to 1                                                | `0`      | From one to many a little out of tune                                                 |
 | `pluck`       | 0 to 1                                                | `0`      | From held to dying away at once                                                       |
 
-With a `pluck` and no `seconds` it lasts as long as it takes to die away: 3.6 s at the
-least pluck, and 0.07 s at 1.
+With a `pluck` and no `seconds` it lasts until it dies away: 3.6 s at the smallest pluck
+and 0.07 s at 1.
 
-Many `voices` are a choir. A few of them, up to about 0.45, are one tone that wavers slowly
-and unevenly. That is so for a high tone too, where voices a little out of tune would beat
-fast and evenly.
+Many `voices` are a choir. Up to about 0.45 they are one tone that wavers slowly.
 
 ### Played
 
@@ -480,16 +463,15 @@ Notes on an instrument of the package.
 | `tuning` | text, up to 200 characters   | none     | The tuning of its notes, on C                               |
 | `notes`  | text, up to 4,000 characters | needed   | What it plays, where :1 is one second: C5:0.1 E5:0.1 G5:0.4 |
 
-`notes` is [the text of notes](./pieces.md#the-text-of-notes) of a piece, but `:1` is one
-second and bar lines mean nothing. `tuning` is one of [the tunings](./tuning.md#the-tunings). The ids of the instruments are in
-[devices.md](./devices.md), and `kkfonie-studio find-sounds text="music box" kind=instrument` finds
-one by words. An instrument that plays sounds it is handed, such as `zone-sampler`, cannot be
-used here.
+`notes` is [the text of notes](./pieces.md#the-text-of-notes) of a piece, except that `:1`
+is one second and bar lines mean nothing. `tuning` is one of
+[the tunings](./tuning.md#the-tunings). The instrument ids are in [devices.md](./devices.md),
+and `kkfonie-studio find-sounds text="music box" kind=instrument` finds one by words. An
+instrument that plays sounds it is handed, such as `zone-sampler`, does not work here.
 
-A sound of the [factory bank](./factory.md), such as `short-wood-marimba`, is an instrument with
-settings and effects of its own. These are written into the layer in its place, before any
-`effects` that the layer has, and that is told. What one of them makes of the notes, as an
-arpeggio, is left out.
+A sound of the [factory bank](./factory.md), such as `short-wood-marimba`, is written into
+the layer as its instrument, settings and effects, before the layer's own `effects`, and you
+are told. What it does to the notes, such as an arpeggio, is left out.
 
 ### Recorded
 
@@ -503,57 +485,48 @@ A sound of the person's library, or a file.
 | `pitch` | -48 to 48 semitones, or a move | `0`      | How far it is moved, its speed with it                                                             |
 | `start` | 0 to 3,600 seconds             | `0`      | Where in it to begin                                                                               |
 
-`sound` is looked for as in [a part of a piece](./pieces.md#what-a-part-can-play), and
-only a recording will do. From code, `renderSound` has to be handed what it names, in
-`sounds`. Two things are different from a piece:
+`sound` is looked up as for [a part of a piece](./pieces.md#what-a-part-can-play), and it has
+to be a recording. From code, hand `renderSound` what it names in `sounds`. Two things differ
+from a piece:
 
-- **A name is a name.** `lab-hooves` is written as names are, with a dash, a dot or an underscore
-  in it. Where nothing is called so it is refused, also where a sound has each of its words, which
-  a part of a piece would take. The names that are spelled most like it are told, and what its
-  words would find. Words such as `hooves on gravel` find the nearest recording, which is told too.
-- **One recording in two layers**, each cut to a part of it, does not come back as it was, for
-  each layer is brought to one loudness after its cuts. In `door-close` what lies over 3,000 Hz is
-  15.8 dB softer than the rest. The answer of `make_sound` says so, with the `level` that puts the
-  two together again.
+- A name with a dash, a dot or an underscore, such as `lab-hooves`, has to exist. If it does
+  not, it is refused with the nearest names. Plain words such as `hooves on gravel` find the
+  nearest recording, and you are told which.
+- One recording split over two layers, each cut to a part of it, does not add back up, because
+  each layer is brought to one loudness after its cuts. `make_sound` says so and gives the
+  `level` that puts the two together again.
 
-What was made here is made again from its recipe where its file is gone, and that is told. So it
-is in a piece and in a game.
+A sound made here whose file is gone is made again from its recipe, and you are told. The same
+holds in a piece and in a game.
 
 ## Effects
 
 An entry of `effects` is written as [in a piece](./pieces.md#effects): the id of an effect, or
-an object with a preset or controls of it. Up to six stand in one place. This sends a layer, or
-the whole sound, through a tape and then into echoes 240 ms apart:
+an object with its preset or controls. Up to six go in one place. This sends a layer, or the
+whole sound, through a tape and then into echoes 240 ms apart:
 `"effects": ["tape", {"device": "analog-delay", "params": {"time": 240}}]`.
 
-`kkfonie-studio describe-sounds sounds='["analog-delay"]'` prints the presets and the controls of one.
+`kkfonie-studio describe-sounds sounds='["analog-delay"]'` prints the presets and controls of one.
 
 A ready chain of the factory bank, such as `empty-stairwell`, stands for the effects in it. They
-count among the six, and it takes no preset and no controls. Two things are different from a
-piece:
+count among the six, and it takes no preset and no controls. Differences from a piece:
 
-- **Some effects are of a piece alone**: those that are made of a browser's own nodes, which are
-  `delay`, `compressor` and [seven more](./pieces.md#effects), and the six that clean a voice,
-  such as `de-noise`. The answer says so, and for seven of the nine it names what does nearly
-  the same in a sound: `analog-delay` and `tape-echo` for `delay`, `ambient-eq` for
-  `parametric-eq`.
-- **An effect can make a layer louder or softer.** Layers are brought to one loudness
-  before their effects, and not again after them. In a piece they are.
+- Some effects work only in a piece: the nine made of a browser's own nodes, such as `delay`
+  and `compressor` ([the list](./pieces.md#effects)), and the six that clean a voice, such as
+  `de-noise`. The answer names a near match where there is one: `analog-delay` and `tape-echo`
+  for `delay`, `ambient-eq` for `parametric-eq`.
+- An effect can make a layer louder or softer. Layers are brought to one loudness before their
+  effects and not after.
 
-**What an effect hisses, hums or crackles by itself** goes with the sound: when that has rung
-out it falls by 60 dB in 0.15 s. In a loop it is there all around. An echo, a reverb and whatever
-else an effect makes of the sound goes on for as long as it takes.
-
-**An effect with a drive makes new highs**, and a short sound shows them. A knock on wood that is
-brought back to its loudness had 7.3 dB more between 5 and 12 kHz after a `saturator` with a
-`driveDb` of 18, and 0.5 dB less with a `toneDb` of -5 beside that. `tape` as it comes gave it
-9.5 dB there, most of it hiss: with a `hiss` of 0 it was 2.2 dB.
+Hiss, hum or crackle that an effect makes by itself falls 60 dB in 0.15 s once the sound has
+rung out. In a loop it is there all the way round. Echoes and reverb ring as long as they need.
+An effect with drive, such as `saturator` or `tape`, adds highs that a short sound shows. Set
+`hiss` to 0 on `tape` to keep its hiss out.
 
 ## Places
 
 `"space": "stone cellar"` puts the whole sound in a place. The [rooms of a
-game](./game-audio.md#rooms) are made of the same places, so a sound made in one and a game
-whose player stands in it ring alike.
+game](./game-audio.md#rooms) use the same places, so they ring alike.
 
 <!-- table: places -->
 
@@ -581,14 +554,12 @@ whose player stands in it ring alike.
 | `outdoors`     | 0.4                     |
 | `canyon`       | 0.46                    |
 
-A sound with no `seconds` is as much longer as the place rings. One that says how long it is ends
-there, and the place with it. With `"fade": [0, 2]` beside its `seconds`, what still rings dies
-away in the last two of them. Where no `fade` lets it go, and half a second of its ring or more
-is taken away, the answer of `make_sound` says so: about how long it would be without `seconds`,
-or which layer goes on to the end and leaves the place no time.
+A sound with no `seconds` gets longer by as long as the place rings. A sound with `seconds`
+ends there, ring and all. Add `"fade": [0, 2]` to let the ring die away in the last two
+seconds. Where half a second of ring or more is cut off with no `fade`, `make_sound` tells you.
 
-An object says itself how much of the place is heard, as in `{"name": "hall", "wet": 0.5}`, and
-how long it rings:
+An object sets how much of the place is heard, as in `{"name": "hall", "wet": 0.5}`, and how
+long it rings:
 
 <!-- fields: place -->
 
@@ -598,35 +569,30 @@ how long it rings:
 | `decaySec` | 0.1 to 30           | as long as the place rings by itself        | brought in   | The seconds in which what it gives back falls by 60 dB                                      |
 | `wet`      | 0 to 1              | as in the table above, and 0.3 with no name | brought in   | How much of it is heard. At 0 nothing is heard of the place, and at 1 nothing but the place |
 
-A room of a game says in dB how much of it is heard, so a `wet` under 0 is read as that here too,
-which is told: at -12 the place lies 12 dB under the sound itself, which is a `wet` of 0.157.
+A `wet` under 0 is read as dB, as a room of a game writes it, and you are told: -12 puts the
+place 12 dB under the sound, a `wet` of 0.157.
 
 ## Variations
 
-A walk should not be one step over and over. With `"variations": 8` a recipe is made
-eight times:
+`"variations": 8` makes a recipe eight times, so a walk is not one step over and over.
 
-- **The first is the recipe as it is written.** The others differ from it in pitch, in
-  level, in how hard and how large things are, and in pace.
-- **The pace is one for all layers**, so what happens at one moment still does. A sound
-  that says its `seconds` only becomes quicker, or its end would be lost, and so does one
-  whose last layer begins just before 60 s, where every sound is over. A loop keeps its times.
-- **`vary` says how far.** At 1 the pace is up to 15 percent off and a level up to 3 dB. The
-  pitch is up to two semitones off. For `humming` and what is `recorded` it is one, and half
-  of one for a `tone`, for what is `played` and for what is `struck` with a `pitch`.
-- **The loudest moment of each is as loud as that of the first**, and no peak passes `level`.
-  So the peaks are not one: the answer of `make_sound` tells both for each. As a whole one can
-  still be softer or louder: the four of the garden gate measured -16.1 to -17.6 LUFS.
-- **Another `seed`** is brought to the same peak and not to the same loudness, so it can come out
-  louder or softer.
-- **A `recorded` layer** whose sound has several takes plays the next one in each. Of a
-  recipe that is a cymbal these are takes of the one stroke that the recipe says. Where one
-  would be so much higher that its sound was over before the loop is, it is as much lower.
+- The first is the recipe as written. The others differ in pitch, level, how hard and how
+  large things are, and pace.
+- The pace is the same for all layers, so things that happen together still do. A sound
+  with `seconds`, or one whose last layer starts just before 60 s, only gets quicker. A loop
+  keeps its times.
+- `vary` sets how far. At 1 the pace is up to 15 percent off, a level up to 3 dB, and the
+  pitch up to two semitones. For `humming` and `recorded` the pitch goes one semitone, and
+  half of one for a `tone`, for `played`, and for `struck` with a `pitch`.
+- Each has the same loudest moment as the first, and no peak passes `level`. So peaks and
+  loudness can differ: `make_sound` tells both for each.
+- Another `seed` is brought to the same peak, not the same loudness.
+- A `recorded` layer whose sound has several takes plays the next take in each. Where a
+  pitch would make it run out before a loop ends, it goes lower by as much instead.
 
 A part of a piece plays them in turn: four to eight of a recipe that ships, four for each of
-[the three strokes of a cymbal](./pieces.md#cymbals), or one where it is a loop, and of a
-sound that was made here as many as were made. A name such as `garden-gate@1-3` is the third
-of them alone.
+[the three strokes of a cymbal](./pieces.md#cymbals), one for a loop, and as many as were made
+of a sound made here. `garden-gate@1-3` is the third alone.
 
 ## Loops
 
@@ -667,20 +633,18 @@ Water that boils in a pan with a loose lid:
 kkfonie-studio make-sound sound=pan-on-the-boil.json
 ```
 
-- A loop has to say its `seconds`, up to 120.
-- What goes on fills all of it, and its end meets its start. It has no `fade`: one that is
-  written is left out, which is told.
-- A `recorded` layer fills it where the recording is longer than the loop, best by a quarter
-  of a second, which is folded over the start. One that is as long to the sample goes round
-  where its own end meets its start, as that of a loop does. Any other is let go of at its
-  end, and heard once in each round.
-- What still rings at the end is heard over the start, that of the place as well.
-- Where a repeat has no `times`, its waits are stretched a little so that they come out
-  even at the join.
+- A loop has to set `seconds`, up to 120.
+- What goes on fills all of it, and its end meets its start. A `fade` is left out, and you
+  are told.
+- A `recorded` layer fills the loop where the recording is longer than it, best by a quarter
+  of a second, which is folded over the start. One exactly as long goes round as it is. A
+  shorter one plays once in each round.
+- What still rings at the end, the place included, is heard over the start.
+- A repeat with no `times` has its waits stretched a little to come out even at the join.
 
 ## Starting from another recipe
 
-`from` names one that ships. What stands beside it is only what is different:
+`from` names a recipe that ships. Write only what is different:
 
 <!-- example: examples/sounds/cellar-door.json -->
 
@@ -719,29 +683,29 @@ kkfonie-studio make-sound sound=cellar-door.json
 ```
 
 `door-close` has a slab, the air it pushes, the frame and a latch. Here the slab is
-larger, the latch is gone, and a bolt and its stop are new. The rest is as it was, and
-what is kept is whole: it names no other recipe.
+larger, the latch is gone, and a bolt and its stop are new. The saved recipe is complete
+and names no other recipe.
 
-- A layer is changed field by field. `"off"` or `null` takes it out.
-- A layer that becomes another `kind` loses the handles it had, which is told.
-- A list, such as that of a move, is replaced whole. An effect that stands alone in its list is
-  gone into by its name: `"effects": {"device": "tape", "params": {"drive": 0.4}}` leaves its
-  preset and its other knobs, and another `device` takes both with it, which is told.
+- A layer is changed field by field. `"off"` or `null` removes it.
+- A layer that becomes another `kind` loses its old handles, and you are told.
+- A list, such as a move, is replaced whole. An effect alone in its list is changed by
+  name: `"effects": {"device": "tape", "params": {"drive": 0.4}}` keeps its preset and its
+  other knobs. Another `device` drops both, and you are told.
 
-A sound that was made here is changed as [a piece is](./pieces.md#changing-a-piece):
+A sound made here is changed the way [a piece is](./pieces.md#changing-a-piece):
 `{"from": "garden-gate@1", "change": {"layers": {"latch": {"at": 1.6}}}}` makes
 `garden-gate@2`.
 
-In code, `readRecipe(document)` of `@kieranklaassen/kkfonie-studio/headless` answers with `value`, the
-recipe as it is read, `document`, what is kept of it, and `issues`.
-`renderSound(value, { variation: 0 })` makes the first of its variations, and the fourth has the
-number 3 ([a whole program](./headless.md#the-same-from-code)).
+In code, `readRecipe(document)` from `@kieranklaassen/kkfonie-studio/headless` returns `value`,
+the recipe as read, `document`, what is saved, and `issues`.
+`renderSound(value, { variation: 0 })` makes the first variation, and `variation: 3` the fourth
+([a whole program](./headless.md#the-same-from-code)).
 
 ## How a sound is made
 
 1. Each layer is made by itself, as often as it comes: what its kind makes, then `width`,
    `reverse` and the two cuts. That is brought to one loudness, its loudest 50 ms at -18 dB,
-   and `level` and `fade` come after it. So a cut takes nothing from how loud a layer is.
+   and `level` and `fade` come after. So a cut does not change how loud a layer is.
    A layer that is `burst`, `played`, `poured`, `recorded`, `scattered`, `struck`, `tone` or
    `walking` comes in within a millisecond, and a `cymbal` takes half of one. One that is
    `blown`, `humming` or `rubbed` takes four, and a `voiced` one six, so that nothing clicks.
@@ -754,23 +718,19 @@ number 3 ([a whole program](./headless.md#the-same-from-code)).
 6. It is brought to its peak, `level`. A later variation is brought to the loudest moment of the
    first instead, and what would pass that peak is held under it.
 
-Nothing in this looks from one layer at another. A layer sounds the same whatever stands
-beside it, and how loud it is in the whole is up to its `level`. The whole is brought to one
-peak, so a lower `level` on the loudest layer turns the others up: with a knock at -6 in place of
-0, a wind beside it came out 6 dB louder, and the knock as loud as before.
+A layer sounds the same whatever is beside it, and its `level` sets how loud it is in the
+whole. The whole is brought to one peak, so a lower `level` on the loudest layer turns the
+others up.
 
-The loudest moment that an answer tells is over 50 ms, and what a loudness meter calls momentary
-is over 400. So it is the higher one of the two, and most so for what is short. In 20 recipes
-that were measured it lay over the other by 1.4 dB, for `heal`, to 9.0 dB, for `switch-flick`. That
-one lasts 0.2 s, and of what is shorter than 400 ms an answer tells the first alone.
+The loudest moment an answer reports is over 50 ms. A loudness meter's momentary value is
+over 400 ms, so it reads lower, most of all for short sounds.
 
-A few effects go on for long after a short sound: with no `seconds` a tone of half a second lasted
-15 s through `constellation`, which has echoes, and 11 s through `weather`. Say how long it is
-where that is too much.
+Some effects ring long after a short sound: with no `seconds`, a tone of half a second lasted
+15 s through `constellation`. Set `seconds` where that is too long.
 
 ## The recipes that ship
 
-236 recipes ship in 12 families. Each can be made as it is, begun from, or read whole:
+236 recipes ship in 12 families. You can make each as it is, start from it, or read it whole:
 
 ```sh
 kkfonie-studio describe-sounds sounds='["door-close"]'
@@ -793,8 +753,8 @@ kkfonie-studio describe-sounds sounds='["door-close"]'
 | places      | 19       | 19       | `city-distant`, `crowd-murmur`, `harbour`, `stadium`, `battlefield-distant`, `farm-morning`, `room-tone`, `cellar`, `haunted-house`, `factory`, `airplane-cabin`, `submarine`, `forest-day`, `night`, `cave-drips`, `jungle`, `beach`, `swamp`, `volcano`                                                                                                                                                                                                |
 | drums       | 7        | 0        | `ride-cymbal`, `ride-bell`, `crash-cymbal`, `crash-choke`, `cymbal-swell`, `flat-ride`, `splash-cymbal`                                                                                                                                                                                                                                                                                                                                                  |
 
-A part of a piece plays any of them too: `"sound": "rain-steady"`. Those of `drums` are
-[struck softly, or as they are written, or fully](./pieces.md#cymbals).
+A part of a piece can play any of them: `"sound": "rain-steady"`. Those of `drums` are
+[struck softly, as written, or fully](./pieces.md#cymbals).
 
 ### Finding one
 
@@ -802,87 +762,30 @@ A part of a piece plays any of them too: `"sound": "rain-steady"`. Those of `dru
 kkfonie-studio find-sounds text="a heavy wooden door in a cellar" kind=recipe
 ```
 
-A search reads ordinary words, of what a thing is, what it does and where. `kind` keeps
-it to these recipes: without it everything that ships is searched, and a person's own
-sounds with it. `seconds` takes the least and the most it may last. What ships counts as
-over there once it is 40 dB under its loudest, so its file can be longer. `kind=recipe` alone
-lists every id ([all it takes](./headless.md#find_sounds)).
+Search with plain words for what a thing is, what it does and where. `kind=recipe` keeps
+it to these recipes. Without it, everything that ships is searched, and your own sounds
+too. `seconds` takes the shortest and longest it may last, counted until it is 40 dB under
+its loudest, so its file can be longer. `kind=recipe` alone lists every id
+([all it takes](./headless.md#find_sounds)).
 
-A search brings what is nearest, and that can be another thing than the one asked for. There
-is no doorbell among the recipes: `text=doorbell` brings the bell of an elevator and that of a
-counter. So read the line beside each before you take it.
+A search returns what is nearest, which can be something else. There is no doorbell:
+`text=doorbell` returns the bell of an elevator and of a counter. Read the line beside each
+hit before you use it.
 
-In code `searchCatalogue(catalogueEntries(), { text, kind: 'recipe' })` of
-`@kieranklaassen/kkfonie-studio/headless` answers with the hits, each with why it was found and with
-`meets`, the share of what was asked for that it meets. The tools show nothing under 0.5. What is
-over it can still be only near: that bell of an elevator has 0.88.
+In code, `searchCatalogue(catalogueEntries(), { text, kind: 'recipe' })` from
+`@kieranklaassen/kkfonie-studio/headless` returns the hits, each with why it was found and
+`meets`, the share of the request it meets. The tools show nothing under 0.5.
 
-How well it finds was measured over all that ships, instruments and effects among it. Of 556
-requests, each written down before it was asked, the right one was among the first three
-in 79 percent and among the first eight in 85. Whoever wrote them also judged them.
+## How they were checked
 
-## What the measuring found
-
-Nobody has listened to these recipes. What is known of them was measured:
-
-- **Do they sound like what they are?** A network that names everyday sounds, trained on
-  recordings in 521 classes, was asked about each recipe six times: three variations, each
-  as it is and over a faint noise. Which classes would be right was written down before.
-  213 of the 227 that shipped then have such a class. 195 were taken for what they are in at
-  least half of the askings, and 208 for that or something close to it.
-- **Which were not.** `typing-key`, `motor-small`, `footstep-grass`, `footstep-leaves` and
-  `ui-click` were taken for something else. `ice-lake` was taken for something close in half
-  of the askings, and for ice in none. The network has no class for `downer`,
-  `electric-arc`, `film-projector`, `fuse`, `geiger-counter`, `glitch`, `heal`,
-  `match-strike`, `portal-open`, `riser`, `room-tone`, `shield-up`, `stone-fall` and `swell`.
-- **What changed after that.** Some 30 recipes were mended, and so was the pace of the later
-  variations, by which 68 recipes come out otherwise than when they were asked about. Twelve
-  were asked about again, and each was taken for what it is every time. The whole bank was not.
-- **What changed when the kinds were mended.** What is rubbed, walks, is blown, hums, is
-  poured or holds a tone is made otherwise since, and so are strokes that hurry. 62 of those
-  227 come out otherwise. The network was asked about the first variation of each before and
-  after. Of the 57 that have a class, five are named less surely for what they are: `march` by
-  0.24 on a scale from 0 to 1, `power-up` by 0.18, `train-horn` and `footstep-snow`, each by
-  0.17, and `teleport` by 0.11. Five are named more surely: `kettle-whistle`, `steam-hiss`,
-  `can-open`, `bite` and `footstep-metal`. The other 47 moved by less than 0.1. In two of five
-  variations of `footstep-metal` it named glass before the clang.
-- **The two that came later.** Of five variations each, `iron-hinge` was named a creak in all
-  five, and `breathing` was named breathing in four.
-- **Level and joins.** The 227 that shipped then were rendered at 44.1, 48 and 96 kHz. Every
-  peak was within 0.001 dB of where it should be, and no loop had a step at its join that
-  was larger than those beside it. The loudest moments of three later variations of each
-  were within 0.28 dB of that of the first, and no two were alike but those of
-  `countdown-beep`, whose `vary` is 0. In the first variation after the one as written, the
-  join of `harbour` was 3.3 dB louder than the sound around it, and that of `farm-morning`
-  3.2 dB softer.
-- **The seven cymbals** are later than all of that, and were asked about in a way of their own:
-  one stroke, softly, as it is written and fully, each begun at twelve moments a twentieth of
-  a second apart. In the mean of those, `Music` and `Silence` came first, which say nothing of
-  what a sound is, and after them `Cymbal` for every stroke of the ride, its bell, the flat
-  ride, the crash and the splash, with 0.30 to 0.65. For the swell `Tools` had 0.58 and
-  `Cymbal` 0.56. For the choked crash, which is over after 0.7 s, nothing but `Music` reached
-  more than 0.10. In the first second, from 800 Hz up, the clearest tone in any of them stood
-  at most 19 dB over the mean of what lies within a sixth of an octave around it. In plain
-  noise that is 7 to 12 dB, and for four pure tones over a wash 30 to 40 dB. At 44.1, 48 and
-  96 kHz their peaks were within 0.001 dB of where they should be, and at 48 kHz the loudest
-  moments of three later variations of each were within 0.09 dB of that of the first.
-
-A network that takes a sound for a door is a sign and no proof. Listen before you use one.
-
-## What it costs
-
-One second of a sound of four layers took 28 to 540 ms to make on a Linux container with 4
-processors, by its kinds and by its place: a cathedral took longest. Two cases stand out: a
-crowd (`voiced` with many voices) that is repeated 200 times took 96 s, and a loop of 120 s with
-four layers in a cathedral needed 584 MB of memory. The first variation is made
-by itself, and then the others side by side, on one thread for each processor.
-
-A stroke of `ride-cymbal`, which rings for 4.3 s, took 200 ms. A piece that plays one has
-twelve of them made, four each of the soft, the written and the full one.
+The recipes were checked by measuring them and with a network that recognises sounds, not
+by ear. Listen before you use one. `typing-key`, `motor-small`,
+`footstep-grass`, `footstep-leaves`, `ui-click` and `ice-lake` were often taken for
+something else.
 
 ## What a wrong value is told
 
-These are changes to the garden gate, and what comes back:
+These are changes to the garden gate, and what you get back:
 
 <!-- told: sound -->
 
@@ -908,8 +811,8 @@ These are changes to the garden gate, and what comes back:
 | `{"layers": {"latch": {"repeat": {"gap": 1}}}}`       | `layers.latch.repeat.gap: there is no "gap" here, where times, every, quicken, fall, climb, vary and spread can stand`                                                        |
 | `{"from": "door-shut"}`                               | `from: there is no recipe "door-shut". Nearest: door-open, door-close, door-creak.`                                                                                           |
 
-A recipe with something wrong is not made. Everything is told at once, and it is kept as a
-draft ([how to put it right](./headless.md#make_music-and-make_sound)).
+A recipe with something wrong is not made. You get every problem at once, and the recipe is
+saved as a draft ([how to put it right](./headless.md#make_music-and-make_sound)).
 
 ## Limits
 
@@ -925,24 +828,15 @@ What a table above gives no limit for:
 
 - No kind speaks: `voiced` has a throat and vowels, and no words.
 - A `recorded` layer cannot be stretched: its pitch and its speed move together.
-- A sound of 60 s, or a loop of 120, is the longest there is. A longer bed is a part of a
-  piece that holds a loop.
-- Of one layer at most 300 s are made over all the times it comes. One that rings for long
-  and comes often is cut shorter each time, under those that come after it.
+- A sound of 60 s, or a loop of 120, is the longest there is. For a longer bed, hold a loop
+  in a part of a piece.
+- At most 300 s of one layer are made over all its repeats. A layer that rings long and
+  comes often is cut shorter each time.
+- Large recipes are slow: a crowd (`voiced` with `many`) repeated 200 times took 96 s, and a
+  120 s loop of four layers in a cathedral needed 584 MB of memory.
+- The same recipe and seed give the same samples on every run on one machine. Other machines
+  and a browser were not compared.
 
-## What was checked, and what was not
-
-`src/headless/__tests__/docs-examples.test.ts` reads this page. It holds every table to the
-code: each field is tried with a value past each of its ends, each default against leaving
-the field out, each handle, place and id against what the code has, each limit with as many
-and with one more, and each line under "Told" against what the reader says. It reads the
-four recipes with nothing wrong in them.
-
-All four were rendered in Node 22 on a Linux container with 4 processors, by the commands
-above. `three-knocks` came to 1.7 s, `garden-gate` to 3.7 s in four variations,
-`pan-on-the-boil` to 8.0 s and `cellar-door` to 2.6 s, and the report found no problem in any
-of them. What each kind and each family does is held by the `sound-*` tests in
-`src/headless/__tests__`.
-
-The same samples on every run were seen in Node on that one machine. Another machine, and a
-browser, were not compared.
+`src/headless/__tests__/docs-examples.test.ts` holds the tables on this page to the code and
+checks the four example recipes. The `sound-*` tests in `src/headless/__tests__` hold the
+kinds and families.

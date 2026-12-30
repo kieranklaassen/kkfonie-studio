@@ -1,23 +1,16 @@
 # Tunings
 
-A piece can be played in a tuning other than the even twelve steps, and so can one instrument
-of it alone. A tuning says how far each of the twelve keys sounds above the root. The root
-itself stays where it is in every one of them, so a drone on it is the same in all, and a piece
-never drifts.
+You can play a piece, or one instrument in it, in a tuning other than the even twelve steps of a piano. A tuning says how far each of the twelve keys sounds above the root. The root stays where it is in every tuning, so a drone on it sounds the same in all of them and a piece never drifts.
 
-Notes stay the keys that they are. A document, a MIDI file and all that is said of the
-harmony have whole keys, and only what sounds is moved.
+Notes stay the keys they are. A document, a MIDI file and the harmony all use whole keys. Only what sounds is moved.
 
-- [The tunings](#the-tunings)
 - [In a piece that is written](#in-a-piece-that-is-written)
 - [In an app](#in-an-app)
-- [What was checked, and what was not](#what-was-checked-and-what-was-not)
+- [The tunings](#the-tunings)
 
 ## In a piece that is written
 
-`"tuning": "Just"` on a [piece](./pieces.md#tunings) puts all of it in that tuning, and on a part
-that part alone. A tuning goes by its name in the tables below or by its id, however it is
-spelled in capitals.
+Put `"tuning": "Just"` on a [piece](./pieces.md#tunings) to play all of it in that tuning, or on a part to play that part alone in it. Use the name from the tables below or the id. Capitals don't matter.
 
 ## In an app
 
@@ -36,41 +29,32 @@ const its = tuningOf(patch, piece) // { tuning: 'neutral', root: 2 }
 const key = its ? tuneKey(66, its) : 66 // 65.47, half way between F and F sharp
 ```
 
-| Name                    | What it is                                                                                              |
-| ----------------------- | ------------------------------------------------------------------------------------------------------- |
-| `KEY_TUNINGS`           | The ids, in the order of a menu                                                                         |
-| `KEY_TUNING_LABELS`     | What a menu calls each of them, in twelve characters at most                                            |
-| `KEY_TUNING_GROUPS`     | All of them in groups, each in one                                                                      |
-| `KEY_TUNING_NOTES`      | What each is and suits, and where its twelve keys lie                                                   |
-| `KEY_TUNING_SCALES`     | The scale that one of fewer than twelve tones is laid on, where a host has one of that name             |
-| `KEY_TUNING_KEYS`       | The keys above the root that such a one is laid on                                                      |
-| `tuningOf`              | The tuning a patch is played in: its own, or that of the piece. Nothing where its keys sound as written |
-| `tuneKey`               | The key a key sounds at, with a fraction                                                                |
-| `WHOLE_KEY_INSTRUMENTS` | The stock instruments that play whole keys alone                                                        |
+| Name                    | What it is                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------ |
+| `KEY_TUNINGS`           | The ids, in menu order                                                                           |
+| `KEY_TUNING_LABELS`     | The menu label of each, twelve characters at most                                                |
+| `KEY_TUNING_GROUPS`     | All of them in groups, each in one                                                               |
+| `KEY_TUNING_NOTES`      | What each is and suits, and where its twelve keys lie                                            |
+| `KEY_TUNING_SCALES`     | The scale a tuning of fewer than twelve tones is laid on, where a host has a scale of that name  |
+| `KEY_TUNING_KEYS`       | The keys above the root that such a tuning is laid on                                            |
+| `tuningOf`              | The tuning a patch is played in: its own, or the piece's. Nothing when its keys sound as written |
+| `tuneKey`               | The key a key sounds at, with a fraction                                                         |
+| `WHOLE_KEY_INSTRUMENTS` | The stock instruments that play whole keys only                                                  |
 
-`renderPatch`, `renderFactorySound` and `renderGeneratedSound` take the tuning of the piece as
-`keyTuning`, and ask `tuningOf` themselves. An app that gives an instrument its notes asks it for
-every key it plays, and gives `noteFrequency` what `tuneKey` answers.
+`renderPatch`, `renderFactorySound` and `renderGeneratedSound` take the piece's tuning as `keyTuning` and call `tuningOf` themselves. If your app gives an instrument its notes, call `tuneKey` for every key it plays and give `noteFrequency` the result.
 
-- `Patch.tuning` is the tuning of a patch alone. It goes over that of the piece, on the root of
-  the piece. `'equal'` keeps a patch equal in a piece that is tuned, and a patch without one is
-  played in the piece's. So a piece that is itself in Equal still says its root.
-- With By ear the piece also says the root of the chord that sounds, as `chordRoot`. A note takes
-  the one that stands when it begins, and keeps its pitch for as long as it is held.
+- `Patch.tuning` is the tuning of one patch. It overrides the piece's, on the piece's root. `'equal'` keeps a patch equal in a tuned piece, and a patch without one plays in the piece's. So a piece in Equal still gives its root.
+- With By ear the piece also gives the root of the chord that sounds, as `chordRoot`. A note takes the chord root that stands when it begins and keeps its pitch while held.
 - A kit is never tuned: its keys pick drums.
-- `felt-piano` and `thesis` play whole keys alone. In a tuning each of their notes goes to the
-  key that is nearest to its pitch, which mostly is the one that is written. In `tines-over-felt`
-  only the tines are tuned.
-- A tuning of fewer than twelve tones is laid on some of the keys. Any other key takes the tone
-  nearest to it. So two keys side by side can sound the same.
-- In a [score](./score.md) the tuning of a patch stands on its instrument, and in the bank of a
-  [game](./game-audio.md) on the patch, where the root is C.
+- `felt-piano` and `thesis` play whole keys only. In a tuning each of their notes goes to the key nearest its pitch, which is mostly the written one. In `tines-over-felt` only the tines are tuned.
+- A tuning of fewer than twelve tones is laid on some of the keys. Any other key takes the nearest tone, so two neighbouring keys can sound the same.
+- In a [score](./score.md) a patch's tuning is on its instrument. In the bank of a [game](./game-audio.md) it is on the patch, with the root on C.
 
 ## The tunings
 
-The twelve keys are the root and the eleven above it. The figures say how far each sounds above
-the root: as a ratio, or in cents (`c`), of which a half step of a piano has a hundred. Those of
-By ear are above the root of the chord.
+The twelve keys are the root and the eleven above it. The figures say how far each sounds above the root, as a ratio or in cents (`c`); a piano's half step is 100 cents. For By ear they are above the root of the chord.
+
+The gamelan, maqam and dastgah tunings are one representative set each. Every gamelan has its own, and players differ.
 
 <!-- tunings: start -->
 
@@ -129,16 +113,3 @@ By ear are above the root of the chord.
 | Shur   | `shur`   | A low second and a third a little under the minor one, as singers were measured, on the keys of a minor scale with a raised fourth beside it. One representative set: players differ. For free, slow lines. | 0 c, 137 c, 137 c, 285 c, 490 c, 490 c, 626 c, 700 c, 775 c, 980 c, 980 c, 1200 c  |
 
 <!-- tunings: end -->
-
-## What was checked, and what was not
-
-`src/core/music/__tests__/tuning-table.test.ts` holds each key of the tunings on this page to
-the ratios and steps they are made of, in every root, and what is said of them to those.
-`tuning-page.test.ts` beside it holds the tables above to the code. A held organ was rendered in
-seven of the tunings, and each tone lay within a cent of its ratio. The triad on the root was
-rendered in Just and in Equal: the overtone that its first and third share rises and falls by 1
-in a hundred in Just, and by 38 in Equal.
-
-The sets of the gamelan and those of maqam and dastgah are one representative set each. Every
-gamelan has its own, and players differ. Nobody has listened to the tunings here: what is said
-of what each suits follows from its figures.

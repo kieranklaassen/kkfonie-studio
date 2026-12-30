@@ -1,11 +1,14 @@
 # Pieces
 
-A piece is one JSON document: what plays, what each of them plays, and in which
+A piece is one JSON document: what plays, what each part plays, and in which
 order. The engine turns it into a finished mix.
 
-This page has every field of that document, every sign of the text that notes
-are written in, and what a wrong value is told. How the program is installed,
-run in a terminal and called from code is on [headless.md](./headless.md).
+This JSON format is what the studio's own program, `kkfonie-studio`, reads, and it
+works without a browser.
+
+This page has every field of the document, every sign of the text notes are written
+in, and the messages for wrong values. How to install the program, run it and call it
+from code is on [headless.md](./headless.md).
 
 ## The shortest thing that works
 
@@ -42,17 +45,16 @@ Two bars of drums. Save this as `two-dusty-bars.json`:
 kkfonie-studio make-music piece=two-dusty-bars.json
 ```
 
-`piece=` takes a file that holds the piece alone. A file that is named by itself holds
-the whole call, `{"piece": {…}}` ([how arguments are written](./mcp.md#arguments)). Where it
-holds a piece and no call, that is read as the piece, and the answer says so.
+`piece=` takes a file that holds the piece alone. A file passed by itself holds the
+whole call, `{"piece": {…}}` ([how arguments are written](./mcp.md#arguments)). If it
+holds a piece and no call, it is read as the piece, and the answer says so.
 
-The answer names a WAV file of 5.1 s that goes round, a MIDI file of what plays in it
-and a picture, and reports what was measured
+You get a WAV file of 5.1 s that loops, a MIDI file, a picture and a report
 ([what is kept](./headless.md#what-is-kept-and-where)).
 
-One part plays here, a kit of drums. Each row says when one of its drums is
-struck: `x` is a stroke, `X` a hard one, `o` a soft one and `.` a rest. Each sign
-takes a quarter of a beat, so a bar of four beats has sixteen.
+One part plays here, a drum kit. Each row says when one drum is struck: `x` is a
+stroke, `X` a hard one, `o` a soft one and `.` a rest. Each sign is a quarter of a
+beat, so a bar of four beats has sixteen.
 
 ## A whole one
 
@@ -146,71 +148,67 @@ kkfonie-studio make-music piece=kettle-on-the-stove.json
 
 From the top:
 
-- `parts` says what plays. The names are your own. One that says what a part is,
-  such as `bass`, also puts it where a bass lies in a mix ([roles](#roles)).
-- `spaces` has one room in it, and `send` says how much of a part goes there.
-- `motifs` has three short tunes, which the sections play by name.
-- `sections` has three sections. `A2` is `like` `A` and says only what is
-  different in it. `B` is like `A2`.
+- `parts` says what plays. You choose the names. A name that says what a part is,
+  such as `bass`, also sets its place in the mix ([roles](#roles)).
+- `spaces` has one room, and `send` says how much of a part goes there.
+- `motifs` has three short tunes that the sections play by name.
+- `sections` has three sections. `A2` is `like` `A` and says only what differs.
+  `B` is like `A2`.
 - `form` puts them in order. `A2` comes twice.
-- `mix` runs all of it through a tape and says how loud the whole is to be.
+- `mix` runs everything through a tape and sets how loud the whole is.
 
-Both pieces, and the two further down, are files of the repository:
+These pieces and the two further down are in the repository:
 [two-dusty-bars.json](../examples/pieces/two-dusty-bars.json),
 [kettle-on-the-stove.json](../examples/pieces/kettle-on-the-stove.json),
 [kettle-late-at-night.json](../examples/pieces/kettle-late-at-night.json) and
-[dusty-bars-cut-up.json](../examples/pieces/dusty-bars-cut-up.json). None of them
-needs a sound of your own, so they render anywhere.
+[dusty-bars-cut-up.json](../examples/pieces/dusty-bars-cut-up.json). None needs a sound
+of your own.
 
 ## How a document is read
 
-All of it is read at once, and all there is to say of it comes in one answer,
-each thing with its place in the document. What stands beside a name that nothing
-has, such as the `params` of an effect that does not exist, can be read only once that
-name is put right, so a mistake there is told a round later. There are two kinds:
+The whole document is read at once, and every problem comes back in one answer with
+its place in the document. Fields under a name that does not exist, such as the
+`params` of an unknown effect, are only read once the name is fixed. There are two
+kinds of message:
 
-- **Wrong** stops it. Nothing is rendered until it is put right.
-- **Mended** had one sensible reading, which was taken. It is told, and the piece
-  is made.
+- **Wrong** stops the render until you fix it.
+- **Mended** had one sensible reading, which was taken. You are told, and the piece is
+  made.
 
-These hold everywhere:
+These rules hold everywhere:
 
-- **A beat is a quarter note** in every meter. A bar of 4/4 has four, one of 3/4
-  or 6/8 has three, and one of 7/8 has three and a half. Lengths are in beats,
-  and places are counted from the start of the section, which is beat 0.
-- **A number outside its range** is either _brought in_, which means brought to
-  the nearer end and told, or _refused_, which means wrong. The tables say which.
-- **A field takes a decimal**, so a third is 0.3333. Only in the text of notes, chords and
-  cuts can a length or a place be a fraction: `C4:1/3`.
-- **A number, `true` or `false` in quotes** is read as if it had none. A percent is not:
+- A beat is a quarter note in every meter. A bar of 4/4 has four, 3/4 or 6/8 three,
+  and 7/8 three and a half. Lengths are in beats, counted from the start of the
+  section, which is beat 0.
+- A number outside its range is either _brought in_ (moved to the nearer end, and
+  you are told) or _refused_ (wrong). The tables say which.
+- A field takes a decimal, so a third is 0.3333. Only the text of notes, chords and
+  cuts takes fractions: `C4:1/3`.
+- A number, `true` or `false` in quotes is read without the quotes. A percent is not:
   `"pan": 30` is 0.3, and `"pan": "30"` is 1.
-- **A control from 0 to 1 that has no unit** takes percent as well, in `params` and in a
-  move: over 2 and up to 100 it is divided by 100, so 60 is 0.6. What lies over 1 and up to
-  2 is brought to 1, and that is told: 1.2 percent is written 0.012.
-- **One thing alone** is read as a list of it where a list is meant:
-  `"effects": "tape"`.
-- **The engine's own words**, which are its devices, presets, controls and roles,
-  are read whatever their capitals, spaces and signs. The names you give yourself
-  are read as you wrote them, except in `form`, where capitals do not count, and in
-  [a change](#changing-a-piece), as is said there.
-- **A name** of a part, a group, a space, a motif or a section holds letters, digits,
-  spaces and `- _ . ' & +`. It starts with a letter or a digit, and ends with one of
-  them or with `_`, `'` or `+`. Parts, groups and spaces cannot share a name, and none
-  of them can be called `mix`.
-- **`null`** is read as left out. Where a section says what a part plays, it is
-  read as `"off"`.
-- **The keys** `__proto__`, `constructor` and `prototype` are refused at any depth.
-- **What is written and not heard** is told: a section that the form does not name, a
-  part that no section plays, a motif that no part plays, a group with no part in it, a
-  space that nothing is sent to.
-- **What is left out** is as the tables say. That there is no title, no tempo or, with
-  several sections, no form is told.
+- A control from 0 to 1 with no unit also takes percent, in `params` and in a move:
+  over 2 and up to 100 it is divided by 100, so 60 is 0.6. Over 1 and up to 2 is
+  brought to 1: write 1.2 percent as 0.012.
+- One thing alone is read as a list where a list is meant: `"effects": "tape"`.
+- The engine's own words (devices, presets, controls, roles) are read whatever their
+  capitals, spaces and signs. Your own names are read as written, except in `form`,
+  where capitals do not count, and in [a change](#changing-a-piece).
+- A name of a part, group, space, motif or section holds letters, digits, spaces and
+  `- _ . ' & +`. It starts with a letter or digit and ends with one, or with `_`, `'`
+  or `+`. Parts, groups and spaces cannot share a name, and none can be called `mix`.
+- `null` is read as left out. Where a section says what a part plays, it means `"off"`.
+- The keys `__proto__`, `constructor` and `prototype` are refused at any depth.
+- You are told about what is written but not heard: a section the form does not name,
+  a part no section plays, a motif no part plays, an empty group, a space nothing is
+  sent to.
+- Defaults are as the tables say. A missing title, tempo, or form with several
+  sections is told.
 
-How large each thing can be, and how much is told at once, is under [limits](#limits).
+Sizes and message counts are under [limits](#limits).
 
-The document that is kept beside the sound is yours with what was chosen written
-in: the seed, the id of each sound, the preset as the engine spells it. A value that was
-brought in stays there as you wrote it, so each later version tells it again.
+The document saved beside the sound is yours with the choices written in: the seed,
+the id of each sound, the preset as the engine spells it. A value that was brought in
+stays as you wrote it, so each later version tells it again.
 
 ## The document
 
@@ -239,7 +237,7 @@ brought in stays there as you wrote it, so each later version tells it again.
 
 ## Parts
 
-A part that is a text is its sound and nothing else: `"bass": "string-bass"` is
+A part written as text is just its sound: `"bass": "string-bass"` is
 `"bass": {"sound": "string-bass"}`.
 
 <!-- fields: part -->
@@ -265,77 +263,71 @@ A part that is a text is its sound and nothing else: `"bass": "string-bass"` is
 
 ### What a part can play
 
-`sound` is looked for in this order:
+`sound` is looked up in this order:
 
-1. **An instrument that ships**, by its id or its name: `felt-piano`. These take a
-   `preset` and `params`. [devices.md](./devices.md) lists them all.
-2. **A preset of the factory bank**, by its id or its name: `ember-tine-keys`. It brings an
-   instrument and effects with it, and has no presets of its own
-   ([factory.md](./factory.md)).
-3. **What the tools find**: a file, something that was made, a
-   [sound recipe](./sound-recipes.md) that ships, an instrument that was
+1. An instrument that ships, by id or name: `felt-piano`. It takes a `preset` and
+   `params`. [devices.md](./devices.md) lists them all.
+2. A preset of the factory bank, by id or name: `ember-tine-keys`. It brings an
+   instrument and effects, and has no presets of its own ([factory.md](./factory.md)).
+3. What the tools find: a file, something you made, a
+   [sound recipe](./sound-recipes.md) that ships, an instrument
    [made of your recordings](./sound-library.md#made-with-one-call), a sound of your own
    library, or plain words ([the order](./headless.md#make_music-and-make_sound)).
 
-`checkPiece` in code knows the first two and nothing else, unless it is handed a
-`finder`.
+In code, `checkPiece` knows only the first two unless you hand it a `finder`.
 
-Two commands find what to write here. The first looks through both kinds by words. The
-second prints the presets of an instrument and its controls, each with its range:
+The first command searches both kinds by words. The second prints an instrument's
+presets and controls, each with its range:
 
 ```sh
 kkfonie-studio find-sounds text="warm slow pad" kind=instrument
 kkfonie-studio describe-sounds sounds='["felt-piano"]'
 ```
 
-An instrument that ships plays any note. The second command says between which ones it is
-at home, and one far outside them is played all the same, with nothing said of it.
+An instrument that ships plays any note. The second command says its usual range, and a
+note far outside it still plays, with no message.
 
 An instrument of your own library has no presets, and its `params` are those of
-[`zone-sampler`](./zone-sampler.md#parameters). A note of a bow, a breath or a voice that is held for
-longer than its recording lasts is told, with its second and with how much of it is missing.
+[`zone-sampler`](./zone-sampler.md#parameters). A bowed, blown or sung note held longer
+than its recording is told, with the second and how much is missing.
 
-What is not an instrument is a **recording**, and has no `preset` and no `params`.
+Anything that is not an instrument is a **recording**, with no `preset` and no `params`.
 With `"hold": true` it runs from the start of the section:
 
-- **A loop with a beat** goes round, brought to the tempo and the key of the section.
-- **A bed with no beat**, such as rain, goes round for as long as it is held.
-- **Anything else** runs once. Single notes that somebody played with rests between them come
-  where they came in the recording, and not by the beat of the piece. The answer says so once,
-  with the call that [makes an instrument of them](./sound-library.md#out-of-one-recording) for
-  a tune of your own.
+- A loop with a beat goes round, brought to the tempo and key of the section.
+- A bed with no beat, such as rain, goes round for as long as it is held.
+- Anything else plays once. Single notes with rests between them come where they are in
+  the recording, not on the beat. The answer says so once, with the call that
+  [makes an instrument of them](./sound-library.md#out-of-one-recording).
 
-Notes and steps strike a recording: each starts it again from its beginning. A loop then
-plays at its own tempo, which is hardly ever what is meant.
+Notes and steps restart a recording from its beginning each time. A loop then plays at
+its own tempo, which is rarely what you want.
 
-A step plays it as it was recorded, and a [cymbal](#cymbals) as one that was struck
-about as hard. A note moves it up or down, as a tape would, where the recording has a
-note of its own, or a key, which counts as its root nearest to C4. It goes two octaves
-each way, and a note beyond is refused:
-`C4 is outside what "Glasses clink" has, G4 to G8`. A recording with neither, such as a
-door, sounds the same for every note. A single note whose file says where it goes round
-is an instrument here, and lasts for as long as it is written.
+A step plays the recording as recorded, and a [cymbal](#cymbals) as struck about that
+hard. A note shifts it up or down like a tape where the recording has a note or a key of
+its own, which counts as its root nearest to C4. It goes two octaves each way, and a note
+beyond is refused: `C4 is outside what "Glasses clink" has, G4 to G8`. A recording with
+neither, such as a door, sounds the same for every note. A single note whose file has a
+loop point is played as an instrument and lasts as long as written.
 
-A loop comes to the tempo of a piece when that lies between 80 and 133 percent of
-its own, counted at half or double where that is nearer: one of 100 BPM fits from
-80 to 133 ([what is done to it](./sound-library.md#a-loop-in-a-piece)). All of them can
-also be cut into pieces ([a cut](#a-cut)).
+A loop follows the piece's tempo when that is between 80 and 133 percent of its own,
+counted at half or double where nearer: a loop of 100 BPM fits from 80 to 133
+([what is done to it](./sound-library.md#a-loop-in-a-piece)). Any recording can also be
+[cut into pieces](#a-cut).
 
 ### Roles
 
-Each part lies at a certain depth in the mix before anything is said of its
-`level`: a tune in front, a pad behind it. Which depth is up to its role. That is
-`role` where it is written. Else it is what the name of the part says, with a
-number after it or without, so `pad 2` is a pad. A number alone says nothing, except
-the one that a deep bass drum with a long tail goes by, which is a bass. Else it is
-what its sound usually is. A kit stays with the drums whatever its part is called. One that is
-called after a single drum of it, such as `closed hat` or `crash`, is as loud as a whole kit
-unless it says its `role` or its `level`, which is told.
+Each part sits at a depth in the mix before its `level` is applied: a tune in front, a
+pad behind. The role sets the depth. It is `role` where written, else what the part's
+name says, with or without a number after it, so `pad 2` is a pad. A number alone says
+nothing, except `808`, which is a bass.
+Else it is what the sound usually is. A kit stays with the drums whatever its name. A kit
+part named after one drum, such as `closed hat` or `crash`, is as loud as a whole kit
+unless it sets `role` or `level`, and you are told.
 
-A recording goes by its [family](./sound-library.md#what-is-worked-out-about-a-sound), which
-its name, its folders and what is heard in it tell. A sound recipe that ships is judged the
-same way. A door can come out as a `texture` then, which lies far back in the mix. Write the
-`role` of one that has to be heard.
+A recording goes by its [family](./sound-library.md#what-is-worked-out-about-a-sound),
+from its name, folders and sound. So does a sound recipe that ships. A door can come out
+as a `texture`, far back in the mix. Set the `role` of one that has to be heard.
 
 <!-- table: roles -->
 
@@ -357,29 +349,24 @@ same way. A door can come out as a `texture` then, which lies far back in the mi
 | `effect`     | 13                   | effects, fx, sfx, riser, impact, sweep, transition  |
 | `texture`    | 20                   | textures, ambience, atmosphere, noise, foley, field |
 
-These depths are choices of this package and no standard. Parts of one role share
-one: two pads lie where one pad would, and are as loud as each other. The five
-kinds of drums share one as well, so `kick`, `snare` and `hats` as three parts lie
-together where one kit does.
+These depths are this package's choice, not a standard. Parts of one role share a depth:
+two pads sit where one would, equally loud. The five drum roles share one too, so `kick`,
+`snare` and `hats` as three parts sit together where one kit would.
 
-Each part is measured by itself first, over the whole piece and where it sounds.
-So what a preset puts out, how hard it is played and what its effects do to it
-change nothing about its depth. Only `level` does.
+Each part is measured by itself over the whole piece, where it sounds. So its preset,
+how hard it is played and its effects do not change its depth. Only `level` does.
 
-A sound that is all peak has next to no loudness: the tick of a clock, a click, a snap
-of the fingers. By its loudness alone it would be brought up until it stands far over
-everything else. So no part is brought further up than its peaks allow. They come to 12
-dB over the mix at most for `percussion`, `hats` and an `effect`, and to 16 dB for
-everything else, counted from where the depths in the table are counted from. That holds
-wherever the part is panned to. The `level` of such a part counts from where it has come
-to. A groove is left as its kit has it: where two drums of a kit or more are struck, in
-one part or in several, none of them is held back. A tick that is only meant to be in
-the room is still played like a drum there, and takes a lower `level`.
+A sound that is all peak, such as a clock tick or a finger snap, has little loudness. So
+no part is raised further than its peaks allow: 12 dB over the mix at most for
+`percussion`, `hats` and `effect`, and 16 dB for everything else, counted from where the
+table's depths are counted. Its `level` counts from there. Where two or more drums of a
+kit are struck, none is held back. A tick meant to stay in the background needs a lower
+`level`.
 
 ### Feel
 
-What a hand adds to what is written. A part takes over each field it leaves out
-from the `feel` of the piece.
+What a player adds to what is written. A part takes each field it leaves out from the
+piece's `feel`.
 
 <!-- fields: feel -->
 
@@ -393,69 +380,54 @@ from the `feel` of the piece.
 | `late`  | -60 to 60   | `0`      | brought in   | Milliseconds behind the beat, and before it under 0. What is held does not move                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `roll`  | 0 to 400    | `0`      | brought in   | Milliseconds from the lowest note of a chord to its highest, and half of its time at most                                                                                                                                                                                                                                                                                                                                                                                                               |
 
-The pairs of a swing are counted from the start of the section and not of each bar. In a
-bar of 7/8 with a `grid` of 0.5 every second bar then begins inside a pair, and its first
-beat comes late. Whatever lies inside a pair moves with it, triplets as well.
+Swing pairs are counted from the start of the section, not of each bar. So in 7/8 with a
+`grid` of 0.5, every second bar starts inside a pair and its first beat comes late.
+Everything inside a pair moves with it, triplets too.
 
 A cut follows `swing`, `grid` and `late`, and none of the others.
 
 ### Range
 
-How much louder a part is where it is played hard than where it is played softly. Every
-instrument has that in a way of its own: one of your library goes 16 dB from `pp` to `ff`, and
-most of those that ship from 4 to 16. With `"range": 24` it is 24 dB, whatever plays the part,
-and the other marks lie in between.
+How much louder a part is played hard than soft. Each instrument has its own: one of
+your library goes 16 dB from `pp` to `ff`, and most that ship 4 to 16. With
+`"range": 24` it is 24 dB whatever plays the part, and the other marks lie in between.
 
-- It moves the loudness and not the tone: each note plays what it played before.
-- How a phrase grows, and how far notes stray by `touch`, goes as much further. Where 28 dB are
-  asked for, half the `touch` leaves notes of one mark about as even as they were.
-- A hand that [performs](#performing) the part goes by it, and its own `depth` is not used. Nor
-  does it make up then for keys that are louder than others, as some of the `felt-piano` are by
-  13 to 24 dB. `describe_sounds` says so of an instrument of which it is true, and the check of a
-  piece says it where a part leads on one and nothing makes up for its keys.
-- A kit has none. How hard each drum is struck is said in its steps.
-- `describe_sounds` tells how far the recordings of an instrument went from soft to hard before
-  each was brought to one level, and what to write for that.
-- What other programs call it is understood: a `dynamicRange` in dB, and an `amp_veltrack` or a
+- It changes loudness, not tone.
+- Phrase shape and `touch` scale with it. At 28 dB, half the `touch` keeps notes of one
+  mark about as even as before.
+- A hand that [performs](#performing) the part follows it, and its own `depth` is not
+  used. It then does not even out keys that are louder than others, as some of
+  `felt-piano` are by 13 to 24 dB. `describe_sounds` and the check of a piece warn about it.
+- A kit has none. Each drum's strength is in its steps.
+- `describe_sounds` tells how far an instrument's recordings went from soft to hard, and
+  what to write for that.
+- Names from other programs are understood: `dynamicRange` in dB, and `amp_veltrack` or
   `velocitySensitivity` in percent.
 
 ### A stroke of the felt piano
 
-`felt-piano` is worked out and not recorded. By its preset and by the key a note of it comes at
-once or swells up. Thirteen keys from C4 to C6 were struck alone at five strengths from 25 to
-100, and each was timed until 10 ms of it were within 3 dB of its loudest 10 ms:
+`felt-piano` is synthesized, not recorded. Depending on preset and key, a note strikes at
+once or swells up. In "Felt", "Driven grand", "Hall", "Half pedal", "Pedal down" and
+"Glass upright", a soft E4 takes about 90 to 220 ms to reach full level. Every other key
+and preset is there within about 45 ms.
 
-| Preset                                                 | The key in the middle | The slowest key                 |
-| ------------------------------------------------------ | --------------------- | ------------------------------- |
-| "Close and creaky", "Worn mono", "Old upright", "Lean" | 10 ms                 | 25 ms                           |
-| "Intimate"                                             | 10 ms                 | 40 ms                           |
-| "Felt", "Driven grand", "Hall"                         | 10 to 12 ms           | 196 to 222 ms, E4 played softly |
-| "Half pedal", "Pedal down"                             | 10 to 37 ms           | 91 and 218 ms, E4 played softly |
-| "Bare"                                                 | 20 to 22 ms           | 34 ms                           |
-| "Glass upright"                                        | 18 to 21 ms           | 219 ms, E4 played softly        |
-| "Still strings"                                        | 26 to 36 ms           | 44 ms                           |
+For a clear stroke:
 
-Two of its `params` give a stroke where one is meant. They were tried on "Felt" and "Bare":
+- `"thump": 1` gives the full knock of the hammer.
+- `"reverbMix": 0` removes the piano's own room, which swells under a soft note. A `send`
+  to a space of the piece gives the part a room again.
 
-- **`"thump": 1`** is all of the knock of the hammer. No key of "Felt" took longer than 12 ms
-  with it, and none of "Bare" longer than 20.
-- **`"reverbMix": 0`** takes away the room of the piano itself, which swells under a soft note:
-  E4 of "Felt" took 14 ms with it in place of 199. A `send` to a space of the piece gives the
-  part a room again.
-
-How much lies over the first partial of a note is up to `felt` and `hardness`. In "Bare" with
-0.15 and 0.35 the octave over C5 was 37 dB under it at a strength of 40, which leaves little
-more than a pure tone. With 0.06 and 0.55 it was 14 dB under it, and the note as loud. From key
-to key that octave jumps, whatever is set: in "Bare" at the same strength it was 6 dB over D4
-and 17 dB under E4.
+`felt` and `hardness` set how much lies over the first partial. More `felt` with less
+`hardness` comes close to a pure tone. The octave over a note jumps from key to key
+whatever you set.
 
 ### The sustain pedal
 
-A note ends with its key. With a `pedal` it rings on for as long as that is down, or until the
-same key is struck again. A change brings the pedal up with the stroke it stands on. It goes down
-again 70 ms later, as players do it, and has the dampers off the strings 0.15 s after the stroke:
-what is struck there rings on, and what rang before is damped. What is struck last rings to the
-end of the bars, or for 8 seconds where that is longer. `"pedal": "chords"` is enough.
+A note ends with its key. With a `pedal` it rings on while the pedal is down, or until
+the same key is struck again. At a change the pedal comes up with the stroke and goes
+down 70 ms later, as players do, with the dampers off 0.15 s after the stroke: the new
+notes ring on and the old ones are damped. The last notes ring to the end of the bars, or
+for 8 seconds where that is longer. `"pedal": "chords"` is usually enough.
 
 <!-- fields: pedal -->
 
@@ -464,81 +436,46 @@ end of the bars, or for 8 seconds where that is longer. `"pedal": "chords"` is e
 | `change` | `"chords"`, `"bars"`, `"beats"`, `"down"`, `"off"`, 0.5 to 32, or a list of beats | `"chords"` | refused      | When it is changed: with the harmony, once a bar, once a beat, every so many beats, or on the beats of the list. `"down"` never comes up |
 | `depth`  | 0 to 1                                                                            | `1`        | brought in   | How far down it goes. Half of the way, low strings ring on and high ones die soon. From 2 up to 100 it is read as percent                |
 
-The beats of a list count from the start of the section, and each is a change. One can say how
-far down the pedal is from there on, as in `[[0, 1], [3, 0]]`: down from the first beat, up from
-beat 3. It is up until the first of them where that one puts it down. With the harmony it is
-changed at each of the `chords` of the section. Where it has none, it is changed where the part
-plays another chord: at a new bass, where most of the tones are new, or on a bar line at any new
-tone. Written chords are surer, since two broken chords in one bar with two tones in common are
-taken for one. While something is struck it is changed at least once in two bars, and never twice
-within half a second.
+The beats of a list count from the start of the section, and each is a change. A beat can
+also set the depth from there on, as in `[[0, 1], [3, 0]]`: down from beat 0, up from
+beat 3. The pedal is up until the first beat that puts it down.
 
-A kit has no pedal, and neither has a recording that is held or cut, which is told. An instrument
-that rings by itself, such as `mallets`, sounds the same with one. One that sounds for as long as
-its key is held, such as `organ`, goes on under it at full level, and ends with the last bar.
+With the harmony it changes at each of the section's `chords`. With no `chords`, it changes
+where the part plays another chord: at a new bass note, where most tones are new, or on a
+bar line at any new tone. Written chords are more reliable. While something is struck it
+changes at least once in two bars, and never twice within half a second.
+
+A kit has no pedal, nor has a recording that is held or cut, and you are told. An
+instrument that rings by itself, such as `mallets`, sounds the same with one. One that
+sounds while its key is held, such as `organ`, goes on at full level under the pedal and
+ends with the last bar.
 
 ### Performing
 
-`feel` is what a hand adds to what is written; `performing` is the hand itself.
-With `"performing": true` on the piece, each part is played by the hand its own
-sound says it is:
+`feel` is what a player adds to the notes. `performing` is the player. With
+`"performing": true` on the piece, each part is played by the hand its sound calls for:
+the line is struck harder as it climbs, chords are spread, notes are held over or let go
+early, and one clock bends the tempo for all parts. A wind, a singer or a solo string
+plays one note at a time ([one voice](./performing.md#one-voice-pieceone-voicets)).
 
-- **How hard.** The note that carries the line is struck harder as it climbs and
-  softer as it comes home, and what lies under it is struck softer.
-- **How loud that is.** An instrument is heard before it plays, so a phrase
-  struck from soft to full is heard to go that way on nearly every one of them.
-- **When.** The line comes first, a chord is spread under the hand, and notes are
-  held into the next one or let go early.
-- **The beat.** One clock is bent for all parts. The tempo leans into a phrase of
-  whoever leads, is held on its last beat and slows a long way at the end of the
-  piece. Where a kit, a loop or a part that nobody performs keeps time, it is
-  even for everybody. With the role `drone`, `effect` or `texture` a kit and
-  such a part keep none.
+A part can name a hand, set shares, or say `false` to keep to its [feel](#feel). Every
+field, hand and figure is on [performing.md](./performing.md).
 
-A wind, a singer and a lone string player sound one note at a time, also where what
-plays them is a recording: a note ends where the next one takes over from it, and only
-what is written together, or held under the notes that follow, is heard together. How
-long each takes to go then is told by what comes next, unless the piece says it with a
-`release` in the part's `params` or in `moves`. Strings are taken for one player where
-the name or the tags of the recording say `solo`, or where the part does:
-`"performing": { "hand": "strings", "solo": true }`. With `"solo": false` there are
-several, and their notes go over into each other
-([one voice](./performing.md#one-voice-pieceone-voicets)).
-
-A part can name another hand (`"strings"`, `"winds"`, `"guitar"`, `"plucked"`,
-`"keys"`, `"piano"`, `"drums"`), ask for a share of each thing, or say `false`
-and be left to its [feel](#feel). For one that plays like a machine, set
-`loose`, `touch` and `shape` to 0 there as well. A hand that the piece names
-plays all of it but its drums. What each share is, whose hand plays which sound,
-and where each figure comes from, is on the page of
-[performing](./performing.md).
-
-With `performing` on, leave the hand out of the notes themselves: a `roll`, and
-a loudness written on each note, are added to what the performing does. Both
-hands of one player are one part, as two texts of its list. A left hand in a
-part of its own is another player. Give that one a `late`, which is as late
-under a hand as without one.
-
-No share goes under 0. Notes that are to be shorter than they are written take a `hold`
-under 1 where they are played, with a hand or without one: `{"notes": "C4 E4", "hold": 0.5}`.
-
-A piece whose beat gives and takes comes out longer than it is written, by
-seconds where it is slow. For an exact length, or beside a recorded take that
-nothing stretches, write `"bend": 0` and `"close": 0`.
+A left hand in a part of its own is another player. Give it a `late`, which works the
+same with a hand or without.
 
 ### Duck
 
-A part can step back each time another one strikes, as a bass does for a kick.
-`"duck": "kick"` is enough. A drum of a kit is named after its part, as in
-`"drums.snare"`, or alone where only one kit of the piece has it. A kit named
-alone means its kick. Each note, stroke and piece of a cut counts. A loop that is held
-never strikes, which is told. A part that plays for this alone, and that nobody is to hear,
-has a `level` of -30 or less, with that of its group added: the report calls it neither silent
-nor hidden. A kit that strikes other drums too plays for more than this.
+A part can duck each time another one strikes, as a bass does for a kick.
+`"duck": "kick"` is enough. Name a drum of a kit after its part, as in `"drums.snare"`,
+or alone where only one kit has it. A kit named alone means its kick. Each note, stroke
+and piece of a cut counts. A held loop never strikes, and you are told.
 
-Several stand in a list, at most eight: with `"duck": ["keys", "kick"]` held strings
-make room for the hand that plays the figure and for the kick, as far for one as for
-the other. Where two strike close together, it goes down again from where it has come to.
+A part that only triggers ducking and is not meant to be heard has a `level` of -30 or
+less, with its group's added. The report then does not call it silent or hidden.
+
+A list takes up to eight: with `"duck": ["keys", "kick"]` held strings duck for both
+equally. Where two strike close together, it ducks again from where it is.
 
 <!-- fields: duck -->
 
@@ -551,8 +488,7 @@ the other. Where two strike close together, it goes down again from where it has
 
 ### The drums of a kit
 
-The keys of a kit are drums and not pitches, so a pattern names them. Three kits
-ship, each with twelve:
+The keys of a kit are drums, so a pattern names them. Three kits ship, each with twelve:
 
 <!-- table: drums -->
 
@@ -571,7 +507,7 @@ ship, each with twelve:
 | A#4 | tick       | cowbell    | stutter      |
 | B4  | high tom   | high conga | bit          |
 
-Other words for them are read as well:
+These other words work too:
 
 <!-- table: drum words -->
 
@@ -591,51 +527,46 @@ Other words for them are read as well:
 | crash      | crash cymbal, cymbal                                                                                  |
 | ride       | ride cymbal                                                                                           |
 
-A drum is not let go. It rings until it is struck again, for 8 s at most. Notes play a kit
-too: the key says which drum, and the octave tunes it, so `C3` is the kick of `C4` an octave
-down.
+A drum rings until it is struck again, for 8 s at most. Notes play a kit too: the key picks
+the drum and the octave tunes it, so `C3` is the kick an octave down.
 
-Some drums end another one. The closed hat of `drum-kit` and of `club-kit` ends the open hat
-of the same part, and so does the shaker of `drum-kit`. In a kit out of recordings the file
-says it ([what ends what](./instrument-formats.md#what-ends-what)), and in one that is
-[made with one call](./sound-library.md#made-with-one-call) the hats do it unless it was told
-otherwise. For such a kit this holds:
+Some drums cut off another. The closed hat of `drum-kit` and `club-kit` ends the open hat
+of the same part, and so does the shaker of `drum-kit`. In a kit of recordings the file
+says what ends what ([what ends what](./instrument-formats.md#what-ends-what)), and in one
+[made with one call](./sound-library.md#made-with-one-call) the hats do it unless told
+otherwise. In such a kit:
 
-- It goes over all parts that play the kit, so that the hats can have a part of their own.
-- What is written for the same moment sounds together, and nothing is ended.
-- A drum that others end rings for all of its recording where none of them comes, also when it
-  is struck again.
+- It works across all parts that play the kit, so the hats can have a part of their own.
+- Drums written for the same moment sound together, and nothing is cut.
+- A drum that others can end rings its whole recording where none of them comes, also when
+  struck again.
 
 ### Cymbals
 
 Seven of the [sound recipes](./sound-recipes.md#cymbal) that ship are cymbals: `ride-cymbal`,
 `ride-bell`, `flat-ride`, `crash-cymbal`, `crash-choke`, `splash-cymbal` and `cymbal-swell`. A
-part plays one as it plays any recording, beside a kit or without one. It is written
+part plays one like any recording, with or without a kit:
 `"ride": {"sound": "ride-cymbal"}`, and in a section `"ride": {"steps": "x.o.x.o."}`.
+In a part, the words `crash` and `splash` find them too
+([in plain words](./headless.md#make_music-and-make_sound)).
 
-In a part the words `crash` and `splash` lead to them as well
-([in plain words](./headless.md#make_music-and-make_sound)), and not to a car or to water.
+They have no note, so they fit every key. The `ride` of `club-kit` does ring at D7, A7, E8
+and G8, which only the kit's `tune` moves. Where its strongest tones lie outside the key,
+[the report says so](./report.md#a-drum-that-rings-at-notes-of-its-own).
 
-None of them has a note, so they stand in every key. The `ride` of `club-kit` rings at four,
-D7, A7, E8 and G8, which only the `tune` of the kit moves. Where the strongest of them lie
-outside the key, [the report says so](./report.md#a-drum-that-rings-at-notes-of-its-own).
-
-- **How hard a step is says what is struck**, and not only how loud it is. An `o` is a soft
-  stroke, and darker. An `x` is struck as the recipe says, and an `X` is a full stroke, the
-  brightest. What lies between goes to the nearest of the three. Each is there in four takes,
-  which are played in turn, and no two of the twelve are one stroke turned up or down.
-- **It rings on** when it is struck again, until it has rung out. So does a sound that was made
-  here with a layer `cymbal`, which has only the stroke that it was made with. A note with a
-  length, as in `C4:1`, is stopped by a hand after that.
-- **It lies as deep as [`hats`](#roles)** do, unless the part has another `role`.
-- **`cymbal-swell` is full 3 s after it begins**: two mallets roll on it from nothing. So it
-  begins that long before what it leads to, which is 6 beats at 120. One that is shorter is
-  [made from it](./sound-recipes.md#starting-from-another-recipe) with another `roll`.
+- The strength of a step picks the stroke, not only the loudness. `o` is a soft, darker
+  stroke, `x` the stroke the recipe describes, and `X` a full, bright one. Values between
+  go to the nearest. Each has four takes, played in turn.
+- A cymbal rings on when struck again, until it has rung out. So does a sound made here with
+  a `cymbal` layer. A note with a length, as in `C4:1`, is stopped by hand after that.
+- It sits as deep as [`hats`](#roles), unless the part sets another `role`.
+- `cymbal-swell` reaches full level 3 s after it starts, so start it 6 beats early at 120 BPM.
+  For a shorter one, [make one from it](./sound-recipes.md#starting-from-another-recipe) with
+  another `roll`.
 
 ## Effects
 
-An entry of `effects` is one of these. The sound goes through them in the order of
-the list.
+An entry of `effects` is one of these. The sound goes through them in list order.
 
 <!-- try: effects -->
 
@@ -654,12 +585,12 @@ the list.
 | `preset` | text                               | the effect as it comes | refused      | One of its presets, by name       |
 | `params` | controls of the effect, by name    | as the preset has them | brought in   | What is set apart from the preset |
 
-An instrument is no effect, and an effect is no instrument: either in the other's place is
-refused. A few effects, such as `swell`, share their name with something that sounds, and as a
-`sound` that is played. [devices.md](./devices.md) lists the effects, but for nine that are
-made of a browser's own nodes: `compressor`, `gate`, `ducker`, `filter`, `eq3`,
-`parametric-eq`, `delay`, `convolver-reverb` and `utility`. These find an effect or a chain by
-words, and print the presets and the controls of an effect:
+An instrument in place of an effect, or the other way round, is refused. A few effects,
+such as `swell`, share a name with a sound, and as a `sound` that is what plays.
+[devices.md](./devices.md) lists the effects except nine made of a browser's own nodes:
+`compressor`, `gate`, `ducker`, `filter`, `eq3`, `parametric-eq`, `delay`,
+`convolver-reverb` and `utility`. These commands find an effect or chain by words, and
+print an effect's presets and controls:
 
 ```sh
 kkfonie-studio find-sounds text="warm old tape" kind=effect
@@ -668,8 +599,8 @@ kkfonie-studio describe-sounds sounds='["tape","compressor"]'
 
 ## Spaces
 
-A space is a room or an echo that several parts share. Each is sent there by its
-`send`. Only what the space makes comes back: the sound itself is heard already.
+A space is a room or echo that parts share. Each part goes there by its `send`. Only the
+room or echo comes back, not the dry sound.
 
 <!-- fields: space -->
 
@@ -682,30 +613,26 @@ A space is a room or an echo that several parts share. Each is sent there by its
 | `level`   | -60 to 12                                                                | `0`                    | brought in   | How loud it comes back, in dB from where the sends put it                                                                |
 | `moves`   | what changes over the whole piece, [as of a part](#over-the-whole-piece) | none                   | refused      | A room that gets longer                                                                                                  |
 
-A `send` says what is heard and not what goes in. Each part is tried in each of
-its spaces first, on the 12 s that have the most in them, and turned up or down
-there by up to 24 dB. A part sent at -12 dB then has its room 12 dB under itself,
-whichever room it is.
+A `send` sets what you hear, not what goes in. Each part is first tried in each of its
+spaces, on its busiest 12 s, and turned up or down by up to 24 dB. So a part sent at
+-12 dB has its room 12 dB under itself, whichever room it is.
 
-**A room** is a reverb: `expanse`, `plate-reverb`, `hall-reverb`, `spring-reverb`. No two have
-the same controls, and `describe-sounds` prints those of each, [as of any effect](#effects). The
-hall has no `decay` and rings for as long as its `lowDecay` and its `midDecay` say, 1 s at
-the least, and it begins at least 20 ms after the sound (`preDelay`). For a small room take
-another one, such as the plate with its preset `Tight room`. A word such as "reverb", "echo",
-"EQ" or "distortion" names no effect: it is answered with some that there are, each with two
-words on what it is.
+A room is a reverb: `expanse`, `plate-reverb`, `hall-reverb`, `spring-reverb`. Each has its
+own controls, which `describe-sounds` prints, [as for any effect](#effects). The hall has no
+`decay`: it rings as long as its `lowDecay` and `midDecay` say, 1 s at least, and starts
+at least 20 ms after the sound (`preDelay`). For a small room use another, such as the
+plate with its preset `Tight room`. A word such as "reverb", "echo", "EQ" or "distortion"
+names no effect, and is answered with a few that exist.
 
-**An echo** is a delay: `delay`, `tape-echo`. None follows the tempo of the piece. Its time is
-written in the unit of the control, `timeSec` of the one in seconds and `time` of the other in
-milliseconds: 60 divided by the tempo is a beat in seconds. Three quarters of a beat at 88 BPM
-are 0.51 s:
+An echo is a delay: `delay`, `tape-echo`. Neither follows the tempo. Write the time in the
+control's unit, `timeSec` in seconds for `delay` and `time` in milliseconds for `tape-echo`.
+A beat is 60 divided by the tempo, so three quarters of a beat at 88 BPM is 0.51 s:
 `"spaces": {"echo": {"device": "delay", "params": {"timeSec": 0.51, "feedback": 0.4}}}`.
 
 ## Groups
 
-A group is what several parts go through together: the drums through one
-compressor, or a band through one tape. A part names its group. The group does not
-list its parts.
+A group is what several parts go through together: the drums through one compressor,
+or a band through one tape. A part names its group. The group does not list its parts.
 
 <!-- fields: group -->
 
@@ -717,47 +644,45 @@ list its parts.
 
 ## The way through the mix
 
-1. An instrument plays, through the effects its preset has.
-2. The effects of the part. They always meet it at -20 LUFS. With [a desk](#on-one-desk)
-   its strip is the last of them, and so it is of a group. Its sum is the first of the mix.
+1. The instrument plays, through its preset's effects.
+2. The part's effects. They always get the part at -20 LUFS. With [a desk](#on-one-desk)
+   its strip is the last of them, for a group too. The desk's sum is the first effect of
+   the mix.
 3. `duck`.
-4. The level: what the role says, with the `level` of the part and that of its
-   group added.
+4. The level: what the role says, plus the part's `level` and its group's.
 5. `pan`.
-6. From there to each space, by `send`, and to the group or straight into the mix.
-7. The effects of the group, which meet its parts together at -20 LUFS. How much
-   louder or softer they make them is measured and taken back.
-8. The effects of the mix. The parts together meet them at -20 LUFS, and what the spaces
-   give back is added to that. The levels count there as they are written. Where
-   [moves](#moves) take that of a part, of a group or of the `mix` up or down, in a section or
-   [over the whole piece](#over-the-whole-piece), the effects are met by as much more or less.
-   With `into` in [the mix](#the-mix) the moves and the spaces count too, and all of it comes
-   there as loud as that says. A [ready chain](#a-chain-by-name) says it.
+6. To each space by `send`, and to the group or straight into the mix.
+7. The group's effects, which get its parts together at -20 LUFS. Any level change they
+   make is measured and undone.
+8. The mix's effects. The parts together reach them at -20 LUFS, plus what the spaces
+   return, with the levels as written. Where [moves](#moves) raise or lower a part, a group
+   or the `mix`, in a section or [over the whole piece](#over-the-whole-piece), the effects
+   get that much more or less. With `into` in [the mix](#the-mix) the moves and spaces count
+   too, and everything arrives as loud as `into` says. A [ready chain](#a-chain-by-name)
+   sets it.
 9. The loudness of the whole, and its ceiling.
 
-Three things follow from that order:
+What follows from that order:
 
-- An effect changes how a part sounds, and not how loud it is. A compressor works
-  as hard on a soft part as on a loud one, and only `level` moves a part. One with no
-  `knee` written has one of 30 dB and comes in so slowly that a gentle one takes next to
-  nothing: with a `threshold` of -18 and a `ratio` of 1.5 it takes 0.2 dB off a peak at -6 dB,
-  and 3 dB with `"knee": 6`. Where that is so, the check tells it.
-- What a group's effects cut is still heard in the spaces, since a part is sent
-  there before it comes to its group.
-- Where the effects of a group hold it back more than usual, as when a filter shuts,
-  no more than 6 dB is made up. A group that is meant to vanish does.
+- An effect changes how a part sounds, not how loud it is. A compressor works as hard on
+  a soft part as a loud one, and only `level` moves a part. With no `knee` written it has
+  one of 30 dB, so a gentle setting does almost nothing: a `threshold` of -18 and a
+  `ratio` of 1.5 take 0.2 dB off a peak at -6 dB, and 3 dB with `"knee": 6`. The check
+  tells you when that happens.
+- What a group's effects cut is still heard in the spaces, because a part is sent before
+  it reaches its group.
+- Where a group's effects hold it back more than usual, as when a filter closes, at most
+  6 dB is made up. So a group meant to vanish does.
 
 ## Motifs
 
-A motif is a short tune under a name, written in [the text of
-notes](#the-text-of-notes). A section plays it by that name, as it is or
-[turned](#a-motif). It is as long as it is written, and its bar
-lines are those of the meter of the piece, also in a section with another one.
+A motif is a named short tune, written in [the text of notes](#the-text-of-notes). A
+section plays it by name, as it is or [turned](#a-motif). It lasts as long as written,
+and its bar lines follow the piece's meter, even in a section with another meter.
 
-A motif that begins before the bar is written without bar lines, as `call` is in the
-kettle, and played with an `at` under 0 in a section that has a `pickup`. With a bar line
-after the upbeat, that is a bar with too few beats: it gets a rest at its end, and the
-tune has a hole.
+Write a motif with an upbeat without bar lines, as `call` is in the kettle, and play it
+with an `at` under 0 in a section with a `pickup`. A bar line after the upbeat makes a
+short bar, which gets a rest at its end and leaves a hole in the tune.
 
 ## Sections
 
@@ -776,20 +701,19 @@ tune has a hole.
 | `meter`  | text: `"3/4"`                                                                                          | as the piece has it          | refused      | As that of the piece                                                                                                              |
 | `key`    | text: `"F major"`                                                                                      | as the piece has it          | refused      | As that of the piece                                                                                                              |
 
-A part that a section says nothing of rests in it. In a section that is `like`
-another, `"off"` makes one rest that plays in the other. What is written for a kit there
-takes the place of all its rows, and those that fall silent are told. A move that it takes over is
-stopped by another value for it, such as 0 for a level: `null` leaves it as it is.
+A part a section does not mention rests in it. In a section that is `like` another,
+`"off"` silences a part that plays in the other. A kit written there replaces all its
+rows, and you are told which drums fall silent. To stop a move taken over from the other
+section, give another value, such as 0 for a level. `null` leaves it as it is.
 
-A piece whose first section has a pickup begins that much earlier. A tempo that
-changes and a loop do not go together: a part that holds or cuts a loop needs one
-tempo from the start of the section to its end.
+A piece whose first section has a pickup starts that much earlier. A part that holds or
+cuts a loop needs one tempo for the whole section.
 
 ### Form
 
-The order of the sections, by name. Spaces, commas and bar lines set them apart,
-and `*` or `x` with a number repeats one. A name with a space in it is read whole. A
-list of names is the same.
+The order of the sections, by name. Spaces, commas and bar lines separate them, and `*`
+or `x` with a number repeats one. A name with a space in it is read whole. A list of names
+works the same.
 
 <!-- try: forms -->
 
@@ -800,15 +724,14 @@ list of names is the same.
 | `"A, A2 \| B, A2"`    | The same as the first                                 |
 | `["A", "A2 B", "A2"]` | A list, in which each entry can hold several          |
 
-Letters without spaces, `"AABA"`, are read as sections where each of them names
-one. There are no brackets: A and B played twice are `"A B A B"`. A section that the form
-does not name is not heard.
+Letters without spaces, `"AABA"`, are read as sections where each letter names one.
+There are no brackets: A and B played twice is `"A B A B"`. A section the form does not
+name is not heard.
 
 ## What a part plays
 
-An entry of `play` is a text or an object, or a list of those, which sound
-together. An object says one thing: it has `notes`, `steps`, `follow`, `motif`,
-`hold` or `cut`, and only one of them.
+An entry of `play` is a text, an object, or a list of these that sound together. An
+object has exactly one of `notes`, `steps`, `follow`, `motif`, `hold` or `cut`.
 
 <!-- try: plays -->
 
@@ -828,15 +751,13 @@ together. An object says one thing: it has `notes`, `steps`, `follow`, `motif`,
 | anything   | `"off"`                                                   | Rests. Capitals do not count                                                          |
 | instrument | `["C4:2 E4 \| G4:4", {"follow": "bass"}]`                 | Several things at once                                                                |
 
-A text is read as the first of these that it fits: `off`, the name of a motif, a way
-to follow the chords, `hold`, a row of steps, pieces of a recording, notes. So a
-motif that is misspelled is read as notes, and what is told is that its name is no
-note.
+A text is read as the first of these it fits: `off`, a motif name, a way to follow the
+chords, `hold`, a row of steps, pieces of a recording, notes. So a misspelled motif is
+read as notes, and the message says its name is not a note.
 
 ## The text of notes
 
-Notes stand one after another with spaces between them. What is said of a note
-stands right after it, with no space.
+Notes are separated by spaces. What you add to a note goes right after it, with no space.
 
 <!-- try: notes -->
 
@@ -857,7 +778,7 @@ stands right after it, with no space.
 | `(C4:1 D4)*2` `(C4:4 \| D4:4)*2` | A group, and how often it is played. Groups can stand in each other                                                                               |
 | `C4:1, D4, E4`                   | Commas and new lines are read as spaces                                                                                                           |
 
-The marks, and the numbers they stand for:
+The marks and their numbers:
 
 <!-- table: marks -->
 
@@ -865,21 +786,21 @@ The marks, and the numbers they stand for:
 | ----- | ---- | --- | ---- | ---- | --- | ---- | ----- |
 | 16    | 33   | 49  | 64   | 80   | 96  | 112  | 127   |
 
-A note of which nothing is said is played at 0.72 of full, which is 91.
+A note with no strength is played at 0.72 of full, which is 91.
 
-How a text goes into its section:
+How a text fills its section:
 
-- **One that is too short comes again** until the section is full, and that is told.
-  One that is too long is refused.
-- **Without a bar line** a text is one run. A rest fills the last bar it reaches.
-- **An empty bar**, with nothing between two lines, is a rest. Where the section has no
-  room for one, it is taken for a bar that the note before it fills: in three bars
-  `C4:8 | | D4:4` is `C4:8 | D4:4`.
-- **In a section with a pickup** a first bar that is no longer than the pickup is
-  played in it, before beat 0, and does not come again with the rest.
+- A text that is too short repeats until the section is full, and you are told. One that
+  is too long is refused.
+- Without bar lines a text is one run. A rest fills the last bar it reaches.
+- An empty bar, with nothing between two lines, is a rest. Where the section has no room
+  for it, it is taken as a bar the note before fills: in three bars `C4:8 | | D4:4` is
+  `C4:8 | D4:4`.
+- In a section with a pickup, a first bar no longer than the pickup is played before
+  beat 0, and does not repeat.
 
-There is no sign for a pedal in a text. A part has its [`pedal`](#the-sustain-pedal)
-for that, and without one a chord is written as long as it is to sound.
+A text has no pedal sign. Use the part's [`pedal`](#the-sustain-pedal), or write a chord
+as long as it should sound.
 
 <!-- fields: notes -->
 
@@ -889,24 +810,21 @@ for that, and without one a chord is written as long as it is to sound.
 | `velocity` | 0.01 to 127     | `0.72`   | brought in   | How hard the notes are played that say nothing of it. Up to 1 it is a share of full, and over 1 it counts to 127. Of a list it is not used |
 | `hold`     | 0.05 to 1.5     | `1`      | brought in   | The share of its time that each note lasts: 0.5 is short, and over 1 runs into the next                                                    |
 
-Two scales meet here. In the text `@1` is the softest there is, and beside it
-`"velocity": 1` is the hardest.
+Watch the two scales: in the text `@1` is the softest, and `"velocity": 1` the hardest.
 
 ### Notes as a list
 
-Each entry is `[at, beats, note, velocity]`, or an object with those names. `at` is
-the beat of the section, and `velocity` can be left out: `[1.5, 0.5, "E4", 90]`.
+Each entry is `[at, beats, note, velocity]`, or an object with those names. `at` is the
+beat of the section, and `velocity` is optional: `[1.5, 0.5, "E4", 90]`.
 
-A list is exact. It is played once and never repeated, bars are not counted, and a
-note may ring on past the end of the section. The velocities go from 1 to 127. When
-one of them lies between 0 and 1, each that is not over 1 is read as a share of full, and
-that is told: `1` is then the hardest and `90` is still 90. Where none does, `1` is the softest
-there is, and that is told as well: full is 127.
+A list is exact. It plays once, bars are not counted, and a note may ring past the end of
+the section. Velocities go from 1 to 127. If any lies between 0 and 1, every one up to 1
+is read as a share of full, and you are told: `1` is then the hardest and `90` stays 90.
+Otherwise `1` is the softest, and you are told that full is 127.
 
 ## Steps
 
-One row for each drum, or for each note of an instrument. The row of a recording
-needs no name.
+One row for each drum, or for each note of an instrument. A recording's row needs no name.
 
 <!-- table: steps -->
 
@@ -918,12 +836,11 @@ needs no name.
 | `.`  | A rest         | 0        |
 | `-`  | A rest as well | 0        |
 
-Spaces in a row do not count, and bar lines hold each bar to its steps as they do in
-notes. Without them a row that goes evenly into a bar repeats in it: `x...` strikes on
-every beat. One or several whole bars come again until the section is full, which is told.
-So is a row that falls short of a bar, and is filled with rests. A group is written as in notes
-too, with how often it is played behind it: `(x...)*4` is `x... x... x... x...`, in a `rhythm`
-as well.
+Spaces in a row do not count, and bar lines work as in notes. Without them, a row that
+divides a bar evenly repeats within it: `x...` strikes every beat. Whole bars repeat until
+the section is full, and you are told. A row shorter than a bar is filled with rests, and
+you are told. Groups work as in notes: `(x...)*4` is `x... x... x... x...`, in a `rhythm`
+too.
 
 <!-- fields: steps -->
 
@@ -935,7 +852,7 @@ as well.
 
 ## Following the chords
 
-The part works out its own notes from the `chords` of the section.
+The part works out its own notes from the section's `chords`.
 
 <!-- table: styles -->
 
@@ -946,31 +863,28 @@ The part works out its own notes from the `chords` of the section.
 | `arp`    | G3 to C6      | arpeggio, arpeggiated                | One note at a time                                                                         |
 | `bass`   | E1 to D3      | bassline, roots                      | The lowest note of its range that the chord stands on: its root, or the note after a slash |
 
-Each chord is set out so that as little as possible moves from the one before it, in
-the same section or in the section before. Notes under C3 stand at least three
-semitones apart. Where two low notes of a chord would lie a half step apart, an octave and a
-half step, or lower still a major seventh, it is set out in the nearest way in which none do,
-if its range has one ([what is low](./report.md#what-has-a-reason)). With fewer notes than
-the chord has, a plain fifth goes first, then the root, then what lies over the octave, and
-the third stays the longest. With more, the root comes twice, and then the fifth.
+Each chord is voiced so that as little as possible moves from the one before, in the
+same section or the one before. Notes under C3 stay at least three semitones apart. Where
+two low notes would lie a half step, an octave and a half step, or lower down a major
+seventh apart, the nearest voicing without that is used, if the range has one
+([what is low](./report.md#what-has-a-reason)). With fewer voices than the chord has notes,
+a plain fifth goes first, then the root, then notes above the octave, and the third stays
+longest. With more voices, the root doubles first, then the fifth.
 
-`chords` of what is bowed, blown or sung go over into each other: those of
-`chamber-strings`, `bowed-string`, `flute`, `clarinet`, `horns`, `hand-horn` and
-`choir`, and of `solo-violin`, `solo-viola`, `solo-cello` and `double-bass` where
-their `leftHand` is Fresh bow, and of `string-section` where its `way` is Short bows or
-Thrown bows. A voice that keeps its note goes on for as long as the chords of the section
-have it. What is left is held under the next chord until that has come up, which is
-three quarters of the `attack` of the instrument, and a quarter of that chord at most.
-So little falls away between two chords: `chamber-strings` with a new chord every 3 s
-fell by 1 to 7 dB from one to the next, and by 8 to 14 dB with each of them struck
-anew. What is held on so is no note of the next chord. Nothing is told of it where it rubs
-with one, and `read_notes` and the MIDI file have it end where that chord begins. A hand
-that [performs](#performing) the part still lets go at the end of a phrase. With a
-`rhythm`, an `every` or a `hold` each chord is struck anew, and `"hold": 1` alone has it so.
-Every other instrument strikes each chord anew. Where its notes take long to
-come up, it is softer for a moment at every change: a shorter `attack` or a longer
-`release` in its `params` helps, and so does what stays the same as one long note in a
-list of its own.
+`chords` of bowed, blown or sung instruments flow into each other: `chamber-strings`,
+`bowed-string`, `flute`, `clarinet`, `horns`, `hand-horn` and `choir`, `solo-violin`,
+`solo-viola`, `solo-cello` and `double-bass` with `leftHand` at Fresh bow, and
+`string-section` with `way` at Short bows or Thrown bows. A voice that keeps its note holds
+it across chords. The rest is held under the next chord until that one has come up: three
+quarters of the instrument's `attack`, and a quarter of that chord at most. The held note
+is not part of the next chord: no clash is reported, and `read_notes` and the MIDI file end
+it where that chord begins. A hand that [performs](#performing) the part still lets go at
+the end of a phrase. A `rhythm`, an `every` or a `hold` (even `"hold": 1`) has each chord
+struck anew.
+
+Every other instrument strikes each chord anew. If its notes come up slowly, it dips at
+every change: a shorter `attack` or a longer `release` in its `params` helps, and so does
+writing a note that stays the same as one long note in a list of its own.
 
 <!-- fields: follow -->
 
@@ -988,8 +902,8 @@ list of its own.
 | `line`     | `roots`, `octaves`, `fifths` or `walk` | `"roots"`                                                    | refused      | What a `bass` plays: one note, that note and its octave or its fifth in turn, or a walk that arrives at the next chord                                     |
 | `velocity` | 0.01 to 127                            | `0.72`                                                       | brought in   | How hard an `x` is. `X` and `o` are harder and softer than it by as much as they are in the table of steps                                                 |
 
-A field that belongs to another style does nothing, and is not told: an `order` for a
-`bass`, or a `step` with no `rhythm`.
+A field of another style does nothing, with no message: an `order` for a `bass`, or a
+`step` with no `rhythm`.
 
 ## A motif
 
@@ -1006,10 +920,10 @@ A field that belongs to another style does nothing, and is not told: an `order` 
 | `stretch`   | 1/16 to 16                                  | `1`      | refused      | How many times as long it is: 2 is half as fast                                                                                                                               |
 | `hold`      | 0.05 to 1.5                                 | `1`      | brought in   | The share of its time that each note lasts                                                                                                                                    |
 
-They are done in this order: `flip`, `back`, `stretch`, `up`, `semitones`. A motif is
-played once at each place and does not repeat to fill the section. Where nothing says when
-it begins, and it is all that the part plays, the bars that it leaves empty are told, with the
-places that fill them. How hard it is played stands in its own notes.
+They are applied in this order: `flip`, `back`, `stretch`, `up`, `semitones`. A motif
+plays once at each place and does not repeat to fill the section. Where no `at` is given
+and it is all the part plays, you are told which bars it leaves empty and which places
+would fill them. Its strength is in its own notes.
 
 ## Held
 
@@ -1019,23 +933,22 @@ places that fill them. How hard it is played stands in its own notes.
 | ------ | ----------------------------------- | -------- | ------------ | ---------------------------------------------------- |
 | `hold` | a note, a list, up to 12, or `true` | needed   | refused      | What sounds from the start of the section to its end |
 
-- What is held in one section and the next goes on through both. It is not struck
-  again.
-- `true` is for a recording, which then plays as it was recorded. For an instrument it
-  holds the first note of the key, and in a piece with no key it is refused.
-- A note moves a held recording as it does [one that is struck](#what-a-part-can-play). A
-  loop follows the key and no note, so a note beside one is left out.
-- A number under 12 is no note. It is the share of its time that a note lasts, and
-  stands beside `notes`, `steps`, `follow` or `motif`.
+- A note held in one section and the next goes on through both without being struck again.
+- `true` is for a recording, which then plays as recorded. For an instrument it holds the
+  key's first note, and with no key it is refused.
+- A note shifts a held recording as it does [a struck one](#what-a-part-can-play). A loop
+  follows the key, not a note, so a note beside one is left out.
+- A number under 12 is not a note. It is the share of its time a note lasts, beside
+  `notes`, `steps`, `follow` or `motif`.
 
-A sound that dies away by itself dies away when it is held too. Hold what goes on: a
-pad, a drone, a choir, a bed.
+A sound that dies away dies away when held too. Hold sounds that sustain: a pad, a drone,
+a choir, a bed.
 
 ## A cut
 
-A recording can be cut into pieces, which are played in any order. This piece takes
-the two bars from the top of the page, holds them for four bars and then cuts them
-up. Make `two-dusty-bars` first, since its `break` is that:
+A recording can be cut into pieces and played in any order. This piece takes the two
+bars from the top of the page, holds them for four bars and then cuts them up. Make
+`two-dusty-bars` first, since its `break` is that:
 
 <!-- example: examples/pieces/dusty-bars-cut-up.json -->
 
@@ -1080,8 +993,8 @@ up. Make `two-dusty-bars` first, since its `break` is that:
 kkfonie-studio make-music piece=dusty-bars-cut-up.json
 ```
 
-A piece is written from where it begins to where it ends. Bars, groups, rests and
-levels are written as in notes. Chords and ties are not there.
+Each piece of a cut is written from where it starts to where it ends. Bars, groups,
+rests and levels work as in notes. There are no chords or ties.
 
 <!-- try: cuts -->
 
@@ -1098,11 +1011,10 @@ levels are written as in notes. Chords and ties are not there.
 | recording   | `0s-1.5s`              | From its start to 1.5 seconds. A recording with no beat is cut in seconds, and `s` is needed. A loop can be cut in them too |
 | recording   | `3s-1s`                | Backwards                                                                                                                   |
 
-A piece of a loop takes as many beats as it holds. One of any other recording lasts
-as long as it does and takes up the whole beats it needs. In both, a length after it
-says otherwise. A text that is too short for the section comes again, as notes do.
-Pieces that go on from each other, as `0-4 4-8`, are played as the one piece that they
-make.
+A piece of a loop takes as many beats as it holds. A piece of any other recording lasts
+as long as it is and takes the whole beats it needs. A length after it overrides both. A
+text too short for the section repeats, as notes do. Pieces that follow on, as
+`0-4 4-8`, play as one.
 
 <!-- fields: cut -->
 
@@ -1115,68 +1027,50 @@ make.
 | `velocity`  | 0.01 to 127                                 | `0.72`                                   | brought in   | How hard the pieces are played that say nothing of it                                                                              |
 | `tight`     | 0 to 100                                    | `0`                                      | refused      | How near each stroke goes to the beat: at 1 all the way, at 0.5 half of it, and over 1 it may stay that many ms away               |
 
-**The beats of a cut are beats of the piece**, as the loop sounds in it. A loop of
-eight beats at the tempo of the piece holds eight. At `"speed": 0.5` it holds sixteen,
-and `0-4` is then half as much of it. A loop that is counted at half or double its own
-tempo to fit the piece is counted that way here too.
+The beats of a cut are beats of the piece, as the loop sounds in it. A loop of eight
+beats at the piece's tempo holds eight. At `"speed": 0.5` it holds sixteen, and `0-4` is
+half as much of it. A loop counted at half or double its tempo to fit the piece is counted
+that way here too.
 
-A loop is cut at its hits: where a piece begins or ends within 25 ms of one, the cut
-moves there. What a hit lets ring goes on for up to 30 ms after a cut, and up to 150 ms in
-a recording with no beat, so that nothing clicks. It stops where the recording's next hit
-begins. So a piece that is shorter than its place leaves silence there, unless it is written
-to end more than 25 ms after the next one begins.
+A loop is cut at its hits: a cut within 25 ms of one moves to it. A hit rings up to 30 ms
+past a cut, 150 ms in a recording with no beat, so nothing clicks. So a piece shorter than
+its place leaves silence.
 
-**What a row of cuts leaves silent is told**, once for each part: how many of its pieces
-end before the next one begins, for how long nothing is heard after the longest of them,
-and where that is. Nothing is said of less than 10 ms, of a silence as long as a beat, or of
-a rest that is written, as in `2.1s-3s:1.5 r:.5`. Nor is it said of a piece that fills less
-than half of its place, which is a hit, of a piece of a loop that is a half, a third or a
-quarter of a beat too short, of one after which the row goes back in the recording, or where
-another row of the part plays on. What begins 25 to 60 ms before a stroke that the piece
-before it has played already is told as well: that stroke is heard twice, the second time late.
+The answer tells you where a row of cuts leaves gaps of silence, and where a stroke is heard
+twice because a piece starts 25 to 60 ms before a stroke the piece before already played.
+Written rests, as in `2.1s-3s:1.5 r:.5`, are not reported.
 
-**A take that keeps a beat of its own is laid on the beat with `"tight": 1`.** Each of its
-strokes goes to the nearest sixteenth of the beat it keeps, or to the nearest triplet where
-it goes in those, and what rings after a stroke goes with it up to the next one. Where the
-next one comes later than it was played, the last of what rings is heard once more, so
-nothing falls silent. In a part with `swing` in its `feel` the strokes go to the places that
-swing, and at each place in `at` the row is laid anew. At 0.5 a stroke goes half of the way.
-Over 1 the number is how many ms it may stay away: `"tight": 15` moves only what is further
-off. The answer says how many strokes were moved, how far the furthest went, and which one
-that is. A loop is laid by the beats it has, and any other recording by the beat that
-[`describe_sounds`](./sound-library.md#what-is-worked-out-about-a-sound) tells of it: with fewer
-than eight strokes, or with no beat of its own, that one is refused. A piece that is played
-backwards is left as it is.
+`"tight": 1` puts a take with its own beat on the piece's beat. Each stroke moves to the
+nearest sixteenth, or triplet where the take plays in those, swung where the part's `feel`
+has `swing`. At 0.5 a stroke moves half way. Over 1 the number is how many ms a stroke may
+stay off: `"tight": 15` moves only what is further off. A recording other than a loop needs
+a beat that [`describe_sounds`](./sound-library.md#what-is-worked-out-about-a-sound) can
+find and at least eight strokes, or it is refused. A piece played backwards is not moved.
 
-**A loop is brought to the tempo and the key of the piece**, and no field of a cut turns that
-off. `label_sound` with `"loop": false` plays it as it was recorded, and it is then cut in
-seconds. A take that is to go further than seven `semitones` goes there with its `speed`, an
-octave higher at 2 and twice as fast. Where `label_sound` has been told which `note` the
-recording plays, notes in place of the cut go up to 24 each way, and each of them starts the
-whole recording.
+A loop is always brought to the piece's tempo and key. To play it as recorded, use
+`label_sound` with `"loop": false`, and cut it in seconds. To go further than seven
+`semitones`, use `speed`: 2 is an octave higher and twice as fast. Where `label_sound` knows
+which `note` the recording plays, notes in place of a cut go up to 24 semitones each way,
+each starting the whole recording.
 
-**Notes over a loop, or over a recording of three strokes or more, start all of it each time.**
-The answer says so once for each part, with what plays it otherwise: `"hold": true`, a cut,
-`make_instrument`, which makes an instrument of its strokes, or `label_sound` with
-`"loop": false`, which says that it is one note. Nothing is said where the loop has gone round
-before the next note, or where the last stroke of a recording that goes on for more than two
-seconds has.
+Notes over a loop, or over a recording of three strokes or more, restart it each time. The
+answer says so once per part, with the alternatives: `"hold": true`, a cut,
+`make_instrument` to make an instrument of its strokes, or `label_sound` with
+`"loop": false` to mark it as one note.
 
 ## Chords
 
-One bar after another, set apart by bar lines: `"Dm9 | Bbmaj7 G7:1 | % | N.C."`. A list
-with the text of each bar is the same.
+Bars separated by bar lines: `"Dm9 | Bbmaj7 G7:1 | % | N.C."`. A list with the text of
+each bar is the same.
 
-- Two chords in a bar share it evenly. A length in beats after one says otherwise:
-  `G7:1`.
-- `%` alone in a bar lets the chord before it go on. An empty bar does too, and is told.
-- `N.C.`, `NC`, `-` and `r` are no chord: what follows the chords rests.
-- Without any bar line each chord gets a bar of its own.
-- Fewer bars than the section has come again until it is full, and that is told. More are
-  refused.
+- Two chords in a bar share it evenly. A length in beats overrides that: `G7:1`.
+- `%` alone in a bar continues the chord before. An empty bar does too, and is told.
+- `N.C.`, `NC`, `-` and `r` mean no chord: parts that follow the chords rest.
+- With no bar lines at all, each chord gets its own bar.
+- Fewer bars than the section repeat until it is full, and you are told. More are refused.
 
-A chord is a root in a capital, what kind of chord it is, and after a slash the note it
-stands on: `F#m7b5`, `A/C#`. These are the kinds, on C:
+A chord is a capital root, its kind, and after a slash the bass note: `F#m7b5`, `A/C#`.
+These are the kinds, on C:
 
 <!-- table: chord kinds -->
 
@@ -1213,11 +1107,10 @@ stands on: `F#m7b5`, `A/C#`. These are the kinds, on C:
 | 13sus4, 13sus          | C F G Bb D A   |
 | alt, 7alt              | C E Ab Bb Eb   |
 
-An eleventh leaves out a major third, and a thirteenth its eleventh, since that is how
-they are played.
+An eleventh leaves out a major third, and a thirteenth its eleventh, as they are played.
 
-After any of these can stand what is changed or added, in any order, also in brackets or
-with commas between: `C7(b9,#11)`.
+Changes and additions can follow any kind, in any order, also in brackets or with commas:
+`C7(b9,#11)`.
 
 <!-- table: chord changes -->
 
@@ -1230,8 +1123,7 @@ with commas between: `C7(b9,#11)`.
 
 ## Keys
 
-A key is a first note and a scale: `D minor`, `Dm`, `Bb`, `F# dorian`. Nothing after the
-note is major.
+A key is a root and a scale: `D minor`, `Dm`, `Bb`, `F# dorian`. A root alone is major.
 
 <!-- table: scales -->
 
@@ -1252,27 +1144,27 @@ note is major.
 
 ## Tunings
 
-`"tuning": "Just"` plays a piece in another tuning than the twelve even steps of a piano, and on
-a part it plays that part alone in one: a bell in `"Slendro"` over a band that is in none, or a
-piano that stays `"Equal"` in a piece that is tuned. The name is that in the
-[list of tunings](./tuning.md#the-tunings), where each is told with what it suits, or its id.
+`"tuning": "Just"` plays a piece in a tuning other than the twelve even steps of a piano.
+On a part it tunes that part alone: a bell in `"Slendro"` over an untuned band, or a piano
+that stays `"Equal"` in a tuned piece. Use a name or id from the
+[list of tunings](./tuning.md#the-tunings).
 
-- A tuning stands on the root of the `key`, and in a section with a key of its own on that. The
-  root sounds as it always does. Without a key it stands on C, and that is told.
-- `"By ear"` tunes each note pure over the root of the chord that stands when it begins, so it
-  needs `chords`. A note that is held on over the next chord keeps its pitch.
-- Notes are written as ever, and stay whole keys in the MIDI file and in what is said of the
-  harmony. The report names the tuning, and that of each part with another one.
-- Drums keep their pitch, and so does a loop. A recording that is played by its notes is tuned
-  as an instrument is. One in the role of a drum is tuned only where its part says so.
-- `felt-piano` and `thesis` have whole keys alone, and go to the nearest, also where one of them
-  plays with another instrument, as in `tines-over-felt`. That is told too.
+- A tuning stands on the root of the `key`, or of a section's own key. The root sounds as
+  usual. With no key it stands on C, and you are told.
+- `"By ear"` tunes each note pure over the root of the chord sounding when it starts, so it
+  needs `chords`. A note held over the next chord keeps its pitch.
+- Notes are written as usual and stay whole keys in the MIDI file and the harmony check. The
+  report names the tuning, and each part's own.
+- Drums and loops keep their pitch. A recording played by notes is tuned like an instrument.
+  One in a drum role is tuned only where its part says so.
+- `felt-piano` and `thesis` only have whole keys and go to the nearest, also inside another
+  instrument such as `tines-over-felt`, and you are told.
 
 ## Moves
 
-A move takes something from one value to another while a section plays, or [over the whole
-piece](#over-the-whole-piece). In a section it is named by whose it is and what moves:
-`"tune.level"`, `"mix.tape.drive"`. The names in this table are those of
+A move takes something from one value to another during a section, or [over the whole
+piece](#over-the-whole-piece). In a section it is named by owner and control:
+`"tune.level"`, `"mix.tape.drive"`. The names in this table are from
 [the kettle](#a-whole-one).
 
 <!-- fields: moves -->
@@ -1285,21 +1177,19 @@ piece](#over-the-whole-piece). In a section it is named by whose it is and what 
 | `tune.breath`    | 0 to 1                      | as it is set     | brought in   | A control of the instrument, by its key, in its own unit and range                                                           |
 | `mix.tape.drive` | 0 to 1                      | as it is set     | brought in   | A control of an effect of a part, a group, a space or `mix`                                                                  |
 
-Twice as hard makes a recording 6 dB louder where notes strike it. Where it is held or cut it is
-9 dB, and 13 in the highs.
+With `dynamics`, twice as hard makes a struck recording 6 dB louder, and a held or cut one
+9 dB, 13 in the highs.
 
-A second effect of one kind has a number after its id: `"keys.auto-filter 2.cutoffHz"`.
-The effect can be left out, as in `mix.drive`. What is meant is then the first device that is
-there, which for a part is its instrument, and where that has no such control, the only effect
-that has one. Name the effect wherever more than one has the control: the first device would be
-taken, and nothing said. Where a section moves one control under both of its names, the first
-one written stands, and that is told.
+A second effect of one kind has a number after its id: `"keys.auto-filter 2.cutoffHz"`. You
+can leave the effect out, as in `mix.drive`. It then means the first device, which for a part
+is its instrument, or else the only effect with that control. Name the effect wherever more
+than one has the control, since otherwise the first is taken without a message. Where a
+section moves one control under both names, the first written wins, and you are told.
 
-A send does not move. The `level` of its space does. It counts from the `level` that the space
-has, so a space that a move is to open has its own at 0, which it has where none is written.
-Where a control of a part has the name of a space, as Room of `felt-piano` has where a space is
-called `room`, `"keys.room"` is the control, and that is told. A value under 0 is meant for the
-send there, and is refused.
+A send does not move. Move the space's `level` instead, which counts from the space's own
+`level` (0 unless written). Where a part's control has a space's name, as Room of
+`felt-piano` does beside a space called `room`, `"keys.room"` is the control, and you are
+told. A value under 0 there is meant for the send, and is refused.
 
 What it goes through is one of these:
 
@@ -1315,22 +1205,20 @@ What it goes through is one of these:
 | `[[0, -20, "ease-in"], [8, 0], [12, -3]]`          | A curve behind a value is for the way from it to the next                                                    |
 | `{"lfo": "sine", "every": 2, "from": -9, "to": 0}` | [To and fro](#to-and-fro), once in two beats                                                                 |
 
-A setting that is a choice between names changes halfway from one to the next, and the check
-says on which beat. So write the beat twice where it is to change, `[[8, "Play"], [8, "Stop"]]`,
-or let each name stand until the beat of the next:
-`{"values": [[0, "Play"], [8, "Stop"]], "curve": "steps"}`. No wave and no bent curve goes from
-one name to another. The type of the plain `filter` is one from the start of a render to its
-end, the one that it comes to last. The type of `auto-filter` changes on its beat.
+A setting with named choices changes halfway between two values, and the check says on
+which beat. To change it on a beat, write that beat twice, `[[8, "Play"], [8, "Stop"]]`,
+or let each name stand until the next:
+`{"values": [[0, "Play"], [8, "Stop"]], "curve": "steps"}`. Waves and bent curves do not
+work between names. The plain `filter` keeps one type for the whole render, the last one
+it reaches. The type of `auto-filter` changes on its beat.
 
-A drum that is struck on the very beat of such a jump can still sound as it was before: nobody
-strikes to the thousandth of a second. So write the change of a kit, as in `drums.club-kit.tune`,
-a tenth of a beat earlier: `[[0, 0], [7.9, 0], [7.9, 5]]`.
+A drum struck exactly on such a jump can still sound as before. Write a kit change, as in
+`drums.club-kit.tune`, a tenth of a beat early: `[[0, 0], [7.9, 0], [7.9, 5]]`.
 
-A move in a section holds for that section. In the next one, what moved is back where it
-stood, or where [its move over the whole piece](#over-the-whole-piece) is by then, unless
-that section moves it too. Where a part plays on over the bar line and its level is back there
-at once by more than 6 dB, the check says at which bar, from what to what, and what carries it
-over.
+A move in a section lasts for that section. In the next one the value is back where it was,
+or where [its move over the whole piece](#over-the-whole-piece) has got to, unless that
+section moves it too. Where a part plays over the bar line and its level jumps back by
+more than 6 dB, the check names the bar and the values.
 
 ### Curves
 
@@ -1344,14 +1232,14 @@ over.
 | `ease`     | Slowly at both ends                                                                                            |
 | `steps`    | It does not: each value stands until the next one. Spread evenly, four of them have a quarter of the time each |
 
-A curve bends in what is heard, which is octaves for a frequency and dB for a level. So
-halfway from 300 to 5000 Hz is 1225 Hz, and with `ease-in` it is at 606 Hz by then.
+A curve bends in what you hear: octaves for a frequency and dB for a level. So halfway
+from 300 to 5000 Hz is 1225 Hz, and with `ease-in` it is at 606 Hz by then.
 
 ### To and fro
 
-`{"lfo": "sine", "every": 8, "from": 400, "to": 1600}` goes from the one to the other and
-back, once in every 8 beats. On a `level` that is a tremolo, on `pan` it goes from side to
-side, and on the fine tuning of an instrument it is a vibrato.
+`{"lfo": "sine", "every": 8, "from": 400, "to": 1600}` goes from one value to the other and
+back every 8 beats. On a `level` that is a tremolo, on `pan` it moves side to side, and on
+an instrument's fine tuning it is a vibrato.
 
 <!-- fields: lfo -->
 
@@ -1366,13 +1254,12 @@ side, and on the fine tuning of an instrument it is a vibrato.
 | `fade`  | 0 to 4,096                        | `0`        | refused      | The beats in which it grows from standing in the middle to its full width                                                                    |
 | `curve` | a [curve](#curves)                | `straight` | refused      | How `from` and `to` get from each of their values to the next, where they have several                                                       |
 
-Where `from` or `to` is a list, that end goes somewhere itself, as a move does. This is a
-filter that opens while it wobbles:
+Where `from` or `to` is a list, that end moves too. This filter opens while it wobbles:
 `{"lfo": "triangle", "every": 0.5, "from": [200, 900], "to": [700, 7000]}`.
 
-What other programs call these is read as well, and told: `"rate": "1/8"` is `"every": 0.5`,
-`"sawtooth"` is `up`, and `min` and `max` are the two ends. Only how wide it goes, as a
-`depth`, has to be said by the two ends.
+Names from other programs are read, and you are told: `"rate": "1/8"` is `"every": 0.5`,
+`"sawtooth"` is `up`, and `min` and `max` are the two ends. A `depth` is not read: give
+the two ends.
 
 ### Waves
 
@@ -1388,25 +1275,24 @@ What other programs call these is read as well, and told: `"rate": "1/8"` is `"e
 | `random`   | Somewhere else between the two in each round, and it stands there        |
 | `drift`    | Somewhere else in each round as well, and it glides from one to the next |
 
-What is by chance comes from the `seed` of the piece and is the same every time. All that is
-at once takes 5 ms and arrives on its beat.
+Chance comes from the piece's `seed` and is the same every time. Every jump takes 5 ms and
+lands on its beat.
 
 ### Over the whole piece
 
-`moves` can stand on a part, a group, a space and on `mix` too. It goes from the first beat
-of the piece to its last then, and is named by the control alone:
+`moves` can also go on a part, a group, a space and `mix`. It then runs from the first beat
+of the piece to the last, and is named by the control alone:
 `"keys": {"sound": "felt-piano", "moves": {"pan": {"lfo": "sine", "every": 16, "from": -0.4, "to": 0.4}}}`.
 
-In a section that moves the same control, what the section says stands instead. After it the
-long one goes on where it would have been by then, and not where it left off: a filter is as
-far open as if nothing had come between, and an LFO keeps its phase. A control with named
-settings, such as the shape of a wave, goes from name to name there as it does in a section.
+A section that moves the same control overrides it. After that section the long move
+continues where it would have been, not where it left off, and an LFO keeps its phase. A
+control with named settings changes from name to name as in a section.
 
-In a piece that goes round, an LFO begins again at the seam where its round does not go into
-the length of the piece. A `drift` comes back to where it began by itself. An effect with a
-round of its own, such as `tremolo`, begins it again there too: in a piece of four seconds one
-with a `rate` of 2.5 and a `drift` of 0 comes out even, and at 2.6 it jumps. A game plays every
-piece round and round, and there [the same is so of all that moves](./game-audio.md#bake-and-rehearse).
+In a piece that loops, an LFO restarts at the seam where its cycle does not divide the
+piece's length. A `drift` returns to its start by itself. An effect with its own cycle, such
+as `tremolo`, restarts there too: in a piece of four seconds a `rate` of 2.5 with a `drift`
+of 0 comes out even, and 2.6 jumps. A game loops every piece, so
+[the same holds there for everything that moves](./game-audio.md#bake-and-rehearse).
 
 ## The mix
 
@@ -1424,23 +1310,21 @@ piece round and round, and there [the same is so of all that moves](./game-audio
 | `fadeOut`  | 0 to 128                                                                                                | `0`                   | brought in   | The beats it takes to go out, up to the end of the last bar. What still rings there is cut off                                                                                                                       |
 | `moves`    | what changes over the whole piece, [as of a part](#over-the-whole-piece)                                | none                  | refused      | Everything through a filter that opens, or one setting of an effect made another                                                                                                                                     |
 
-The whole is turned up or down to its loudness once it is mixed. Where peaks would then
-go over the ceiling a limiter holds them down, by up to 12 dB. The whole piece is there before
-it begins, so it turns the piece down for about a tenth of a second at each of them, and cuts off
-the little that is still over. A big section then still stands over a soft one. Music with sharp
-peaks may come out softer than it was asked to be: the report says what was asked and what it came
-to, and [what a big section lost](./report.md#what-being-loud-takes-from-a-big-section) where that
-is 1.5 dB and more.
+Once mixed, the whole is turned to its `loudness`. Where peaks would then pass the ceiling,
+a limiter holds them down by up to 12 dB, for about a tenth of a second at each, and clips
+what is still over. A big section still stands over a soft one. Music with sharp peaks can
+come out softer than asked: the report says what was asked and what it came to, and
+[what a big section lost](./report.md#what-being-loud-takes-from-a-big-section) where that
+is 1.5 dB or more.
 
-With no fade a piece ends where it has died away to 60 dB under its loudest, be that after
-its last bar or before it: bars of rest at the end are not in the file. A piece that goes
-round has all of its bars.
+With no fade, a piece ends where it has died away to 60 dB under its loudest, so rest bars
+at the end are not in the file. A piece that loops keeps all its bars.
 
 ### On one desk
 
-`"mix": {"desk": "iron-desk"}` mixes the whole piece on one desk. Every part ends in a channel
-of it, every group in a group strip, and everything meets in its sum before any other effect of
-the mix. That is all there is to write, and another desk is another name. There are seven:
+`"mix": {"desk": "iron-desk"}` mixes the whole piece on one desk. Every part ends in a channel,
+every group in a group strip, and everything meets in the desk's sum before any other effect of
+the mix. There are seven desks:
 
 | Desk             | What it is                                                                   |
 | ---------------- | ---------------------------------------------------------------------------- |
@@ -1452,27 +1336,26 @@ the mix. That is all there is to write, and another desk is another name. There 
 | `cassette-desk`  | A small desk with a cassette in it: narrow, compressed, a little unsteady    |
 | `club-mixer`     | A mixer for dancing: kills, a filter and a loud, clipped sum                 |
 
-What stands in `params` is set on all of its strips alike, as in
-`"desk": {"device": "iron-desk", "params": {"amount": 0.7}}`. `amount` is how much of the desk is
-heard, and every desk has it. `place` and `strip` are refused there: which of the three a strip is
-follows from where it stands, and each strip has a number of its own, since no two channels of a
-desk are quite alike. The numbers are those of the parts in their order, so a part keeps its
-channel as long as none is put before it. A sound meets its strip at -20 LUFS, like any effect of a
-part, and its level is turned after that.
+`params` are set on all strips alike, as in
+`"desk": {"device": "iron-desk", "params": {"amount": 0.7}}`. Every desk has `amount`, how much
+of the desk you hear. `place` and `strip` are refused: the kind of strip follows from where it
+stands, and each strip gets its own number, in part order, so a part keeps its channel as long
+as none is added before it. A sound reaches its strip at -20 LUFS, like any part effect, and its
+level is set after that.
 
-The desk goes with a chain and with effects of your own, which come after its sum. A strip moves as
-an effect of its part does, under the name of the desk: `"pad.iron-desk.gain": [0, 6]`. The
-document keeps the one word, and the line `mix:` of an answer names it. A change to another desk,
-or `null` for none, takes with it how the old one was set and the moves that turned it, and says so.
+A desk works with a chain and with your own effects, which come after its sum. A strip moves
+like an effect of its part, under the desk's name: `"pad.iron-desk.gain": [0, 6]`. The document
+keeps the one word, and the answer's `mix:` line names it. Changing to another desk, or `null`
+for none, drops the old settings and their moves, and you are told.
 
-From code the same is laid on a score by `deskOperations`, as in [the
-score](./score.md#a-whole-mix-on-one-desk).
+In code, `deskOperations` does the same for a score
+([the score](./score.md#a-whole-mix-on-one-desk)).
 
 ### A chain by name
 
-`preset` puts a ready chain on the mix. It stands for all that a mix says but its fades and its
-moves: the loudness, the peak, the effects, and `into`, which is how loud everything comes to
-them. This is all there is to write: `"mix": {"preset": "Breaks with strings", "fadeOut": 8}`.
+`preset` puts a ready chain on the mix. It sets everything in a mix but the fades and
+moves: the loudness, the peak, the effects, and `into`, how loud everything reaches them:
+`"mix": {"preset": "Breaks with strings", "fadeOut": 8}`.
 
 <!-- table: chains -->
 
@@ -1484,65 +1367,50 @@ them. This is all there is to write: `"mix": {"preset": "Breaks with strings", "
 | `House and garage`    | For house, garage and other music to dance to: dense, with peaks up to 10 dB over the loudness.                                                              | -4     | 2     | -2.5   | -1         | 1     | 2       | 0.25    | 12        |
 | `Bright and short`    | For a spot, a jingle or a sound logo: bright, with peaks up to 11 dB over the loudness.                                                                      | -3     | 1.5   | -2.5   | -1.5       | 2.5   | 2       | 0.2     | 11        |
 
-All five are at -14 LUFS and are built alike. `ambient-eq` cuts what lies under 28 or 30 Hz and
-sets four broad tone controls, in dB: `low`, `body`, `presence` and `air`. In `Quiet acoustic` it
-cuts nothing there, since that raised the peaks of a piano. `compressor` holds the
-whole together by its `ratio`, and `tape` colours it by its `drive`, with no hiss.
-`stereo-widener` takes the sides of the bass down by 3 dB and leaves those over 1 kHz as they
-are. With that and the tone the sides of a whole come to lie further under its middle: by up to
-4 dB in the pieces they were tried on. Last, but for `Quiet acoustic`, a `saturator` with its hard
-curve is turned up by `driveDb` and down again by as much: what stands over full scale in between
-is cut off, so the limiter has less to hold down. `make-music` prints a chain with every number in
-it when a piece names one, and `describe-sounds` when it is asked for one by its name. From code
-all five are in `MIX_PRESETS`.
+All five aim at -14 LUFS and are built alike:
 
-The numbers of a chain are set for one level, and `into` has a piece come to it at that level,
--20 LUFS, however its parts come in and go out and however loud its spaces are. For that the mix is
-made without the chain first, measured, and then put through it. Without `into`, moves that take
-the levels down take the piece down on its way to the chain as well: the compressor and the
-`saturator` find less to do there, and what they leave the limiter has to hold down. In a slow piece
-of three minutes whose parts all come in from nothing and go out again that was 8 dB, and the
-limiter held 2.9 dB down where it has nothing to hold now. And spaces that give back a lot take it
-up: another slow piece came to its chain 3 dB louder, with a range of 17.4 LU there, and 18.8 now.
+- `ambient-eq` cuts below 28 or 30 Hz (not in `Quiet acoustic`) and sets four broad tone
+  controls in dB: `low`, `body`, `presence` and `air`.
+- `compressor` holds the whole together by its `ratio`.
+- `tape` colours it by its `drive`, with no hiss.
+- `stereo-widener` lowers the sides of the bass by 3 dB and leaves the sides over 1 kHz alone.
+- Last, except in `Quiet acoustic`, a `saturator` on its hard curve is driven up by `driveDb`
+  and back down by as much, clipping what goes over full scale so the limiter has less to do.
 
-A `loudness`, a `peak` or an `into` beside the name stands in place of that of the chain. `into`
-goes with effects of your own as well, and with none it does nothing, which is told. What the last
-effect cuts off belongs to the peak: for each dB that `peak` is lowered, `driveDb` goes up by one.
-`outputDb` can stay as it is, since the whole is brought to its loudness behind it.
+`make-music` prints a chain with every number when a piece names one, and `describe-sounds`
+when you ask for one by name. In code all five are in `MIX_PRESETS`.
 
-The document that is kept has the chain written out as what it stands for, and its name no
-more. So a piece keeps the numbers it was made with, also under a later version of the engine
-in which a chain has others. The answers name it all the same, since a chain is known by its
-effects. Their line
-`mix: the chain "House and garage", with ambient-eq.air at 3 (1 in the chain)` says which one is
-on, what was set in it to another value, and what the chain has there by itself. An `into` that
-is not that of the chain stands there as well, and so does what a section turns for itself, since
-a setting over the whole piece is not heard in that section. Effects that are no ready chain are
-named there one by one, and with none there is no such line.
+A chain's `into` brings the piece to it at -20 LUFS, however its parts come and go and
+however loud its spaces are. A `loudness`, `peak` or `into` next to the name overrides the
+chain's. `into` with no effects does nothing, and you are told. For each dB you lower `peak`,
+raise `driveDb` by one.
+
+The saved document has the chain written out as its effects, so a piece keeps its numbers
+under a later engine version. Answers still name the chain, with what you changed:
+`mix: the chain "House and garage", with ambient-eq.air at 3 (1 in the chain)`.
+
 [A change](#changing-a-piece) can do four things with a chain:
 
-- **Turn one of its settings** by a move of one value over the whole piece:
-  `{"mix": {"moves": {"ambient-eq.air": 3}}}`. That is the same, sample for sample, as the
-  number written in `effects`, and `null` in its place puts back that of the chain.
-- **Put in an effect or take one out**: that takes `effects` whole, with every effect that is
-  to stay. One of your own stands before the `saturator`, or it raises peaks that were cut. With
-  the `saturator` taken out, the low `peak` of the last two chains is left to the limiter alone.
-  It stays, which is told, and `null` puts it back at -1.
-- **Name another chain.** The loudness, the peak, `into` and the effects of the one before go
-  then, with what was set in them by moves of one value. So does every other move of `mix`, in a
-  section as well, whose effect or control is not in the new chain. The fades stay, and so does
-  what moves `level`.
-- **Take it off**: `{"mix": {"loudness": null, "peak": null, "effects": null}}`. Its `into` goes
+- **Turn one setting** with a one-value move over the whole piece:
+  `{"mix": {"moves": {"ambient-eq.air": 3}}}`. That is the same, sample for sample, as
+  writing the number in `effects`, and `null` there restores the chain's value.
+- **Add or remove an effect** by writing `effects` whole, with every effect that stays. Put
+  your own before the `saturator`, or it raises peaks that were cut. Without the `saturator`,
+  the low `peak` of the last two chains is left to the limiter alone. It stays, and you are
+  told. `null` resets it to -1.
+- **Name another chain.** The old chain's loudness, peak, `into` and effects go, with their
+  one-value moves, and so does every other `mix` move, in sections too, whose effect or
+  control is not in the new chain. Fades and `level` moves stay.
+- **Remove it**: `{"mix": {"loudness": null, "peak": null, "effects": null}}`. Its `into` goes
   with the effects.
 
-What else goes because of it is told each time.
+You are told each time what else goes.
 
 ## Changing a piece
 
-`make_music` takes a change to a piece that was made, in place of a whole one. This is
-the kettle an hour before midnight: slower, without drums, the tune on another
-instrument, the bass at half its pace and one section less. `kettle-on-the-stove` has to
-be made first.
+`make_music` takes a change to a piece you made, in place of a whole one. This is the
+kettle an hour before midnight: slower, no drums, the tune on another instrument, the bass
+at half its pace and one section less. Make `kettle-on-the-stove` first.
 
 <!-- example: examples/pieces/kettle-late-at-night.json -->
 
@@ -1571,65 +1439,44 @@ kkfonie-studio make-music kettle-late-at-night.json
 ```
 
 It becomes `kettle-on-the-stove@2`, and the first stays as it was. With another `title`
-in the change it becomes the first version of a piece of its own.
+in the change it becomes the first version of a new piece.
 
-- **An object is gone into** by its names, and what the change does not name stays. So it is
-  where the piece has it as a text, a number or a list: `{"hold": 0.5}` for a part that plays
-  `"D4:1 F4:3"` makes `{"notes": "D4:1 F4:3", "hold": 0.5}`. An effect that stands alone in its
-  list keeps its preset and all its other knobs where a change turns one of them:
-  `{"effects": {"device": "tape", "params": {"drive": 0.4}}}`. Another device takes both with
-  it, and a slip in the name of the same one takes nothing. Of several effects in a list, or
-  several things that sound together, nobody can tell which is meant, and that is refused.
-  An object that says all of what it is, such as one with a `device`, takes the place of
-  such a list, which is told: a list is written whole, with each of them in it.
-- **A text, a number and a list are replaced whole:** a title, a level, a list of effects.
-  An effect that stood there and is in the new list too loses its preset and each knob that
-  the new list does not name again. The answer names up to four of these and counts the rest,
-  and where one effect stands alone it has the object that would have kept them. An effect
-  that is given another preset there begins anew with it, and nothing is said of its knobs.
-  Nor is anything said of a knob that a move over the whole piece holds, or of the `mix` of an
-  echo that its space makes wet by itself: where they stood, nobody heard them.
-- **A text where an object can stand is one field of it,** and what else was said there
-  stays. `"tune": "flute"` is `"tune": {"sound": "flute"}`, and the part keeps its level,
-  its sends and its effects. A space or an effect by its name alone is its `device`, and the
-  same holds for the `by` of a `duck`, the `change` of a `pedal` and the `hand` of `performing`,
-  also where a list of parts or a number of beats says it. What a part plays is read so too, as long
-  as it plays in the same way as before: `"D4:1 F4:3"` is `{"notes": "D4:1 F4:3"}`. The spaces
-  in a `send` that is a text or a list are all that the part is sent to.
-- **`null` takes away** what is under that name. For a part in a section it takes back
-  what the section said of it. Where the section said nothing itself, and only the one it
-  is `like` does, the part rests. All else that only that one says goes on, such as a move, a
-  pedal or a tempo, and that is told: write what is meant, for a move one value. A part that is
-  taken out goes with all that the sections play, pedal and move of it, which is told. What
-  another part needs of it, because it follows it or makes room for it, is refused.
-- **Another `sound`, another `device` or another way to play** drops what belonged to the
-  one before: the `preset`, the `params` and the moves of its controls, in the sections too, or
-  the fields of the way before. That is told.
-- **Another chain on the mix** drops what the one before stood for
-  ([a chain by name](#a-chain-by-name)). Other `effects` on the mix, a part, a group or a space, or
-  `null` for all of the mix, drop the moves of what is no longer there, in the sections too. That
-  is told as well.
-- **What [moves over the whole piece](#over-the-whole-piece)** is where its move has it, whatever
-  a change sets it to: a knob in the `effects`, one of the `params`, a `pan`. That is told of each
-  that the change turns, with what takes the move away. A `level` is heard in any case, since what
-  moves it counts from there.
-- **A part that is taken out** has to leave every section as well, as the drums do here.
-- **A name that differs from one that is there** in capitals, accents, spaces or hyphens alone is
-  that one, and that is told: `Tune` is `tune`. So it is for parts, groups, spaces, motifs and
-  sections, for the parts and the moves that a section names, and for the sections in the `form`.
-  Where more than one could be meant, it is taken for none. Any other sign tells two apart, so
-  `A'` and `keys+` are new beside `A` and `keys`. So is a section `a` that is `like` `A`.
-- **Any other name is of something new.** Where that lacks what it cannot do without, the
-  `sound` of a part, the `device` of a space, the bars of a section or what it is like, it is
-  refused with the names that are there, and is not in the draft that is kept.
+How a change applies. Each time something else goes because of it, you are told.
 
-From code `changePiece(document, change)` gives the changed `document`, and in `issues` what
+- An object is merged by name, and what the change does not name stays, also where the piece
+  has a text there: `{"hold": 0.5}` on a part that plays `"D4:1 F4:3"` makes
+  `{"notes": "D4:1 F4:3", "hold": 0.5}`.
+- A text where an object can stand is one field of it: `"tune": "flute"` is
+  `"tune": {"sound": "flute"}`, and the part keeps its level, sends and effects. A name alone
+  is the `device` of a space or effect, the `by` of a `duck`, the `change` of a `pedal` and the
+  `hand` of `performing`. What a part plays works the same while it plays the same way.
+- A number and a list are replaced whole. An effect alone in its list is merged instead:
+  `{"effects": {"device": "tape", "params": {"drive": 0.4}}}` keeps its preset and other knobs.
+  An effect in a list of several loses its preset and every knob you do not name again. Where
+  several effects or several things that sound together could be meant, the change is refused.
+- `null` removes what is under that name. On a part in a section it removes what that section
+  said, and where only the section it is `like` plays the part, the part rests. A removed part
+  goes from every section with its pedal and moves. A part that another one follows or ducks
+  for cannot be removed.
+- Another `sound`, `device` or way to play drops the old `preset`, `params` and the moves of
+  its controls, in sections too. Another chain or other `effects` drops the moves of what is
+  gone ([a chain by name](#a-chain-by-name)).
+- A control that [moves over the whole piece](#over-the-whole-piece) stays where its move puts
+  it, whatever the change sets.
+- A name that differs only in capitals, accents, spaces or hyphens is the existing one:
+  `Tune` is `tune`. This holds for parts, groups, spaces, motifs, sections and the `form`.
+  Where more than one could match, none does. Any other sign makes a new name, so `A'` and
+  `keys+` are new.
+- A new name that lacks what it needs (a part's `sound`, a space's `device`, a section's
+  bars or `like`) is refused with the existing names.
+
+In code, `changePiece(document, change)` returns the changed `document`, and in `issues` what
 went because of the change.
 
 ## What a wrong value is told
 
-A place in the document, the bar where one is known, what is wrong, and what is near to
-it. These are changes to the kettle, and what comes back:
+A message has the place in the document, the bar where known, what is wrong, and the nearest
+right values. These are changes to the kettle, and what you get back:
 
 <!-- told: piece -->
 
@@ -1658,7 +1505,7 @@ it. These are changes to the kettle, and what comes back:
 | `{"sections": {"B": {"play": {"drums": {"steps": {"rim": "x..."}, "step": 4}}}}}`                                   | `sections.B.play.drums: takes the place of all that "drums" does in A2, so brush, closed hat and kick are silent here`                                                                        |
 | `{"parts": {"crash": "club-kit"}, "sections": {"A": {"play": {"crash": {"steps": {"crash": "x..."}, "step": 4}}}}}` | `parts.crash: is as loud as a whole kit, as its name says no role. "role": "hats" puts it 10 dB under the kick`                                                                               |
 
-And these are texts for one bar of 4/4:
+These are texts for one bar of 4/4:
 
 <!-- told: notes -->
 
@@ -1683,18 +1530,17 @@ And these are texts for one bar of 4/4:
 | `Dm9:2`     | `bar 1: the chords take 2 beats where the bar has 4, so "Dm9" lasts 2 longer`                                                                                  |
 | `Dm9 \| G7` | `2 bars of chords stand where the section has 1`                                                                                                               |
 
-In a tool's answer the wrong ones come first, and the others under "filled in or mended". What is
-the same of several parts or bars is one line there, and so are the texts that are repeated to
-fill their section, which stand last since nearly every piece has some.
-`checkPiece` gives both as `issues`, and `issueLine` prints one as above.
+In a tool's answer the wrong ones come first, and the rest under "filled in or mended". The
+same message for several parts or bars is one line, and so are texts repeated to fill their
+section, which come last. `checkPiece` returns both as `issues`, and `issueLine` prints one as
+above.
 
-The two answer differently to a `sound` that has no such name. `checkPiece`, which knows
-what ships, refuses it, as above. `make_music` looks further and takes the sound whose name
-is nearest: `felt-pino` becomes `felt-piano`, and `nope` becomes `ui-error`. It says so under
-"filled in or mended", which is the place to look when a part sounds like another one. A name
-with a dash that is no slip in another, such as `own-kick-c2` from another machine, it refuses as
-well, unless each of its words says something of a sound, as in `warm-pad`, or what it would lead
-to has each of them.
+The two differ on a `sound` name that does not exist. `checkPiece`, which knows only what
+ships, refuses it, as above. `make_music` looks further and takes the nearest name:
+`felt-pino` becomes `felt-piano`, and `nope` becomes `ui-error`. It says so under "filled in or
+mended", so look there when a part sounds like something else. A dashed name that is no typo,
+such as `own-kick-c2` from another machine, is refused too, unless each of its words describes
+a sound, as in `warm-pad`, or the match has each of them.
 
 ## Limits
 
@@ -1716,31 +1562,29 @@ What a table above gives no limit for:
 | Things told of each kind                                             | 60      |
 | Things told of one text of notes, steps or chords                    | 20      |
 
-A part counts while it sounds, with 12 s for what rings after it, and not where it rests for
-longer than that. Where there is more to tell, a last line says how much more. A tool's
-answer has room for fewer of them ([how many](./headless.md#make_music-and-make_sound)).
+A part counts while it sounds, plus 12 s of ring, and not while it rests longer than that.
+Where there is more to tell, a last line says how much more. A tool's answer has room for
+fewer ([how many](./headless.md#make_music-and-make_sound)).
 
-- A send belongs to a part. A single drum of a kit has none: give it a part of its own,
-  with the same kit, and a `role` such as `snare` or `hats`. How loud it is beside the others is
-  up to that role and to the `level` of the part, and no longer to how loud the kit has it.
-- A section that nobody plays in is not silent: what was struck before it rings on, and so
-  do the spaces. `"moves": {"mix.level": -80}` in that section takes them away. What an
-  effect of the mix makes by itself, such as the hiss of a tape, stays.
-- A recording lasts ten minutes at most ([what is read](./sound-library.md#what-is-read)). Of
-  a longer file, cut out what is needed.
-- The report measures and does not listen. That it found no problem means that nothing it
+- A send belongs to a part, so a single drum of a kit has none. Give the drum a part of its
+  own with the same kit and a `role` such as `snare` or `hats`. Its loudness then follows
+  that role and the part's `level`, not the kit's balance.
+- A section nobody plays in is not silent: what was struck before rings on, and so do the
+  spaces. `"moves": {"mix.level": -80}` in that section silences them. Noise a mix effect
+  makes by itself, such as tape hiss, stays.
+- A recording lasts ten minutes at most ([what is read](./sound-library.md#what-is-read)).
+  Cut what you need out of a longer file.
+- The report measures and does not listen. No problem found means none of the things it
   looks for was there.
 
 ## The notes of a finished piece
 
-Beside the WAV file of every piece lies a MIDI file of the same name, for a person to open
-in the program they write music with. The answer says where it is, after `midi:`. It has a
-track for each part: for one that follows the chords with the notes it makes of them, and
-for one that plays a recording with those that were heard in it
-([what is in it, and what is not](./headless.md#read_notes)).
+Next to every piece's WAV file is a MIDI file of the same name, to open in your music
+program. The answer gives its path after `midi:`. It has a track per part: a part that
+follows the chords has the notes it made, and a part that plays a recording has the notes
+heard in it ([what is in it, and what is not](./headless.md#read_notes)).
 
-`read_notes` tells the same in words, one part under the other, in the notation of this
-page:
+`read_notes` gives the same as text, part by part, in the notation of this page:
 
 ```sh
 kkfonie-studio read-notes of=kettle-on-the-stove@1 section=A part=bass
@@ -1761,35 +1605,21 @@ chords as written: Bbmaj9 | G7b9 | Cm9 | F13
 bass: Bb1:2 F2:2 | G1:2 D2:2 | C2:2 G2:2 | F1:2 C2:2
 ```
 
-The place of the file is shortened here.
+The file path is shortened here.
 
-Whether the notes of all parts go together is looked at twice. `make_music` with
-`"check": true` tells it before the piece is rendered, and the report tells it of the
-finished sound. Both name the two notes with their bar and beat, and say what would answer
-it ([what is told, and what has a reason](./report.md#whether-the-notes-go-together)).
-Where a section has no `chords`, they are heard in what the parts play. Written ones are
-surer.
+Clashing notes between parts are checked twice. `make_music` with `"check": true` checks
+before rendering, and the report checks the finished sound. Both name the two notes with
+bar and beat, and say what would fix it
+([what is told, and what has a reason](./report.md#whether-the-notes-go-together)).
+Where a section has no `chords`, the chords are worked out from what the parts play.
+Written chords are more reliable.
 
-## What was checked, and what was not
+## Tests
 
-`src/headless/__tests__/docs-examples.test.ts` reads this page and holds its tables to the
-code. Each field is tried with a value past each of its ends, each default against leaving
-the field out, each word and sign against what it is read as, each limit with as many and
-with one more, and each line under "Told" against what the reader says. It reads the four
-pieces with nothing wrong in them and renders the first.
+`src/headless/__tests__/docs-examples.test.ts` holds the tables on this page to the code and
+renders the first example. The `piece-*` and `music-*` tests in `src/headless/__tests__` hold
+what the engine does with a document. Not held by tests: what a
+[recording](#what-a-part-can-play) does with `hold` and notes, whether the lists of other
+words for roles and drums are complete, and the figures between the tables.
 
-Three things it does not hold. What a [recording](#what-a-part-can-play) does with `hold` and
-with notes was tried by hand. The other words for roles and drums are each read as they
-stand here, and whether one is missing is not looked at. The figures between the tables, such
-as how far a level is turned up on its way through the mix, were read in the code.
-
-All four were rendered whole in Node 22 on a Linux container with 4 processors. `two-dusty-bars`
-came to 5.1 s and -14.4 LUFS, with its peaks held down by 3.6 dB, `kettle-on-the-stove` to 47.2 s
-and -18.0 LUFS, its change to 47.4 s and -20.0 LUFS, and `dusty-bars-cut-up` to 21.0 s and -14.4
-LUFS, with 4.4 dB held down. The report found no problem in any of them. The first and the last
-say nothing of a mix: with the [chain](#a-chain-by-name) `Breaks with strings` on theirs, nothing
-was held down in either. What the engine does with a document is held by the `piece-*` and
-`music-*` tests in `src/headless/__tests__`.
-
-Nobody has listened to these pieces. The depths of the roles, the feel and the chords were
-chosen and measured, and no listening test was made of them.
+The role depths, the feel and the chord voicing were measured, not checked by ear.

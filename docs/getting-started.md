@@ -1,66 +1,35 @@
 # Getting started
 
-From an empty project to a mix that plays, with the wiring that trips people
-up (install, Vite, worklet and `.wasm` assets, iPhone output) done once and
-explained. The [README](../README.md#quick-start) has the short version — a
-hello mix and six type-checked examples — and this page fills in the rest.
+Set up an app with Kkfonie Studio: install, Vite, a first mix, iPhone and tests. For the shortest path to a sound, begin with [the README](../README.md#use-it-in-your-app).
 
 ## 1. Install
 
-The package is `@kieranklaassen/kkfonie-studio`. It is public and brings no dependencies of its
-own. A release comes from npm, and any commit of `main` from the repository. Neither way
-needs a token.
-
-### A release, from npm
+You need Node 22 or later.
 
 ```sh
-npm install --save-exact @kieranklaassen/kkfonie-studio@latest
+npm install --allow-git=root github:kieranklaassen/kkfonie-studio
 ```
 
-Before the first release is out npm answers with a 404. A release is built already: an
-install of one fetches 31 MB, builds nothing and takes 140 MB on the disk. `--save-exact`
-pins it, for while the package is `0.x` a minor version may break something. Without
-`@latest` npm stays with the repository where the project has the package from there. How a
-release goes out is in [contributing](./contributing.md#releasing).
+npm builds the package while it installs. That takes a minute or two and 2 GB of memory. `--allow-git=root` is there because npm 12 only installs from a repository when you say so. For `npm ci`, put `allow-git=root` in the `.npmrc` of your app.
 
-An `.npmrc` with the line `@kieranklaassen:registry=https://npm.pkg.github.com`, which this
-page asked for until December 2026, sends npm to GitHub Packages. The newest there is a test
-version of 8 December 2026 with the number 0.2.0, and nothing comes after it. Take the line
-out.
-
-### Any commit, from the repository (what the consumer apps use today)
+The version is `0.x` and a minor version can break your app, so pin a commit:
 
 ```json
 "@kieranklaassen/kkfonie-studio": "github:kieranklaassen/kkfonie-studio#<sha>"
 ```
 
-`prepare` builds `dist/` with nothing but Node and the `.wasm` artefacts are
-committed, so no Emscripten is needed in the consumer. The repo is public, so
-`npm ci` needs no git credentials wherever it runs; it does re-run the library
-build on every consumer install, which takes 2 GB of memory. CI proves this path on
-every run (`git-fallback` job, anonymous clone).
+Run the install again with another commit to move the pin. There is no release on npm yet.
 
-npm 12 refuses a dependency that comes from a repository until it is told
-otherwise: with `--allow-git=root` on the command, or, for `npm ci` as well, with
-the line `allow-git=root` in the app's `.npmrc`. The same command with another
-commit moves the pin. Without a commit npm 12 refuses it where one is pinned already.
-
-### Local iteration against an app
+### Work on the package and your app together
 
 ```sh
-# kkfonie-studio
-pnpm build --watch
-# the app
+# in kkfonie-studio
+pnpm dev
+# in your app
 npm link ../kkfonie-studio
 ```
 
-The first command goes on until it is ended. After each change in `src/` it has
-the scripts within seconds and their types after them.
-
-`file:` dependencies never land in a committed `package.json` (KTD13). With
-`npm link` the package sits outside the Vite root, hence `server.fs.allow`
-below; `resolve.dedupe: ['react']` keeps one React when the `./react` entry is
-in play.
+`pnpm dev` builds again after each change. Don't commit a `file:` dependency.
 
 ## 2. Vite
 
@@ -69,49 +38,30 @@ in play.
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  // Pure ESM, zero dependencies: pre-bundling it would break the
-  // `new URL(..., import.meta.url)` resolution of the worklet and .wasm in dev.
+  // Pre-bundling breaks the paths to the worklets and .wasm files.
   optimizeDeps: { exclude: ['@kieranklaassen/kkfonie-studio'] },
-  // Only for `npm link ../kkfonie-studio`: the package lives outside the root.
+  // Only for `npm link`: the package is outside your app then.
   server: { fs: { allow: ['..'] } },
 })
 ```
 
-The consumer apps ship exactly this. No COOP/COEP headers, no
-`crossOriginIsolated` requirement: the engine never needs `SharedArrayBuffer`
-(with `spaceKernel` it uses one where it may).
+With `npm link` and React, also set `resolve: { dedupe: ['react'] }`. You don't need COOP or COEP headers.
 
 ## 3. Worklet and `.wasm` asset resolution
 
-The `dsp` entry resolves its worklet processor and each device's `.wasm` with
-`new URL('../worklets/wasm-device.js', import.meta.url)` /
-`new URL('../wasm/<device>.wasm', import.meta.url)` — **lazily, inside the
-factories**, never at import time (KTD3). Relative to the built entry that is
-`dist/worklets/*` and `dist/wasm/*`, which ship in the package; Vite rewrites
-them to hashed asset URLs in production and serves them from `node_modules`
-in dev (with `optimizeDeps.exclude`). The same holds for the meter, ducker
-and recorder worklets on the core entry.
+Each device loads its worklet and `.wasm` file from the package when you create it. Vite handles this in development and in a build.
 
-When a bundler cannot follow that, every factory takes explicit overrides:
+If your bundler can't follow `new URL(..., import.meta.url)`, pass the files yourself:
 
 ```ts
 import processorUrl from '@kieranklaassen/kkfonie-studio/worklets/wasm-device.js?url'
 import plateWasm from '@kieranklaassen/kkfonie-studio/wasm/plate-reverb.wasm?url'
 import { createPlateReverb } from '@kieranklaassen/kkfonie-studio/dsp'
 
-const plate = await createPlateReverb(ctx, { processorUrl, wasm: plateWasm })
+const plate = await createPlateReverb(context, { processorUrl, wasm: plateWasm })
 ```
 
-`wasm` accepts a URL, raw bytes, a `Response` or a pre-compiled
-`WebAssembly.Module`; the module is compiled once per page and the processor
-added once per context regardless of how many devices you create. The
-`playground/` in this repo is a live example of the override: it imports the
-library from `src/`, where there is no `dist/worklets`, so its Vite config
-serves that folder at `/worklets/` and its device registry hands every WASM
-factory `processorUrl: '/worklets/wasm-device.js'` (`playground/src/demo.ts`).
-
-Base64-inlined WASM and blob-URL worklets were rejected on purpose (SIMD
-growth; WebKit's `addModule(blob:)` history on iOS).
+`wasm` takes a URL, bytes, a `Response` or a compiled `WebAssembly.Module`. A module is compiled once per page, however many devices you make.
 
 ## 4. A first engine
 
@@ -119,18 +69,15 @@ growth; WebKit's `addModule(blob:)` history on iOS).
 import { createEngine } from '@kieranklaassen/kkfonie-studio'
 import { createPlateReverb } from '@kieranklaassen/kkfonie-studio/dsp'
 
-// From a user gesture: browsers only start audio after one.
+// Call this from a click: browsers only start audio after one.
 const context = new AudioContext({ latencyHint: 'interactive' })
 const engine = createEngine({ context, master: { meter: true } })
 
-// Tracks feed the master (or a bus/group you name). A track's channel strip
-// (input gain → inserts → pan → fader → mute/solo → sends) is lazy: it creates
-// no nodes until the first setLevel/addInsert/send.
 const music = engine.addAudioTrack('music', { lookaheadSec: 5, preloadSec: 12 })
 const hall = engine.addReturnTrack('hall', { device: await createPlateReverb(context) })
 music.strip.sends.add(hall, { level: 0.3 })
 
-// Decode once, reference by id from any clip. Clips are seconds-first records.
+// Load a sound once, then use it by its id. Times are in seconds.
 await engine.samples.load('intro', '/music/intro.mp3')
 music.clips.add({
   id: 'intro-1',
@@ -146,26 +93,17 @@ music.clips.add({
 
 engine.transport.onChange(({ state }) => console.log(state))
 engine.transport.start()
-// … later
+
+// Later:
 engine.transport.stop({ fadeSec: 0.75 })
 engine.dispose()
 ```
 
-Every parameter move is a ramp (`setTargetAtTime`, 5 ms by default), never a
-step; every clip start inside the lookahead window is idempotent by key, so a
-throttled background tab catches up instead of skipping or replaying. The
-README's [hello mix](../README.md#hello-mix) adds a bus, a live input and a
-ducker to this graph; the [concepts](./concepts/) pages take each part from
-here.
+A level or knob always moves smoothly to its new value, so nothing clicks. [Examples](./examples.md) has a mix with a microphone, a game loop and more.
 
 ## 5. iOS: element output mode and activation
 
-Safari on iPhone stops a plain `AudioContext` when the screen locks. The
-engine's `OutputRouter` is the single terminus of the whole mix, so lock-screen
-playback is engine-wide: in `element` mode the master feeds a
-`MediaStreamAudioDestinationNode` whose stream plays through an unmuted
-`<audio>` element, and `MediaSession` metadata names the session on the lock
-screen.
+Safari on iPhone stops a plain `AudioContext` when the screen locks. Send the mix through an `<audio>` element and it keeps playing:
 
 ```ts
 import { createEngine, isIOSWebKit } from '@kieranklaassen/kkfonie-studio'
@@ -179,49 +117,41 @@ const engine = createEngine({
   },
 })
 
-// On the same user gesture that starts the session — and only then:
+// In the same click that starts the sound:
 await engine.activateOutput()
 ```
 
-`activateOutput()` calls `element.play()` and installs the metadata; it is
-idempotent and a no-op in `direct` mode, so call it unconditionally from the
-start gesture. `engine.output.setMediaTitle(title, artist?)` rewrites the
-lock-screen metadata later (a placeholder at intake, the theme at takeover);
-`engine.output.metadata` reads it back. Long beds that stream through an `ElementTrack` need their
-elements unlocked on that gesture too (`track.unlockAll()`), because iOS only
-lets a timer-driven `play()` succeed on an element the user has already
-touched — so create streamed beds **before** `activateOutput()`, not after
-(the [adaptive session recipe](./recipes/adaptive-session.md) shows the
-order). Memory on a 45-minute
-session: `samples: { budgetBytes }` and the streaming path are in
-[samples-and-memory](./concepts/samples-and-memory.md) and the iPhone
-checklist in
-[iphone-memory-and-element-source.md](./iphone-memory-and-element-source.md).
+The title and artist show on the lock screen. `engine.output.setMediaTitle(title, artist?)` changes them later. In `direct` mode `activateOutput()` does nothing, so you can always call it.
+
+If you stream long files with an `ElementTrack`, create them before `activateOutput()` and call `track.unlockAll()` in the same click. iOS only plays an element the user has touched.
+
+For long sessions, limit the memory with `samples: { budgetBytes }`. See [samples and memory](./concepts/samples-and-memory.md) and the [iPhone checklist](./iphone-memory-and-element-source.md).
 
 ## 6. Headless tests
+
+Test your audio code in Node, without a browser:
 
 ```ts
 import { createEngine } from '@kieranklaassen/kkfonie-studio'
 import { asAudioContext, createMockContext } from '@kieranklaassen/kkfonie-studio/testing'
 
-const ctx = createMockContext({ sampleRate: 48_000 })
-const engine = createEngine({ context: asAudioContext(ctx) })
+const context = createMockContext({ sampleRate: 48_000 })
+const engine = createEngine({ context: asAudioContext(context) })
 engine.track('music').strip.setLevel(0.5)
-ctx.gains[0].gain.events // → [{ method: 'setTargetAtTime', args: [0.5, …] }, …]
+context.gains[0].gain.events // what the engine told the first gain to do
 ```
 
-The mock records every `AudioParam` automation call and every
-connect/start/stop, so tests assert what the graph was told to do — the same
-harness the consumer apps' parity suites run against. Vitest in the Node
-environment; no DOM shim. Renders that must equal live playback use
-`renderOffline` on an injected offline context (see
-[render](./concepts/render.md)).
+The fake context records each parameter change, connection, start and stop.
+
+## 7. Browsers
+
+The engine runs in current Chrome, Edge, Firefox and Safari, on desktop and phone. Many of the instruments and effects need WASM SIMD, which Safari has from 16.4. The visuals need WebGL 2.
+
+An app with only `createEngine` is about 72 KB of JavaScript, gzipped. Each `.wasm` file loads when you create its device.
 
 ## Where next
 
-- [Concepts](./concepts/) — time, the mixer, devices, automation, the score,
-  agent control, control surfaces, live input, memory, rendering.
-- [Recipes](./recipes/) — an adaptive session, a live instrument with MIDI, a
-  bounce, a new C++/Faust device, a WAM.
-- [React](./react.md) — hooks and the styled kit; `pnpm playground`.
-- [Consumers](./consumers/) — what the apps built on the library use today.
+- [Examples](./examples.md) to copy
+- [Concepts](./README.md#concepts), one page per idea
+- [What you can import](./entries.md)
+- [React](./react.md) for hooks and the kit

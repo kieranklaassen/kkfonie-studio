@@ -104,7 +104,7 @@ describe('whether a version is due', () => {
     const { code, said, told } = await due('waits.md')
     expect({ code, told }).toEqual({ code: 0, told: 'due=false\nversion=0.2.0\n' })
     const place = /see "(.+)" in (\S+\.md)\./
-    expect(await read(found(place, said, 2))).toContain(`### ${found(place, said)}\n`)
+    expect(await read(found(place, said, 2))).toContain(`## ${found(place, said)}\n`)
   })
 
   it('fails where a release was expected and npm has no such package', async () => {
@@ -174,8 +174,8 @@ describe('who may publish', () => {
   it('is, the first time, a person with the four lines of the page', async () => {
     const { name } = JSON.parse(await read('package.json'))
     const environment = found(/^ {4}environment: (.+)$/m, (await workflow()).jobs.get('publish'))
-    const page = await read('docs/contributing.md')
-    const lines = found(/^### The first version\n[\s\S]*?^ *```sh\n([\s\S]*?)^ *```/m, page)
+    const page = await read('docs/releasing.md')
+    const lines = found(/^## The first version\n[\s\S]*?^ *```sh\n([\s\S]*?)^ *```/m, page)
     expect(lines.trim().split(/\n */)).toEqual([
       `npx -y npm@12 config delete ${name.split('/')[0]}:registry`,
       'npx -y npm@12 login',
@@ -192,7 +192,7 @@ describe('who may publish', () => {
   it('is told by whoever merges a pull request whose title says what the merge does', async () => {
     const title = found(/title: '(.+)'/, (await workflow()).jobs.get('next'))
     expect(title).toContain('merging it publishes to npm')
-    for (const page of ['docs/contributing.md', '.changeset/README.md']) {
+    for (const page of ['docs/releasing.md', '.changeset/README.md']) {
       expect((await read(page)).replace(/\s+/g, ' ')).toContain(`"${title}"`)
     }
   })
@@ -359,7 +359,8 @@ describe('what goes along', () => {
 
   // The three parts of the MIT licence, as ours has them.
   const [GRANTED, KEPT, NOTHING_PROMISED] = MIT_LICENCE
-  const SAME_WORDS = 'the MIT licence, with the same words as the [licence of Kkfonie Studio](./LICENSE)'
+  const SAME_WORDS =
+    'the MIT licence, with the same words as the [licence of Kkfonie Studio](./LICENSE)'
   const SUN = 'software is freely granted, provided that this notice is preserved.'
 
   it.each([

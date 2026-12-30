@@ -1,244 +1,203 @@
-# The agent control API (U29)
+# The agent control API
 
-Every mixer capability is a tool a model can call (plan KD4 / KTD9): the 60
-score operations from [`docs/score.md`](./score.md), the coach's musical
-intents, a state query and undo — each with a JSON Schema, passed through
-safety rails the agent cannot override (KD10, R27), applied through
-`ScoreDocument.apply` so the `OperationLog` carries the author, and recorded
-in an audit trail. Breathwork Live's coach is the first consumer; the API
-knows nothing about it beyond the session hooks it fills in.
+`AgentController` lets an AI model run the mixer through tool calls. Every
+score operation is a tool, and so are a few musical intents (music volume,
+ducking, steering to calmer music), a state query and undo. Each tool has a
+JSON Schema. Every call passes safety rails the model cannot override, is
+applied through `ScoreDocument.apply` so the log knows who did it, and is kept
+in an audit trail.
 
 ```ts
 import {
   AgentController,
-  ScoreDocument,
   createEngine,
+  createScore,
+  defaultStrip,
   loadScore,
+  masterDestination,
+  ScoreDocument,
 } from '@kieranklaassen/kkfonie-studio'
 
-const engine = createEngine({ context })
-const document = ScoreDocument.parse(json, { devices: engine.devices })
+const engine = createEngine({ context: new AudioContext() })
+const document = new ScoreDocument(createScore())
 loadScore(engine, document)
-
-const agent = new AgentController({
-  engine,
-  document,
-  roles: { voice: 'voice', music: 'music', ambience: 'ambience' },
-  library: tracks, // { id, title, intensity, camelot, durationSec, url }
-  session: {
-    // what the score does not know — the consumer's own concepts
-    extendSection: (seconds) => conductor.extendSection(seconds),
-    advanceSection: () => conductor.advanceSection(),
-    setBreathPace: (direction) => conductor.setPace(direction),
-    isSpeaking: () => conductor.isSpeaking(),
-    describe: () => conductor.describeForAgent(),
+document.apply({
+  type: 'track.add',
+  track: {
+    kind: 'audio',
+    id: 'music',
+    name: 'Music',
+    destination: masterDestination(),
+    strip: defaultStrip(),
+    clips: [],
   },
-  rails: { maxShortTermLufs: -16 },
 })
 
-realtimeSession.update({ tools: agent.toOpenAiTools() }) // flat Responses/Realtime shape
-// on a tool call from the model:
-const result = agent.call(name, args, { author: { kind: 'agent', id: 'coach' } })
-realtimeSession.sendToolResult(callId, result)
-// every few seconds, or on demand:
-agent.snapshot() // ≤ 2 KB JSON for the prompt
-agent.diffSince(cursor) // only what changed since the model last looked
+const agent = new AgentController({ engine, document, roles: { music: 'music' } })
+
+const tools = agent.toAnthropicTools() // or agent.toOpenAiTools()
+// When the model calls a tool:
+const result = agent.call('set_music_volume', { level: 0.5 })
+// result: { ok: true, callId: 1, tool: 'set_music_volume', result: { level: 0.5 }, operations: [...], rails: [...] }
+
+agent.snapshot() // a small JSON state for the prompt
 ```
 
-## Shape
+## Options
 
-- `AgentController` — the one object: `call`, `listTools`, `toOpenAiTools`,
-  `toAnthropicTools`, `snapshot`, `diffSince`, `setCadence`/`onSnapshot`,
-  `grantConsent`/`revokeConsent`, `undo`, `audit`, `rails`.
-- `ToolRegistry` and `ToolSpec` — `{ definition: { name, description, parameters,
-category, consent? }, available(view), plan(args, ctx) }`. A tool _plans_: it
-  validates, runs the rails and compiles to score operations plus effects
-  (engine calls, session hooks); the controller applies the plan. Dry runs and
-  the audit trail fall out of that one path. Consumers may register their own
-  tools (`tools: [...]` in the options).
-- Backends: a `ScoreDocument` (operation tools, score-compiled intents), an
-  `Engine` (meters, transport position, the `fade_out` fallback, device
-  parameter ranges), and `AgentSession` hooks (sections, pace, dip logic, a
-  consumer-owned steer). A tool is listed only when at least one of its
-  backends is present — `listTools()` reflects what can actually run.
-- Roles (`AgentRoles`): the strip-host ids that are the voice, the music, the
-  ambience, the breath guide, and the ducker device instance. Intents act on
-  roles; rails protect them.
+| `AgentControllerOptions`           | What it does                                                                                             |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `engine`                           | Meters, transport position, the `fade_out` fallback, device parameter ranges                             |
+| `document`                         | The `ScoreDocument` the operation tools edit. Without it only hook-backed intents and queries are listed |
+| `arbiter`                          | Route every operation through an `Arbiter` ([arbitration](#arbitration)). Must wrap the same `document`  |
+| `session`                          | `AgentSession` hooks for what the score does not know (sections, pace, your own dip logic)               |
+| `roles`                            | `AgentRoles`: strip ids of `voice`, `music`, `ambience`, `breathGuide`, and the `ducker` device instance |
+| `library`                          | `AgentTrack[]` the steer intents pick from when the session gives none                                   |
+| `rails`                            | Overrides for any rail ([safety rails](#safety-rails))                                                   |
+| `author`                           | Default author of every call. Default `{ id: 'agent', kind: 'agent' }`                                   |
+| `now`                              | Wall clock in ms. Default `Date.now`                                                                     |
+| `setIntervalFn`, `clearIntervalFn` | Timers for the snapshot cadence. Default the engine's clock, else globals                                |
+| `auditLimit`                       | Audit entries kept. Default 500                                                                          |
+| `tools`                            | Your own `ToolSpec`s, registered after the built-in ones                                                 |
+| `meters`                           | Meter reading for the snapshot, in place of the engine's                                                 |
+
+`createAgentController(options)` does the same as `new AgentController(options)`.
+
+Methods: `call(name, args, { author?, dryRun?, atMs? })`, `listTools()`,
+`toOpenAiTools({ shape: 'responses' | 'chat' })` (flat Responses and Realtime
+shape by default, nested Chat Completions with `'chat'`), `toAnthropicTools()`,
+`snapshot()`, `diffSince(cursor)`, `setCadence(ms)`, `onSnapshot(listener)`,
+`grantConsent(scope)`, `revokeConsent(scope)`, `undo(callId?)`, `audit`,
+`rails`, `dispose()`.
+
+A tool is listed only when one of its backends is there, so `listTools()` shows
+what can run.
 
 ## The tools
 
-Names follow the OpenAI/Anthropic rule `^[a-zA-Z0-9_-]{1,64}$`:
-`clip.replaceFrom` is exposed as `clip_replace_from`
-(`toolNameForOperation` / `operationForToolName`). Rate limits are token
-buckets (burst, then the sustained rate); `default` applies to unlisted tools.
+Tool names follow `^[a-zA-Z0-9_-]{1,64}$` (`TOOL_NAME_PATTERN`). An operation's
+tool is its type in snake case: `clip.replaceFrom` is `clip_replace_from`
+(`toolNameForOperation`, `operationForToolName`).
 
-| Tool                      | Category  | Consent   | Rate (burst / per min) | Description                                                                                                                                                                                                                                                                                                                                                                   |
-| ------------------------- | --------- | --------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `score_rename`            | operation | structure | 3 / 30                 | Rename the score.                                                                                                                                                                                                                                                                                                                                                             |
-| `score_set_meta`          | operation | arrange   | 3 / 30                 | Set or remove entries of the document's host annotations (`meta`): a value sets the entry, null removes it. The library never reads them.                                                                                                                                                                                                                                     |
-| `transport_loop`          | operation | arrange   | 3 / 30                 | Enable/disable the transport loop and/or set its length (null = no end).                                                                                                                                                                                                                                                                                                      |
-| `transport_seed`          | operation | arrange   | 3 / 30                 | Set the seed every chance in the piece is drawn from (a clip with a `chance`): the same seed plays the same passes every time, another seed is another take.                                                                                                                                                                                                                  |
-| `tempo_set`               | operation | arrange   | 3 / 30                 | Replace the tempo map (segments ascending from 0).                                                                                                                                                                                                                                                                                                                            |
-| `source_add`              | operation | arrange   | 3 / 30                 | Register a source (a decoded sample) clips can reference.                                                                                                                                                                                                                                                                                                                     |
-| `source_remove`           | operation | arrange   | 3 / 30                 | Remove a source; refused while a clip uses it.                                                                                                                                                                                                                                                                                                                                |
-| `track_add`               | operation | structure | 3 / 30                 | Add an audio, live-input or instrument track.                                                                                                                                                                                                                                                                                                                                 |
-| `track_remove`            | operation | structure | 3 / 30                 | Remove a track with its lanes and routes.                                                                                                                                                                                                                                                                                                                                     |
-| `track_move`              | operation | structure | 3 / 30                 | Move a track to another position.                                                                                                                                                                                                                                                                                                                                             |
-| `element_track_add`       | operation | structure | 3 / 30                 | Add a streaming (media element) track.                                                                                                                                                                                                                                                                                                                                        |
-| `element_track_remove`    | operation | structure | 3 / 30                 | Remove a streaming track.                                                                                                                                                                                                                                                                                                                                                     |
-| `element_track_route`     | operation | structure | 3 / 30                 | Re-route a streaming track to the master or a group.                                                                                                                                                                                                                                                                                                                          |
-| `element_track_set_clips` | operation | arrange   | 3 / 30                 | Replace a streaming track's clips.                                                                                                                                                                                                                                                                                                                                            |
-| `group_add`               | operation | structure | 3 / 30                 | Add a summing group.                                                                                                                                                                                                                                                                                                                                                          |
-| `group_remove`            | operation | structure | 3 / 30                 | Remove a group; its members re-route to where it fed.                                                                                                                                                                                                                                                                                                                         |
-| `group_move`              | operation | structure | 3 / 30                 | Move a group to another position.                                                                                                                                                                                                                                                                                                                                             |
-| `return_add`              | operation | structure | 3 / 30                 | Add a return track (one device fed by sends).                                                                                                                                                                                                                                                                                                                                 |
-| `return_remove`           | operation | structure | 3 / 30                 | Remove a return; sends to it are dropped.                                                                                                                                                                                                                                                                                                                                     |
-| `return_move`             | operation | structure | 3 / 30                 | Move a return to another position.                                                                                                                                                                                                                                                                                                                                            |
-| `strip_rename`            | operation | structure | 3 / 30                 | Rename a track, group or return.                                                                                                                                                                                                                                                                                                                                              |
-| `strip_route`             | operation | structure | 3 / 30                 | Re-route a track, group or return to the master or a group.                                                                                                                                                                                                                                                                                                                   |
-| `strip_set`               | operation | —         | 3 / 30                 | Set a strip's fader level (0..1 for the agent, 1 is unity), pan (−1..1) or input gain; 'master' level is allowed.                                                                                                                                                                                                                                                             |
-| `strip_mute`              | operation | —         | 3 / 30                 | Mute or unmute a track, group or return.                                                                                                                                                                                                                                                                                                                                      |
-| `strip_solo`              | operation | —         | 3 / 30                 | Solo or unsolo a track, group or return.                                                                                                                                                                                                                                                                                                                                      |
-| `strip_solo_safe`         | operation | —         | 3 / 30                 | Exempt a strip from being implicitly muted by other solos.                                                                                                                                                                                                                                                                                                                    |
-| `clip_add`                | operation | arrange   | 3 / 30                 | Place a clip on an audio track.                                                                                                                                                                                                                                                                                                                                               |
-| `clip_remove`             | operation | arrange   | 3 / 30                 | Remove a clip.                                                                                                                                                                                                                                                                                                                                                                |
-| `clip_move`               | operation | arrange   | 3 / 30                 | Move a clip to a new start time.                                                                                                                                                                                                                                                                                                                                              |
-| `clip_trim`               | operation | arrange   | 3 / 30                 | Change a clip's start, source offset and/or duration.                                                                                                                                                                                                                                                                                                                         |
-| `clip_update`             | operation | arrange   | 3 / 30                 | Patch clip fields (fades, gain, loop, source…).                                                                                                                                                                                                                                                                                                                               |
-| `clip_replace_from`       | operation | arrange   | 3 / 30                 | Drop every clip starting at or after fromSec and add the given clips (all starting there or later) — a re-plan of the remainder.                                                                                                                                                                                                                                              |
-| `device_add`              | operation | structure | 3 / 30                 | Insert a device into a strip's chain ('master' for the master chain).                                                                                                                                                                                                                                                                                                         |
-| `device_remove`           | operation | structure | 3 / 30                 | Remove an insert device with its lanes and routes.                                                                                                                                                                                                                                                                                                                            |
-| `device_move`             | operation | structure | 3 / 30                 | Move an insert within its chain.                                                                                                                                                                                                                                                                                                                                              |
-| `device_set_param`        | operation | —         | 3 / 30                 | Set one device parameter (clamped to the descriptor range).                                                                                                                                                                                                                                                                                                                   |
-| `device_set_params`       | operation | —         | 3 / 30                 | Set several device parameters; null clears one back to the preset/default.                                                                                                                                                                                                                                                                                                    |
-| `device_preset`           | operation | —         | 3 / 30                 | Load a factory preset (null for none); params replaces the explicit overlay.                                                                                                                                                                                                                                                                                                  |
-| `device_bypass`           | operation | —         | 3 / 30                 | Bypass or engage a device.                                                                                                                                                                                                                                                                                                                                                    |
-| `send_add`                | operation | structure | 3 / 30                 | Add a post-fader send from a strip to a return.                                                                                                                                                                                                                                                                                                                               |
-| `send_remove`             | operation | structure | 3 / 30                 | Remove a send.                                                                                                                                                                                                                                                                                                                                                                |
-| `send_set`                | operation | —         | 3 / 30                 | Set a send's level (null for direct).                                                                                                                                                                                                                                                                                                                                         |
-| `lane_add`                | operation | structure | 3 / 30                 | Add an automation lane (one per parameter target).                                                                                                                                                                                                                                                                                                                            |
-| `lane_remove`             | operation | structure | 3 / 30                 | Remove an automation lane.                                                                                                                                                                                                                                                                                                                                                    |
-| `lane_set_breakpoints`    | operation | arrange   | 3 / 30                 | Replace a lane's breakpoints.                                                                                                                                                                                                                                                                                                                                                 |
-| `lane_add_breakpoint`     | operation | arrange   | 3 / 30                 | Add one breakpoint to a lane.                                                                                                                                                                                                                                                                                                                                                 |
-| `lane_remove_breakpoint`  | operation | arrange   | 3 / 30                 | Remove the breakpoint at a time.                                                                                                                                                                                                                                                                                                                                              |
-| `modulator_add`           | operation | structure | 3 / 30                 | Add a modulator (lfo, random, macro or external-phase).                                                                                                                                                                                                                                                                                                                       |
-| `modulator_remove`        | operation | structure | 3 / 30                 | Remove a modulator with its routes.                                                                                                                                                                                                                                                                                                                                           |
-| `modulator_update`        | operation | —         | 3 / 30                 | Patch a modulator's fields.                                                                                                                                                                                                                                                                                                                                                   |
-| `route_add`               | operation | structure | 3 / 30                 | Route a modulator to a parameter.                                                                                                                                                                                                                                                                                                                                             |
-| `route_remove`            | operation | structure | 3 / 30                 | Remove a modulation route.                                                                                                                                                                                                                                                                                                                                                    |
-| `route_update`            | operation | —         | 3 / 30                 | Change a route's depth and/or polarity.                                                                                                                                                                                                                                                                                                                                       |
-| `transport_quantize`      | operation | arrange   | 3 / 30                 | Set the global launch quantisation of the session grid (U31).                                                                                                                                                                                                                                                                                                                 |
-| `scene_add`               | operation | structure | 3 / 30                 | Add a session grid row.                                                                                                                                                                                                                                                                                                                                                       |
-| `scene_remove`            | operation | structure | 3 / 30                 | Remove a scene and every slot in it.                                                                                                                                                                                                                                                                                                                                          |
-| `scene_move`              | operation | structure | 3 / 30                 | Move a scene to another row index.                                                                                                                                                                                                                                                                                                                                            |
-| `scene_rename`            | operation | structure | 3 / 30                 | Rename a scene.                                                                                                                                                                                                                                                                                                                                                               |
-| `slot_add`                | operation | structure | 3 / 30                 | Put a slot in a free cell (audio track × scene).                                                                                                                                                                                                                                                                                                                              |
-| `slot_remove`             | operation | structure | 3 / 30                 | Remove a slot from the grid.                                                                                                                                                                                                                                                                                                                                                  |
-| `slot_update`             | operation | structure | 3 / 30                 | Patch a slot's cell, clip or launch settings.                                                                                                                                                                                                                                                                                                                                 |
-| `batch`                   | operation | union     | 3 / 30                 | Apply several operations as one undoable step (needs every child's consent).                                                                                                                                                                                                                                                                                                  |
-| `set_music_volume`        | intent    | —         | 5 / 30                 | Set the music level, 0.0 silent to 1.0 full. Call only when the listener says the music is too loud or too quiet.                                                                                                                                                                                                                                                             |
-| `set_ambience`            | intent    | —         | 5 / 30                 | Set the ambience (nature bed) level, 0.0 off to 1.0 full.                                                                                                                                                                                                                                                                                                                     |
-| `duck`                    | intent    | —         | 5 / 30                 | Softer under the voice: how deeply the music dips while the coach speaks, 0 (no dip) to 1 (silent under speech).                                                                                                                                                                                                                                                              |
-| `steer_music`             | intent    | —         | 1 / 2                  | Change the music to a different track: calmer or stronger (more-intense) steps the intensity ladder, change keeps it, brighter/darker keep it and lean major/minor on the Camelot wheel. Replacement tracks are key-compatible and play in full, so the current part may grow — the result says by how much. Call only when the listener explicitly asks for different music. |
-| `set_intensity`           | intent    | —         | 1 / 2                  | Move the music to a rung of the intensity ladder: 1 grounding, 2 settled, 3 active. Key-compatible full tracks replace the remainder of the current part.                                                                                                                                                                                                                     |
-| `match_key`               | query     | —         | 10 / 60                | Rank candidate tracks by how well their Camelot key sits with an anchor key: exact or neighbouring keys first, then the smallest pitch shift (in semitones) that would make them compatible.                                                                                                                                                                                  |
-| `extend_section`          | intent    | —         | 2 / 6                  | Give the current part more time. Call when the listener is deep in the work and needs longer. Max 300 seconds per call; the result reports the seconds actually added.                                                                                                                                                                                                        |
-| `advance_section`         | intent    | —         | 1 / 3                  | Move to the next part early. Call when the listener is done with this part or the intensity is too much and they need integration now.                                                                                                                                                                                                                                        |
-| `set_breath_pace`         | intent    | —         | 3 / 12                 | Slow down or speed up the guided breathing rhythm (and the on-screen breath). Takes effect immediately and never changes the music; prefer slower over pushing through.                                                                                                                                                                                                       |
-| `fade_out`                | intent    | —         | 1 / 1                  | Fade the whole mix to silence over a few seconds and stop — the end of the session. Never a hard cut.                                                                                                                                                                                                                                                                         |
-| `more_space`              | intent    | —         | 2 / 6                  | Make room for the voice: the music comes down 3 dB and dips a little deeper under speech.                                                                                                                                                                                                                                                                                     |
-| `get_state`               | query     | —         | 10 / 120               | The current state of the mix for you to read: transport, section, what is playing, levels, meters, recent changes.                                                                                                                                                                                                                                                            |
-| `undo`                    | control   | —         | 3 / 10                 | Revert one of your earlier calls (the latest applied one when no callId is given) by applying the inverse of every operation it made.                                                                                                                                                                                                                                         |
+There is one operation tool for each of the 67 entries of `OPERATION_TYPES`
+([score](./score.md#operations)), including `batch` and `score_replace`. It
+takes the operation's fields without `type`. `operationSchema(type)` is its
+schema, with only the `$defs` it uses, so each is self-contained. Schemas
+compile under Ajv 2020-12 strict mode; `validateSchema` is the built-in
+validator `call` uses. Operation tools have a rate of 3 burst, 30 a minute.
 
-Operation tools take the operation's fields without `type`; their schemas
-(`operationSchema(type)`) carry only the `$defs` they reference (`Clip`,
-`Strip`, `Device`, `Track`, …) so each is self-contained for a provider.
-Every schema compiles under Ajv 2020-12 strict mode; `validateSchema` is the
-zero-dependency validator `call` uses at runtime (tests check it agrees with
-Ajv). Levels in the intents are described as 0..1 but not bounded in the
-schema: out-of-range values are clamped by the range rail and the clamp is
-returned and logged (AE2), rather than refused before the model learns what
-was applied.
+Structural operations need the `structure` consent, arrangement edits need
+`arrange`, parameter edits need none (`consentForOperation`). A `batch` needs
+every consent its children need (`consentForBatch`).
+
+| Consent     | Operations                                                                                                                                                                                                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `structure` | `score.rename`, `score.replace`, `track.add/remove/move`, `elementTrack.add/remove/route`, `group.*`, `return.*`, `strip.rename/route`, `device.add/remove/move/replace`, `send.add/remove`, `lane.add/remove`, `modulator.add/remove`, `route.add/remove`, `scene.*`, `slot.*` |
+| `arrange`   | `score.setMeta`, `transport.loop/seed/quantize`, `track.loop`, `tempo.set`, `elementTrack.setClips`, `source.*`, `clip.*`, `lane.setBreakpoints/addBreakpoint/removeBreakpoint`                                                                                                 |
+| none        | `strip.set/mute/solo/soloSafe`, `device.setParam/setParams/preset/bypass/setState`, `send.set`, `modulator.update`, `route.update`                                                                                                                                              |
+
+The other tools:
+
+| Tool               | Category | Rate (burst / per min) | Arguments                                                                         | What it does                                                                               |
+| ------------------ | -------- | ---------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `set_music_volume` | intent   | 5 / 30                 | `level` 0 to 1                                                                    | Sets the music level                                                                       |
+| `set_ambience`     | intent   | 5 / 30                 | `level` 0 to 1                                                                    | Sets the ambience level                                                                    |
+| `duck`             | intent   | 5 / 30                 | `depth` 0 to 1                                                                    | How deep the music dips under the voice                                                    |
+| `more_space`       | intent   | 2 / 6                  | none                                                                              | Music down 3 dB and the duck 0.1 deeper, in one call                                       |
+| `steer_music`      | intent   | 1 / 2                  | `direction`: `calmer`, `stronger`, `more-intense`, `change`, `brighter`, `darker` | Replaces the rest of the music with other tracks from the library                          |
+| `set_intensity`    | intent   | 1 / 2                  | `level` 1 to 3                                                                    | Moves the music to a rung of the intensity ladder                                          |
+| `match_key`        | query    | 10 / 60                | `anchor`, `candidates`, `maxSemitones?` (0 to 6)                                  | Ranks tracks by how well their Camelot key sits with the anchor (`rankByKeyMatch`)         |
+| `extend_section`   | intent   | 2 / 6                  | `seconds`                                                                         | Gives the current section more time; the result says how much was added                    |
+| `advance_section`  | intent   | 1 / 3                  | none                                                                              | Moves to the next section                                                                  |
+| `set_breath_pace`  | intent   | 3 / 12                 | `direction`: `slower`, `faster`                                                   | Changes the breathing pace; never the music                                                |
+| `fade_out`         | intent   | 1 / 1                  | `seconds`                                                                         | Fades the whole mix to silence and stops                                                   |
+| `get_state`        | query    | 10 / 120               | none                                                                              | The snapshot                                                                               |
+| `undo`             | control  | 3 / 10                 | `callId?`                                                                         | Reverts an earlier call (the latest applied one without `callId`) by applying its inverses |
+
+Intent levels are described as 0 to 1 but not bounded in the schema. A value
+out of range is clamped by the range rail, and the clamp is returned, so the
+model learns what was applied.
 
 ## Intents: how each compiles
 
-Hooks win when the consumer supplies them (it owns sections, pace and its own
-dip logic); otherwise the intent compiles to score operations on the role,
-or to an engine call. `R26 name` is the vocabulary in the requirements.
+A session hook wins when you supply it. Without one, the intent compiles to
+score operations on a role, or to an engine call.
 
-| Tool                                              | R26 name                   | Session hook (preferred)                                                                                             | Score / engine compilation                                                                                                                                                                                                                                                                                         | Rails                                                                   |
-| ------------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| `set_music_volume { level }`                      | music volume               | `setMusicVolume(level)`                                                                                              | `strip.set { owner: roles.music, param: 'level' }`                                                                                                                                                                                                                                                                 | range, gain-slew, loudness, true-peak                                   |
-| `set_ambience { level }`                          | —                          | `setAmbience(level)`                                                                                                 | `strip.set { owner: roles.ambience, param: 'level' }`                                                                                                                                                                                                                                                              | range, gain-slew, loudness, true-peak                                   |
-| `duck { depth }`                                  | softer under voice         | `setDuckDepth(depth)`                                                                                                | `device.setParam { device: roles.ducker ?? the music's 'ducker' insert, param: 'depth' }`                                                                                                                                                                                                                          | range 0..1                                                              |
-| `more_space {}`                                   | more space                 | the two above                                                                                                        | `strip.set` music level × 10^(−3/20) + `device.setParam` depth + 0.1, one call                                                                                                                                                                                                                                     | as above                                                                |
-| `steer_music { direction }`                       | calmer / stronger / change | `steer(direction, target)`; else `library()` + `describe().nowPlaying` → ladder → `replaceUpcoming(picks, headroom)` | `batch [ source.add…, clip.trim + clip.update (the sounding clip fades over `STEER_CROSSFADE_SECONDS`), clip.replaceFrom { fromSec: now, clips } ]` on `roles.music`: full library tracks chained with `CROSSFADE_SECONDS` from the transport position to the arrangement's end, which moves by the boundary shift | headroom (truncates only the last clip), no-silence (no fit → rejected) |
-| `set_intensity { level }`                         | —                          | as `steer_music` with `targetIntensity = level`                                                                      | as `steer_music`                                                                                                                                                                                                                                                                                                   | as `steer_music`                                                        |
-| `match_key { anchor, candidates, maxSemitones? }` | —                          | —                                                                                                                    | pure: `rankByKeyMatch` (U32)                                                                                                                                                                                                                                                                                       | rate limit only                                                         |
-| `extend_section { seconds }`                      | extend                     | `extendSection(granted)` → applied seconds                                                                           | — (hooks only)                                                                                                                                                                                                                                                                                                     | headroom: ≤ 300 s per call, ≤ session headroom; growth is tallied       |
-| `advance_section {}`                              | advance                    | `advanceSection()` → section index                                                                                   | — (hooks only)                                                                                                                                                                                                                                                                                                     | rate limit                                                              |
-| `set_breath_pace { direction }`                   | —                          | `setBreathPace(direction)` → multiplier                                                                              | — (hooks only)                                                                                                                                                                                                                                                                                                     | rate limit                                                              |
-| `fade_out { seconds }`                            | —                          | `fadeOut(seconds)`                                                                                                   | `engine.stop({ fadeSec })` — master `setTargetAtTime(0, now, fadeSec / 3)`, transport stops                                                                                                                                                                                                                        | fade 2..30 s (no startle, no stall)                                     |
-| `get_state {}`                                    | —                          | `describe()` feeds it                                                                                                | `snapshot()`                                                                                                                                                                                                                                                                                                       | rate limit                                                              |
-| `undo { callId? }`                                | (R27 undoable)             | —                                                                                                                    | the reversed inverses of that call's operations, applied as new operations by the same author                                                                                                                                                                                                                      | only applied, not-yet-undone calls; `undo` never undoes an `undo`       |
+| Tool                            | Session hook                                                                                                      | Without the hook                                                                                                                                                                              | Rails                                                                 |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `set_music_volume { level }`    | `setMusicVolume(level)`                                                                                           | `strip.set { owner: roles.music, param: 'level' }`                                                                                                                                            | range, gain-slew, loudness, true-peak                                 |
+| `set_ambience { level }`        | `setAmbience(level)`                                                                                              | `strip.set { owner: roles.ambience, param: 'level' }`                                                                                                                                         | range, gain-slew, loudness, true-peak                                 |
+| `duck { depth }`                | `setDuckDepth(depth)`                                                                                             | `device.setParam` `depth` on `roles.ducker`, else the music strip's `'ducker'` insert                                                                                                         | range 0 to 1                                                          |
+| `more_space {}`                 | the two above                                                                                                     | music level × 10^(−3/20) and duck depth + 0.1                                                                                                                                                 | as above                                                              |
+| `steer_music { direction }`     | `steer(direction, target)`; else `library()` and `describe().nowPlaying`, then `replaceUpcoming(picks, headroom)` | one `batch` on `roles.music`: `source.add` for new tracks, the sounding clip fades over `STEER_CROSSFADE_SECONDS`, `clip.replaceFrom` at now with whole tracks chained by `CROSSFADE_SECONDS` | headroom (only the last clip is cut), no-silence (no fit is rejected) |
+| `set_intensity { level }`       | as `steer_music` with that target                                                                                 | as `steer_music`                                                                                                                                                                              | as `steer_music`                                                      |
+| `extend_section { seconds }`    | `extendSection(granted)` returns the seconds added                                                                | hooks only                                                                                                                                                                                    | at most 300 s a call and the session's headroom                       |
+| `advance_section {}`            | `advanceSection()` returns the section index                                                                      | hooks only                                                                                                                                                                                    | rate limit                                                            |
+| `set_breath_pace { direction }` | `setBreathPace(direction)` returns the multiplier                                                                 | hooks only                                                                                                                                                                                    | rate limit                                                            |
+| `fade_out { seconds }`          | `fadeOut(seconds)`                                                                                                | `engine.stop({ fadeSec })`                                                                                                                                                                    | 2 to 30 s                                                             |
+| `get_state {}`                  | `describe()` feeds it                                                                                             | `snapshot()`                                                                                                                                                                                  | rate limit                                                            |
+| `undo { callId? }`              | none                                                                                                              | the call's inverses in reverse, applied as new operations by the same author                                                                                                                  | only applied calls not yet undone; `undo` never undoes an `undo`      |
+
+The `AgentSession` hooks, all optional: `describe`, `library`, `playedIds`,
+`steer`, `replaceUpcoming`, `headroomSec`, `extendSection`, `advanceSection`,
+`setBreathPace`, `setMusicVolume`, `setAmbience`, `setDuckDepth`, `fadeOut`,
+`isSpeaking`. An `AgentTrack` is `{ id, title, intensity, camelot,
+durationSec, url?, gainDb?, energy? }`.
 
 ### The ladder
 
-`src/core/music/intensity.ts` is Breathwork Live's `musicResolver.ts`
-resolver moved into the library: intensities 1 grounding / 2 settled / 3
-active (the tuin canon); `calmer` steps down (floor 1), `stronger` and
-`more-intense` step up (cap 3), `change` stays; candidates per pick are
-target intensity + Camelot-compatible → any at the target → adjacent
-intensities; each pick anchors the next one's key; excluded ids are never
-re-picked. Camelot compatibility is `camelot.ts` (same number or ±1,
-letter-agnostic, unparseable matches everything). `brighter` and `darker`
-keep the intensity and rank the harmonic candidates: brighter prefers major
-(B) and the clockwise neighbour (+1, a fifth up), darker minor (A) and −1
-(`rankTonal`). AE1 holds: playing 8A at intensity 2, `calmer` yields
-intensity 1 with a wheel number in {7, 8, 9} when the library has one, and
-the result reports `boundaryShiftSec`.
+Intensities are 1 grounding, 2 settled, 3 active (`src/core/music/intensity.ts`).
+`calmer` steps down (floor 1), `stronger` and `more-intense` step up (cap 3),
+`change` stays. For each pick the ladder tries the target intensity in a
+compatible Camelot key, then any key at the target, then the next intensity
+over. Each pick sets the key for the next one. Ids in `playedIds()` are never
+picked again. Camelot keys are compatible at the same number or ±1, either
+letter; a key that does not parse matches everything. `brighter` and `darker`
+keep the intensity: brighter prefers major (B) and +1 (a fifth up), darker
+minor (A) and −1 (`rankTonal`). The result reports `boundaryShiftSec`, how much
+the section grew.
 
-## Safety rails (R27, KD10)
+## Safety rails
 
-Rails run before anything reaches the document or the graph; a clamp is
-returned in `result.rails` and logged, a refusal is a `rejected` result with
-the reason. Defaults (`DEFAULT_RAILS`) are for a breathwork listener wearing
-earphones; every field is overridable per consumer through
-`new AgentController({ rails })`.
+Rails run before anything reaches the document or the graph. A clamp is
+returned in `result.rails` and logged; a refusal is a `rejected` result with
+the reason. The defaults (`DEFAULT_RAILS`) are set for a listener on
+earphones. Override any field with `new AgentController({ rails })`.
 
-| Rail                             | Default             | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| -------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `levelRange`                     | `[0, 1]`            | Faders (`strip.set` level/inputGain, master level, the level intents) clamp into this range; the score itself allows 0..2. Pan clamps to −1..1; device parameters clamp to their descriptor range (`engine.devices`).                                                                                                                                                                                                                                                                                                                                                                  |
-| `maxShortTermLufs`               | `−14`               | A gain increase on a path to the master is predicted as the master's short-term LUFS + the change in dB (whole-mix, conservative); over the ceiling it is clamped to land on it (`loudnessMode: 'clamp'`) or refused (`'reject'`). Reads `engine.master.lufs` when a LUFS meter is installed, or `loudnessReading()`.                                                                                                                                                                                                                                                                  |
-| `maxTruePeakDb`                  | `−1`                | The same for true peak (dBTP). Decreases, silence and an unarmed meter never clamp.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `maxGainChangePerSec`            | `1`                 | A token bucket per parameter: at most this much linear gain per second (a full-scale move is fine, rapid oscillation is slewed). `Infinity` disables.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `protectVoice` / `minVoiceLevel` | `true` / `0.25`     | While `session.isSpeaking()` (assumed `true` without the hook): no `strip.mute` on the voice role, no voice level below `minVoiceLevel`, no `strip.solo` of another strip unless the voice is solo-safe, no removing the voice track.                                                                                                                                                                                                                                                                                                                                                  |
-| `noSilence`                      | `true`              | No `strip.mute` or removal of the music or ambience roles — fade the level instead (level 0 through a ramp is allowed); a steer with no fitting replacement is refused, never applied empty.                                                                                                                                                                                                                                                                                                                                                                                           |
-| `rateLimits`                     | see the table above | Token bucket per tool; `rate_limited` results carry `retryAfterMs`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `maxExtendPerCallSec`            | `300`               | `extend_section` per call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `maxSessionGrowthSec`            | `900`               | Total the agent may add (extensions and steer growth) when the session supplies no `headroomSec()`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `minFadeSec` / `maxFadeSec`      | `2` / `30`          | `fade_out` bounds: below is a startle, above a stall.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `consent`                        | `[]`                | Structural operations (`track_*`, `element_track_add/remove/route`, `group_*`, `return_*`, `device_add/remove/move`, `send_add/remove`, `lane_add/remove`, `modulator_*`, `route_add/remove`, `strip_rename/route`, `score_rename`, `scene_*`, `slot_*`) need `'structure'`; arrangement edits (`clip_*`, `element_track_set_clips`, `source_*`, `score_set_meta`, `transport_loop`, `transport_quantize`, `tempo_set`, breakpoints) need `'arrange'`; `batch` needs every child's. Parameter-level operations and all intents need none. `grantConsent` / `revokeConsent` at runtime. |
-| `dryRun`                         | per call            | `call(name, args, { dryRun: true })` validates, runs the rails and compiles (`result.compiled`) without applying, calling hooks, or consuming rate-limit or slew budget; it is audited as `dry-run`.                                                                                                                                                                                                                                                                                                                                                                                   |
+| Rail                             | Default          | What it does                                                                                                                                                                                                   |
+| -------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `levelRange`                     | `[0, 1]`         | Faders (`strip.set` level and inputGain, master level, the level intents) clamp into this range. The score allows 0 to 2. Pan clamps to −1 to 1; device parameters clamp to their descriptor range.            |
+| `maxShortTermLufs`               | `−14`            | A gain increase is predicted as the master's short-term LUFS plus the change in dB. Over the ceiling it is clamped to land on it, or refused.                                                                  |
+| `maxTruePeakDb`                  | `−1`             | The same for true peak (dBTP). Decreases, silence and an unarmed meter never clamp.                                                                                                                            |
+| `loudnessMode`                   | `'clamp'`        | `'clamp'` scales an increase down to the ceiling, `'reject'` refuses it.                                                                                                                                       |
+| `loudnessReading`                | the master meter | Where the loudness rails read from; returning `null` disarms them.                                                                                                                                             |
+| `maxGainChangePerSec`            | `1`              | At most this much linear gain per second per parameter (a token bucket). A full-scale move is fine; fast oscillation is slowed. `Infinity` turns it off.                                                       |
+| `protectVoice` / `minVoiceLevel` | `true` / `0.25`  | While `session.isSpeaking()` (assumed true without the hook): no mute of the voice, no voice level below `minVoiceLevel`, no solo of another strip unless the voice is solo-safe, no removing the voice track. |
+| `noSilence`                      | `true`           | No mute or removal of the music or ambience. Fading the level to 0 is allowed. A steer with no fitting track is refused.                                                                                       |
+| `rateLimits`                     | see the tables   | `{ burst, perMinute }` per tool, `default` for the rest (`DEFAULT_RATE_LIMITS`). A `rate_limited` result carries `retryAfterMs`.                                                                               |
+| `maxExtendPerCallSec`            | `300`            | `extend_section` per call.                                                                                                                                                                                     |
+| `maxSessionGrowthSec`            | `900`            | Total seconds the agent may add (extensions and steer growth) when the session has no `headroomSec()`.                                                                                                         |
+| `minFadeSec` / `maxFadeSec`      | `2` / `30`       | `fade_out` bounds.                                                                                                                                                                                             |
+| `consent`                        | `[]`             | Scopes granted up front. `grantConsent` and `revokeConsent` change them at runtime.                                                                                                                            |
 
-Rails not in this unit (Dream tier in the plan): boundary quantisation of
-edits to the next bar (U32's tempo map is there; the intents already swap at
-crossfades), and two-step "agent proposes, listener confirms" operations.
+The loudness and true-peak rails need a meter: call
+`engine.master.installLufsMeter()` or pass `loudnessReading`. Without one they
+let everything through.
 
-**Arbitration (U30).** With `new AgentController({ document, arbiter })`
-every planned operation goes through the `Arbiter`
-([`docs/arbitration.md`](./arbitration.md)): a target the listener or a
-controller holds defers the write — the call succeeds with
+`call(name, args, { dryRun: true })` validates, runs the rails and compiles
+(`result.compiled`) without applying anything, calling hooks or using rate or
+slew budget. It is audited as `dry-run`.
+
+### Arbitration
+
+With `new AgentController({ document, arbiter })` every planned operation goes
+through the `Arbiter` ([arbitration](./arbitration.md)). When the listener or
+a controller holds a target, the write waits: the call succeeds with
 `{ rail: 'arbitration', action: 'deferred' }` and `result.deferred`, and the
-operation lands later under the call's label — or, with `onHeld: { agent:
-'drop' }`, fails the call with `rejected` naming the holder. A write that
-lands is added to its call's audit entry (`operations`, `inverses`), so
-`undo` reverts that call; while a call still has a write waiting
-(`entry.waiting`) `undo` refuses it, so half a call is never taken back; an
-`undo` whose own write is dropped while it waits (stale, superseded) leaves
-the call it named to be undone again. `score_replace`
-(a restored version) needs the `structure` consent like the other whole-
-document edits.
+operation lands later under the call's label. With `onHeld: { agent: 'drop' }`
+the call fails as `rejected`, naming the holder. A write that lands later is
+added to its call's audit entry, so `undo` still reverts it. `undo` refuses a
+call that still has a write waiting (`entry.waiting`).
 
 ## Results, audit and the operation log
 
@@ -250,27 +209,29 @@ document edits.
 // code: unknown_tool | invalid_args | unavailable | consent_required | rate_limited | rejected | failed
 ```
 
-Every call — applied, rejected or dry-run — is an `AuditEntry` in
-`controller.audit` (`{ callId, atMs, author, tool, args, outcome, code?,
-rails, operations, inverses, result?, summary, undoneBy?, waiting? }`; the last 500 by
-default). Score operations a call applied are also entries in the document's
-`OperationLog` with the same author and the label
-`agent:<tool>#<callId> <what>`, so the transcript and the score history
-cross-reference. If a later step of a call fails, the operations already
-applied are rolled back (their inverses are appended, labelled `rollback`),
-and the call is reported `failed`. `undoneBy` names the `undo` that reverted a
-call; an undo that was itself undone (`undo { callId }` of it) took nothing
-back, so `controller.audit.isUndone(entry)` is false for the call it named and
-a plain `undo` reverts that call next.
+A `RailNote` is `{ rail, action: 'clamped' | 'rejected' | 'deferred', message,
+requested?, applied? }`, where `rail` is one of `range`, `loudness`,
+`true-peak`, `gain-slew`, `voice`, `rate-limit`, `consent`, `headroom`,
+`fade`, `no-silence`, `arbitration`.
 
-## Snapshot (R28)
+Every call, applied, rejected or dry run, is an `AuditEntry` in
+`controller.audit`: `{ callId, atMs, author, tool, args, outcome, code?, rails,
+operations, inverses, result?, summary, undoneBy?, waiting? }`. The score
+operations a call applied are also in the document's `OperationLog`, with the
+same author and the label `agent:<tool>#<callId> <what>`. If a later step of a
+call fails, the operations already applied are rolled back (inverses labelled
+`rollback`) and the call is `failed`. `undoneBy` names the `undo` that
+reverted a call; `controller.audit.isUndone(entry)` says whether it is undone
+now.
 
-`snapshot()` is a compact document for the prompt (≤ 2 KB with a full
-session and a busy log; ~0.5 KB bare):
+## Snapshot
+
+`snapshot()` is a compact state for the prompt, under 2 KB with a full session
+and a busy log:
 
 ```ts
 {
-  cursor,                      // audit cursor; pass to diffSince
+  cursor,                      // pass to diffSince
   atSec,                       // audio clock
   transport: { state, positionSec, loop } | null,
   session?: { sectionIndex, section, intensity, remainingSec, sections: [{ name, intensity, durationSec }], paceMultiplier },
@@ -283,39 +244,19 @@ session and a busy log; ~0.5 KB bare):
 }
 ```
 
-`session` and `music` come from `session.describe()`; levels come from the
-document (or the engine's strips without one), meters from
-`engine.master.lufs` or the `meters` option. `diffSince(cursor)` returns
-`{ from, to, calls, changed, full }`: the calls since the cursor and only the
-snapshot fields whose value differs from the snapshot handed out at that
-cursor (`full: true` with the whole snapshot for an unknown cursor).
-`setCadence(ms)` emits snapshots to `onSnapshot` listeners on the engine's
-timers (R28's settable cadence); `get_state` gives the model the same
-document on demand.
+`session` and `music` come from `session.describe()`. Levels come from the
+document, or from the engine's strips without one. `diffSince(cursor)` returns
+`{ from, to, calls, changed, full }`: the calls since the cursor and the fields
+that changed (`full: true` with the whole snapshot for an unknown cursor).
+`setCadence(ms)` sends snapshots to `onSnapshot` listeners on a timer.
 
-## Consumer tools and authored scores
+## Your own tools
 
-`tools: [...]` registers consumer `ToolSpec`s after the built-in catalogue. A
-spec may declare its own `rateLimit`; it is enforced unless the controller's
-`rails.rateLimits` table names the tool, in which case the table wins (and is
-what `listTools()` reports). The library ships one such set:
-`scriptTools()` — `author_script`, `preview_section`, `render_session` — for
-planner-written sessions, documented in
-[`docs/agent-authored-scores.md`](./agent-authored-scores.md).
+`tools: [spec]` registers your own `ToolSpec`s:
+`{ definition: { name, description, parameters, category, consent?, rateLimit? }, available(view), plan(args, ctx) }`.
+A tool plans: it validates, runs the rails and returns score operations and
+effects, and the controller applies them through the same apply and rollback
+path. A spec's `rateLimit` holds unless `rails.rateLimits` names the tool.
 
-## Consumer wiring notes
-
-- Breathwork Live: the conductor supplies `setMusicVolume` (so its user-speech
-  dip stays its own), `steer` (or `library` + `describe().nowPlaying` +
-  `replaceUpcoming` to let the library run the ladder), `extendSection`,
-  `advanceSection`, `setBreathPace`, `isSpeaking`, `headroomSec` and
-  `describe`; `toolHandlers.ts` maps `set_music_volume` / `set_music` onto
-  `agent.call` and translates the result to its snake_case payload, so the
-  Realtime tool names and behaviour stay identical for the model.
-- A score-driven consumer (U38's planner output, ambient-live later) gives a
-  document, roles and a `library`; steering compiles to `clip.replaceFrom`.
-- Install the master LUFS meter (`engine.master.installLufsMeter()`) to arm
-  the loudness and true-peak rails; without it (or a `loudnessReading`) they
-  pass everything through.
-- Register consumer tools with `tools: [spec]`; a spec's `plan` may emit score
-  operations (they go through the same apply/rollback path) and effects.
+`scriptTools()` (`author_script`, `preview_section`, `render_session`) is one
+such set, for sessions a planner writes ([agent-authored scores](./agent-authored-scores.md)).
