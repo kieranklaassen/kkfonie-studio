@@ -91,8 +91,10 @@ describe('the code that a bake answers with', () => {
       expect(warnings).toEqual([])
     }
     const code = gameCode('/a/', { music: live } as unknown as GameBank)
-    expect(code).toContain("import { NODE_DEVICES } from '@kieranklaassen/live-mix'")
-    expect(code).toContain("import { describeStockWasmDevice } from '@kieranklaassen/live-mix/dsp'")
+    expect(code).toContain("import { NODE_DEVICES } from '@kieranklaassen/kkfonie-studio'")
+    expect(code).toContain(
+      "import { describeStockWasmDevice } from '@kieranklaassen/kkfonie-studio/dsp'",
+    )
     const players = gameCode('/a/', { music: own } as unknown as GameBank)
     expect(players).toContain(`'old radio': null, "wind's harp": null`)
   })

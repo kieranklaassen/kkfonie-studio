@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Six more grid themes for the kit (`./react`): `dusk` and `night` (dark), `sand`, `groovebox`, `chalk` and `mist` (light).

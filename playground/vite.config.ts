@@ -67,11 +67,14 @@ export default defineConfig({
   plugins: [react(), distWorklets()],
   resolve: {
     alias: [
-      { find: '@kieranklaassen/live-mix/react/styles.css', replacement: `${src}react/styles.css` },
-      { find: '@kieranklaassen/live-mix/react', replacement: `${src}react/index.ts` },
-      { find: '@kieranklaassen/live-mix/testing', replacement: `${src}testing/index.ts` },
-      { find: '@kieranklaassen/live-mix/dsp', replacement: `${src}dsp/index.ts` },
-      { find: '@kieranklaassen/live-mix', replacement: `${src}index.ts` },
+      {
+        find: '@kieranklaassen/kkfonie-studio/react/styles.css',
+        replacement: `${src}react/styles.css`,
+      },
+      { find: '@kieranklaassen/kkfonie-studio/react', replacement: `${src}react/index.ts` },
+      { find: '@kieranklaassen/kkfonie-studio/testing', replacement: `${src}testing/index.ts` },
+      { find: '@kieranklaassen/kkfonie-studio/dsp', replacement: `${src}dsp/index.ts` },
+      { find: '@kieranklaassen/kkfonie-studio', replacement: `${src}index.ts` },
     ],
     dedupe: ['react', 'react-dom'],
   },

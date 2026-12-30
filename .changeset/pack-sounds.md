@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Pack sounds: a hundred sounds to paint with for each pack, its own presets played.

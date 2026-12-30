@@ -191,7 +191,7 @@ describe('the log', () => {
     await until(() => expect(sent()).toHaveLength(6))
     expect(JSON.stringify(sent())).toContain(secret)
     expect(logged()).not.toContain(secret)
-    expect(logged()).toMatch(/^(live-mix: a [^\n]+ \(-32\d{3}\)\n){5}$/)
+    expect(logged()).toMatch(/^(kkfonie-studio: a [^\n]+ \(-32\d{3}\)\n){5}$/)
   })
 })
 

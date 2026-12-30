@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 The plug-in host remembers the files it could load no plug-in from, and later scans do not open them again. So a plug-in that was updated since, or whose licence is there now, is only looked at again when a scan is given its entry of `failed` or `crashed`, as in `scan({ retry: [entry] })`, or with `rescan: true`. `client.known()` answers with all of it without a scan. **Breaking:** a plug-in that ended a scan is in `crashed` alone, where it was in `failed` as well. Read both lists to tell of every file that gave no plug-in.

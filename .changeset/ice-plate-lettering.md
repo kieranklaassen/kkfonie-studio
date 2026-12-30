@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A skin can keep its finish off the lettering (`clearLettering`): the display

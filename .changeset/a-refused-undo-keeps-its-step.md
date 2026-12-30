@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Undo, and what an agent writes: an undo that is refused, since its operation no longer fits the score, leaves its step where it was, so redo offers only what was undone. The schemas that hold an agent's operations take a clip's loop and warp markers and a track's `stretch`, which were refused with `invalid_args`. An undo of the agent that was itself undone no longer hides the call that it had named, and `withVersionCheckpoints` keeps the hooks of a session that is an instance of a class.

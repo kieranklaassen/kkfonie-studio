@@ -3,8 +3,8 @@
 // first block on, and the same in every render.
 
 import { expect, test } from '@playwright/test'
-import { modulatedParamValue, type ParamModulation } from '@kieranklaassen/live-mix'
-import { SATURATOR_PARAMS } from '@kieranklaassen/live-mix/dsp'
+import { modulatedParamValue, type ParamModulation } from '@kieranklaassen/kkfonie-studio'
+import { SATURATOR_PARAMS } from '@kieranklaassen/kkfonie-studio/dsp'
 
 import { MODULATED_WINDOW_SEC, type ModulatedMeasure } from '../harness/modulated-param'
 import { collectPageErrors } from './page-errors'

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 The pitch, texture, delay, loop and wear effects have a display on their plates: 27 more devices show what they do to the sound, many with points to drag, and none sounds different. The plates look a little different: one with a strip is at least 280 px wide, five print a short name, and beside a preset picker of the app's own the tools stand in the column at the right. A display stands still after eight seconds of silence until the next sound.

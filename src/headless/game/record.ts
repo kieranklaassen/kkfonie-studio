@@ -127,7 +127,7 @@ export class BakeRecord {
     const { path } = folder
     if (!written) {
       return {
-        wrong: `"${path}/${RECORD_FILE}" is no file that this version of live-mix wrote, and nothing is written over that may be somebody's. Move what is in that folder away, or give the bank another title, and bake again.`,
+        wrong: `"${path}/${RECORD_FILE}" is no file that this version of kkfonie-studio wrote, and nothing is written over that may be somebody's. Move what is in that folder away, or give the bank another title, and bake again.`,
       }
     }
     if (bank !== undefined && text === undefined) {

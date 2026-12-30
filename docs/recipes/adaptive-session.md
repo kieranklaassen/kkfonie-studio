@@ -13,7 +13,7 @@ shape in production ([consumer guide](../consumers/breathwork-live.md)).
 ## 1. One engine per context, on the start gesture
 
 ```ts
-import { createEngine, isIOSWebKit } from '@kieranklaassen/live-mix'
+import { createEngine, isIOSWebKit } from '@kieranklaassen/kkfonie-studio'
 
 const context = new AudioContext()
 const engine = createEngine({
@@ -131,7 +131,7 @@ and `phase.setPhase(progress)` from the conductor ([automation](../concepts/auto
 ## 5. Loudness that no operation can bypass
 
 ```ts
-import { createTruePeakLimiter } from '@kieranklaassen/live-mix/dsp'
+import { createTruePeakLimiter } from '@kieranklaassen/kkfonie-studio/dsp'
 
 await engine.master.installLimiter((ctx) =>
   createTruePeakLimiter(ctx, { params: { ceilingDb: -1 } }),
@@ -146,7 +146,7 @@ agent rails' loudness ceilings.
 ## 6. The voice as an agent
 
 ```ts
-import { AgentController } from '@kieranklaassen/live-mix'
+import { AgentController } from '@kieranklaassen/kkfonie-studio'
 
 const agent = new AgentController({
   engine,

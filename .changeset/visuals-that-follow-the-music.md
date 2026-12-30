@@ -1,8 +1,8 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
-A new entry, `@kieranklaassen/live-mix/visuals`: pictures that follow the
+A new entry, `@kieranklaassen/kkfonie-studio/visuals`: pictures that follow the
 music, moved here from Ambient Town so that other software can show them.
 
 - Forty shader styles in four groups (dots, worlds, gradients, earth and sky),

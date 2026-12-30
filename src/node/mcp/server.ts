@@ -70,7 +70,7 @@ export function mcpServer(
   { tools, host, instructions, version }: McpOptions,
   send: (message: McpMessage) => void,
 ): McpServer {
-  const serverInfo = { name: 'live-mix', version }
+  const serverInfo = { name: 'kkfonie-studio', version }
   const about = { capabilities: { tools: {} }, instructions }
   /** By the id of the request. */
   const running = new Map<unknown, Call>()

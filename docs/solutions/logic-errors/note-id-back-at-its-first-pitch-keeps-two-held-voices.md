@@ -90,7 +90,7 @@ Both harnesses now play the sequence and ask for the end a plain key has:
 - `cpp/test/twin_bars_test.cpp:627`: A, B, A, one key up, and the ring time is within 5 % of a key struck once and let go, at the default Damp and at Damp 1.
 - `cpp/test/twin_bars_test.cpp:1178`: through a full pool, then exact silence a second after every key is let go.
 
-As reported with the fix, each new case failed on the old header and passes on the new one. The review's own run with the same change of shape left 0 of its sequences sounding in Coloured Noise and 0 ringing as if held in Twin Bars. The fix is in live-mix #194, not merged as of this writing.
+As reported with the fix, each new case failed on the old header and passes on the new one. The review's own run with the same change of shape left 0 of its sequences sounding in Coloured Noise and 0 ringing as if held in Twin Bars. The fix is in kkfonie-studio #194, not merged as of this writing.
 
 ## Why This Works
 

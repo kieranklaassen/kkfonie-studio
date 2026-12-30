@@ -4,7 +4,7 @@
 // instrument of the library is wanted, and is made of the browser's own nodes,
 // so the page needs nothing built.
 
-import { type FingerAxis, type FingerPlayer } from '@kieranklaassen/live-mix'
+import { type FingerAxis, type FingerPlayer } from '@kieranklaassen/kkfonie-studio'
 
 interface Voice {
   source: OscillatorNode

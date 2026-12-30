@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 An SFZ file is read as the instrument it is when a key is struck. `parseSfz` counted key

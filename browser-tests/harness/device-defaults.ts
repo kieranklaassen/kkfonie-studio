@@ -28,8 +28,8 @@ import {
   resolvePreset,
   type Clip,
   type Device,
-} from '@kieranklaassen/live-mix'
-import { createAmbientLimiter } from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio'
+import { createAmbientLimiter } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const RATE = 48000
 

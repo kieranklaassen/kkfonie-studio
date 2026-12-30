@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Words on a plate's display stand out more from its ground: none has less than 0.8 of the plate's ink, where 0.62 was allowed, and a word for the part in use has all of it. The Cascade writes its half-speed rows as ".5" and "1.5", and Echo Memory's reach and the Vowel Reverb's "1k", which were set straight onto a fill in the same ink, stand on a patch of the plate.

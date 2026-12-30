@@ -66,7 +66,7 @@ table, the granularity decision and the rendering rules are in
 [score.md](../score.md).
 
 ```ts
-import { ScoreDocument, loadScore, renderScore } from '@kieranklaassen/live-mix'
+import { ScoreDocument, loadScore, renderScore } from '@kieranklaassen/kkfonie-studio'
 
 const document = ScoreDocument.parse(json, { devices: engine.devices })
 const renderer = loadScore(engine, document) // the live graph follows the document

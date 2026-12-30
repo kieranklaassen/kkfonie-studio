@@ -22,7 +22,7 @@ type DraftFields = Omit<Draft, 'name'>
 
 /** What is said of a thing beside what it is. */
 export interface Circumstances {
-  /** The version of live-mix that made it. */
+  /** The version of kkfonie-studio that made it. */
   readonly liveMix: string
   readonly name: string
   readonly made: Date
@@ -78,7 +78,7 @@ const FIGURES = [
   'width',
 ]
 
-/** Whether something has what every report has, whichever version of live-mix wrote it. */
+/** Whether something has what every report has, whichever version of kkfonie-studio wrote it. */
 function isReport(value: unknown): boolean {
   if (!isJsonObject(value) || !isJsonObject(value.whole)) return false
   const { problems, remarks, whole } = value
@@ -169,5 +169,5 @@ async function fieldsIn(path: string): Promise<Fields | string> {
   if (typeof format !== 'number') return `"${path}" is not a document that was kept here.`
   return format === FORMAT
     ? its
-    : `"${path}" was kept in format ${format} by live-mix ${String(liveMix)}, and this one reads format ${FORMAT}: a later live-mix is needed.`
+    : `"${path}" was kept in format ${format} by kkfonie-studio ${String(liveMix)}, and this one reads format ${FORMAT}: a later kkfonie-studio is needed.`
 }

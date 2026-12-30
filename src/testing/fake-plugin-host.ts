@@ -1,5 +1,5 @@
 // A plug-in host small enough for unit tests: the control protocol of
-// `@kieranklaassen/live-mix/native` over a fake socket, two plug-ins, and a
+// `@kieranklaassen/kkfonie-studio/native` over a fake socket, two plug-ins, and a
 // record of what it was asked, plus a Link session a test plays the peers of
 // (`host.link`, fake-link.ts). It moves no audio; an application uses it to
 // test its plug-in list, its registry and its documents without a host binary:

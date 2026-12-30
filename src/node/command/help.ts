@@ -11,11 +11,11 @@ export function programHelp(tools: readonly HeadlessTool[], about: string): stri
   return [
     about,
     '',
-    'live-mix <tool> <arguments>   calls a tool',
-    'live-mix help <tool>          says what a tool does, and what its arguments are',
-    'live-mix mcp                  serves the tools to a client of the Model Context Protocol,',
+    'kkfonie-studio <tool> <arguments>   calls a tool',
+    'kkfonie-studio help <tool>          says what a tool does, and what its arguments are',
+    'kkfonie-studio mcp                  serves the tools to a client of the Model Context Protocol,',
     '                              over the standard input and output',
-    'live-mix --version            says which version this is',
+    'kkfonie-studio --version            says which version this is',
     '',
     'The tools:',
     ...toolLines(tools),
@@ -27,7 +27,7 @@ export function programHelp(tools: readonly HeadlessTool[], about: string): stri
     '  name=value name       each by itself: a text as it is, a number, true, false or null. A name alone is true.',
     '                        For an object or a list the value is JSON, or the path of a JSON file, and one word',
     '                        is a list of one.',
-    '  value                 what the tool asks about, where that is one text: live-mix measure-audio kick.wav',
+    '  value                 what the tool asks about, where that is one text: kkfonie-studio measure-audio kick.wav',
     '',
     '--out <folder> says where what is made is kept: in ./live-mix unless it is given, and in ~/live-mix for mcp.',
     '--threads <number> says how many threads work at once at most: one for each core of the computer unless it is given.',
@@ -41,7 +41,7 @@ export function programHelp(tools: readonly HeadlessTool[], about: string): stri
 export function toolHelp({ name, title, description, input }: HeadlessTool): string {
   const args = Object.entries(input.properties ?? {})
   return [
-    `live-mix ${dashed(name)}: ${title}`,
+    `kkfonie-studio ${dashed(name)}: ${title}`,
     '',
     description,
     '',

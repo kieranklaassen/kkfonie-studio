@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 An instrument that is made of a person's own recordings holds a bowed, blown or sung note for as long

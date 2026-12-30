@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 `DeviceChainView` draws effects only: the alignment stage the engine puts on a strip is never shown, moved or removed, and `useInserts` leaves it out too. **Breaking:** a host that finds a device by indexing `useInserts(host)` with an item's `data-lm-insert` has to read `strip.inserts` for that, which is the engine's whole list. Once a strip is aligned the two no longer count the same devices.

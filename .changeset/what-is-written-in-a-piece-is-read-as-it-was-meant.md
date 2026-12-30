@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A number over 1 and up to 2, for a control that ends at 1, is brought to 1, where it was read as
@@ -24,6 +24,6 @@ that is there only for others to step back for is neither silent nor hidden to i
 every drum of a kit and every piece of a cut has a row.
 
 On the command line the one thing that a tool asks about can stand by itself, as in
-`live-mix measure-audio kick.wav`, one word is a list of one, and `null` is null. No answer repeats
+`kkfonie-studio measure-audio kick.wav`, one word is a list of one, and `null` is null. No answer repeats
 what stands behind the question mark of a link. A piece that was made before comes out with the same
 samples, unless it has a number such as those above.

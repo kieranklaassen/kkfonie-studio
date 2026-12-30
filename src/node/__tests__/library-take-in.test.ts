@@ -185,7 +185,7 @@ describe('taking in a link', () => {
     expect(asked[0]).toMatchObject({
       host: 'files.example',
       path: '/9f3c7a/sound?signature=b71d04',
-      headers: { 'User-Agent': 'live-mix', Accept: '*/*' },
+      headers: { 'User-Agent': 'kkfonie-studio', Accept: '*/*' },
     })
     expect(Object.keys(asked[0].headers ?? {})).toEqual(['User-Agent', 'Accept'])
   })
@@ -678,7 +678,7 @@ describe('a place that says nothing', () => {
     vi.advanceTimersByTime(1)
     await ending
     expect(said).toBe(
-      `${SILENT} This computer is set to use a proxy, and live-mix does not go through one.`,
+      `${SILENT} This computer is set to use a proxy, and kkfonie-studio does not go through one.`,
     )
   })
 
@@ -790,7 +790,7 @@ describe('the connection itself', () => {
         expect(await fetched(port)).toEqual({ bytes: sound.length, file: sound })
         expect(heard).toEqual([
           'User-Agent',
-          'live-mix',
+          'kkfonie-studio',
           'Accept',
           '*/*',
           'Host',

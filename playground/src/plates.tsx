@@ -23,7 +23,7 @@
 //
 // `window.plates` is there for a script: `ready`, `devices` by id, `context`, `registry`.
 
-import '@kieranklaassen/live-mix/react/styles.css'
+import '@kieranklaassen/kkfonie-studio/react/styles.css'
 
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -37,8 +37,8 @@ import {
   type ChannelStrip,
   type DeviceCreateOptions,
   type Engine,
-} from '@kieranklaassen/live-mix'
-import { STOCK_WASM_DEVICES, type AssetOverrides } from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio'
+import { STOCK_WASM_DEVICES, type AssetOverrides } from '@kieranklaassen/kkfonie-studio/dsp'
 import {
   DeviceChainView,
   DevicePlate,
@@ -48,7 +48,7 @@ import {
   PlateLookProvider,
   deviceItems,
   deviceSkin,
-} from '@kieranklaassen/live-mix/react'
+} from '@kieranklaassen/kkfonie-studio/react'
 
 const query = new URLSearchParams(location.search)
 const only = query.get('only')?.split(',').filter(Boolean) ?? null

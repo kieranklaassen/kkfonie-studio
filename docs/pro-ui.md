@@ -1,6 +1,6 @@
 # Pro UI
 
-`@kieranklaassen/live-mix/pro-ui` is 104 controls for professional software, as web components: knobs and faders, a timeline, a mixer, a picture to work on, and the panels, menus and lists around them. What is dragged, turned, trimmed, typed and undone is handled the same way in each. They work in React, in a Rails view and in plain HTML.
+`@kieranklaassen/kkfonie-studio/pro-ui` is 104 controls for professional software, as web components: knobs and faders, a timeline, a mixer, a picture to work on, and the panels, menus and lists around them. What is dragged, turned, trimmed, typed and undone is handled the same way in each. They work in React, in a Rails view and in plain HTML.
 
 They need nothing else. No script of this entry imports one from outside it, so loading it loads none of the audio engine, and an app without sound can use it.
 
@@ -9,8 +9,8 @@ They need nothing else. No script of this entry imports one from outside it, so 
 In React 19, with the names, the attributes and the events of every element known to TypeScript:
 
 ```tsx
-import '@kieranklaassen/live-mix/pro-ui/react'
-import '@kieranklaassen/live-mix/pro-ui/pro-ui.css'
+import '@kieranklaassen/kkfonie-studio/pro-ui/react'
+import '@kieranklaassen/kkfonie-studio/pro-ui/pro-ui.css'
 
 export function Threshold({ db, onSave }: { db: number; onSave(db: number): void }) {
   return (
@@ -42,9 +42,9 @@ An app that needs less loads the parts it uses:
 | `./pro-ui/core`       | What they are made with, for a control of your own              |
 | `./pro-ui/pro-ui.css` | The colours and the sizes, as `--pro-*` variables               |
 
-Load the whole or the parts, and not both, or the page pays twice. What the parts share is in files beside them that are loaded once. With parts in React, `import type {} from '@kieranklaassen/live-mix/pro-ui/react'` brings the types and no script.
+Load the whole or the parts, and not both, or the page pays twice. What the parts share is in files beside them that are loaded once. With parts in React, `import type {} from '@kieranklaassen/kkfonie-studio/pro-ui/react'` brings the types and no script.
 
-Everything else is in Pro UI's own pages, which come with the package: [its README](../pro-ui/README.md), [every element](../pro-ui/docs/elements/README.md), [what a hand does](../pro-ui/docs/gestures.md), [the help](../pro-ui/docs/help.md) and [how a control is made](../pro-ui/docs/building.md). Where they say `pro-ui/…` in an import, write `@kieranklaassen/live-mix/pro-ui/…`. In plain HTML, serve `dist/pro-ui/pro-ui.js` and `dist/pro-ui/pro-ui.css` from the package.
+Everything else is in Pro UI's own pages, which come with the package: [its README](../pro-ui/README.md), [every element](../pro-ui/docs/elements/README.md), [what a hand does](../pro-ui/docs/gestures.md), [the help](../pro-ui/docs/help.md) and [how a control is made](../pro-ui/docs/building.md). Where they say `pro-ui/…` in an import, write `@kieranklaassen/kkfonie-studio/pro-ui/…`. In plain HTML, serve `dist/pro-ui/pro-ui.js` and `dist/pro-ui/pro-ui.css` from the package.
 
 It needs Chrome 125, Safari 17.5 or Firefox 126. [What it has run in](../pro-ui/README.md#what-it-has-run-in) says what has not been tried.
 

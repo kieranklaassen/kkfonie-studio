@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 An instrument that `make_instrument` makes says where its notes lean to one side. Of a recording in

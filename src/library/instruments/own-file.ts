@@ -105,7 +105,7 @@ export function ownFile(title: string, instrument: OwnInstrument): string {
   const lines = [
     `// ${inComment(title)}`,
     '//',
-    '// Made by live-mix out of recordings of the library, which lie where they always lay:',
+    '// Made by kkfonie-studio out of recordings of the library, which lie where they always lay:',
     '// each is named by its id there, with what it is called behind it.',
     ...(kit ? OF_A_KIT : OF_NOTES),
     ...(keys.some(({ takes }) => takes.some(({ rung }) => rung)) ? OF_ONES_RUNG : []),

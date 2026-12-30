@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 `GridView` in `./react` (U31 follow-up): the session grid — scenes × audio

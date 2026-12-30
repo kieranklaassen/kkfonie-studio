@@ -4,15 +4,15 @@
     "types": ["node"],
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "paths": {
-      "@kieranklaassen/live-mix": ["../src/index.ts"],
-      "@kieranklaassen/live-mix/dsp": ["../src/dsp/index.ts"],
-      "@kieranklaassen/live-mix/testing": ["../src/testing/index.ts"],
-      "@kieranklaassen/live-mix/native": ["../src/native/index.ts"],
-      "@kieranklaassen/live-mix/separation": ["../src/separation/index.ts"],
-      "@kieranklaassen/live-mix/analysis": ["../src/analysis/index.ts"],
-      "@kieranklaassen/live-mix/visuals": ["../src/visuals/index.ts"],
-      "@kieranklaassen/live-mix/headless": ["../src/headless/index.ts"],
-      "@kieranklaassen/live-mix/game": ["../src/game/index.ts"]
+      "@kieranklaassen/kkfonie-studio": ["../src/index.ts"],
+      "@kieranklaassen/kkfonie-studio/dsp": ["../src/dsp/index.ts"],
+      "@kieranklaassen/kkfonie-studio/testing": ["../src/testing/index.ts"],
+      "@kieranklaassen/kkfonie-studio/native": ["../src/native/index.ts"],
+      "@kieranklaassen/kkfonie-studio/separation": ["../src/separation/index.ts"],
+      "@kieranklaassen/kkfonie-studio/analysis": ["../src/analysis/index.ts"],
+      "@kieranklaassen/kkfonie-studio/visuals": ["../src/visuals/index.ts"],
+      "@kieranklaassen/kkfonie-studio/headless": ["../src/headless/index.ts"],
+      "@kieranklaassen/kkfonie-studio/game": ["../src/game/index.ts"]
     }
   },
   "include": ["**/*.ts", "../src/visuals/glsl.d.ts"],

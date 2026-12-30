@@ -2,7 +2,7 @@
 // holds when it says nothing. The build, the server, the checks and the browser tests all read
 // it here.
 //
-//   SITE_BASE          the path the site is served under ('/live-mix')
+//   SITE_BASE          the path the site is served under ('/kkfonie-studio')
 //   SITE_PORT          the port the built site is served on here (4321)
 //   SITE_CHROMIUM      a Chromium to use in place of Playwright's own
 //   SITE_ONLY_LESSON   a lesson's id: the build holds that lesson and the home page and nothing
@@ -17,12 +17,12 @@
 //                      runs the two on two machines)
 import fs from 'node:fs'
 
-export const DEFAULT_BASE = '/live-mix'
+export const DEFAULT_BASE = '/kkfonie-studio'
 
 /** The base path as the build is given it. `??`, not `||`: SITE_BASE='/' is a real answer. */
 export const siteBase = process.env.SITE_BASE ?? DEFAULT_BASE
 
-/** The base path with no slash at its end: '' at a domain's root, '/live-mix' under a prefix. */
+/** The base path with no slash at its end: '' at a domain's root, '/kkfonie-studio' under a prefix. */
 export const basePath = siteBase.replace(/\/+$/, '')
 
 /** The lesson a one-lesson build holds, by its id; undefined for the whole site. */

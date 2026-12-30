@@ -9,8 +9,8 @@ import {
   devices as nodeDevices,
   type DeviceCategory,
   type DeviceDescriptor,
-} from '@kieranklaassen/live-mix'
-import { registerStockWasmDevices } from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio'
+import { registerStockWasmDevices } from '@kieranklaassen/kkfonie-studio/dsp'
 import { REPO_ROOT } from './site.ts'
 
 export interface CatalogueParam {

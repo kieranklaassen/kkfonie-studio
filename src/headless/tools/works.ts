@@ -35,7 +35,7 @@ export interface Work {
   readonly report: Report
   /** The version it was changed from: `harbour-at-six@1`. */
   readonly from?: string
-  /** The version of live-mix that made it. Absent where that was not written down. */
+  /** The version of kkfonie-studio that made it. Absent where that was not written down. */
   readonly liveMix?: string
   /**
    * What tells the recordings in it from any others: the id of each, which

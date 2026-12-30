@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 `./react` has a video kit: a timeline of picture and sound, panels, sheets, controls and notes, for an app that edits video on the grid themes. It brings thirteen new tokens, which every theme of the package has: `stage`, `scrim`, `removed`, `record`, `note`, `note-soft`, `note-mark`, `mark-edge`, `bar-height`, `panel-width`, `lane-head-width`, `read-size` and `handle-size`. A host that uses the kit and sets every token itself has to add them, each as `--lm-` and its name in CSS.

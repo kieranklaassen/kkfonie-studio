@@ -97,22 +97,22 @@ git_install() {
   (
     cd "$consumer" &&
       npm init -y >/dev/null &&
-      HOME="$home" npm install --allow-git=root "github:kieranklaassen/live-mix#$(git -C "$OLDPWD" rev-parse HEAD)" &&
-      test -f node_modules/@kieranklaassen/live-mix/dist/index.js &&
-      test -f node_modules/@kieranklaassen/live-mix/dist/wam/index.js &&
-      for wasm in "$OLDPWD"/src/dsp/wasm/*.wasm; do test -f "node_modules/@kieranklaassen/live-mix/dist/wasm/$(basename "$wasm")" || exit 1; done &&
-      for worklet in wasm-device ducker gate cleanup meter recorder space-room native-bridge native-pump link-tap link-audio link-source link-receive load-sampler; do test -f "node_modules/@kieranklaassen/live-mix/dist/worklets/$worklet.js" || exit 1; done &&
-      test -f node_modules/@kieranklaassen/live-mix/dist/native/index.js &&
-      test -f node_modules/@kieranklaassen/live-mix/dist/separation/index.js &&
-      test -f node_modules/@kieranklaassen/live-mix/dist/analysis/index.js &&
-      test -f node_modules/@kieranklaassen/live-mix/native/host/CMakeLists.txt &&
+      HOME="$home" npm install --allow-git=root "github:kieranklaassen/kkfonie-studio#$(git -C "$OLDPWD" rev-parse HEAD)" &&
+      test -f node_modules/@kieranklaassen/kkfonie-studio/dist/index.js &&
+      test -f node_modules/@kieranklaassen/kkfonie-studio/dist/wam/index.js &&
+      for wasm in "$OLDPWD"/src/dsp/wasm/*.wasm; do test -f "node_modules/@kieranklaassen/kkfonie-studio/dist/wasm/$(basename "$wasm")" || exit 1; done &&
+      for worklet in wasm-device ducker gate cleanup meter recorder space-room native-bridge native-pump link-tap link-audio link-source link-receive load-sampler; do test -f "node_modules/@kieranklaassen/kkfonie-studio/dist/worklets/$worklet.js" || exit 1; done &&
+      test -f node_modules/@kieranklaassen/kkfonie-studio/dist/native/index.js &&
+      test -f node_modules/@kieranklaassen/kkfonie-studio/dist/separation/index.js &&
+      test -f node_modules/@kieranklaassen/kkfonie-studio/dist/analysis/index.js &&
+      test -f node_modules/@kieranklaassen/kkfonie-studio/native/host/CMakeLists.txt &&
       node --input-type=module -e "
-        import { LIVE_MIX_VERSION } from '@kieranklaassen/live-mix'
-        import { PLATE_REVERB_PARAMS, HALL_REVERB_PARAMS, FET_LIMITER_PARAMS } from '@kieranklaassen/live-mix/dsp'
-        import { MockAudioContext } from '@kieranklaassen/live-mix/testing'
-        import { NATIVE_PROTOCOL_VERSION } from '@kieranklaassen/live-mix/native'
-        import { pluginHostSourceDir } from '@kieranklaassen/live-mix/native/shell'
-        console.log('live-mix', LIVE_MIX_VERSION, PLATE_REVERB_PARAMS.mix.id, HALL_REVERB_PARAMS.mix.id, FET_LIMITER_PARAMS.inputGain.id, new MockAudioContext().sampleRate, NATIVE_PROTOCOL_VERSION, pluginHostSourceDir)
+        import { LIVE_MIX_VERSION } from '@kieranklaassen/kkfonie-studio'
+        import { PLATE_REVERB_PARAMS, HALL_REVERB_PARAMS, FET_LIMITER_PARAMS } from '@kieranklaassen/kkfonie-studio/dsp'
+        import { MockAudioContext } from '@kieranklaassen/kkfonie-studio/testing'
+        import { NATIVE_PROTOCOL_VERSION } from '@kieranklaassen/kkfonie-studio/native'
+        import { pluginHostSourceDir } from '@kieranklaassen/kkfonie-studio/native/shell'
+        console.log('kkfonie-studio', LIVE_MIX_VERSION, PLATE_REVERB_PARAMS.mix.id, HALL_REVERB_PARAMS.mix.id, FET_LIMITER_PARAMS.inputGain.id, new MockAudioContext().sampleRate, NATIVE_PROTOCOL_VERSION, pluginHostSourceDir)
       "
   )
   local rc=$?
@@ -163,7 +163,7 @@ playground_smoke() {
   pnpm playground:smoke
 }
 
-echo "live-mix local CI on $branch @ $sha"
+echo "kkfonie-studio local CI on $branch @ $sha"
 run_step "pnpm install --frozen-lockfile" pnpm install --frozen-lockfile
 run_step "pnpm typecheck" pnpm typecheck
 run_step "pnpm lint" pnpm lint

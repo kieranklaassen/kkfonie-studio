@@ -7,14 +7,14 @@ hello mix and six type-checked examples — and this page fills in the rest.
 
 ## 1. Install
 
-The package is `@kieranklaassen/live-mix`. It is public and brings no dependencies of its
+The package is `@kieranklaassen/kkfonie-studio`. It is public and brings no dependencies of its
 own. A release comes from npm, and any commit of `main` from the repository. Neither way
 needs a token.
 
 ### A release, from npm
 
 ```sh
-npm install --save-exact @kieranklaassen/live-mix@latest
+npm install --save-exact @kieranklaassen/kkfonie-studio@latest
 ```
 
 Before the first release is out npm answers with a 404. A release is built already: an
@@ -31,7 +31,7 @@ out.
 ### Any commit, from the repository (what the consumer apps use today)
 
 ```json
-"@kieranklaassen/live-mix": "github:kieranklaassen/live-mix#<sha>"
+"@kieranklaassen/kkfonie-studio": "github:kieranklaassen/kkfonie-studio#<sha>"
 ```
 
 `prepare` builds `dist/` with nothing but Node and the `.wasm` artefacts are
@@ -48,10 +48,10 @@ commit moves the pin. Without a commit npm 12 refuses it where one is pinned alr
 ### Local iteration against an app
 
 ```sh
-# live-mix
+# kkfonie-studio
 pnpm build --watch
 # the app
-npm link ../live-mix
+npm link ../kkfonie-studio
 ```
 
 The first command goes on until it is ended. After each change in `src/` it has
@@ -71,8 +71,8 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   // Pure ESM, zero dependencies: pre-bundling it would break the
   // `new URL(..., import.meta.url)` resolution of the worklet and .wasm in dev.
-  optimizeDeps: { exclude: ['@kieranklaassen/live-mix'] },
-  // Only for `npm link ../live-mix`: the package lives outside the root.
+  optimizeDeps: { exclude: ['@kieranklaassen/kkfonie-studio'] },
+  // Only for `npm link ../kkfonie-studio`: the package lives outside the root.
   server: { fs: { allow: ['..'] } },
 })
 ```
@@ -95,9 +95,9 @@ and recorder worklets on the core entry.
 When a bundler cannot follow that, every factory takes explicit overrides:
 
 ```ts
-import processorUrl from '@kieranklaassen/live-mix/worklets/wasm-device.js?url'
-import plateWasm from '@kieranklaassen/live-mix/wasm/plate-reverb.wasm?url'
-import { createPlateReverb } from '@kieranklaassen/live-mix/dsp'
+import processorUrl from '@kieranklaassen/kkfonie-studio/worklets/wasm-device.js?url'
+import plateWasm from '@kieranklaassen/kkfonie-studio/wasm/plate-reverb.wasm?url'
+import { createPlateReverb } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const plate = await createPlateReverb(ctx, { processorUrl, wasm: plateWasm })
 ```
@@ -116,8 +116,8 @@ growth; WebKit's `addModule(blob:)` history on iOS).
 ## 4. A first engine
 
 ```ts
-import { createEngine } from '@kieranklaassen/live-mix'
-import { createPlateReverb } from '@kieranklaassen/live-mix/dsp'
+import { createEngine } from '@kieranklaassen/kkfonie-studio'
+import { createPlateReverb } from '@kieranklaassen/kkfonie-studio/dsp'
 
 // From a user gesture: browsers only start audio after one.
 const context = new AudioContext({ latencyHint: 'interactive' })
@@ -168,7 +168,7 @@ playback is engine-wide: in `element` mode the master feeds a
 screen.
 
 ```ts
-import { createEngine, isIOSWebKit } from '@kieranklaassen/live-mix'
+import { createEngine, isIOSWebKit } from '@kieranklaassen/kkfonie-studio'
 
 const engine = createEngine({
   context,
@@ -201,8 +201,8 @@ checklist in
 ## 6. Headless tests
 
 ```ts
-import { createEngine } from '@kieranklaassen/live-mix'
-import { asAudioContext, createMockContext } from '@kieranklaassen/live-mix/testing'
+import { createEngine } from '@kieranklaassen/kkfonie-studio'
+import { asAudioContext, createMockContext } from '@kieranklaassen/kkfonie-studio/testing'
 
 const ctx = createMockContext({ sampleRate: 48_000 })
 const engine = createEngine({ context: asAudioContext(ctx) })

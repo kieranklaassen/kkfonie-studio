@@ -12,7 +12,7 @@ import {
   ScoreDocument,
   VersionHistory,
   indexedDbVersionStorage,
-} from '@kieranklaassen/live-mix'
+} from '@kieranklaassen/kkfonie-studio'
 
 const document = ScoreDocument.parse(json)
 const arbiter = new Arbiter(document)

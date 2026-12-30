@@ -51,7 +51,7 @@ quantise). Operations: `transport.quantize`, `scene.add/remove/move/rename`,
 ## Runtime
 
 ```ts
-import { Session, ScoreDocument, createEngine, loadScore } from '@kieranklaassen/live-mix'
+import { Session, ScoreDocument, createEngine, loadScore } from '@kieranklaassen/kkfonie-studio'
 
 const engine = createEngine({ context })
 const document = ScoreDocument.parse(json, { devices: engine.devices })

@@ -1,8 +1,8 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
-WebAudioModules 2.0 host adapter (U35) on a new entry, `@kieranklaassen/live-mix/wam`.
+WebAudioModules 2.0 host adapter (U35) on a new entry, `@kieranklaassen/kkfonie-studio/wam`.
 
 - `WamDevice.create(ctx, urlOrConstructor, { params, initialState, host, importModule, latencySec, id })` loads a WAM 2.0 plugin (dynamic `import()` of its ES module, or an imported constructor), instantiates it in the context's host group and exposes it under the `Device` contract: `getParameterInfo()` → `params` (`WamParamSpec` adds `type`, `step`, `choices`, `exponent` to `ParamSpec`; WAM ids are the param names), `setParam`/`setParams` → `setParameterValues` (clamped, snapped for discrete params), synchronous `getParam` mirror with `syncParams()` for GUI edits and automatic updates from `wam-automation` events, click-free 5 ms dry/wet `bypass`, `latencySec` and `latencySamples` from `getCompensationDelay()`, `getState`/`setState` for the plugin's native state, `createGui`/`destroyGui`, `scheduleParam`/`clearScheduled`/`scheduleEvents`/`sendMidi`, `NoteDevice` (`noteOn`/`noteOff` as MIDI), idempotent `dispose`.
 - `ensureWamHost(ctx, { groupId, groupKey, initialize })`: one `WamEnv` + `WamGroup` per context via the SDK's `initializeWamHost`, cached; only `@webaudiomodules/sdk/src/initializeWamHost.js` is imported so the entry is import-safe in Node/SSR (the SDK index is not).

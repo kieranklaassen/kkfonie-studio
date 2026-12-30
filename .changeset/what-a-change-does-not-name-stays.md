@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A change that names an effect keeps what it does not say of it, also where that effect stands alone in a list: `"effects": {"device": "tape", "params": {"drive": 0.4}}` turns one knob, where the preset and the other knobs were lost before. **Breaking:** the id of an effect in the place of a sound, such as `"sound": "tape"`, is refused unless a sound is called that too. Before, a sound with that word in it was played. Name a sound there, and write the effect in `"effects"`.

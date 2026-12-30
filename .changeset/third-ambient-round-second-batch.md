@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 The second batch of the third ambient round: ten more effects that move a sound instead of adding a tail to it. Bands that swell like water, a breath, a kind of weather, a depth of water, two gates that slide against each other, a whistle sung out of a drone, a ring modulator in key, a vibrato that waits, a flock, and the turn of a year. Each is a spec device on `cpp/kit` with a native test that measures what it claims, sixteen presets of its own, a description of every control, and a plate of its own colour with a display that shows what the device is doing and can be taken hold of. Each was built by one worker and checked by a second, who measured it again and put right what that found. None is an emulation of a product, and none has been listened to: every trait is held by a measurement, and `docs/devices.md` says for each one where a first listen should go.

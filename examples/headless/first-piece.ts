@@ -5,7 +5,7 @@
 
 import { readFile, writeFile } from 'node:fs/promises'
 
-import { encodeWav } from '@kieranklaassen/live-mix'
+import { encodeWav } from '@kieranklaassen/kkfonie-studio'
 import {
   checkPiece,
   issueLine,
@@ -14,8 +14,8 @@ import {
   reportPiece,
   reportText,
   sheetOf,
-} from '@kieranklaassen/live-mix/headless'
-import { Pool } from '@kieranklaassen/live-mix/node'
+} from '@kieranklaassen/kkfonie-studio/headless'
+import { Pool } from '@kieranklaassen/kkfonie-studio/node'
 
 const [, , file = 'first-light.json'] = process.argv
 const { piece: written } = JSON.parse(await readFile(file, 'utf8'))

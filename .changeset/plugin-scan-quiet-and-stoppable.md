@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 `client.stopScan()` ends a plug-in scan that is running. On a Mac a scan keeps the windows of the plug-ins off the screen, and a plug-in's own window comes in front of other apps when it is opened. A plug-in that asks for its licence in a dialog while it is scanned gets no answer there and is left out. With `LIVE_MIX_SCAN_WINDOWS=1` in the host's environment the dialog shows.

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A part of a piece can make room for several others. With `"duck": ["keys", "kick"]`, or with

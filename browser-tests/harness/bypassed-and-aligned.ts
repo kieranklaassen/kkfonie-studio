@@ -27,8 +27,8 @@ import {
   type LatencyReport,
   type Score,
   type ScoreDevice,
-} from '@kieranklaassen/live-mix'
-import { registerStockWasmDevices } from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio'
+import { registerStockWasmDevices } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const NOISE_SECONDS = 1.5
 /** The render goes on this long after the noise has ended. */

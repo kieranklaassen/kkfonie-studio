@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Receiving Link Audio: a channel another Link program sends comes out of a node, on the beat.

@@ -26,7 +26,7 @@ importers:
       '@fontsource-variable/jost':
         specifier: 5.3.0
         version: 5.3.0
-      '@kieranklaassen/live-mix':
+      '@kieranklaassen/kkfonie-studio':
         specifier: link:..
         version: link:..
       astro:

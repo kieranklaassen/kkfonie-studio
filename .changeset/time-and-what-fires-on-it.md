@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 `Transport` now throws a `RangeError` for `start(NaN)`, `setPass(Infinity)` and a loop with `lengthSec: undefined`, each of which used to leave it with no usable position, length or elapsed time. On a `Session`, `stopSlot`, `stopTrack` and `stopAll` no longer start a transport that is not playing, and a stop ends every launch of its slot. An `EnvelopeFollower` passes over a level that is no number, and a `Performer` tells a bar or beat right after a start exactly once.

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Sounds that are made from a recipe hold their note, and come nearer to what their words say. Every handle takes what it took, but many sounds come out otherwise, so a piece or a game that is rendered again can sound otherwise too. **Breaking:** a layer of the kind `recorded` that names what is not there, such as `lab-hooves`, is refused, where the nearest to the words in that name was played. Write the name of a sound that is there, or plain words such as `hooves on gravel`.

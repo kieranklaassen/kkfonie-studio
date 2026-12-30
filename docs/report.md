@@ -1582,7 +1582,7 @@ and so is one in a folder of the library.
 ### What was tried
 
 Everything on this page above was measured and tried in tests and with the
-program as a client starts it (`live-mix mcp`), on a machine with four cores.
+program as a client starts it (`kkfonie-studio mcp`), on a machine with four cores.
 Nobody listened. A piece of three minutes with four parts was made in 15 to 36
 seconds there, the longer the more the machine had to do beside it. A file of its
 seconds in doubt took half a second to three and a half, and a blind one 14 to 28,
@@ -1792,7 +1792,7 @@ sound.
 A profile is a file in the folder `profiles` beside the library's index: in
 `~/.live-mix`, or in the folder that `LIVE_MIX_HOME` names. The folder that what
 is made goes to has nothing of it, since others may read that one. The report
-that lies there with a piece is always the one beside an even mix. live-mix
+that lies there with a piece is always the one beside an even mix. kkfonie-studio
 sends none of this anywhere.
 
 ### How far they span
@@ -1940,7 +1940,7 @@ computer with four cores that had other work as well. A call waits 40 seconds
 and then says how far it is, and the next one waits for the rest. A recording that
 such a call added, and that was taken out since, is added again by the same call.
 The tests make their recordings themselves, in memory and on a disk, and the tools
-were also used on the command line and through `live-mix mcp`. Nobody has listened
+were also used on the command line and through `kkfonie-studio mcp`. Nobody has listened
 to any of it.
 
 ## Sounds side by side
@@ -2383,7 +2383,7 @@ rejected, what the person said, what they heard it in, when, and what of it is
 offered all the same. The same thing rejected again is the same file with the
 later reason, and the answer says what that takes the place of: the reason
 before, and what they had heard it in. Said again without a reason, the first
-one stays, with what it was said of. live-mix sends none of it anywhere. A host
+one stays, with what it was said of. kkfonie-studio sends none of it anywhere. A host
 of your own keeps them in memory for as long as it runs, once it is given
 [`records`](./headless.md#the-tools-as-functions). Without that it keeps no
 rejection, and says so. Calls that are sent at once are kept one after another,
@@ -2417,7 +2417,7 @@ was allowed out of a folder is as all else in it once the whole of that is
 offered again. The library has the first 200 letters of a long reason, and here
 all of it is kept and told.
 
-Where the library cannot be written to, since a newer live-mix wrote it, what
+Where the library cannot be written to, since a newer kkfonie-studio wrote it, what
 the person said is kept all the same and counts. The answer says then that the
 library was not told, and that the call is to be sent again once it can be.
 
@@ -2430,7 +2430,7 @@ A series goes by the names of its files, and not by what a label calls a sound.
 So one of `Kick #` stays out under any other name that it is given, and nothing
 goes with the series for a name that a label gave it. An instrument, and a sound
 that is a stretch of a longer file, have no name of a file and go by what they are
-called. So does all of a series that an earlier live-mix kept, where no file in
+called. So does all of a series that an earlier kkfonie-studio kept, where no file in
 the folder has its name. A stretch goes with the series of its file besides.
 
 What was made here goes by what it was made from, and not by its name alone. Each
@@ -2443,7 +2443,7 @@ version of which every take was rejected, one by one, is left out as a whole. By
 in a trial the sound that they heard is meant, whatever has its name by now. `allow`
 takes back the one that has the name here. Where that was not rejected and another one
 of its name was, it takes nothing back and says so, and where nothing here has the
-name, it takes back all that had it. A rejection that an earlier live-mix kept, and a
+name, it takes back all that had it. A rejection that an earlier kkfonie-studio kept, and a
 number in a trial that one made, do not know what the sound was made from. They count
 for every sound of that name, as they did, until it is allowed, or rejected again. From
 then on it is that one alone which is rejected, and the answer says so.
@@ -2481,7 +2481,7 @@ offer when the pack is taken out of the library, and a copy of the whole pack do
 
 What is poured out among as many other sounds as it has itself, or more, is no
 folder any more and is offered again. So is one that is parted in two halves, and
-one whose files are put right into the folder over it. An earlier live-mix did not
+one whose files are put right into the folder over it. An earlier kkfonie-studio did not
 keep how many there were. Where it kept eight of them, the folder must have its old
 name, or lie in one that the library itself knows again at its new place.
 
@@ -2538,7 +2538,7 @@ its presets with no setting changed, and go with that preset. 463 more change
 nothing but how loud it is. They count as other sounds and are still offered.
 
 The tests make their recordings themselves, in memory, and use sounds that come
-with the package. The tools were also used through `live-mix mcp`, from an empty
+with the package. The tools were also used through `kkfonie-studio mcp`, from an empty
 folder, with a library of 29 recordings that were made for it.
 
 A search of a library of 50,000 made-up entries took 0.12 to 0.50 seconds of a
@@ -2785,7 +2785,7 @@ and its name went to the other.
 What is said in one call is a file of its own, in the folder `verdicts` beside
 the library's index: in `~/.live-mix`, or in the folder that `LIVE_MIX_HOME`
 names. Nothing that is said later changes it. The file is not kept beside what was
-made, since that folder can be one that others read, and live-mix sends none of it
+made, since that folder can be one that others read, and kkfonie-studio sends none of it
 anywhere. What turns a call down leaves out what a person said, and so does an
 error. It tells back only what is to be put right, such as a name that nothing has,
 or a code that is written wrong.
@@ -2801,7 +2801,7 @@ The file has their words, what was counted of them, the mark of
 [the folder](#which-one-it-is-of), those that it had before as far as that is known, and
 a copy of what the report said: each problem and remark with its times, what was
 measured and what was wanted, the figures of the whole, the bands that `lopsided` named,
-where each section begins, the profile it was read beside and the version of live-mix
+where each section begins, the profile it was read beside and the version of kkfonie-studio
 that made it. An answer to a reel of a sound in several variations has the one that it
 was cut from, and is of the sound that this is one of. One to a reel of a file has the
 place that the file had, as the reel has it, and what tells it from another file at that
@@ -3176,7 +3176,7 @@ there.
 
 The tests keep made-up words on made-up reports and on small pieces that they
 make themselves, in memory and on a disk. The tool was also used through
-`live-mix mcp`, from an empty folder, on pieces, reels and a trial that the tools
+`kkfonie-studio mcp`, from an empty folder, on pieces, reels and a trial that the tools
 made there, the way `src/node/__tests__/by-ear.test.ts` goes. Of what people
 really said it has kept a few words so far, which is too little for any count to
 mean something.
@@ -3295,7 +3295,7 @@ Another title is told only there, as in `nothing in it is different but its titl
 Neither is said of two that play something else under the same names. Two that
 `measure_audio` sets side by side, and two versions of a rehearsal, are not told by the
 part: `a sound in it is another one under the same name, or is taken for something else`.
-Where another live-mix made one of the two, nothing is said of that, since it can hear the
+Where another kkfonie-studio made one of the two, nothing is said of that, since it can hear the
 same file otherwise. A file, one variation of a sound and a stretch of something longer
 have no document here, and those of two kinds, such as a sound and a trial, have nothing
 in common: of all these only the figures are told.
@@ -3911,7 +3911,7 @@ well, with the sounds of the package and with sounds that the tests make.
   from an empty folder: a piece is asked about where it is in doubt, with a blind
   reel at the end; a sound is chosen among three, and one of them is turned down
   for good; and a piece is read beside three recordings. A program that sent each
-  call as an answer had given it went the same ways through `live-mix mcp`.
+  call as an answer had given it went the same ways through `kkfonie-studio mcp`.
 - `measure_audio`, `make_profile` and `make_reel` ran on finished pieces of music
   as well, that were read from MP3 files and are not in this repository.
 - Somebody who had built neither `hollow` nor `bare_tone` nor `low_note_stops` made

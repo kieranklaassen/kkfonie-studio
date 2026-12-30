@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 `TimelineView` no longer hangs the page when a loop is switched on over a timeline with no end; it draws no loop there. With an arbiter, a fader or a parameter in hand is let go when its view is given another strip or device or leaves the page, where it stayed held against every agent write. `TransportBar` prints the counted pass of the loop, and no longer a number that grew with every start and seek. `VersionList` calls `onRestore` only for a restore that was applied or waits.

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A sounding clip that is turned down takes its room down with it, and a clip without a place follows its level.

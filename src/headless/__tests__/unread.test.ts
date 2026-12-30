@@ -11,9 +11,9 @@ const broken: Unread = { path: '/home/me/.live-mix/verdicts/c-d.json', why: 'bro
 const closed: Unread = { path: '/home/me/.live-mix/profiles/e-f.json', why: 'closed' }
 
 const BY_NEWER =
-  '"/home/me/.live-mix/rejections/a-b.json" was written by a newer live-mix, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.'
+  '"/home/me/.live-mix/rejections/a-b.json" was written by a newer kkfonie-studio, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.'
 const BROKEN =
-  '"/home/me/.live-mix/verdicts/c-d.json" cannot be understood: it is no record of live-mix, or was cut off. Take it away or mend it, then ask again.'
+  '"/home/me/.live-mix/verdicts/c-d.json" cannot be understood: it is no record of kkfonie-studio, or was cut off. Take it away or mend it, then ask again.'
 const CLOSED =
   '"/home/me/.live-mix/profiles/e-f.json" cannot be read: the system does not allow it. See that this program may read it, then ask again.'
 

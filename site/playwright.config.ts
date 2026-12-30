@@ -1,5 +1,5 @@
 // The site's browser tests run on the site as built: `pnpm build` first, then `pnpm test:browser`.
-// They are served under the same base path the build was made for (SITE_BASE, '/live-mix' when
+// They are served under the same base path the build was made for (SITE_BASE, '/kkfonie-studio' when
 // unset), so a test never knows whether it is at a domain's root or under a prefix.
 //
 // A one-lesson run (scripts/lesson.sh, SITE_ONLY_LESSON) looks at that lesson's own build, in

@@ -6,9 +6,14 @@
 // what the graph was told (for the mock golden) and fingerprints of both
 // captures (for the render-equals-live tolerance).
 
-import { ParamLane, WorkletRecorder, createEngine, renderOffline } from '@kieranklaassen/live-mix'
-import { createPlateReverb } from '@kieranklaassen/live-mix/dsp'
-import type { ScheduleSnapshot } from '@kieranklaassen/live-mix/testing'
+import {
+  ParamLane,
+  WorkletRecorder,
+  createEngine,
+  renderOffline,
+} from '@kieranklaassen/kkfonie-studio'
+import { createPlateReverb } from '@kieranklaassen/kkfonie-studio/dsp'
+import type { ScheduleSnapshot } from '@kieranklaassen/kkfonie-studio/testing'
 import { DEFAULT_SESSION, buildSession, type SessionDeps, type SessionSpec } from '../session'
 import { hearBakedBank, measureBakedBed, measurePackedPhrase, playBakedBank } from './baked-bank'
 import {

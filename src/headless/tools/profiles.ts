@@ -60,7 +60,7 @@ export const readProfile = (record: JsonObject): Profile | undefined =>
 
 /** What is said of one that is there and is not understood here. */
 export const notUnderstood = (name: string): string =>
-  `The profile ${quoted(name)} cannot be read here: a later live-mix wrote it, or it was changed by hand. Update this one, or forget the profile and make it again.`
+  `The profile ${quoted(name)} cannot be read here: a later kkfonie-studio wrote it, or it was changed by hand. Update this one, or forget the profile and make it again.`
 
 /**
  * The one of `names` that a name stands for: the very same, or else the one that

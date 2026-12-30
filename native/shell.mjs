@@ -1,6 +1,6 @@
 // What a desktop shell (Electron, Tauri's sidecar, a test) needs around the
 // plug-in host: build it, find the binary, start it and stop it. Plain Node,
-// no dependencies; `@kieranklaassen/live-mix/native/shell` in a main process.
+// no dependencies; `@kieranklaassen/kkfonie-studio/native/shell` in a main process.
 //
 //   const host = await startPluginHost({ binary, dataDir })
 //   // hand { url: host.url, token: host.token } to the page (see findNativeHost)

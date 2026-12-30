@@ -2357,7 +2357,7 @@ describe('the score', () => {
     await harbour()
     await host.records?.keep('verdicts', 'odd', { form: 2, labels: 'none' })
     const odd =
-      '1 thing they said does not count here: "odd" was written by a newer live-mix, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.'
+      '1 thing they said does not count here: "odd" was written by a newer kkfonie-studio, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.'
     expect(await told({})).toBe(odd)
     await call({ of: 'harbour-at-six@1', wrong: ['narrow'] })
     const lines = (await told({})).split('\n')

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A render that fails (`renderOffline`, `renderStems`) disposes the engine it made and throws what went wrong in it. Every `stop()` of a recorder is answered, also where another `stop()` or a `dispose()` comes meanwhile, which left the first one waiting for ever, and `dispose()` stops what was recording. `ElementSource.unlock` and `Engine.activateOutput` leave an element that is playing alone, where they muted and paused it.

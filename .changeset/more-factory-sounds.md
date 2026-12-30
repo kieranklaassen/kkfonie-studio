@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 The factory bank has a hundred sounds: sixty-six new ones (numbers 135 to 200) beside the first thirty-four, which render as they did.

@@ -1,5 +1,5 @@
 /**
- * `@kieranklaassen/live-mix/node` — what the engine needs of Node: its own
+ * `@kieranklaassen/kkfonie-studio/node` — what the engine needs of Node: its own
  * files read from disk, threads to render on, the folders that a person keeps
  * sounds in, and all that the tools of `./headless` stand on at a computer.
  *
@@ -7,7 +7,7 @@
  * other entry then find the library's modules on disk. Nothing else starts
  * until it is asked for.
  *
- * @module live-mix/node
+ * @module kkfonie-studio/node
  */
 
 import { setAssetReader } from '../dsp/assets'

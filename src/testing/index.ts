@@ -1,5 +1,5 @@
 /**
- * `@kieranklaassen/live-mix/testing` — a recording Web Audio mock.
+ * `@kieranklaassen/kkfonie-studio/testing` — a recording Web Audio mock.
  *
  * Lifted from Breathwork Live's musicEngine.test.ts harness and made
  * framework-free: every AudioParam automation call and every node
@@ -8,7 +8,7 @@
  * plain Node under any test runner; `configureMocks` optionally plugs in the
  * runner's spy factory and fake-timer advancer.
  *
- * @module live-mix/testing
+ * @module kkfonie-studio/testing
  */
 
 export {

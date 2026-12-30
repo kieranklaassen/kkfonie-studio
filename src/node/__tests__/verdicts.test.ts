@@ -1,5 +1,5 @@
 // What a person said, at a computer: that it lies beside the library's index
-// and not beside what was made, that it says which live-mix made the report it
+// and not beside what was made, that it says which kkfonie-studio made the report it
 // is of, and that the next program counts it, whatever became of the work. And
 // what comes of two calls in one moment, to one program or to two.
 
@@ -36,7 +36,7 @@ afterEach(async () => {
   await rm(base, { recursive: true })
 })
 
-/** What a program of this version of live-mix stands on: nothing of it is held from one to the next. */
+/** What a program of this version of kkfonie-studio stands on: nothing of it is held from one to the next. */
 const program = (version = '0.1.0'): ToolHost => ({
   ...hostOf(),
   works: new OutputFolder(out, version),

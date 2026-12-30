@@ -1,4 +1,4 @@
-# WebAudioModules 2.0 host (`@kieranklaassen/live-mix/wam`)
+# WebAudioModules 2.0 host (`@kieranklaassen/kkfonie-studio/wam`)
 
 WAM 2.0 is the browser's plugin format: an ES module whose default export is a
 `WebAudioModule` constructor, a `WamNode` (an `AudioNode`) with parameters,
@@ -9,7 +9,7 @@ from the automation engine. U35 of the plan; requirements R30, KD3.
 
 ## Entry and dependencies
 
-The adapter lives on its own entry, **`@kieranklaassen/live-mix/wam`**, not on
+The adapter lives on its own entry, **`@kieranklaassen/kkfonie-studio/wam`**, not on
 `./dsp`, because it imports `@webaudiomodules/sdk` and the two consumer apps
 must keep installing `.` and `./dsp` without it. `pnpm pack:check` fails if
 `.`, `./dsp` or `./testing` ever reaches an optional peer.
@@ -42,8 +42,8 @@ implementation in their bundle, so the host never needs the SDK's.
 ## Loading a plugin
 
 ```ts
-import { createEngine } from '@kieranklaassen/live-mix'
-import { WamDevice } from '@kieranklaassen/live-mix/wam'
+import { createEngine } from '@kieranklaassen/kkfonie-studio'
+import { WamDevice } from '@kieranklaassen/kkfonie-studio/wam'
 
 const engine = createEngine({ context: new AudioContext() })
 const verb = await WamDevice.create(
@@ -130,12 +130,12 @@ A registry descriptor needs a param table before an instance exists; a WAM
 only tells it at run time. Two ways in:
 
 ```ts
-import { devices } from '@kieranklaassen/live-mix'
+import { devices } from '@kieranklaassen/kkfonie-studio'
 import {
   describeWamDevice,
   wamDeviceDescriptor,
   registerWamDevice,
-} from '@kieranklaassen/live-mix/wam'
+} from '@kieranklaassen/kkfonie-studio/wam'
 
 // Probe once (instantiate, read, dispose) and register: id `wam:<identifier>`.
 const kbverb = await registerWamDevice(engine.context, KBVERB_URL, {
@@ -221,8 +221,8 @@ mirrors `setParam` but sends nothing.
 ```html
 <!doctype html>
 <script type="module">
-  import { ParamLane, createEngine } from '@kieranklaassen/live-mix'
-  import { WamDevice, wamDeviceParam } from '@kieranklaassen/live-mix/wam'
+  import { ParamLane, createEngine } from '@kieranklaassen/kkfonie-studio'
+  import { WamDevice, wamDeviceParam } from '@kieranklaassen/kkfonie-studio/wam'
 
   const context = new AudioContext()
   const engine = createEngine({ context, outputMode: 'direct' })

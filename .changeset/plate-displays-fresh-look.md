@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Many displays on the plates show a device at work only as far as Mix lets it be heard, and a swipe across a plate, by wheel or by finger, scrolls the chain and turns no knob. **Breaking:** a panel or a plate takes a parameter of a device of your own for a list of choices only where its `ParamSpec` has `choices`, or `step: 1` and no unit. A small range of whole numbers without either was taken for one, and is a continuous knob now.

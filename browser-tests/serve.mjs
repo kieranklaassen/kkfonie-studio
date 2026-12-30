@@ -88,5 +88,5 @@ const server = createServer(async (request, response) => {
 })
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`live-mix browser-tests serving ${root} at http://127.0.0.1:${port}`)
+  console.log(`kkfonie-studio browser-tests serving ${root} at http://127.0.0.1:${port}`)
 })

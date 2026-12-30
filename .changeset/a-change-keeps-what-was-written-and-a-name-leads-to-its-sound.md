@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A change keeps what was written before it, versions come in the order they were asked for, and a name leads to the sound of that name. **Breaking:** a `Works` of your own needs the new method `newestThat(its, isIt)`, which answers the newest version of a title for which `isIt` is true. A name such as `own-kick-c2` is refused where nothing has each of its words: write the name of a sound that is there, or plain words. A piece made again sounds different with a `mix` on an effect of a space, a section with a name like `X2`, a later pickup longer than all before it, or, if it is in a mode, a loop of which only the root is known.

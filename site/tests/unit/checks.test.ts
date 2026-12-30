@@ -38,21 +38,21 @@ describe('check-links', () => {
   it('passes a site whose links all lead somewhere', () => {
     const dist = site({
       'index.html':
-        '<a href="/live-mix/lessons/one/#idea">one</a> <a href="https://example.com/">out</a>',
+        '<a href="/kkfonie-studio/lessons/one/#idea">one</a> <a href="https://example.com/">out</a>',
       'lessons/one/index.html':
-        '<h2 id="idea">Idea</h2> <a href="../../">home</a> <img src="/live-mix/a.svg">',
+        '<h2 id="idea">Idea</h2> <a href="../../">home</a> <img src="/kkfonie-studio/a.svg">',
       'a.svg': '<svg/>',
     })
-    expect(checkLinks(dist, '/live-mix')).toEqual({ problems: [], internal: 3, external: 1 })
+    expect(checkLinks(dist, '/kkfonie-studio')).toEqual({ problems: [], internal: 3, external: 1 })
   })
 
   it('finds a page that is not there, a heading that is not there, and a link that leaves the base path', () => {
     const dist = site({
       'index.html':
-        '<a href="/live-mix/lessons/two/">two</a> <a href="/live-mix/lessons/one/#gone">gone</a> <a href="/lessons/one/">no base</a>',
+        '<a href="/kkfonie-studio/lessons/two/">two</a> <a href="/kkfonie-studio/lessons/one/#gone">gone</a> <a href="/lessons/one/">no base</a>',
       'lessons/one/index.html': '<h2 id="idea">Idea</h2>',
     })
-    const { problems } = checkLinks(dist, '/live-mix')
+    const { problems } = checkLinks(dist, '/kkfonie-studio')
     expect(problems).toHaveLength(3)
     expect(problems[0]).toContain('leads to nothing')
     expect(problems[1]).toContain('#gone')
@@ -69,10 +69,10 @@ describe('check-links', () => {
 
   it('does not look for headings in the API reference', () => {
     const dist = site({
-      'index.html': '<a href="/live-mix/api/classes/Engine.html#render">render</a>',
+      'index.html': '<a href="/kkfonie-studio/api/classes/Engine.html#render">render</a>',
       'api/classes/Engine.html': '<h1>Engine</h1>',
     })
-    expect(checkLinks(dist, '/live-mix').problems).toEqual([])
+    expect(checkLinks(dist, '/kkfonie-studio').problems).toEqual([])
   })
 })
 

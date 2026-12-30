@@ -86,12 +86,12 @@ export function toolNamed(tools: readonly HeadlessTool[], word: string): Headles
     ...tools.map(({ name }) => dashed(name)),
   ])
   const none = `There is no tool ${quoted(word)}.`
-  if (near) throw new NotRead(`${none}${near} "live-mix help" names all there are.`)
+  if (near) throw new NotRead(`${none}${near} "kkfonie-studio help" names all there are.`)
   throw new NotRead(
     [
-      `${none} A command is live-mix <tool> <arguments>, and these are the tools:`,
+      `${none} A command is kkfonie-studio <tool> <arguments>, and these are the tools:`,
       ...toolLines(tools),
-      '"live-mix help" says how a tool is called, and "live-mix help <tool>" what it takes.',
+      '"kkfonie-studio help" says how a tool is called, and "kkfonie-studio help <tool>" what it takes.',
     ].join('\n'),
   )
 }

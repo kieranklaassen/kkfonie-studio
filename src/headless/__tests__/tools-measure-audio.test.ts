@@ -472,9 +472,9 @@ describe('what was made, and is named whole', () => {
     expect(jobs).toEqual([])
   })
 
-  it('says whose report that is, where another live-mix has measured it', async () => {
+  it('says whose report that is, where another kkfonie-studio has measured it', async () => {
     const older =
-      /\nIts report is that of live-mix 1\.2\.0, and this is 1\.3\.0: \{"from":"footstep@1","change":\{\}\} makes it anew, with what is known today\.\n/
+      /\nIts report is that of kkfonie-studio 1\.2\.0, and this is 1\.3\.0: \{"from":"footstep@1","change":\{\}\} makes it anew, with what is known today\.\n/
     await host.works.keep({ ...workOf('Footstep', 1, 'sound'), liveMix: '1.2.0' }, [hit(0.3)])
     host = { ...host, liveMix: '1.2.0' }
     expect(await done({ of: 'footstep' })).not.toMatch(older)

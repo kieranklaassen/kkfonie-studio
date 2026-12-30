@@ -1,4 +1,4 @@
-// What is typed after `live-mix`, and what comes of it: how a tool is found and
+// What is typed after `kkfonie-studio`, and what comes of it: how a tool is found and
 // its arguments are read, what goes to which stream, what the program exits
 // with, and how a call and the server are ended. The tools are small ones of
 // the test, and so is the host they stand on.
@@ -191,7 +191,7 @@ describe('help', () => {
     expect(out).toMatch(/^ +say-back +Say it back$/m)
     expect(out).toMatch(/^ +say-no +Say no$/m)
     expect(out).toContain('name=value')
-    expect(out).toContain('live-mix mcp')
+    expect(out).toContain('kkfonie-studio mcp')
     expect(out).toMatch(/^--out .* \.\/live-mix .* ~\/live-mix for mcp/m)
     expect(out).toMatch(/^--threads .* at once at most: one for each core/m)
     expect(err).toBe('')
@@ -234,7 +234,7 @@ describe('help', () => {
   it('says so of a tool that takes none, whatever number of words its name has', async () => {
     const bare = { ...sayNo, name: 'say_no_more', input: { type: 'object' } } as const
     const { out } = await run(['help', 'say-no-more'], { tools: [bare] })
-    expect(out).toMatch(/^live-mix say-no-more: .*\nIt takes no arguments\.\n$/s)
+    expect(out).toMatch(/^kkfonie-studio say-no-more: .*\nIt takes no arguments\.\n$/s)
   })
 
   it.each([[['--version']], [['say-back', '--version']]])(
@@ -383,7 +383,7 @@ describe('a command that cannot be read', () => {
     [['say-bakc'], /"say-bakc".*"say-back"/],
     [['help', 'say-bakc'], /"say-bakc".*"say-back"/],
     [['hlep'], /"hlep".*"help"/],
-    [['xyzzy'], /"xyzzy".*live-mix help/],
+    [['xyzzy'], /"xyzzy".*kkfonie-studio help/],
     [['say-back', 'nowhere.json'], /nowhere\.json/],
     [['say-back', 'chekc'], /chekc.*"check"/],
     [['say-back', 'arguments.json', 'check'], /arguments\.json/],
@@ -420,7 +420,7 @@ describe('a command that cannot be read', () => {
   ])('is told in a sentence, and exits with 2: %j', async (args, said) => {
     const { code, out, err, hosts } = await run(args)
     expect(err.replaceAll('\n', ' ')).toMatch(said)
-    expect(err).toMatch(/^live-mix: .*[.?]\n$/s)
+    expect(err).toMatch(/^kkfonie-studio: .*[.?]\n$/s)
     // Nothing of what is in a file that is no text.
     expect(err).not.toContain('RIFF')
     expect({ code, out, hosts }).toEqual({ code: 2, out: '', hosts: [] })
@@ -432,12 +432,12 @@ describe('a command that cannot be read', () => {
       const { code, out, err } = await run([word, 'say-back'])
       const [said, ...more] = err.split('\n')
       expect(said).toBe(
-        `live-mix: There is no tool ${JSON.stringify(word)}. A command is live-mix <tool> <arguments>, and these are the tools:`,
+        `kkfonie-studio: There is no tool ${JSON.stringify(word)}. A command is kkfonie-studio <tool> <arguments>, and these are the tools:`,
       )
       expect(more).toEqual([
         '  say-back   Say it back',
         '  say-no     Say no',
-        '"live-mix help" says how a tool is called, and "live-mix help <tool>" what it takes.',
+        '"kkfonie-studio help" says how a tool is called, and "kkfonie-studio help <tool>" what it takes.',
         '',
       ])
       expect({ code, out }).toEqual({ code: 2, out: '' })
@@ -454,9 +454,9 @@ describe('a command that cannot be read', () => {
   })
 
   it.each([
-    ['', /^live-mix: Nothing came over the standard input\./],
-    ['\n', /^live-mix: Nothing came over the standard input\./],
-    ['{"tempo": 84,}', /^live-mix: What came over the standard input is no JSON.* no comma/],
+    ['', /^kkfonie-studio: Nothing came over the standard input\./],
+    ['\n', /^kkfonie-studio: Nothing came over the standard input\./],
+    ['{"tempo": 84,}', /^kkfonie-studio: What came over the standard input is no JSON.* no comma/],
   ])('is one that sends what nobody can read: %j', async (text, said) => {
     const { code, out, err } = await run(['say-back', '-'], { stdin: Readable.from([text]) })
     expect(err).toMatch(said)
@@ -772,7 +772,7 @@ interface Answered {
   readonly result: { readonly tools: readonly HeadlessTool[]; readonly content: unknown }
 }
 
-describe('live-mix mcp', () => {
+describe('kkfonie-studio mcp', () => {
   const lines = (...messages: object[]): string =>
     messages.map((message) => `${JSON.stringify({ jsonrpc: '2.0', ...message })}\n`).join('')
   const answers = (text: string): Answered[] =>
@@ -796,7 +796,7 @@ describe('live-mix mcp', () => {
     await vi.waitFor(() => expect(answers(stdout.text())).toHaveLength(3))
     const [begun, listed, said] = answers(stdout.text()).map(({ result }) => result)
     expect(begun).toMatchObject({
-      serverInfo: { name: 'live-mix', version },
+      serverInfo: { name: 'kkfonie-studio', version },
       instructions: 'Makes things that can be heard.',
     })
     expect(listed.tools.map(({ name }) => name)).toEqual(['say_back', 'say_no'])
@@ -813,7 +813,7 @@ describe('live-mix mcp', () => {
     const stdin = Readable.from([Buffer.from('This is no message.\n')])
     const { out, err } = await run(['mcp'], { stdin })
     expect(answers(out)).toMatchObject([{ error: { code: -32700 } }])
-    expect(err).toMatch(/^live-mix: .*JSON.*\n$/)
+    expect(err).toMatch(/^kkfonie-studio: .*JSON.*\n$/)
   })
 
   it('keeps what is made where --out says', async () => {

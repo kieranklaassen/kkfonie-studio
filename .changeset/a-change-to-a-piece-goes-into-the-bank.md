@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 The bank of a game takes a change to a piece that was made: `"piece": {"from": "harbour-at-six@2", "change": {"form": "A B A"}}`, in its music and in its stings. A rehearsal keeps all of that piece in the bank, so the next change to it needs no `from`, and one that names `from` again begins there anew and says so. In a rehearsal a change that is laid on the name of a piece is one to that piece, unless it has all that a piece of its own needs, and the answer says which of the two it was read as. It was taken for a whole piece before, and refused.

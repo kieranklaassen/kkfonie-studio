@@ -1,4 +1,4 @@
-import { createEngine } from '@kieranklaassen/live-mix'
+import { createEngine } from '@kieranklaassen/kkfonie-studio'
 import {
   type FollowedStroke,
   VisualDesk,
@@ -6,7 +6,7 @@ import {
   createEar,
   emptyVisualSet,
   showVisuals,
-} from '@kieranklaassen/live-mix/visuals'
+} from '@kieranklaassen/kkfonie-studio/visuals'
 
 // A piece's visuals are plain data, stored with the piece: here a globe of
 // dots for the whole of it, and trails over what it draws.

@@ -1,9 +1,9 @@
 // Music that a game plays from notes while it runs, and not from files, so that
 // a dial can turn a control of an instrument in the middle of a phrase.
 
-import { NODE_DEVICES } from '@kieranklaassen/live-mix'
-import { describeStockWasmDevice } from '@kieranklaassen/live-mix/dsp'
-import { createGameAudio } from '@kieranklaassen/live-mix/game'
+import { NODE_DEVICES } from '@kieranklaassen/kkfonie-studio'
+import { describeStockWasmDevice } from '@kieranklaassen/kkfonie-studio/dsp'
+import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'
 
 /** The notes of a phrase of four seconds: a low A twice a second, and three keys over it. */
 const notes = {

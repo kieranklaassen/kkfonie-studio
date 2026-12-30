@@ -1,6 +1,6 @@
 # React: hooks, the UI kit and the playground
 
-`@kieranklaassen/live-mix/react` is the only entry that imports React
+`@kieranklaassen/kkfonie-studio/react` is the only entry that imports React
 (`react >= 18`, an optional peer, and `react-dom >= 18` beside it, for the
 portal a picker opens in). It ships two layers on top of the engine
 (R32, KTD11): **headless hooks** that subscribe to the core's change events,
@@ -20,7 +20,7 @@ sampled on `requestAnimationFrame` at a bounded rate (`fps`, default 30).
 Setters go through the engine's own ramped calls (never a step).
 
 ```tsx
-import type { Engine } from '@kieranklaassen/live-mix'
+import type { Engine } from '@kieranklaassen/kkfonie-studio'
 import {
   LiveMixProvider,
   useDeviceParam,
@@ -29,7 +29,7 @@ import {
   useSchedule,
   useTrack,
   useTransport,
-} from '@kieranklaassen/live-mix/react'
+} from '@kieranklaassen/kkfonie-studio/react'
 
 function App({ engine }: { engine: Engine | null }) {
   return (
@@ -116,14 +116,14 @@ the inline style, `ambientWater` is ambient-live's water/moss palette,
 every variable.
 
 ```tsx
-import '@kieranklaassen/live-mix/react/styles.css'
+import '@kieranklaassen/kkfonie-studio/react/styles.css'
 import {
   DeviceChainView,
   LiveMixProvider,
   MixerView,
   TimelineView,
   TransportBar,
-} from '@kieranklaassen/live-mix/react'
+} from '@kieranklaassen/kkfonie-studio/react'
 
 function Studio({ engine }: { engine: Engine }) {
   return (
@@ -233,7 +233,7 @@ device from a `DeviceSkin`, so each effect is its own object, the way pedals on
 a board are:
 
 ```tsx
-import { DeviceChainView, deviceSkin } from '@kieranklaassen/live-mix/react'
+import { DeviceChainView, deviceSkin } from '@kieranklaassen/kkfonie-studio/react'
 
 ;<DeviceChainView strip={track} skin={deviceSkin} />
 ```
@@ -323,7 +323,7 @@ lamp in a bezel on a hex nut. Ask for it over any part of the page, or for one
 plate:
 
 ```tsx
-import { PlateLookProvider } from '@kieranklaassen/live-mix/react'
+import { PlateLookProvider } from '@kieranklaassen/kkfonie-studio/react'
 
 ;<PlateLookProvider look="studio">
   <DeviceChainView strip={track} skin={deviceSkin} upright />
@@ -440,7 +440,7 @@ curve and the gain it takes off, an EQ its response over the spectrum, a
 tremolo its modulation in step with the sound.
 
 ```ts
-import { plateDisplay, displayKit, type PlateFace } from '@kieranklaassen/live-mix/react'
+import { plateDisplay, displayKit, type PlateFace } from '@kieranklaassen/kkfonie-studio/react'
 
 const sweep = plateDisplay({
   place: 'window', // or 'strip'
@@ -563,7 +563,7 @@ kit's now so a second app draws the same thing.
 `PickCell` is the whole of it for a list of the app's own:
 
 ```tsx
-import { PickCell, deviceItems, patchItems } from '@kieranklaassen/live-mix/react'
+import { PickCell, deviceItems, patchItems } from '@kieranklaassen/kkfonie-studio/react'
 
 ;<PickCell
   label="Effects"
@@ -635,7 +635,7 @@ inside the range, the way the device keeps a value.
 `presetPicker` is for:
 
 ```tsx
-import { DevicePlate, DevicePresetCell, deviceSkin } from '@kieranklaassen/live-mix/react'
+import { DevicePlate, DevicePresetCell, deviceSkin } from '@kieranklaassen/kkfonie-studio/react'
 
 ;<DevicePlate
   device={device}
@@ -689,7 +689,7 @@ control and it says the control's name and what it does. A control carries
 its entry in two attributes, which `infoProps` writes:
 
 ```tsx
-import { InfoView, infoProps } from '@kieranklaassen/live-mix/react'
+import { InfoView, infoProps } from '@kieranklaassen/kkfonie-studio/react'
 
 function Shell() {
   const shell = useRef<HTMLElement>(null)
@@ -1031,7 +1031,7 @@ import {
   Says,
   Tick,
   Well,
-} from '@kieranklaassen/live-mix/react'
+} from '@kieranklaassen/kkfonie-studio/react'
 
 function LooperBlock({ looper, onBack }: { looper: Looper; onBack: () => void }) {
   return (
@@ -1117,7 +1117,7 @@ import {
   PlainAction,
   SearchField,
   Tally,
-} from '@kieranklaassen/live-mix/react'
+} from '@kieranklaassen/kkfonie-studio/react'
 
 function PassBar({ pass, list }: { pass: Pass; list: SampleList }) {
   return (

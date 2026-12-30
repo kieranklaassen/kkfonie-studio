@@ -1,4 +1,4 @@
-import type { ScoreDocument } from '@kieranklaassen/live-mix'
+import type { ScoreDocument } from '@kieranklaassen/kkfonie-studio'
 import { useSyncExternalStore } from 'react'
 
 /** Re-render when the document changes; the value is the operation log length. */

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 `make_music` tells what a person said before in a place of its own, ahead of what was filled in or

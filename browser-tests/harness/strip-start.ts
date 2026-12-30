@@ -21,7 +21,7 @@ import {
   type Clip,
   type Score,
   type ScoreStrip,
-} from '@kieranklaassen/live-mix'
+} from '@kieranklaassen/kkfonie-studio'
 
 const RATE = 48000
 const SECONDS = 2

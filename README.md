@@ -1,4 +1,4 @@
-# live-mix
+# kkfonie-studio
 
 [![Every Frontier: Compound Library](https://frontier.every.to/badge/v2/compound-library.svg)](https://frontier.every.to/libraries?utm_source=frontier&utm_medium=readme&utm_content=live-mix_badge)
 [![Agents welcome](https://frontier.every.to/badge/v2/welcome.svg)](compound.yaml)
@@ -19,8 +19,8 @@ with zero runtime dependencies, import-safe under SSR and testable headless in
 Node.
 
 > **Status:** `0.x`, public repository. Releases go to npm as
-> `@kieranklaassen/live-mix`. Until the first one is out, and for a commit between
-> two of them, install `github:kieranklaassen/live-mix#<sha>`. The API changes in
+> `@kieranklaassen/kkfonie-studio`. Until the first one is out, and for a commit between
+> two of them, install `github:kieranklaassen/kkfonie-studio#<sha>`. The API changes in
 > minor versions. Details in [docs/status.md](./docs/status.md).
 
 ![Ten stock effects drawn as pedals, each with its own colour, knobs and display: Shimmer, Tape Echo, Underwater, Seasons, Constellation, Prism, Rotary, Fog, Howl and Octaves](./docs/images/stomp-boxes.jpg)
@@ -31,7 +31,7 @@ sound.
 
 ## If you only want music
 
-You need no browser and no code for that. `live-mix` is a program that makes
+You need no browser and no code for that. `kkfonie-studio` is a program that makes
 instrumental music, loops and sound effects, out of the instruments that come
 with it and out of your own recordings. What is to be made goes in as a JSON
 document and comes out as a WAV file. With [Node](https://nodejs.org) 22 or
@@ -40,7 +40,7 @@ later, in a folder of its own:
 ```sh
 mkdir live-mix-program && cd live-mix-program
 npm init -y && npm pkg set type=module
-npm install --allow-git=root github:kieranklaassen/live-mix
+npm install --allow-git=root github:kieranklaassen/kkfonie-studio
 export PATH="$PWD/node_modules/.bin:$PATH"
 ```
 
@@ -48,14 +48,14 @@ The third line builds the package on the spot, which takes a minute or two and
 2 GB of memory. npm 12 takes a package from a repository only when it is told
 to, as `--allow-git=root` does. It may warn at the end that a script of the package
 was blocked: that script has run by then. The same line again, later on, brings the
-newest. Once the first release is on npm, `npm install @kieranklaassen/live-mix@latest`
+newest. Once the first release is on npm, `npm install @kieranklaassen/kkfonie-studio@latest`
 in place of the third line brings it built, without the wait and the 2 GB. Then this
 makes four bars of piano and bass:
 
 <!-- example: examples/readme/four-chords.json -->
 
 ```sh
-live-mix make-music '{"piece": {
+kkfonie-studio make-music '{"piece": {
   "title": "Four chords",
   "tempo": 72,
   "parts": { "keys": "felt-piano", "bass": "string-bass" },
@@ -69,10 +69,10 @@ The answer names a WAV file of 14 s, a MIDI file of its notes and a picture. It 
 what was measured, and which notes do not go together where there are any. The program
 does not hear what it makes: listening is up to you.
 
-`live-mix read-notes of=four-chords` tells those notes by bars and beats, and does the
-same for a recording of your own. `live-mix make-sound from=owl` makes a sound effect.
-`live-mix rehearse-game-audio` plays all the sound of a game before there is a game,
-and `live-mix bake-game-audio` makes the files that the game ships. With `live-mix mcp`
+`kkfonie-studio read-notes of=four-chords` tells those notes by bars and beats, and does the
+same for a recording of your own. `kkfonie-studio make-sound from=owl` makes a sound effect.
+`kkfonie-studio rehearse-game-audio` plays all the sound of a game before there is a game,
+and `kkfonie-studio bake-game-audio` makes the files that the game ships. With `kkfonie-studio mcp`
 a program that has a language model in it gets the same tools, so that you can ask for
 music in your own words.
 
@@ -96,7 +96,7 @@ a client of the Model Context Protocol starts it as a server. For Claude Code, i
 folder:
 
 ```sh
-claude mcp add --scope user live-mix -- "$PWD/node_modules/.bin/live-mix" mcp
+claude mcp add --scope user kkfonie-studio -- "$PWD/node_modules/.bin/kkfonie-studio" mcp
 ```
 
 Claude Code 2.1.352 takes this line, and both official client libraries of the protocol use
@@ -108,18 +108,18 @@ The skills are folders that you copy to where your agent looks for them. This li
 six there for Claude Code, and run again it brings them up to date. It was run on Linux:
 
 ```sh
-npx skills add kieranklaassen/live-mix --global --agent claude-code --skill '*' --yes
+npx skills add kieranklaassen/kkfonie-studio --global --agent claude-code --skill '*' --yes
 ```
 
-`gh skill install kieranklaassen/live-mix` is the same with GitHub's own tool, and was not
+`gh skill install kieranklaassen/kkfonie-studio` is the same with GitHub's own tool, and was not
 tried. An agent that has the tools and no skills reads the same pages with `music_guide`.
 
 From the first release on npm on, Claude Code takes the program and the skills together,
-as a plug-in that starts `npx -y @kieranklaassen/live-mix mcp`:
+as a plug-in that starts `npx -y @kieranklaassen/kkfonie-studio mcp`:
 
 ```sh
-claude plugin marketplace add kieranklaassen/live-mix
-claude plugin install live-mix@live-mix
+claude plugin marketplace add kieranklaassen/kkfonie-studio
+claude plugin install kkfonie-studio@kkfonie-studio
 ```
 
 If you are a member of Splice, your agent can look through it and download from it with
@@ -278,15 +278,15 @@ run in Node with no DOM shim.
 
 ```sh
 # A release, built already. Before the first one is out npm finds no such package.
-npm install --save-exact @kieranklaassen/live-mix@latest
+npm install --save-exact @kieranklaassen/kkfonie-studio@latest
 
 # Or any commit of the public repository. No token; the prepare script builds
 # dist/ with Node alone (the .wasm artefacts are committed).
-npm install --allow-git=root github:kieranklaassen/live-mix#<sha>
+npm install --allow-git=root github:kieranklaassen/kkfonie-studio#<sha>
 ```
 
 ```json
-"@kieranklaassen/live-mix": "github:kieranklaassen/live-mix#<sha>"
+"@kieranklaassen/kkfonie-studio": "github:kieranklaassen/kkfonie-studio#<sha>"
 ```
 
 npm 12 refuses a dependency that comes from a repository until it is told
@@ -307,7 +307,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   // Pure ESM with zero dependencies: pre-bundling it would break the
   // `new URL(..., import.meta.url)` resolution of the worklets and .wasm in dev.
-  optimizeDeps: { exclude: ['@kieranklaassen/live-mix'] },
+  optimizeDeps: { exclude: ['@kieranklaassen/kkfonie-studio'] },
 })
 ```
 
@@ -326,8 +326,8 @@ ducks the music while it sounds:
 <!-- example: examples/readme/hello-mix.ts -->
 
 ```ts
-import { createEngine } from '@kieranklaassen/live-mix'
-import { createPlateReverb } from '@kieranklaassen/live-mix/dsp'
+import { createEngine } from '@kieranklaassen/kkfonie-studio'
+import { createPlateReverb } from '@kieranklaassen/kkfonie-studio/dsp'
 
 // Browsers start audio after a user gesture: run this from a click handler.
 const engine = createEngine({ context: new AudioContext(), master: { meter: true } })
@@ -377,8 +377,8 @@ this README, so it cannot drift from the real API.
 <!-- example: examples/readme/adaptive-loop.ts -->
 
 ```ts
-import { createEngine, type Clip } from '@kieranklaassen/live-mix'
-import { loadDuckerProcessor } from '@kieranklaassen/live-mix/dsp'
+import { createEngine, type Clip } from '@kieranklaassen/kkfonie-studio'
+import { loadDuckerProcessor } from '@kieranklaassen/kkfonie-studio/dsp'
 
 // A 32-second loop with two layers: the transport re-pins on every pass, and
 // a clip that starts at 0 restarts with it.
@@ -427,8 +427,8 @@ engine.transport.start()
 <!-- example: examples/readme/faust-device-lfo.ts -->
 
 ```ts
-import { Lfo, createEngine, deviceParamTarget } from '@kieranklaassen/live-mix'
-import { createHallReverb } from '@kieranklaassen/live-mix/dsp'
+import { Lfo, createEngine, deviceParamTarget } from '@kieranklaassen/kkfonie-studio'
+import { createHallReverb } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const engine = createEngine({ context: new AudioContext() })
 const keys = engine.addAudioTrack('keys')
@@ -456,7 +456,7 @@ import {
   loadScore,
   renderScore,
   wavBlob,
-} from '@kieranklaassen/live-mix'
+} from '@kieranklaassen/kkfonie-studio'
 
 const engine = createEngine({ context: new AudioContext() })
 
@@ -503,7 +503,12 @@ Object.assign(document.createElement('a'), {
 <!-- example: examples/readme/agent-narrator.ts -->
 
 ```ts
-import { AgentController, ScoreDocument, createEngine, loadScore } from '@kieranklaassen/live-mix'
+import {
+  AgentController,
+  ScoreDocument,
+  createEngine,
+  loadScore,
+} from '@kieranklaassen/kkfonie-studio'
 
 const engine = createEngine({ context: new AudioContext() })
 const json = await (await fetch('/scores/night-drive.json')).text()
@@ -555,9 +560,9 @@ console.log(snapshot.transport, agent.diffSince(snapshot.cursor))
 <!-- example: examples/readme/react-mixer.tsx -->
 
 ```tsx
-import '@kieranklaassen/live-mix/react/styles.css'
-import { type Engine } from '@kieranklaassen/live-mix'
-import { LiveMixProvider, MixerView, TransportBar } from '@kieranklaassen/live-mix/react'
+import '@kieranklaassen/kkfonie-studio/react/styles.css'
+import { type Engine } from '@kieranklaassen/kkfonie-studio'
+import { LiveMixProvider, MixerView, TransportBar } from '@kieranklaassen/kkfonie-studio/react'
 
 // The hooks subscribe to the engine's change events; the kit is themed
 // through --lm-* CSS variables. Pass `engine={null}` until the start gesture.
@@ -584,7 +589,11 @@ and the pedals after it ([device plates](./docs/react.md#device-plates)).
 <!-- example: examples/readme/motion.ts -->
 
 ```ts
-import { type LayerMotion, motionAt, resolveLayerMotion } from '@kieranklaassen/live-mix/motion'
+import {
+  type LayerMotion,
+  motionAt,
+  resolveLayerMotion,
+} from '@kieranklaassen/kkfonie-studio/motion'
 
 // A title on screen for four seconds: it pops in, drifts to the right on a
 // spring and fades out. Motion is plain data, stored with the layer.
@@ -625,7 +634,7 @@ Presets, easing, springs, keyframes, the profile and the steady clock are in
 <!-- example: examples/readme/visuals.ts -->
 
 ```ts
-import { createEngine } from '@kieranklaassen/live-mix'
+import { createEngine } from '@kieranklaassen/kkfonie-studio'
 import {
   type FollowedStroke,
   VisualDesk,
@@ -633,7 +642,7 @@ import {
   createEar,
   emptyVisualSet,
   showVisuals,
-} from '@kieranklaassen/live-mix/visuals'
+} from '@kieranklaassen/kkfonie-studio/visuals'
 
 // A piece's visuals are plain data, stored with the piece: here a globe of
 // dots for the whole of it, and trails over what it draws.
@@ -697,7 +706,7 @@ flowchart TB
     LLM["AI agents<br/>tool calls · snapshots"]
     HW["Control surfaces<br/>MIDI · OSC"]
   end
-  subgraph lib["@kieranklaassen/live-mix"]
+  subgraph lib["@kieranklaassen/kkfonie-studio"]
     direction TB
     REACT["<b>./react</b><br/>hooks · styled kit (--lm-* tokens)"]
     AGENT["<b>agent</b><br/>AgentController · tools · intents · rails · snapshot"]
@@ -742,27 +751,27 @@ engine does, but for a strip set before the render, which starts at its value.
 
 ## Entry map
 
-| Import                                      | Contents                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@kieranklaassen/live-mix`                  | `createEngine`, tracks and strips, groups, buses, returns, `Transport`, `Scheduler`, `Clip`, `SampleStore`, `ElementTrack`, `OutputRouter`, master limiter and LUFS meters, node devices and the registry, racks and delay compensation, automation and modulators, `ControlSurface` (MIDI/OSC), `TempoMap`, Camelot, `StretchSource`, render/stems/WAV/recorder, the score (`ScoreDocument`, `loadScore`, `renderScore`), `Session` (grid), `AgentController`                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `@kieranklaassen/live-mix/dsp`              | `WasmDevice` host, the C ABI typings, asset resolution, factories and param tables for the stock WASM devices (plate reverb, FDN reverb, StereoWidener, hall reverb, FET limiter, true-peak limiter, SpectralDrifter, Ether, Felt and the [generated ones](./docs/devices-generated.md)), the worklet ducker, `registerStockWasmDevices`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `@kieranklaassen/live-mix/react`            | Headless hooks (`LiveMixProvider`, `useTransport`, `useTrack`, `useMeter`, `useDevice`, `useSession`, `useControlSurface`, …) and the styled kit (`Knob`, `Fader`, `Meter`, `TransportBar`, `MixerView`, `DevicePanel`, `DeviceChainView`, `TimelineView`, `GridView`, …); `react` is an optional peer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `@kieranklaassen/live-mix/react/styles.css` | The kit's default theme (JAXA-Zen, `data-lm-theme="dark"`) and component rules; optional — set the `--lm-*` tokens yourself instead                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `@kieranklaassen/live-mix/motion`           | Motion for layers of a picture, from time alone: `resolveLayerMotion` and `motionAt`, the presets (`PRESETS`, `presetPose`), keyframes (`valueAt`, `withKeyframe`), easing (`curveOf`, `bezierOf`), springs (`springValue`, `bounceCurve`), `MotionProfile`, `shutterTimes` for motion blur and `steadyClock`; no dependency and no browser type ([docs/motion.md](./docs/motion.md))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `@kieranklaassen/live-mix/visuals`          | Pictures that follow the music: the model of a piece's visuals (`VisualSet`, `addVisual`, `visualsToJson`, `carryVisualLinks`) with the pedals laid on the picture (`layPedal`, `movePedal`), two hundred and forty-one styles, four bends and sixteen palettes (`VISUAL_STYLES`, `VISUAL_BENDS`, `VISUAL_PALETTES`), the desk that turns a piece and what is heard into a frame (`VisualDesk`, `followedStrokes`, `createEar`) and lays a performance over it (`PerformReading`, `performMoves`), the painting of it (`showVisuals`, `createStage`), the line that carries it to a second screen (`sendVisuals`, `receiveVisuals`), and the scope that measures how far the picture is behind the sound (`SyncScope`, `hearTrace`, `lightOf`); takes nothing from the engine but the JSON types, and needs WebGL 2 only to draw ([docs/visuals.md](./docs/visuals.md)) |
-| `@kieranklaassen/live-mix/pro-ui`           | Pro UI: 104 controls for professional software as web components, for React, Rails and plain HTML: knobs, a timeline, a mixer, menus, panels, undo and help. Its parts have entries of their own (`./pro-ui/numbers`, `press`, `time`, `music`, `picture`, `frame`, `core`), and `./pro-ui/react` has the types for JSX; no dependency and none of the engine ([docs/pro-ui.md](./docs/pro-ui.md))                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `@kieranklaassen/live-mix/testing`          | `MockAudioContext` with an `AudioParam` event recorder, `MockOfflineAudioContext`, `advance`; framework-free                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `@kieranklaassen/live-mix/wam`              | `WamDevice`: WebAudioModules 2.0 plugins as devices (`@webaudiomodules/sdk` + `api` are optional peers)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `@kieranklaassen/live-mix/separation`       | A finished track taken apart: `separateTrack` gives the stems a separator names (four when it names none) and a remainder that add up to the track, `separationTracks` lays the parts on a score as tracks that bounce back to it, `joinSeparators` makes one separator of several, `splitPart` splits a part with a second separator, `createSegmentSeparator` runs a model over a track in one pass or more, and `createHybridModel`, `createWaveformModel` and `createSpectrogramModel` run three kinds of model through the ONNX runtime and session a host hands in; the library imports no runtime and ships no model ([docs/separation.md](./docs/separation.md))                                                                                                                                                                                                |
-| `@kieranklaassen/live-mix/analysis`         | What a stretch of sound measures: `Measurer` takes one or two channels a chunk at a time and `measure` a whole buffer; a `Measurement` holds integrated, momentary and short-term loudness, the loudness range, true and sample peak, crest factor, the level in seven bands for the sound, its mid and its side, width, correlation and DC offset, each a number or null; plain arrays, no Web Audio ([docs/analysis.md](./docs/analysis.md))                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `@kieranklaassen/live-mix/headless`         | The engine with no browser: `checkPiece`, `renderPiece` and `reportPiece` for a piece of music written as one document, with five ready chains for its mix (`MIX_PRESETS`), `readRecipe` and `renderSound` for a sound effect, with the 236 that ship (`RECIPES`), `sheetOf`, `sheetText` and `midiOf` for the notes of a piece as text and as a MIDI file, `bounceScore` for a score, `HEADLESS_TOOLS` and `callTool` with which a language model makes and measures these and the sound of a game, and `HeadlessContext`, the offline audio context that all of it renders on ([docs/headless.md](./docs/headless.md), [docs/pieces.md](./docs/pieces.md), [docs/sound-recipes.md](./docs/sound-recipes.md), [docs/report.md](./docs/report.md))                                                                                                                      |
-| `@kieranklaassen/live-mix/library`          | A person's own sounds, on the bytes of their files: `decodeSound` and `readSoundHeader` read one, `hearSound` says what it is (its family, loop or not, tempo, key, note), `SoundLibrary` keeps them and finds them by words, `planFit` and `fitLoop` bring a loop to another tempo and key, `readInstrumentFile` reads what a sampler has written ([docs/sound-library.md](./docs/sound-library.md))                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `@kieranklaassen/live-mix/game`             | The sound of a game: `createGameAudio` plays a bank of sounds with variations and limits, music that follows a state, stings, ambience, rooms, dials and speech, `readBank` says what is wrong in one, `SPACES` has the places a room can be ([docs/game-audio.md](./docs/game-audio.md))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `@kieranklaassen/live-mix/node`             | The engine in Node. Importing it is what lets the engine read its own files from disk; `Pool` renders on every core, `nodeHost` is what the tools work with at a computer, `DiskLibrary` keeps the folders of a person's sounds, `serveStdio` serves the tools to a client of the Model Context Protocol. The program `live-mix` is made of these ([docs/mcp.md](./docs/mcp.md))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `@kieranklaassen/live-mix/native`           | `NativeDevice`: VST3 and Audio Unit plug-ins as devices, in a desktop shell that runs the plug-in host (`native/host`, built with JUCE); `NativeHostClient`, registry helpers, stand-ins for plug-ins a machine lacks ([docs/native.md](./docs/native.md)); `NativeLink`, `LinkAudioSender` and `LinkAudioReceiver`: Ableton Link tempo, beat and start/stop sync and Link Audio both ways through the same host ([docs/link.md](./docs/link.md))                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `@kieranklaassen/live-mix/native/shell`     | Node helpers for that shell: build the host, start it, stop it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `@kieranklaassen/live-mix/worklets/*`       | Raw worklet bundles (`wasm-device`, `ducker`, `meter`, `recorder`, `link-tap`, `link-audio`, `link-source`, `link-receive`, …), for consumers that prefer explicit `?url` imports                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `@kieranklaassen/live-mix/wasm/*`           | Raw `.wasm` artefacts, same reason                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Import                                            | Contents                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@kieranklaassen/kkfonie-studio`                  | `createEngine`, tracks and strips, groups, buses, returns, `Transport`, `Scheduler`, `Clip`, `SampleStore`, `ElementTrack`, `OutputRouter`, master limiter and LUFS meters, node devices and the registry, racks and delay compensation, automation and modulators, `ControlSurface` (MIDI/OSC), `TempoMap`, Camelot, `StretchSource`, render/stems/WAV/recorder, the score (`ScoreDocument`, `loadScore`, `renderScore`), `Session` (grid), `AgentController`                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `@kieranklaassen/kkfonie-studio/dsp`              | `WasmDevice` host, the C ABI typings, asset resolution, factories and param tables for the stock WASM devices (plate reverb, FDN reverb, StereoWidener, hall reverb, FET limiter, true-peak limiter, SpectralDrifter, Ether, Felt and the [generated ones](./docs/devices-generated.md)), the worklet ducker, `registerStockWasmDevices`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `@kieranklaassen/kkfonie-studio/react`            | Headless hooks (`LiveMixProvider`, `useTransport`, `useTrack`, `useMeter`, `useDevice`, `useSession`, `useControlSurface`, …) and the styled kit (`Knob`, `Fader`, `Meter`, `TransportBar`, `MixerView`, `DevicePanel`, `DeviceChainView`, `TimelineView`, `GridView`, …); `react` is an optional peer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `@kieranklaassen/kkfonie-studio/react/styles.css` | The kit's default theme (JAXA-Zen, `data-lm-theme="dark"`) and component rules; optional — set the `--lm-*` tokens yourself instead                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `@kieranklaassen/kkfonie-studio/motion`           | Motion for layers of a picture, from time alone: `resolveLayerMotion` and `motionAt`, the presets (`PRESETS`, `presetPose`), keyframes (`valueAt`, `withKeyframe`), easing (`curveOf`, `bezierOf`), springs (`springValue`, `bounceCurve`), `MotionProfile`, `shutterTimes` for motion blur and `steadyClock`; no dependency and no browser type ([docs/motion.md](./docs/motion.md))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `@kieranklaassen/kkfonie-studio/visuals`          | Pictures that follow the music: the model of a piece's visuals (`VisualSet`, `addVisual`, `visualsToJson`, `carryVisualLinks`) with the pedals laid on the picture (`layPedal`, `movePedal`), two hundred and forty-one styles, four bends and sixteen palettes (`VISUAL_STYLES`, `VISUAL_BENDS`, `VISUAL_PALETTES`), the desk that turns a piece and what is heard into a frame (`VisualDesk`, `followedStrokes`, `createEar`) and lays a performance over it (`PerformReading`, `performMoves`), the painting of it (`showVisuals`, `createStage`), the line that carries it to a second screen (`sendVisuals`, `receiveVisuals`), and the scope that measures how far the picture is behind the sound (`SyncScope`, `hearTrace`, `lightOf`); takes nothing from the engine but the JSON types, and needs WebGL 2 only to draw ([docs/visuals.md](./docs/visuals.md)) |
+| `@kieranklaassen/kkfonie-studio/pro-ui`           | Pro UI: 104 controls for professional software as web components, for React, Rails and plain HTML: knobs, a timeline, a mixer, menus, panels, undo and help. Its parts have entries of their own (`./pro-ui/numbers`, `press`, `time`, `music`, `picture`, `frame`, `core`), and `./pro-ui/react` has the types for JSX; no dependency and none of the engine ([docs/pro-ui.md](./docs/pro-ui.md))                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `@kieranklaassen/kkfonie-studio/testing`          | `MockAudioContext` with an `AudioParam` event recorder, `MockOfflineAudioContext`, `advance`; framework-free                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `@kieranklaassen/kkfonie-studio/wam`              | `WamDevice`: WebAudioModules 2.0 plugins as devices (`@webaudiomodules/sdk` + `api` are optional peers)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `@kieranklaassen/kkfonie-studio/separation`       | A finished track taken apart: `separateTrack` gives the stems a separator names (four when it names none) and a remainder that add up to the track, `separationTracks` lays the parts on a score as tracks that bounce back to it, `joinSeparators` makes one separator of several, `splitPart` splits a part with a second separator, `createSegmentSeparator` runs a model over a track in one pass or more, and `createHybridModel`, `createWaveformModel` and `createSpectrogramModel` run three kinds of model through the ONNX runtime and session a host hands in; the library imports no runtime and ships no model ([docs/separation.md](./docs/separation.md))                                                                                                                                                                                                |
+| `@kieranklaassen/kkfonie-studio/analysis`         | What a stretch of sound measures: `Measurer` takes one or two channels a chunk at a time and `measure` a whole buffer; a `Measurement` holds integrated, momentary and short-term loudness, the loudness range, true and sample peak, crest factor, the level in seven bands for the sound, its mid and its side, width, correlation and DC offset, each a number or null; plain arrays, no Web Audio ([docs/analysis.md](./docs/analysis.md))                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `@kieranklaassen/kkfonie-studio/headless`         | The engine with no browser: `checkPiece`, `renderPiece` and `reportPiece` for a piece of music written as one document, with five ready chains for its mix (`MIX_PRESETS`), `readRecipe` and `renderSound` for a sound effect, with the 236 that ship (`RECIPES`), `sheetOf`, `sheetText` and `midiOf` for the notes of a piece as text and as a MIDI file, `bounceScore` for a score, `HEADLESS_TOOLS` and `callTool` with which a language model makes and measures these and the sound of a game, and `HeadlessContext`, the offline audio context that all of it renders on ([docs/headless.md](./docs/headless.md), [docs/pieces.md](./docs/pieces.md), [docs/sound-recipes.md](./docs/sound-recipes.md), [docs/report.md](./docs/report.md))                                                                                                                      |
+| `@kieranklaassen/kkfonie-studio/library`          | A person's own sounds, on the bytes of their files: `decodeSound` and `readSoundHeader` read one, `hearSound` says what it is (its family, loop or not, tempo, key, note), `SoundLibrary` keeps them and finds them by words, `planFit` and `fitLoop` bring a loop to another tempo and key, `readInstrumentFile` reads what a sampler has written ([docs/sound-library.md](./docs/sound-library.md))                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `@kieranklaassen/kkfonie-studio/game`             | The sound of a game: `createGameAudio` plays a bank of sounds with variations and limits, music that follows a state, stings, ambience, rooms, dials and speech, `readBank` says what is wrong in one, `SPACES` has the places a room can be ([docs/game-audio.md](./docs/game-audio.md))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `@kieranklaassen/kkfonie-studio/node`             | The engine in Node. Importing it is what lets the engine read its own files from disk; `Pool` renders on every core, `nodeHost` is what the tools work with at a computer, `DiskLibrary` keeps the folders of a person's sounds, `serveStdio` serves the tools to a client of the Model Context Protocol. The program `kkfonie-studio` is made of these ([docs/mcp.md](./docs/mcp.md))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `@kieranklaassen/kkfonie-studio/native`           | `NativeDevice`: VST3 and Audio Unit plug-ins as devices, in a desktop shell that runs the plug-in host (`native/host`, built with JUCE); `NativeHostClient`, registry helpers, stand-ins for plug-ins a machine lacks ([docs/native.md](./docs/native.md)); `NativeLink`, `LinkAudioSender` and `LinkAudioReceiver`: Ableton Link tempo, beat and start/stop sync and Link Audio both ways through the same host ([docs/link.md](./docs/link.md))                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `@kieranklaassen/kkfonie-studio/native/shell`     | Node helpers for that shell: build the host, start it, stop it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `@kieranklaassen/kkfonie-studio/worklets/*`       | Raw worklet bundles (`wasm-device`, `ducker`, `meter`, `recorder`, `link-tap`, `link-audio`, `link-source`, `link-receive`, …), for consumers that prefer explicit `?url` imports                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `@kieranklaassen/kkfonie-studio/wasm/*`           | Raw `.wasm` artefacts, same reason                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 ## Browser support and iOS
 
@@ -907,7 +916,7 @@ are pinned).
 ## License
 
 [MIT](./LICENSE). Some parts come from other people's code. An app that ships
-Live Mix has to carry this licence and [their notices](./THIRD-PARTY-NOTICES.md).
+Kkfonie Studio has to carry this licence and [their notices](./THIRD-PARTY-NOTICES.md).
 
 Many comments and notes name `kkfonie` as the place that a device's code comes
 from. It is another repository of Kieran Klaassen, who owns this one, and it is

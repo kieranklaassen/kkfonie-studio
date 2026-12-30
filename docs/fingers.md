@@ -34,7 +34,7 @@ note and a velocity, `move` with an axis and a value, and `up`. `playFingers`
 hands them to an instrument or to an instrument track:
 
 ```ts
-import { MpeReader, playFingers } from '@kieranklaassen/live-mix'
+import { MpeReader, playFingers } from '@kieranklaassen/kkfonie-studio'
 
 const reader = new MpeReader()
 input.onmidimessage = ({ data }) => playFingers(track, reader.read(data))

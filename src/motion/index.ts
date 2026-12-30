@@ -1,5 +1,5 @@
 /**
- * `@kieranklaassen/live-mix/motion` — motion for layers of a picture: how a
+ * `@kieranklaassen/kkfonie-studio/motion` — motion for layers of a picture: how a
  * layer arrives, leaves and moves between, as plain functions of time
  * (docs/motion.md).
  *
@@ -13,7 +13,7 @@
  * with it. `src/motion/__tests__/purity.test.ts` and `tsconfig.motion.json`
  * hold it to that.
  *
- * @module live-mix/motion
+ * @module kkfonie-studio/motion
  */
 
 export {

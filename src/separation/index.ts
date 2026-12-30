@@ -1,5 +1,5 @@
 /**
- * `@kieranklaassen/live-mix/separation`: a finished track as the stems a
+ * `@kieranklaassen/kkfonie-studio/separation`: a finished track as the stems a
  * separator names and a remainder, and those parts laid on a score as tracks
  * that bounce back to the track. A separator that names none answers the four
  * stems. Separators are joined into one, a part is split by a second
@@ -14,7 +14,7 @@
  * tracks are made on the page, where there is an `AudioBuffer` to keep a
  * part in.
  *
- * @module live-mix/separation
+ * @module kkfonie-studio/separation
  */
 
 export { separateTrack } from './separate'

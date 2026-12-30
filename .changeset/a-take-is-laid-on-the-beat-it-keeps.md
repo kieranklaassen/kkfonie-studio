@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A person's recordings go into a piece with less written by hand. A cut takes `"tight"`, which lays

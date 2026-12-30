@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A hundred effect chains for every pack: 2,500 more chains, fetched apart from the bank.

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Devices that cost less: nine more rest when there is nothing left to hear, and the mixer EQ's analysis takes a third of the time. `spectral-drifter` and `felt-piano` wake where their drift stopped, so a render with a rest in it can differ from before. **Breaking:** a Faust device of your own, built on `cpp/faust/common/faust_device.h`, has to say after how many seconds of silence it rests, as the second argument of `FaustDevice<Dsp, IdleHoldSeconds>`; with one argument it no longer compiles.

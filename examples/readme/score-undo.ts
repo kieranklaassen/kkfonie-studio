@@ -4,7 +4,7 @@ import {
   loadScore,
   renderScore,
   wavBlob,
-} from '@kieranklaassen/live-mix'
+} from '@kieranklaassen/kkfonie-studio'
 
 const engine = createEngine({ context: new AudioContext() })
 

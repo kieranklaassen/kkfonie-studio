@@ -36,7 +36,7 @@ import { Store } from './store'
 
 /** How to open a library. */
 export interface LibraryOptions {
-  /** The folder that live-mix keeps its own files in: `LIVE_MIX_HOME` or `~/.live-mix` unless given. */
+  /** The folder that kkfonie-studio keeps its own files in: `LIVE_MIX_HOME` or `~/.live-mix` unless given. */
   readonly home?: string
   /** Who hears and opens the files: threads of its own unless given. */
   readonly workers?: Workers

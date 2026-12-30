@@ -208,7 +208,7 @@ function describeMissingProcessor(error: unknown, name: string): unknown {
   if (kind !== 'InvalidStateError') return error
   return new Error(
     `live-mix: "${name}" is not registered in this AudioContext; ` +
-      'await loadCleanupProcessor(ctx) from @kieranklaassen/live-mix/dsp before creating a WorkletCleanup',
+      'await loadCleanupProcessor(ctx) from @kieranklaassen/kkfonie-studio/dsp before creating a WorkletCleanup',
     { cause: error },
   )
 }

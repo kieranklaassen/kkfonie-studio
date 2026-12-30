@@ -4,8 +4,8 @@
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
-import { callTool, HEADLESS_TOOLS } from '@kieranklaassen/live-mix/headless'
-import { nodeHost } from '@kieranklaassen/live-mix/node'
+import { callTool, HEADLESS_TOOLS } from '@kieranklaassen/kkfonie-studio/headless'
+import { nodeHost } from '@kieranklaassen/kkfonie-studio/node'
 
 // What is made is kept under `out`. A call waits for as long as its work takes.
 const host = await nodeHost({ out: join(homedir(), 'live-mix'), waitMs: Infinity })

@@ -1,8 +1,8 @@
 // What a game plays and what it drops, asked with no page, as a test asks it.
 // Nothing sounds: the context is a stand-in, and the time is moved by hand.
 
-import { createGameAudio } from '@kieranklaassen/live-mix/game'
-import { asAudioContext, createMockOfflineContext } from '@kieranklaassen/live-mix/testing'
+import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'
+import { asAudioContext, createMockOfflineContext } from '@kieranklaassen/kkfonie-studio/testing'
 
 const bank = { sounds: { step: { sound: 'footstep-snow', gap: 0.2 } } }
 const context = asAudioContext(createMockOfflineContext({ sampleRate: 48_000, length: 480_000 }))

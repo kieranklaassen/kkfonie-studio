@@ -1,9 +1,9 @@
 // Serves the built site (site/dist) under its base path, for the browser tests and for a look
 // at the build as it will be published:
 //
-//   node scripts/serve.mjs [port]        # http://localhost:4321/live-mix/
+//   node scripts/serve.mjs [port]        # http://localhost:4321/kkfonie-studio/
 //
-// The base path is SITE_BASE, '/live-mix' when unset: the same variable the build reads. With
+// The base path is SITE_BASE, '/kkfonie-studio' when unset: the same variable the build reads. With
 // SITE_ONLY_LESSON set it serves that lesson's own build (site/.lesson/<id>) at that lesson's port.
 import fs from 'node:fs'
 import http from 'node:http'

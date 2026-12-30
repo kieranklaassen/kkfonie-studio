@@ -28,7 +28,7 @@ export const CHANGE = '"change": {…}'
 export const changeTo = (name: string): string => nextOf(name, CHANGE)
 
 /**
- * What there is to know of a report that another live-mix has written, which
+ * What there is to know of a report that another kkfonie-studio has written, which
  * can be silent of what is found today. Nothing where it is of this one, and
  * where nobody knows of which it is.
  */
@@ -39,7 +39,7 @@ export const olderReport = (
   isSameIfSaid(its, liveMix)
     ? []
     : [
-        `Its report is that of live-mix ${its}, and this is ${liveMix}: ${asCall({ from: name, change: {} })} makes it anew, with what is known today.`,
+        `Its report is that of kkfonie-studio ${its}, and this is ${liveMix}: ${asCall({ from: name, change: {} })} makes it anew, with what is known today.`,
       ]
 
 /** A work for a program: where it is, and all that was measured of it. */

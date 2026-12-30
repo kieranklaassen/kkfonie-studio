@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 The report of a piece and its check for wrong notes are right in more places. A wrong note that lasts for one beat is told wherever it stands, and low thirds are judged by the height that is heard where an instrument is tuned by an octave. A clap and a kick that are both a person's own recordings no longer count as one voice, so a clap that the kick covers is told. A change to a piece of a recording is offered only where it can be made, and `read_notes` writes out strokes that fit no usual step.

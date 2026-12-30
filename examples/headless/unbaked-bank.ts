@@ -2,8 +2,8 @@
 // sound out of its recipe. This is for whoever is still writing the bank. A game
 // that ships has files, which are there sooner and leave the page alone.
 
-import { createGameAudio, type SoundSource } from '@kieranklaassen/live-mix/game'
-import { issueLine, readRecipe, renderSound } from '@kieranklaassen/live-mix/headless'
+import { createGameAudio, type SoundSource } from '@kieranklaassen/kkfonie-studio/game'
+import { issueLine, readRecipe, renderSound } from '@kieranklaassen/kkfonie-studio/headless'
 
 const bank = {
   sounds: {

@@ -11,9 +11,9 @@ import { type Unread } from './records'
 export function whyUnread({ path, why }: Unread): string {
   switch (why) {
     case 'newer':
-      return `"${path}" was written by a newer live-mix, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.`
+      return `"${path}" was written by a newer kkfonie-studio, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.`
     case 'broken':
-      return `"${path}" cannot be understood: it is no record of live-mix, or was cut off. Take it away or mend it, then ask again.`
+      return `"${path}" cannot be understood: it is no record of kkfonie-studio, or was cut off. Take it away or mend it, then ask again.`
     case 'closed':
       return `"${path}" cannot be read: the system does not allow it. See that this program may read it, then ask again.`
   }

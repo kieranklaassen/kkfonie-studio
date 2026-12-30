@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Eight more preset packs bring the packs to twenty-five and 2,500 presets. Four piano presets of the packs have the piano's own room or its sympathetic strings turned off, which cost too much together. **Breaking:** two presets of the bank have another id. `solina-hall` is `ensemble-strings-hall` and `ebow-octave-line` is `sustained-octave-line`, and a host that stored an old id needs the new one.

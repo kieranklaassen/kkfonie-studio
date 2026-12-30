@@ -135,21 +135,21 @@ describe('records on a disk', () => {
     await writeFile(join(home, path), text)
     expect(await records.all('verdicts')).toEqual([{ name: 'b', record: { number: 2 } }])
     await expect(records.get('verdicts', 'a')).rejects.toThrow(
-      `"${join(home, path)}" cannot be understood: it is no record of live-mix, or was cut off. Take it away or mend it, then ask again.`,
+      `"${join(home, path)}" cannot be understood: it is no record of kkfonie-studio, or was cut off. Take it away or mend it, then ask again.`,
     )
     // It can be kept again, and then all is well.
     await records.keep('verdicts', 'a', { number: 3 })
     expect(await records.get('verdicts', 'a')).toEqual({ number: 3 })
   })
 
-  it('leave what a newer live-mix wrote alone', async () => {
+  it('leave what a newer kkfonie-studio wrote alone', async () => {
     const records = diskRecords(home)
     await records.keep('profiles', 'a', { number: 1 })
     const path = await only('profiles')
     const newer = JSON.stringify({ version: 2, name: 'a', record: { other: true } })
     await writeFile(path, newer)
     expect(await records.all('profiles')).toEqual([])
-    const said = `"${path}" was written by a newer live-mix, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.`
+    const said = `"${path}" was written by a newer kkfonie-studio, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.`
     await expect(records.get('profiles', 'a')).rejects.toThrow(said)
     await expect(records.keep('profiles', 'a', {})).rejects.toThrow(said)
     expect(await readFile(path, 'utf8')).toBe(newer)

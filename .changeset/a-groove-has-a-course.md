@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 The skill `make-music` has a new page, `arranging`: what comes when in a groove, from the first bar to the last, with one whole piece of two minutes as its example. Its pages `grooves`, `layers`, `styles`, `checking` and `mastering` say more of a groove too, such as how the drums lie, who holds a tone over the bass, and how far the biggest section stands over the others. `music_guide` answers with the same pages.
@@ -10,4 +10,4 @@ The skill `make-music` has a new page, `arranging`: what comes when in a groove,
 - **`styles` has one kind more, dark and driving from 124 to 132 beats a minute.** Slow dusty beats open with chords that ring, and no longer with a noise alone.
 - **`checking` and `mastering` say what holds of a groove and not of a story.** Its biggest section stands 1 dB over the others and opens at the top, and the bass is the highest of its balance.
 - **What the report tells by now stands where it is asked for**: peaks that were not held down, a knock that peaks over the rest, what a kick rings on after a move of its kit, a tune whose notes are nearly plain sines, a low note let go under the last chord, and a kept version that is checked anew.
-- **Every skill says how to ask what a tool takes**, as in `live-mix help make-music`.
+- **Every skill says how to ask what a tool takes**, as in `kkfonie-studio help make-music`.

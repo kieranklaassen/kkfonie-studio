@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A report tells when all of a sound lies on one side. `one_sided` is told of a piece, of a sound effect, of a file and of a stretch of one, where one side lies 6 dB or more under the other or has nothing on it. In a piece it names the parts that make it so, and says whether that is their `pan`, a `pan` that moves or what they play. It comes with the change that puts them in the middle: a `pan` of 0, the move taken out, or the effect `utility` with a `width` of 0, which takes the place of a `utility` or a `stereo-widener` that the part has already. In a sound effect it is the `width` of each layer that plays a recording, and `stereo-widener` where none does. Where there are as many effects as there can be, no change is named, and the words say to put it in the place of one of them. A sound effect that its own recipe puts on a side is not told of, nor is a rehearsal of a game, where things stand where they stand.

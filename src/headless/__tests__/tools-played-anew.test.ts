@@ -180,7 +180,7 @@ describe('what is only known of all that is played', () => {
   })
 })
 
-it('says nothing where another live-mix made one of them, which can hear the same file otherwise', () => {
+it('says nothing where another kkfonie-studio made one of them, which can hear the same file otherwise', () => {
   const its = (take: string, liveMix?: string): Its => ({ parts: TAKE, plays: { take }, liveMix })
   expect(named(its('a 1'), its('b 1', '1.1.0'))).toEqual(NOT_SAID)
   expect(unnamed(its('a 1'), its('b 1', '1.1.0'))).toEqual(NOT_SAID)

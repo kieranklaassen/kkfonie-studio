@@ -46,7 +46,7 @@ export function serveStdio(
 ): Promise<void> {
   const send = (message: McpMessage): void => {
     const code = message.error?.code
-    if (code !== undefined) log.write(`live-mix: ${IN_A_LOG[code]} (${code})\n`)
+    if (code !== undefined) log.write(`kkfonie-studio: ${IN_A_LOG[code]} (${code})\n`)
     output.write(`${JSON.stringify(message)}\n`)
   }
   const server = mcpServer(options, send)

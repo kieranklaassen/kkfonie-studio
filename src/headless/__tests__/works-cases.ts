@@ -30,7 +30,7 @@ const reportOf = (title: string): Report => ({
   },
 })
 
-/** The live-mix that the works here are made by. */
+/** The kkfonie-studio that the works here are made by. */
 export const LIVE_MIX = '0.1.0'
 
 /** A work of this title. Its number stands in its document and tells it from the others. */

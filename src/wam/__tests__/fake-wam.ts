@@ -239,7 +239,7 @@ export function defineFakeWam(config: FakeWamConfig): FakeWamConstructor {
   const descriptor: WamDescriptor = {
     identifier: config.identifier,
     name: config.name,
-    vendor: config.vendor ?? 'live-mix tests',
+    vendor: config.vendor ?? 'kkfonie-studio tests',
     version: '1.0.0',
     apiVersion: '2.0.0',
     thumbnail: '',

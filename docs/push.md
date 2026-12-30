@@ -1,16 +1,16 @@
 # Ableton Push 2 and Push 3
 
-live-mix can drive an Ableton Push: read its pads, buttons,
+kkfonie-studio can drive an Ableton Push: read its pads, buttons,
 encoders and touch strip, light its LEDs in your colours, and draw on its
 display. This is the device layer. What a pad or an encoder _does_ is the
 app's business (ambient-live's Push script is the worked example).
 
-|               | Module                             | Runs over |
-| ------------- | ---------------------------------- | --------- |
-| `PushDevice`  | `src/core/control/push`            | Web MIDI  |
-| `PushDisplay` | `src/core/control/push`            | WebUSB    |
-| pad layouts   | `pushPadPitches`, `pushPadPitch`   | pure      |
-| `VirtualPush` | `@kieranklaassen/live-mix/testing` | nothing   |
+|               | Module                                   | Runs over |
+| ------------- | ---------------------------------------- | --------- |
+| `PushDevice`  | `src/core/control/push`                  | Web MIDI  |
+| `PushDisplay` | `src/core/control/push`                  | WebUSB    |
+| pad layouts   | `pushPadPitches`, `pushPadPitch`         | pure      |
+| `VirtualPush` | `@kieranklaassen/kkfonie-studio/testing` | nothing   |
 
 ## Is the protocol open?
 
@@ -60,7 +60,12 @@ pass both.
 ## Quick start
 
 ```ts
-import { PushDevice, PushDisplay, findPushPorts, pushPadPitches } from '@kieranklaassen/live-mix'
+import {
+  PushDevice,
+  PushDisplay,
+  findPushPorts,
+  pushPadPitches,
+} from '@kieranklaassen/kkfonie-studio'
 
 const access = await navigator.requestMIDIAccess({ sysex: true })
 const ports = findPushPorts(access)
@@ -198,7 +203,7 @@ browser's MIDI access and `navigator.usb`, plays the hands, and shows what a
 device would show:
 
 ```ts
-import { VirtualPush } from '@kieranklaassen/live-mix/testing'
+import { VirtualPush } from '@kieranklaassen/kkfonie-studio/testing'
 
 const push = new VirtualPush({ model: 3 })
 const device = new PushDevice(findPushPorts(push.midiAccess())!)

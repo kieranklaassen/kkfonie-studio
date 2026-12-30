@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Score format 2 and score bouncing (U33): `tempo` (TempoMap segments, kept in

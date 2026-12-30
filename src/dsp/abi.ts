@@ -1,4 +1,4 @@
-// The live-mix WASM device ABI as seen from TypeScript. Mirrors
+// The kkfonie-studio WASM device ABI as seen from TypeScript. Mirrors
 // cpp/common/device_api.h: every device module exports exactly these symbols,
 // and the worklet host (worklets/wasm-device.processor.ts) is device-agnostic.
 //

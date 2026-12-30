@@ -1,4 +1,4 @@
-// The public surface of `@kieranklaassen/live-mix`: every symbol a consumer
+// The public surface of `@kieranklaassen/kkfonie-studio`: every symbol a consumer
 // (ambient-live, Breathwork Live's SectionPlaylist) imports from the root
 // entry must be present. A named export list in src/index.ts can silently drop
 // a symbol; this pins the ones the adopters rely on.

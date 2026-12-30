@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Ninety-five packs about one thing in music, a hundred presets each: 9,500 presets beside the 2,500

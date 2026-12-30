@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 The descriptions of `aurora`, `chord-harp`, `ladder-bass`, `lattice`, `phaser`, `rotary`, `swarm-reverb`, `swell`,

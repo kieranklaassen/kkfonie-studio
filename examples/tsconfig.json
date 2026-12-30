@@ -3,20 +3,20 @@
   "compilerOptions": {
     "types": ["node", "vite/client"],
     "paths": {
-      "@kieranklaassen/live-mix": ["../src/index.ts"],
-      "@kieranklaassen/live-mix/dsp": ["../src/dsp/index.ts"],
-      "@kieranklaassen/live-mix/react": ["../src/react/index.ts"],
-      "@kieranklaassen/live-mix/react/styles.css": ["../src/react/styles.css"],
-      "@kieranklaassen/live-mix/motion": ["../src/motion/index.ts"],
-      "@kieranklaassen/live-mix/visuals": ["../src/visuals/index.ts"],
-      "@kieranklaassen/live-mix/testing": ["../src/testing/index.ts"],
-      "@kieranklaassen/live-mix/wam": ["../src/wam/index.ts"],
-      "@kieranklaassen/live-mix/separation": ["../src/separation/index.ts"],
-      "@kieranklaassen/live-mix/analysis": ["../src/analysis/index.ts"],
-      "@kieranklaassen/live-mix/headless": ["../src/headless/index.ts"],
-      "@kieranklaassen/live-mix/library": ["../src/library/index.ts"],
-      "@kieranklaassen/live-mix/game": ["../src/game/index.ts"],
-      "@kieranklaassen/live-mix/node": ["../src/node/index.ts"]
+      "@kieranklaassen/kkfonie-studio": ["../src/index.ts"],
+      "@kieranklaassen/kkfonie-studio/dsp": ["../src/dsp/index.ts"],
+      "@kieranklaassen/kkfonie-studio/react": ["../src/react/index.ts"],
+      "@kieranklaassen/kkfonie-studio/react/styles.css": ["../src/react/styles.css"],
+      "@kieranklaassen/kkfonie-studio/motion": ["../src/motion/index.ts"],
+      "@kieranklaassen/kkfonie-studio/visuals": ["../src/visuals/index.ts"],
+      "@kieranklaassen/kkfonie-studio/testing": ["../src/testing/index.ts"],
+      "@kieranklaassen/kkfonie-studio/wam": ["../src/wam/index.ts"],
+      "@kieranklaassen/kkfonie-studio/separation": ["../src/separation/index.ts"],
+      "@kieranklaassen/kkfonie-studio/analysis": ["../src/analysis/index.ts"],
+      "@kieranklaassen/kkfonie-studio/headless": ["../src/headless/index.ts"],
+      "@kieranklaassen/kkfonie-studio/library": ["../src/library/index.ts"],
+      "@kieranklaassen/kkfonie-studio/game": ["../src/game/index.ts"],
+      "@kieranklaassen/kkfonie-studio/node": ["../src/node/index.ts"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx", "../src/visuals/glsl.d.ts"]

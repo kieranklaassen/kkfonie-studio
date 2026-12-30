@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 The plug-in host scans in a process of its own, so a crash in a scan leaves the host, and what is loaded in it, running, and the scan goes on. A plug-in that crashes, that waits for 10 seconds without using the processor (`idle`) or that takes longer than 120 seconds (`timeout`) is left out and listed in `crashed`. A scan with `rescan: true` tries it again.

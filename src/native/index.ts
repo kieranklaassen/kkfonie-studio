@@ -1,5 +1,5 @@
 /**
- * `@kieranklaassen/live-mix/native` — VST3 and Audio Unit plug-ins as devices,
+ * `@kieranklaassen/kkfonie-studio/native` — VST3 and Audio Unit plug-ins as devices,
  * and Ableton Link.
  *
  * A browser cannot load a native plug-in, so this entry talks to the plug-in
@@ -16,7 +16,7 @@
  * as a Link Audio channel, and `LinkAudioReceiver` plays a channel a peer
  * sends, on the beat. docs/link.md is the guide.
  *
- * @module live-mix/native
+ * @module kkfonie-studio/native
  */
 
 export {

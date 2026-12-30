@@ -1,8 +1,8 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
-Releases go to the public npm registry: `npm install @kieranklaassen/live-mix@latest`,
+Releases go to the public npm registry: `npm install @kieranklaassen/kkfonie-studio@latest`,
 with no token and no line in `.npmrc`. Before, the package was set up for GitHub Packages,
 where one test version lies, with the number 0.2.0, that gets no successor.
 **Breaking:** an `.npmrc` that sends the scope `@kieranklaassen` to `npm.pkg.github.com` has

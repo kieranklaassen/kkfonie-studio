@@ -234,7 +234,7 @@ try {
   })
   // As a shell starts it, so it has to be a script that may be run and says what runs it.
   // Its library is one of its own, not that of whoever runs this.
-  const command = join(installed, pkg.bin['live-mix'])
+  const command = join(installed, pkg.bin['kkfonie-studio'])
   const place = { cwd: app, env: { ...process.env, LIVE_MIX_HOME: join(dir, 'home') } }
   const program = (...args) =>
     execFileSync(command, args, {
@@ -244,20 +244,20 @@ try {
   const said = program('--version')
   const [released, build] = said.split('+')
   if (released !== pkg.version || !readFileSync('dist/.made-of', 'utf8').startsWith(build || '-')) {
-    throw new Error(`check-pack: live-mix --version says ${said}`)
+    throw new Error(`check-pack: kkfonie-studio --version says ${said}`)
   }
   const piece = {
     ...{ title: 'Try', tempo: 120, parts: { keys: { sound: 'felt-piano', effects: ['tape'] } } },
     sections: { A: { bars: 1, play: { keys: 'C4:4' } } },
   }
   const made = program('make-music', JSON.stringify({ piece }))
-  if (!made.startsWith('try@1 is made.')) throw new Error(`check-pack: live-mix says ${made}`)
+  if (!made.startsWith('try@1 is made.')) throw new Error(`check-pack: kkfonie-studio says ${made}`)
   // The folder of that piece is a small one of sounds, and the server finds what was read there.
   const read = program('add-sounds', 'folder=live-mix/try')
-  if (!read.includes(', with 1 sound.')) throw new Error(`check-pack: live-mix says ${read}`)
+  if (!read.includes(', with 1 sound.')) throw new Error(`check-pack: kkfonie-studio says ${read}`)
   const asked = { name: 'find_sounds', arguments: { text: 'try', from: 'library' } }
   const found = await answerOf(command, place, asked)
-  if (!found.includes('"try@1"')) throw new Error(`check-pack: live-mix mcp says ${found}`)
+  if (!found.includes('"try@1"')) throw new Error(`check-pack: kkfonie-studio mcp says ${found}`)
 
   if (to !== undefined) {
     mkdirSync(to, { recursive: true })
@@ -298,7 +298,7 @@ async function answerOf(command, place, call) {
     server.stdin.end()
   }
   const [code, signal] = await ended
-  if (code !== 0) throw new Error(`check-pack: live-mix mcp ended with ${code ?? signal}`)
+  if (code !== 0) throw new Error(`check-pack: kkfonie-studio mcp ended with ${code ?? signal}`)
   return answer
 }
 

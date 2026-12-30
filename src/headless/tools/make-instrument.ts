@@ -429,7 +429,7 @@ async function answered(
     // One that is there and stays as it is.
     const looked = base?.name === asked && changed.length === 0 ? base : undefined
     const head = looked
-      ? `${looked.called} was checked anew, by what live-mix knows today, and nothing was kept: it is ${size}.`
+      ? `${looked.called} was checked anew, by what kkfonie-studio knows today, and nothing was kept: it is ${size}.`
       : `${quoted(asked)} would be ${size}. It was only checked, and nothing was kept: the same call without "check" makes it.`
     const away = looked ? await awaySaid(library, looked.entry.id, leftBy(rejected)) : []
     // One that is not kept has no id that a part could play it by where its name is another's.

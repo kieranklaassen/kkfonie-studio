@@ -1266,7 +1266,7 @@ that no line strikes it out.
 ## Looking at the page
 
 ```sh
-cd site && pnpm dev                                # http://localhost:4321/live-mix/
+cd site && pnpm dev                                # http://localhost:4321/kkfonie-studio/
 node scripts/look.mjs lessons/compression/         # what a headless browser finds, and pictures
 node scripts/look.mjs lessons/compression/ --width 390 --play --set threshold=-40
 LESSONS=compression npx playwright test tests/browser/lessons.spec.ts --workers=1

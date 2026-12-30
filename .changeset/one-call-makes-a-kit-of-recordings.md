@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 One call makes an instrument out of recordings. The tool `make_instrument` takes the drums of a kit,

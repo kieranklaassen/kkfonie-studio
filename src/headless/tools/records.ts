@@ -25,7 +25,7 @@ export interface KeptRecord {
 export interface Unread {
   /** Where it lies. */
   readonly path: string
-  /** Whether a newer live-mix wrote it, it was cut off or is no record, or this program may not open it. */
+  /** Whether a newer kkfonie-studio wrote it, it was cut off or is no record, or this program may not open it. */
   readonly why: 'newer' | 'broken' | 'closed'
 }
 

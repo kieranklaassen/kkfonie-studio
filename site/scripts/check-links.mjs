@@ -2,7 +2,7 @@
 // nowhere: a page that is not there, a file that is not there, a heading that is not on the
 // page. Links out to other sites are counted and not fetched.
 //
-//   node scripts/check-links.mjs [folder]     # site/dist, served under SITE_BASE ('/live-mix')
+//   node scripts/check-links.mjs [folder]     # site/dist, served under SITE_BASE ('/kkfonie-studio')
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'

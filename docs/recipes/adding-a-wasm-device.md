@@ -149,7 +149,7 @@ it. A changeset (`patch`) names the device.
 ## 7. Use it
 
 ```ts
-import { createTiltEq } from '@kieranklaassen/live-mix/dsp'
+import { createTiltEq } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const tilt = await createTiltEq(engine.context, { params: { tilt: 2 } })
 music.strip.addInsert(tilt)

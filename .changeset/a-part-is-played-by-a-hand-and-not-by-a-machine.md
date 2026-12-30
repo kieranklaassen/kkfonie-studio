@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A piece can say `performing`, and then a hand plays its parts. The highest note of a stroke carries

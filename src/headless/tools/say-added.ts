@@ -111,8 +111,8 @@ function newSaid({ read, known, again = 0, changed = 0, anew = 0 }: LibraryFound
         ]),
     ...files(
       again,
-      'has not changed and was read again, since an older live-mix had read it in another way.',
-      'have not changed and were read again, since an older live-mix had read them in another way.',
+      'has not changed and was read again, since an older kkfonie-studio had read it in another way.',
+      'have not changed and were read again, since an older kkfonie-studio had read them in another way.',
     ),
     ...(known === 0 ? [] : [`${known} ${known === 1 ? 'was' : 'were'} known already.`]),
   ]

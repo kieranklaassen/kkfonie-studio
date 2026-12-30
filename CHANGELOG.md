@@ -1,4 +1,4 @@
-# @kieranklaassen/live-mix
+# @kieranklaassen/kkfonie-studio
 
 ## 0.2.1
 

@@ -1,6 +1,6 @@
 # The command line and the MCP server
 
-The program `live-mix` has two doors. A person or a script types a tool and its
+The program `kkfonie-studio` has two doors. A person or a script types a tool and its
 arguments. A program that has a language model in it starts the same tools as a
 server of the Model Context Protocol (MCP) and lets the model call them. Both get
 the same answer in the same words.
@@ -12,7 +12,7 @@ is called.
 The shortest thing that works, in a terminal:
 
 ```sh
-live-mix make-sound from=owl
+kkfonie-studio make-sound from=owl
 ```
 
 ```
@@ -34,22 +34,22 @@ A change to it is sent as {"from": "owl@1", "change": {…}}.
 And for a client of the protocol, the command it starts:
 
 ```sh
-live-mix mcp
+kkfonie-studio mcp
 ```
 
 The places of files are shortened on this page. All else is as it was printed.
 
 ## The command line
 
-| Command                       | What it does                                                         |
-| ----------------------------- | -------------------------------------------------------------------- |
-| `live-mix <tool> <arguments>` | Calls a tool. Its name is written with dashes or with underscores    |
-| `live-mix help`               | Says what the program is, which tools it has and how they are called |
-| `live-mix help <tool>`        | Says what a tool does and what each of its arguments is              |
-| `live-mix mcp`                | Serves the tools to a client over the standard input and output      |
-| `live-mix --version`          | Prints the version, and after a plus sign which build of it this is  |
+| Command                             | What it does                                                         |
+| ----------------------------------- | -------------------------------------------------------------------- |
+| `kkfonie-studio <tool> <arguments>` | Calls a tool. Its name is written with dashes or with underscores    |
+| `kkfonie-studio help`               | Says what the program is, which tools it has and how they are called |
+| `kkfonie-studio help <tool>`        | Says what a tool does and what each of its arguments is              |
+| `kkfonie-studio mcp`                | Serves the tools to a client over the standard input and output      |
+| `kkfonie-studio --version`          | Prints the version, and after a plus sign which build of it this is  |
 
-`live-mix` alone prints the help as well. So does `live-mix tool help`: the word `tool`
+`kkfonie-studio` alone prints the help as well. So does `kkfonie-studio tool help`: the word `tool`
 in front of a command says nothing and is passed over, and `help` can stand behind the
 name of a tool as well as in front of it.
 
@@ -57,21 +57,21 @@ name of a tool as well as in front of it.
 
 They can be written in four ways, all of which make the same call here:
 
-| How                                       | Example                                                       |
-| ----------------------------------------- | ------------------------------------------------------------- |
-| Each by itself, as `name=value`           | `live-mix make-sound from=owl change='{"seconds":3}'`         |
-| One JSON object                           | `live-mix make-sound '{"from":"owl","change":{"seconds":3}}'` |
-| The path of a file with that object in it | `live-mix make-sound longer.json`                             |
-| The object over the standard input        | `cat longer.json \| live-mix make-sound -`                    |
+| How                                       | Example                                                             |
+| ----------------------------------------- | ------------------------------------------------------------------- |
+| Each by itself, as `name=value`           | `kkfonie-studio make-sound from=owl change='{"seconds":3}'`         |
+| One JSON object                           | `kkfonie-studio make-sound '{"from":"owl","change":{"seconds":3}}'` |
+| The path of a file with that object in it | `kkfonie-studio make-sound longer.json`                             |
+| The object over the standard input        | `cat longer.json \| kkfonie-studio make-sound -`                    |
 
 The four are not mixed. An object, a file or `-` holds all the arguments, and only
 options can stand beside it. Where it is a piece, a sound recipe or a bank by itself, that is
 read as the `piece`, the `sound` or the `bank` of the call, and the answer says so.
 
 Where a tool asks for one text, or for a list of texts, that can stand in front by itself, as
-what the tool is asked about: `live-mix measure-audio kick.wav`, `live-mix music-guide movement`,
-`live-mix describe-sounds owl`. Others can follow it by their names:
-`live-mix measure-audio kick.wav to=4`. A name that ends in `.json`, and a file that begins as
+what the tool is asked about: `kkfonie-studio measure-audio kick.wav`, `kkfonie-studio music-guide movement`,
+`kkfonie-studio describe-sounds owl`. Others can follow it by their names:
+`kkfonie-studio measure-audio kick.wav to=4`. A name that ends in `.json`, and a file that begins as
 JSON does, are read as the arguments all the same.
 
 With `name=value` the tool says what a value is read as:
@@ -81,8 +81,8 @@ With `name=value` the tool says what a value is read as:
 - An object or a list is JSON, or the path of a file with nothing but that in it:
   `change=shorter.json`, where the file has `{"seconds":1.5}`. One word is a list of one:
   `sounds=owl`. Several are written as a list: `sounds='["owl","kick"]'`.
-- A name alone is `true`: `live-mix make-sound from=owl change='{"seconds":3}' check`.
-- `null` is null: `live-mix label-sound "Closed hat" rejected=null person` says for you
+- A name alone is `true`: `kkfonie-studio make-sound from=owl change='{"seconds":3}' check`.
+- `null` is null: `kkfonie-studio label-sound "Closed hat" rejected=null person` says for you
   that a sound called "Closed hat" can be used again after it was turned down. It has to be
   a sound of [your own library](./sound-library.md), and a new library has none.
 
@@ -124,7 +124,7 @@ than that ends it on its way, so give it more, or let it run in the background.
 When the program ends, so does all it had running. What was written for a piece, a
 sound effect or a rehearsal is not lost with it: it is kept as a draft before anything
 is made of it, the first line on the standard error says so, and
-`live-mix make-music from=first-light@draft` goes on from it. A change that is sent while
+`kkfonie-studio make-music from=first-light@draft` goes on from it. A change that is sent while
 another draft of its title was never made is not kept, and no line says that it is. A
 bake keeps no draft and needs none: what it had made by then is in the folder of the
 game, and the same command makes the rest.
@@ -132,22 +132,22 @@ game, and the same command makes the rest.
 ### When a command is wrong
 
 ```sh
-live-mix make-sound form=owl
-live-mix make-musik
-live-mix make-sound '{"from":"owl"'
-live-mix make-sound from=owl --outt songs
+kkfonie-studio make-sound form=owl
+kkfonie-studio make-musik
+kkfonie-studio make-sound '{"from":"owl"'
+kkfonie-studio make-sound from=owl --outt songs
 ```
 
 ```
 make_sound was not run:
 - "form" is not a known property. Was "from" meant?
-live-mix: There is no tool "make-musik". Was "make-music" meant? "live-mix help" names all there are.
-live-mix: What was given is no JSON: Expected ',' or '}' after property value in JSON at position 13 (line 1 column 14). In a shell JSON stands between single quotes. With an apostrophe in it, it is best put in a file.
-live-mix: There is no option "--outt". Was "--out" meant? The arguments of a tool are written without dashes, as name=value.
+kkfonie-studio: There is no tool "make-musik". Was "make-music" meant? "kkfonie-studio help" names all there are.
+kkfonie-studio: What was given is no JSON: Expected ',' or '}' after property value in JSON at position 13 (line 1 column 14). In a shell JSON stands between single quotes. With an apostrophe in it, it is best put in a file.
+kkfonie-studio: There is no option "--outt". Was "--out" meant? The arguments of a tool are written without dashes, as name=value.
 ```
 
 The first exits with 1 and the others with 2. A word that is near the name of no tool, as
-in `live-mix sing`, is answered with all the tools, each with what it is for.
+in `kkfonie-studio sing`, is answered with all the tools, each with what it is for.
 
 ## The server
 
@@ -160,12 +160,12 @@ Give the client this:
 | What            | Value                                                                                                                 |
 | --------------- | --------------------------------------------------------------------------------------------------------------------- |
 | The transport   | stdio                                                                                                                 |
-| The command     | `live-mix`, or its whole path: `/home/you/live-mix-program/node_modules/.bin/live-mix`                                |
+| The command     | `kkfonie-studio`, or its whole path: `/home/you/live-mix-program/node_modules/.bin/kkfonie-studio`                    |
 | Its arguments   | `mcp`, and `--out` with a folder where `~/live-mix` is not where you want the files: `mcp --out ~/songs`              |
 | Its environment | Nothing. `LIVE_MIX_HOME` moves the library of your own sounds, and what is kept of your word, away from `~/.live-mix` |
 
 Two things go wrong at this step. A client that was not started from a terminal may
-not find `live-mix`, because the `PATH` of your terminal is not its own: then give
+not find `kkfonie-studio`, because the `PATH` of your terminal is not its own: then give
 the whole path. And the official client libraries hand on `HOME`, `PATH` and a few
 more variables and nothing else, so `LIVE_MIX_HOME` has to stand in the client's own
 settings.
@@ -186,7 +186,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 
 const client = new Client({ name: 'my-program', version: '1.0.0' })
 await client.connect(
-  new StdioClientTransport({ command: 'live-mix', args: ['mcp', '--out', './made'] }),
+  new StdioClientTransport({ command: 'kkfonie-studio', args: ['mcp', '--out', './made'] }),
 )
 const { tools } = await client.listTools()
 console.log(tools.map(({ name }) => name).join(', '))
@@ -228,7 +228,7 @@ from mcp import StdioServerParameters
 from mcp.client.client import Client
 from mcp.client.stdio import stdio_client
 
-SERVER = StdioServerParameters(command="live-mix", args=["mcp", "--out", "./made"])
+SERVER = StdioServerParameters(command="kkfonie-studio", args=["mcp", "--out", "./made"])
 
 
 async def how_far(done, total, said):
@@ -258,7 +258,7 @@ cat > ask.jsonl <<'EOF'
 {"jsonrpc":"2.0","method":"notifications/initialized"}
 {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"find_sounds","arguments":{"text":"owl","kind":"recipe","limit":1}}}
 EOF
-(cat ask.jsonl; sleep 6) | live-mix mcp
+(cat ask.jsonl; sleep 6) | kkfonie-studio mcp
 ```
 
 The second line that comes back is:
@@ -271,7 +271,7 @@ The second line that comes back is:
     "content": [
       {
         "type": "text",
-        "text": "What comes with Live Mix:\n- owl: sound effect (creatures), 1.9 s, plays D2 to D6. An owl hoots twice in a forest at night.\n\nA part plays one with {\"sound\":\"owl\"}. make_sound makes another of a sound effect: {\"from\":\"owl\"}. describe_sounds has all that is known of any."
+        "text": "What comes with Kkfonie Studio:\n- owl: sound effect (creatures), 1.9 s, plays D2 to D6. An owl hoots twice in a forest at night.\n\nA part plays one with {\"sound\":\"owl\"}. make_sound makes another of a sound effect: {\"from\":\"owl\"}. describe_sounds has all that is known of any."
       }
     ],
     "isError": false
@@ -289,7 +289,7 @@ until it is 60 dB under, which is the 2.3 s at the top of this page.
 A client gets tools and nothing else: no resources and no prompts. With the first
 answer it gets `instructions`, a few sentences on what the tools are for, which a
 client hands to its model. They send it to `music_guide` first, which has the
-pages of [skills/](https://github.com/kieranklaassen/live-mix/tree/main/skills): how a
+pages of [skills/](https://github.com/kieranklaassen/kkfonie-studio/tree/main/skills): how a
 piece gets its idea, how it is written, mixed and checked, what each kind of a sound
 effect takes, and how the sound of a whole game is made.
 
@@ -457,7 +457,7 @@ Each has a message in whole sentences. The standard error gets one line for it, 
 nothing in it of what the client sent:
 
 ```
-live-mix: a request was not put as it should be (-32602)
+kkfonie-studio: a request was not put as it should be (-32602)
 ```
 
 ### Limits
@@ -483,8 +483,8 @@ folder for what is made:
 // A server of its own with a choice of the tools: all but those that go to the
 // network, and with everything kept in one folder.
 
-import { HEADLESS_TOOLS, TOOL_INSTRUCTIONS } from '@kieranklaassen/live-mix/headless'
-import { nodeHost, serveStdio } from '@kieranklaassen/live-mix/node'
+import { HEADLESS_TOOLS, TOOL_INSTRUCTIONS } from '@kieranklaassen/kkfonie-studio/headless'
+import { nodeHost, serveStdio } from '@kieranklaassen/kkfonie-studio/node'
 
 const [, , out = 'live-mix'] = process.argv
 const host = await nodeHost({ out })
@@ -504,7 +504,7 @@ await host.close()
 | `tools`                  | Any of `HEADLESS_TOOLS`, and tools of your own of the type `HeadlessTool`                                                                                  |
 | `host`                   | What they stand on: [`nodeHost`](./headless.md#the-tools-as-functions)                                                                                     |
 | `instructions`           | What a client is told once of all of them                                                                                                                  |
-| `version`                | Told to the client beside the name `live-mix`                                                                                                              |
+| `version`                | Told to the client beside the name `kkfonie-studio`                                                                                                        |
 | `input`, `output`, `log` | Together, as a second argument: a stream of bytes to read, one for the protocol alone, and one for a line on each error. The standard streams unless given |
 
 The promise it gives settles when the first of the streams ends. It does not close the

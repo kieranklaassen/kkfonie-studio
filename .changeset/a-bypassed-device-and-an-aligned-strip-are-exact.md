@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A device the score marks bypassed passes its input from the first sample of a bounce, where it was still working or crossing over, if its factory reads the new `bypass` of `DeviceCreateOptions`. Those of a rack, a plug-in, `convolver-reverb` and `ducker` do not. A strip that `engine.alignLatency()` delays plays to the last sample of its sound, whose end could be missing. In a test, the `scheduleSnapshot()` of a score with a bypassed node device lacks its two ramps, so a stored one differs.

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Push: a third MIDI port under the device's name is no longer taken for the Push, and the stand-in can be plugged back in.

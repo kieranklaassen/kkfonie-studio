@@ -14,7 +14,7 @@
 //   sfz                  an instrument in the file of a sampler
 //   sfz Mine/Bowls.sfz   the same at this place among the sounds of the person, so that
 //                        what comes behind it on the page can play it by its name
-//   sh                   what is typed, where all of it is `live-mix`
+//   sh                   what is typed, where all of it is `kkfonie-studio`
 //
 // A block that is not run says why, in one of the words of `NOT_RUN` at its
 // end: `sh install`. Whatever else a block says is a mistake, and so is one
@@ -390,7 +390,7 @@ class Desk {
   private async type(text: string): Promise<Wrong> {
     for (const line of text.trimEnd().split('\n')) {
       const [program, ...args] = typedIn(line)
-      if (program !== 'live-mix') {
+      if (program !== 'kkfonie-studio') {
         return `${quoted(line)} is not run here, so the block says why at its end, as in "sh install"`
       }
       const [stdout, stderr] = [new PassThrough(), new PassThrough()]
@@ -424,7 +424,7 @@ export async function problemsIn(page: string, before = ''): Promise<string[]> {
     if (wrong !== undefined) problems.push(`line ${block.line}, "${block.says}": ${wrong}`)
   }
   const known = new Set([
-    ...['live-mix', ...OF_SPLICE, ...desk.names],
+    ...['kkfonie-studio', ...OF_SPLICE, ...desk.names],
     ...Object.keys({ ...PROBLEMS, ...REMARKS, ...UNSEEN }),
     ...catalogueEntries().map(({ id }) => id),
     ...namesIn(JSON.stringify([...TOOLS.values()])),

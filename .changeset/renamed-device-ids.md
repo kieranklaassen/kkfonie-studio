@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Three stock devices have another id, since each carried a maker's or a product's name: `dattorro` is `plate-reverb`, `zita-rev1` is `hall-reverb`, `limiter-1176` is `fet-limiter`. What was saved under an old id loads the same device. **Breaking:** in `./dsp` the old exports and `.wasm` files are gone. Write `createPlateReverb`, `createHallReverb`, `createFetLimiter`, `PLATE_REVERB_*`, `HALL_REVERB_*`, `FET_LIMITER_*`, and `plate-reverb.wasm`, `hall-reverb.wasm`, `fet-limiter.wasm`.

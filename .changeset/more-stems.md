@@ -1,8 +1,8 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
-`@kieranklaassen/live-mix/separation` takes a track apart into as many stems as a separator names.
+`@kieranklaassen/kkfonie-studio/separation` takes a track apart into as many stems as a separator names.
 `joinSeparators` makes one separator of several, and `splitPart` splits one part further. What is
 written against four stems and a remainder compiles and gives the same samples as before.
 **Breaking:** a stem that a separator answers and does not name is refused, where it was left in the

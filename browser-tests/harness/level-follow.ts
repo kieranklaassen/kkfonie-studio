@@ -6,7 +6,7 @@
 // case renders warm noise through an audio track on a real
 // OfflineAudioContext, edits the clip partway through, and is measured here.
 
-import { renderOffline, type Clip } from '@kieranklaassen/live-mix'
+import { renderOffline, type Clip } from '@kieranklaassen/kkfonie-studio'
 
 const RATE = 48000
 const CLIP_SEC = 9

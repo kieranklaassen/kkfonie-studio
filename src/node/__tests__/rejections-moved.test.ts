@@ -126,7 +126,7 @@ async function byFolders(): Promise<Readonly<Record<'on' | 'out', Record<string,
 const foldersOffered = async (): Promise<readonly string[]> =>
   Object.keys((await byFolders()).on).sort()
 
-/** Keeps all that is rejected in a folder as an earlier live-mix did. */
+/** Keeps all that is rejected in a folder as an earlier kkfonie-studio did. */
 async function keptByEarlier(): Promise<void> {
   const { records } = host
   for (const { name, record } of (await records?.all('rejections')) ?? []) {
@@ -1424,7 +1424,7 @@ describe('a folder that was rejected in two places, and allowed in one of them',
     readonly allow?: string
     /** Whether that is said in the call which rejects them. */
     readonly isAtOnce?: boolean
-    /** Whether an earlier live-mix has kept that. */
+    /** Whether an earlier kkfonie-studio has kept that. */
     readonly isOlder?: boolean
     readonly then: readonly Then[]
   }
@@ -1432,7 +1432,7 @@ describe('a folder that was rejected in two places, and allowed in one of them',
   it.each<Two>([
     ...[false, true].map((isOlder): Two => {
       return {
-        what: `the allowed one is taken out, and named again${isOlder ? ', and an earlier live-mix kept that' : ''}`,
+        what: `the allowed one is taken out, and named again${isOlder ? ', and an earlier kkfonie-studio kept that' : ''}`,
         isOlder,
         then: [
           [['out Copies'], ['Drums/New'], 'Drums/Old'],
@@ -1441,8 +1441,8 @@ describe('a folder that was rejected in two places, and allowed in one of them',
       }
     }),
     {
-      // Of what an earlier live-mix has kept nobody knows where copies of it lay, so that goes by its name.
-      what: 'an earlier live-mix kept that, and the allowed one goes elsewhere while a third one lies where it did all the time',
+      // Of what an earlier kkfonie-studio has kept nobody knows where copies of it lay, so that goes by its name.
+      what: 'an earlier kkfonie-studio kept that, and the allowed one goes elsewhere while a third one lies where it did all the time',
       files: { ...LIKED, 'More/Set': thuds(1, 3), 'More/Own': thuds(10, 12) },
       first: ['add Packs', 'add Mine', 'add More'],
       ...{ ...LIKES, isOlder: true },

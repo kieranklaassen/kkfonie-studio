@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 An install from git takes a minute or two and 2 GB of memory. It took over five minutes and 7.3 GB,

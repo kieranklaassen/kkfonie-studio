@@ -16,7 +16,7 @@ claims to check by ear.
 ## A patch
 
 ```ts
-import { validatePatch, type Patch } from '@kieranklaassen/live-mix'
+import { validatePatch, type Patch } from '@kieranklaassen/kkfonie-studio'
 
 const patch: Patch = {
   id: 'slow-tape-strings', // stable: saved work refers to it
@@ -99,7 +99,7 @@ same audio in Node, in a browser and in CI, which an `OfflineAudioContext`
 does not (instrument notes carry no timestamp there).
 
 ```ts
-import { renderPatch } from '@kieranklaassen/live-mix/dsp'
+import { renderPatch } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const audio = await renderPatch(patch, {
   durationSec: 8,
@@ -206,7 +206,7 @@ import {
   renderPresetPreview,
   renderChainPreview,
   renderFactorySound,
-} from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio/dsp'
 ```
 
 |             | Count | Groups                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -284,7 +284,7 @@ import {
   factoryTranspose,
   renderFactorySound,
   transposeFactorySound,
-} from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio/dsp'
 
 const by = factoryTranspose({ root: 4, mode: 'minor' }) // E minor: -5, the shortest way (5 down to 6 up)
 transposeFactorySound(sound, by).name // "Low drone A" for "Low drone D"
@@ -317,7 +317,7 @@ its bar lines), and it is played at any other tempo by moving the notes:
 nothing is stretched.
 
 ```ts
-import { renderFactorySound, soundAtTempo } from '@kieranklaassen/live-mix/dsp'
+import { renderFactorySound, soundAtTempo } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const audio = await renderFactorySound(sound, { bpm: 96, transpose: by })
 soundAtTempo(sound, 96).durationSec // 5 for a loop of 4 s at 120: as many beats long
@@ -431,7 +431,7 @@ Presets of the kits are in the category `drum`, whose preview (`drum` in
 ## New sounds from a seed
 
 ```ts
-import { generateSound, renderGeneratedSound } from '@kieranklaassen/live-mix/dsp'
+import { generateSound, renderGeneratedSound } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const sound = generateSound({
   seed: 20261002,
@@ -473,7 +473,7 @@ they move more.
 A sound is a recipe, so it can be played once more, differently:
 
 ```ts
-import { describeVariant, renderFactorySound, varySound } from '@kieranklaassen/live-mix/dsp'
+import { describeVariant, renderFactorySound, varySound } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const vary = { seed: 4711, chords: 0.3, speed: 0, pattern: 0.2, touch: 0.25 }
 const audio = await renderFactorySound(sound, { vary, transpose })
@@ -653,7 +653,7 @@ import {
   takeOrder,
   wayTakes,
   waysFor,
-} from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio/dsp'
 
 waysFor(sound) // ['rising', 'there-and-back', …]: the ways with something to play on it
 hasWays(sound) // true: whether it names any, asked no further than the first
@@ -1222,7 +1222,7 @@ import {
   FACTORY_SET_SIZE, // 500, what a pack on the shelf `instruments` holds; its `count` says when it is fewer
   factoryPack,
   loadFactoryPacks, // () => Promise<readonly FactoryPreset[]>
-} from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio/dsp'
 
 const presets = await loadFactoryPacks()
 const mine = presets.filter((preset) => preset.pack === FACTORY_PACKS[0].id)
@@ -1574,7 +1574,7 @@ import {
   FACTORY_PACKS, // each pack says how many sounds it holds: `sounds`, 100 or 0
   loadFactoryPackSounds, // () => Promise<readonly FactorySound[]>
   renderFactorySound,
-} from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio/dsp'
 
 const sounds = await loadFactoryPackSounds()
 const mine = sounds.filter((sound) => sound.pack === FACTORY_PACKS[0].id)
@@ -1682,7 +1682,7 @@ from the code every page loads.
 `pnpm pack:check` holds the build to it: every path a built script resolves
 against itself must land on a file of the tarball, and a device loads its
 module from a copy of the tarball installed in an empty folder. The program
-`live-mix` makes a short piece from the same copy.
+`kkfonie-studio` makes a short piece from the same copy.
 
 ## Pack chains
 
@@ -1696,7 +1696,7 @@ chain of the bank.
 import {
   FACTORY_PACKS, // each pack says how many chains it holds: `chains`, 100
   loadFactoryPackChains, // () => Promise<readonly FactoryChain[]>
-} from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio/dsp'
 
 const chains = await loadFactoryPackChains()
 const mine = chains.filter((chain) => chain.pack === FACTORY_PACKS[0].id)

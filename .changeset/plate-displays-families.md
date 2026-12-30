@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 The stereo effects, the EQs and filters, the drives, the modulation effects and the dynamics have a display on their plates. These 19 devices show what they do to the sound, such as a response over its spectrum, the curve that it is bent by or what is being taken off its level, and most have points to drag. None of them sounds different.

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 What the visuals scatter by chance has moved: leaves, stars, windows and cracks have other places, sizes and colours, since the function of chance under nearly every style has three new numbers. The small marks on the device plates have moved too, since another function scatters them. Three styles show something else as well. The tree in `before-curtain` has two limbs and a longer trunk, the trees in `flock` have two twigs more, and the small figure in `crystal-hall` is dark where still water lies behind it.

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 The five bowed strings have 1,250 ambient presets more: 250 each for the String Section, the Solo

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A source in one channel plays as two alike channels do, in every strip, in a rack's chain and in the utility. It is up to 3.01 dB louder at the centre than it was, and 6.02 dB louder on one side when it is panned hard to it, and whatever is after the pan hears the same: a post-fader send, a meter's tap, a compressor on a group or the master. What was fed two channels plays as it did. Before, a voice in one channel was 3.01 dB louder with a compressor in its chain than without one.

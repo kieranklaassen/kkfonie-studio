@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Each call in an agent's batch is held to the schema of its tool, and a batch with a wrong one fails with `invalid_args` and its place (`ops[1].value`). Before, a level of `null` was set as 0 and answered ok, and a `strip.set` with no `value` made all later moves of that fader fail. With an `Arbiter`, a write that waited behind a hold and landed is undone with its call, and `undo` refuses that call while the write waits. `validateSchema` refuses what JSON cannot carry, which passed for `null`.

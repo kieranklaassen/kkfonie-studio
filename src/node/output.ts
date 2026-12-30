@@ -81,7 +81,7 @@ export class OutputFolder implements Works {
   private readonly shelves: DiskShelves
 
   /**
-   * `version` is that of live-mix, and `now` says when a thing was made. The
+   * `version` is that of kkfonie-studio, and `now` says when a thing was made. The
    * folder itself is made when the first thing is kept in it.
    */
   constructor(

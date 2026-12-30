@@ -13,7 +13,7 @@ pnpm typecheck        # library + the motion entry without the DOM + playground 
 pnpm lint             # eslint + prettier --check (docs/*.md included). In four runs, one after the other: the tests of src/headless, its code, src/dsp, and the rest. In one go they need more memory than Node allows itself
 pnpm dev              # build, and again after each change in src/: the scripts within seconds, then their types
 pnpm build            # the entries and the worklets with esbuild, their types with TypeScript, a copy of the wasm and of styles.css; checks no type: `pnpm typecheck` does
-pnpm pack:check       # pack a tarball and verify every export resolves; optional peers stay out of `.`/`./dsp`/`./testing` and none is bundled; `./motion` imports nothing; Node's own modules stay behind `./node`; installed in an empty folder it renders a patch and a score from a script, and with `live-mix` it makes a piece, reads a folder of sounds and asks the server for one of them
+pnpm pack:check       # pack a tarball and verify every export resolves; optional peers stay out of `.`/`./dsp`/`./testing` and none is bundled; `./motion` imports nothing; Node's own modules stay behind `./node`; installed in an empty folder it renders a patch and a score from a script, and with `kkfonie-studio` it makes a piece, reads a folder of sounds and asks the server for one of them
 pnpm test:native      # C++ device harnesses with the system compiler (CXX=g++ where c++ is a header-less clang)
 pnpm build:wasm       # rebuild src/dsp/wasm/*.wasm (needs Emscripten 4.0.15)
 pnpm build:faust      # regenerate cpp/faust/generated + src/dsp/devices/faust from *.dsp (builds Faust 2.88.0 into tmp/)
@@ -54,7 +54,7 @@ there. After a change to what goes through `ffmpeg`, run them where there is one
 
 ```
 src/
-  index.ts            core entry (@module live-mix)
+  index.ts            core entry (@module kkfonie-studio)
   core/               Engine, tracks, buses, Transport, Scheduler, Clip, SampleStore, OutputRouter, Meter, native devices, stats; wasm-routines.ts puts a few busy loops together as WebAssembly where they run
   core/devices/       Device contract, NodeDevice host + stock node devices, registry, presets, Rack/Chain, Macro maths, pdc
   core/automation/    ParamLane, LaneWriter, Automation loop, modulators, ModMatrix
@@ -91,7 +91,7 @@ src/
   headless/tools/     the tools a language model is given, the same from a terminal and from a server
   library/            a person's own sounds, on the bytes of their files → its own entry: decode/, formats/ (what samplers write), instruments/ (one made of single strokes and notes), hear/ (what its samples alone tell of a sound), playing/ (which notes it plays); judge.ts weighs what the file, the name and the samples say
   game/               the sound of a game in a page: a bank, and what plays it → its own entry
-  node/               what needs Node → its own entry: files, threads (pool), library/ on disk, output/ folder, mcp/ server; cli.ts and command/ are the program live-mix
+  node/               what needs Node → its own entry: files, threads (pool), library/ on disk, output/ folder, mcp/ server; cli.ts and command/ are the program kkfonie-studio
 native/               shell.mjs → ./native/shell; host/ is the plug-in host in C++ (JUCE)
 pro-ui/               Pro UI, a copy of a commit of EveryInc/everycut that is not changed here ([pro-ui.md](./pro-ui.md)) → its own entries, by its own build
 playground/           Vite demo app (not published): score-driven demo, mixer, devices, agent console, grid, bounce
@@ -294,7 +294,7 @@ No npm token is stored anywhere. npm is told once that this workflow, in the env
 job that publishes a short-lived proof of which workflow it is.
 
 Consumers can pin a release, or a commit of `main` as both apps do today
-(`github:kieranklaassen/live-mix#<sha>`). A merge reaches one only when its pin moves.
+(`github:kieranklaassen/kkfonie-studio#<sha>`). A merge reaches one only when its pin moves.
 
 One repository setting has to be on (Settings → Actions → General): **Allow GitHub
 Actions to create and approve pull requests**. Without it the branch
@@ -316,7 +316,7 @@ workflow fail.
    else's, stop here: the package needs another name then.
 
 2. **The environment `npm` at GitHub.** It is made in the
-   [settings of the repository](https://github.com/kieranklaassen/live-mix/settings/environments/new),
+   [settings of the repository](https://github.com/kieranklaassen/kkfonie-studio/settings/environments/new),
    under the name `npm` and with two rules. Under "Required reviewers" enter
    `kieranklaassen` and press "Save protection rules". ("Prevent self-review" beside it
    stays off, since the run comes from Kieran's own merge.) Under "Deployment branches and
@@ -335,8 +335,8 @@ workflow fail.
    ```sh
    npx -y npm@12 config delete @kieranklaassen:registry
    npx -y npm@12 login
-   npx -y npm@12 publish --allow-git=all --ignore-scripts=false github:kieranklaassen/live-mix#<commit>
-   npx -y npm@12 trust github @kieranklaassen/live-mix --repo kieranklaassen/live-mix --file release.yml --env npm --allow-publish
+   npx -y npm@12 publish --allow-git=all --ignore-scripts=false github:kieranklaassen/kkfonie-studio#<commit>
+   npx -y npm@12 trust github @kieranklaassen/kkfonie-studio --repo kieranklaassen/kkfonie-studio --file release.yml --env npm --allow-publish
    ```
 
    The first takes a line out of `.npmrc` that this package asked for until December 2026,
@@ -371,14 +371,14 @@ workflow fail.
    minutes later:
 
    ```sh
-   commit="$(npm view @kieranklaassen/live-mix@0.2.1 gitHead)"
-   gh release create v0.2.1 --repo kieranklaassen/live-mix --title v0.2.1 --notes "The first version on npm." --target "${commit:?npm does not show 0.2.1 yet}"
+   commit="$(npm view @kieranklaassen/kkfonie-studio@0.2.1 gitHead)"
+   gh release create v0.2.1 --repo kieranklaassen/kkfonie-studio --title v0.2.1 --notes "The first version on npm." --target "${commit:?npm does not show 0.2.1 yet}"
    ```
 
 5. **The install lines**, a change that is merged into `main` as any other. It comes before
    the release of step 6, which brings the README and the skills to npm. Every page that
    installs the program from the repository installs the release from then on, with
-   `npm install @kieranklaassen/live-mix@latest`. Without `@latest` npm stays with the
+   `npm install @kieranklaassen/kkfonie-studio@latest`. Without `@latest` npm stays with the
    repository in a folder that has the program from there. What stands beside the lines
    changes too: a release comes built, so it needs neither `--allow-git` nor 2 GB of
    memory, and has no script that npm could block. The places are the README,
@@ -391,15 +391,15 @@ workflow fail.
    starts CI and Site. CI takes about 80 minutes. Nobody pushes to `main` from then until
    the merge, since a push makes the pull request anew and its checks wait again. Merge it
    once both have passed. The merge starts the workflow
-   [`Release`](https://github.com/kieranklaassen/live-mix/actions/workflows/release.yml), and
+   [`Release`](https://github.com/kieranklaassen/kkfonie-studio/actions/workflows/release.yml), and
    some minutes later that run asks for a second approval, the one of the environment `npm`
    ("Review deployments", select `npm`, then "Approve and deploy"). With it the release goes
    out, and the package's page at npm shows the new version.
 
    Where the fourth line of step 3 was typed two days before that approval, or longer ago,
    its entry has expired, and it is made anew first. Log in again with the second line. Then
-   `npx -y npm@12 trust list @kieranklaassen/live-mix` shows the entry,
-   `npx -y npm@12 trust revoke @kieranklaassen/live-mix --id <id>` takes it away, and the
+   `npx -y npm@12 trust list @kieranklaassen/kkfonie-studio` shows the entry,
+   `npx -y npm@12 trust revoke @kieranklaassen/kkfonie-studio --id <id>` takes it away, and the
    fourth line makes it anew. The same helps where the job `publish` has ended with
    `ENEEDAUTH`, which says that npm has no entry for this workflow, or one that has expired
    or names something else: "Re-run failed jobs" goes on then. The entry can also be made

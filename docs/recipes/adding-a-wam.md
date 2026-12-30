@@ -1,7 +1,7 @@
 # Recipe: adding a WAM (WebAudioModules 2.0 plugin)
 
 Third-party browser plugins in the [WAM 2.0](https://www.webaudiomodules.com)
-format load through `@kieranklaassen/live-mix/wam` and become ordinary
+format load through `@kieranklaassen/kkfonie-studio/wam` and become ordinary
 `Device`s: an insert on a strip, a return device, an instrument on an
 `InstrumentTrack`, a score device by URL. The entry is separate on purpose so
 `.` and `./dsp` never depend on the SDK (KD3; `pnpm pack:check` enforces it).
@@ -21,8 +21,8 @@ stays import-safe under SSR; plugins bring their own `WamNode`.
 ## 2. Load one plugin
 
 ```ts
-import { createEngine } from '@kieranklaassen/live-mix'
-import { WamDevice } from '@kieranklaassen/live-mix/wam'
+import { createEngine } from '@kieranklaassen/kkfonie-studio'
+import { WamDevice } from '@kieranklaassen/kkfonie-studio/wam'
 
 const engine = createEngine({ context: new AudioContext() })
 const music = engine.addAudioTrack('music')
@@ -47,8 +47,8 @@ HTTPS or localhost.
 ## 3. Make it a registry device (so every UI lists it)
 
 ```ts
-import { devices } from '@kieranklaassen/live-mix'
-import { registerWamDevice, wamDeviceDescriptor } from '@kieranklaassen/live-mix/wam'
+import { devices } from '@kieranklaassen/kkfonie-studio'
+import { registerWamDevice, wamDeviceDescriptor } from '@kieranklaassen/kkfonie-studio/wam'
 
 // Probe once (instantiates the plugin to read its parameters), register with kind 'wam':
 const kbverb = await registerWamDevice(engine.context, 'https://…/kbverb/index.js')
@@ -70,8 +70,8 @@ dropdowns from `type`/`step`/`choices`), presets work unchanged
 ## 4. Automate and play it
 
 ```ts
-import { ParamLane } from '@kieranklaassen/live-mix'
-import { wamDeviceParam } from '@kieranklaassen/live-mix/wam'
+import { ParamLane } from '@kieranklaassen/kkfonie-studio'
+import { wamDeviceParam } from '@kieranklaassen/kkfonie-studio/wam'
 
 const lane = new ParamLane({
   min: 0,

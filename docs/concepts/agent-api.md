@@ -33,7 +33,12 @@ flowchart TB
 ## One path for every call
 
 ```ts
-import { AgentController, ScoreDocument, createEngine, loadScore } from '@kieranklaassen/live-mix'
+import {
+  AgentController,
+  ScoreDocument,
+  createEngine,
+  loadScore,
+} from '@kieranklaassen/kkfonie-studio'
 
 const engine = createEngine({ context })
 const document = ScoreDocument.parse(json, { devices: engine.devices })

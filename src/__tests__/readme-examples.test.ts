@@ -52,14 +52,14 @@ describe('README examples', () => {
 
   it('embedded blocks import only the public entries', async () => {
     const entries = new Set([
-      '@kieranklaassen/live-mix',
-      '@kieranklaassen/live-mix/dsp',
-      '@kieranklaassen/live-mix/react',
-      '@kieranklaassen/live-mix/react/styles.css',
-      '@kieranklaassen/live-mix/motion',
-      '@kieranklaassen/live-mix/visuals',
-      '@kieranklaassen/live-mix/testing',
-      '@kieranklaassen/live-mix/wam',
+      '@kieranklaassen/kkfonie-studio',
+      '@kieranklaassen/kkfonie-studio/dsp',
+      '@kieranklaassen/kkfonie-studio/react',
+      '@kieranklaassen/kkfonie-studio/react/styles.css',
+      '@kieranklaassen/kkfonie-studio/motion',
+      '@kieranklaassen/kkfonie-studio/visuals',
+      '@kieranklaassen/kkfonie-studio/testing',
+      '@kieranklaassen/kkfonie-studio/wam',
     ])
     for (const example of await codeExamples()) {
       const specifiers = [...example.code.matchAll(/from '([^']+)'|^import '([^']+)'/gm)].map(
@@ -80,7 +80,7 @@ describe('the first piece of music in the README', () => {
     const commands = (await readmeExamples()).filter(({ lang }) => lang === 'sh')
     expect(commands.map(({ path }) => path)).toEqual(['examples/readme/four-chords.json'])
     const [{ path, code }] = commands
-    const [, sent] = /^live-mix make-music '([^']+)'$/.exec(code) ?? []
+    const [, sent] = /^kkfonie-studio make-music '([^']+)'$/.exec(code) ?? []
     const file = JSON.parse(await readFile(new URL(path, root), 'utf8'))
     expect(JSON.parse(sent)).toEqual(file)
 

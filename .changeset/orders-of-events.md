@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A listener that moves the `Transport` while it is told of a change no longer mixes up the order for the others: each hears of the first change before the second, so a host that keeps `change.state` is not left showing "playing" on a paused transport. A start pinned ahead keeps its moment through `setPass`, and `Performer` tells no beat twice after a loop change. While looping, `seek(Infinity)` and `seekElapsed(Infinity)` throw a `RangeError`, where they left the position `NaN`.

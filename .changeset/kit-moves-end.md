@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A move on a `Knob` or a `Fader` always ends: `onChangeEnd` is now called once also where the control leaves the page, is disabled or loses the pointer in the middle of a move. Before, a host kept hold of the parameter. The held mark of a `Meter` with `source` comes down in silence. A display whose drawing throws no longer stops every other on the page, and a chain that is changed during a carry no longer has another device moved. On a panel, Shift and an arrow move a list by a whole choice.

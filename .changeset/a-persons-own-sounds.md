@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A person's own sounds, found by what they are. `DiskLibrary` (`./node`) is handed a folder

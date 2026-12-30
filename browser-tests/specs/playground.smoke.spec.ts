@@ -39,7 +39,7 @@ test.describe('playground smoke', () => {
   test('loads without errors and mounts the app', async ({ page }) => {
     const errors = collectPageErrors(page)
     await page.goto('/playground/dist/index.html')
-    await expect(page).toHaveTitle(/live-mix playground/)
+    await expect(page).toHaveTitle(/kkfonie-studio playground/)
     await expect(page.locator('#root')).not.toBeEmpty()
     await expect(page.getByTestId('mixer')).toBeVisible()
     const strips = await page.locator('[data-testid="mixer"] .lm-strip').count()

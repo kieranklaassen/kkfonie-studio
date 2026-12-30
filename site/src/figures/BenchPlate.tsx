@@ -11,14 +11,14 @@ import {
   isNoteDevice,
   type Device,
   type Engine,
-} from '@kieranklaassen/live-mix'
-import { noteFrequency, registerStockWasmDevices } from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio'
+import { noteFrequency, registerStockWasmDevices } from '@kieranklaassen/kkfonie-studio/dsp'
 import {
   DevicePlate,
   DevicePresetCell,
   LiveMixProvider,
   deviceSkin,
-} from '@kieranklaassen/live-mix/react'
+} from '@kieranklaassen/kkfonie-studio/react'
 import { messageOf } from '../lab/message.ts'
 import { labStore, pagePlayer, useLab } from '../lab/page.ts'
 import { BENCH } from '../lab/store.ts'

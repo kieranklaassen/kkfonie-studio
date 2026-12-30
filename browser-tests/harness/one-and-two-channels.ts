@@ -15,8 +15,8 @@ import {
   renderOffline,
   type AudioTrack,
   type Clip,
-} from '@kieranklaassen/live-mix'
-import { createTruePeakLimiter } from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio'
+import { createTruePeakLimiter } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const RATE = 48000
 const RENDER_SEC = 1

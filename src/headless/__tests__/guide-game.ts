@@ -54,7 +54,7 @@ export function untoldIn(topics: readonly string[], issues: readonly Issue[]): s
 }
 
 /** What the code of a page begins with, which here is handed to it. */
-const IMPORT = "import { createGameAudio } from '@kieranklaassen/live-mix/game'\n"
+const IMPORT = "import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'\n"
 /** Where a page finds the folders of `bake_game_audio`, once they lie beside it. */
 const FOLDERS = '/game_audio/'
 

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 An instrument that `make_instrument` makes of recordings from somebody's own room is in tune, takes

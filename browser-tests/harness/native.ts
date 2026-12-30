@@ -14,7 +14,7 @@ import {
   parseScore,
   serializeScore,
   unloadScore,
-} from '@kieranklaassen/live-mix'
+} from '@kieranklaassen/kkfonie-studio'
 import {
   LinkAudioReceiver,
   LinkAudioSender,
@@ -31,7 +31,7 @@ import {
   type NativeHostAddress,
   type NativeLinkSettings,
   type NativeLinkState,
-} from '@kieranklaassen/live-mix/native'
+} from '@kieranklaassen/kkfonie-studio/native'
 
 const SAMPLE_RATE = 48000
 

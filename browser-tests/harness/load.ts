@@ -5,14 +5,14 @@
 // serve.mjs): cross-origin isolated, where the engine can measure, and plain,
 // where it cannot and must say so.
 
-import { createEngine, type EngineStatsSnapshot } from '@kieranklaassen/live-mix'
+import { createEngine, type EngineStatsSnapshot } from '@kieranklaassen/kkfonie-studio'
 import {
   SHIMMER_DEVICE,
   HALL_REVERB_DEVICE,
   createShimmer,
   createHallReverb,
   type Device,
-} from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio/dsp'
 
 export interface LoadResult {
   isolated: boolean

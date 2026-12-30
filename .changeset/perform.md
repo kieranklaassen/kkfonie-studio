@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Performing a piece: scenes, dials and cues that ride on top of the mix and never write to it.

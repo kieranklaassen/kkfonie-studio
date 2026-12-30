@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A render starts every strip where it is set. A track muted, soloed, turned down, trimmed or panned before a render begins is so from the first sample of the file, and so is the master's level, where a muted track was heard for about the first 60 ms. In a test, the `scheduleSnapshot()` of such a render has `setValueAtTime(value, 0)` in the place of `setTargetAtTime`, so a stored one differs. A live engine is as it was.

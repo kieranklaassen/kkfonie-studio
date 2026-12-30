@@ -59,7 +59,7 @@ A new node device is a param table plus a `build(context)` returning the chain
 and one applier per param:
 
 ```ts
-import { defineNodeDevice, NodeDevice } from '@kieranklaassen/live-mix'
+import { defineNodeDevice, NodeDevice } from '@kieranklaassen/kkfonie-studio'
 
 const TILT = defineNodeDevice({
   id: 'tilt',
@@ -140,8 +140,8 @@ pre-registered; the WASM devices join with one call from `./dsp`; a WAM joins
 after a probe ([wam.md](../wam.md#registry-kind-wam)).
 
 ```ts
-import { devices } from '@kieranklaassen/live-mix'
-import { registerStockWasmDevices, wasmDeviceDescriptor } from '@kieranklaassen/live-mix/dsp'
+import { devices } from '@kieranklaassen/kkfonie-studio'
+import { registerStockWasmDevices, wasmDeviceDescriptor } from '@kieranklaassen/kkfonie-studio/dsp'
 
 registerStockWasmDevices() // plate-reverb, fdn-reverb, stereo-widener, hall-reverb, fet-limiter, ducker, spectral-drifter, ether-reverb, felt-piano
 devices.register(wasmDeviceDescriptor(MY_DEVICE, { name: 'Mine', category: 'reverb' }))
@@ -180,7 +180,7 @@ rack passes audio; `mix` is the rack's dry/wet (linear law, default wet) and
 bypass crossfades to dry. Racks nest.
 
 ```ts
-import { Lfo, createCompressor, createFilter, createRack } from '@kieranklaassen/live-mix'
+import { Lfo, createCompressor, createFilter, createRack } from '@kieranklaassen/kkfonie-studio'
 
 const rack = createRack(engine.context, { name: 'Space' })
 const dry = rack.addChain({ name: 'Dry', gain: 0.8 })

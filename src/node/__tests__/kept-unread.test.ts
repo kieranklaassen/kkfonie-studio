@@ -1,5 +1,5 @@
 // What a person said and turned down, in files that somebody cut off, changed or
-// wrote with a newer live-mix. The tools go on, and say which file it is, by its
+// wrote with a newer kkfonie-studio. The tools go on, and say which file it is, by its
 // whole path, and what to do with it.
 
 import { mkdir, mkdtemp, readdir, readFile, realpath, rm, writeFile } from 'node:fs/promises'
@@ -79,10 +79,10 @@ const within =
     })
   }
 
-const NEWER = 'was written by a newer live-mix, and this one would not understand it.'
+const NEWER = 'was written by a newer kkfonie-studio, and this one would not understand it.'
 const UPDATE = 'Update this one, or name another folder in LIVE_MIX_HOME.'
 const BROKEN =
-  'cannot be understood: it is no record of live-mix, or was cut off. Take it away or mend it, then ask again.'
+  'cannot be understood: it is no record of kkfonie-studio, or was cut off. Take it away or mend it, then ask again.'
 const OUT = 'so what was turned down may come up again'
 
 describe('a rejection that cannot be read', () => {
@@ -101,7 +101,7 @@ describe('a rejection that cannot be read', () => {
     ])
   })
 
-  it('is written over by nobody who cannot say what a newer live-mix meant by it', async () => {
+  it('is written over by nobody who cannot say what a newer kkfonie-studio meant by it', async () => {
     await say({ reject: ['organ'] })
     const path = await changed('rejections', 'instrument', byNewer)
     const before = await readFile(path, 'utf8')
@@ -202,7 +202,7 @@ describe('what a piece is to be read beside, which cannot be read', () => {
     expect(next).toContain(BESIDE)
   })
 
-  it('is not written over where a newer live-mix wrote it', async () => {
+  it('is not written over where a newer kkfonie-studio wrote it', async () => {
     const path = await changed('beside', 'one-bar 1 ', byNewer)
     const before = await readFile(path, 'utf8')
     const next = await told(makeMusic, { from: 'one-bar@1', change: { tempo: 200 } })

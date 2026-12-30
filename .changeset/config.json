@@ -3,7 +3,7 @@
   "changelog": [
     "../scripts/changelog.mjs",
     {
-      "repo": "kieranklaassen/live-mix"
+      "repo": "kieranklaassen/kkfonie-studio"
     }
   ],
   "commit": false,

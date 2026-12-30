@@ -21,7 +21,7 @@ const META = { [VERSION]: '2026-07-28', [CAPABILITIES]: {} }
 /** What each result for one carries. */
 const COMPLETE = {
   resultType: 'complete',
-  _meta: { 'io.modelcontextprotocol/serverInfo': { name: 'live-mix', version: '1.2.3' } },
+  _meta: { 'io.modelcontextprotocol/serverInfo': { name: 'kkfonie-studio', version: '1.2.3' } },
 }
 
 /** A message as a client reads it, with what the tests look at in it. */
@@ -82,7 +82,7 @@ describe('a client that begins with initialize', () => {
     const result = {
       protocolVersion: version,
       capabilities: { tools: {} },
-      serverInfo: { name: 'live-mix', version: '1.2.3' },
+      serverInfo: { name: 'kkfonie-studio', version: '1.2.3' },
       instructions: 'Ask for one thing.',
     }
     expect(sent).toEqual([{ jsonrpc: '2.0', id: 'begin', result }])

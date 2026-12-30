@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Octaves and the Pitch Shifter show the level of the sound on their displays as it plays. Five more displays have points to drag: Depth on the Tremolo and the Chorus, Spread on the Rotary, Bloom on the Spectral Drifter, and Delay with Width on the Stereo Detune. The Tremolo drew Pan upside down: the line now rises towards the "L" when the sound goes left.

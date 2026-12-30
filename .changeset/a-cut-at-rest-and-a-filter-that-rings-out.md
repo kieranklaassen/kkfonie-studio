@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 On a track that joins its clips (`joinClips`), a clip cut in two where its sound is at rest no longer dips to silence at the cut when the second piece comes up over 5 ms. A track's `release(key, seconds)` leaves a voice that is in its tail to finish it, where an edit of the clips in the 5 ms after a clip's end cut that tail dead. A placed voice (`pan`, `lowpassHz` or `spaceDb`) in two channels keeps what its low-pass still rings with when its source ends, which was lost.

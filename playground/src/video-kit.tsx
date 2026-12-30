@@ -7,12 +7,12 @@
 //   ?theme=paper                     any of the kit's themes
 //   ?sheet=1                         with the sheet open
 
-import '@kieranklaassen/live-mix/react/styles.css'
+import '@kieranklaassen/kkfonie-studio/react/styles.css'
 
 import { StrictMode, useState, type CSSProperties } from 'react'
 import { createRoot } from 'react-dom/client'
 
-import { computePeaks } from '@kieranklaassen/live-mix'
+import { computePeaks } from '@kieranklaassen/kkfonie-studio'
 import {
   ChangedMark,
   Check,
@@ -61,7 +61,7 @@ import {
   VideoStroke,
   WhoMark,
   type GlyphKind,
-} from '@kieranklaassen/live-mix/react'
+} from '@kieranklaassen/kkfonie-studio/react'
 
 const query = new URLSearchParams(location.search)
 const theme = query.get('theme') ?? 'graphite'

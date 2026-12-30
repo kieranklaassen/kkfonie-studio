@@ -8,7 +8,13 @@ the grid does is an operation on the score document, so the arrangement view
 shows what the grid played and undo takes a launch back.
 
 ```ts
-import { Session, ScoreDocument, TempoMap, createEngine, loadScore } from '@kieranklaassen/live-mix'
+import {
+  Session,
+  ScoreDocument,
+  TempoMap,
+  createEngine,
+  loadScore,
+} from '@kieranklaassen/kkfonie-studio'
 
 const engine = createEngine({ context })
 const document = ScoreDocument.parse(json, { devices: engine.devices })

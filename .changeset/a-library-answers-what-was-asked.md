@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A search in a person's own sounds brings what was asked for before what only has a word beside it, and finds words that say the same: `plucked violin` brings what is called `pizz`. The first line of an answer names what the library has none of. A library that was read before is searched and labelled this way at once. **Breaking:** in a page, `./library` no longer runs in Safari before 16.4.

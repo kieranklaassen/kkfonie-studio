@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Fifteen more instruments, and a mended release in ten that were there, `organ`, `choir` and `sampler` among them: a key struck again while every voice is busy now releases as Release says, where it was cut off fast. The new ones are `dusk`, `aurora`, `ladder-bass`, `chord-harp`, `guitar`, `acoustic-guitar`, `pedal-steel`, `harp`, `chamber-strings`, `tanpura`, `flute`, `clarinet`, `horns`, `mallets` and `handpan`. None has been listened to: every trait is held by a measurement.

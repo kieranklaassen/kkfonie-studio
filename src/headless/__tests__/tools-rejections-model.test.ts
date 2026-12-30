@@ -393,7 +393,7 @@ describe('a label that says a sound can be used, where something wider was turne
 // --- A library that cannot be told ----------------------------------------------------------------------
 
 describe('a library that cannot be written to', () => {
-  const WHY = 'The folder of the library was written by a newer live-mix. Update this one.'
+  const WHY = 'The folder of the library was written by a newer kkfonie-studio. Update this one.'
   const UNTOLD = `The library itself could not be told: ${WHY} What is kept here counts all the same. Send this again once that is mended, and the library knows it too.`
   const closed = (): void => {
     host = hostOf({

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 The guide's pages on grooves say more of what makes one hollow. One stroke of the figure falls on the

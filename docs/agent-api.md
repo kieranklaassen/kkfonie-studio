@@ -9,7 +9,12 @@ in an audit trail. Breathwork Live's coach is the first consumer; the API
 knows nothing about it beyond the session hooks it fills in.
 
 ```ts
-import { AgentController, ScoreDocument, createEngine, loadScore } from '@kieranklaassen/live-mix'
+import {
+  AgentController,
+  ScoreDocument,
+  createEngine,
+  loadScore,
+} from '@kieranklaassen/kkfonie-studio'
 
 const engine = createEngine({ context })
 const document = ScoreDocument.parse(json, { devices: engine.devices })

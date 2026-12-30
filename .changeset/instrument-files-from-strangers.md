@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 An SFZ or DSPRESET file that is written to take for ever is read in a moment. Names that

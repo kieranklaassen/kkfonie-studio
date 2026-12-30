@@ -7,7 +7,7 @@
 // whole and cut once on a real OfflineAudioContext, and the two files are
 // held against each other here.
 
-import { renderOffline, type Clip } from '@kieranklaassen/live-mix'
+import { renderOffline, type Clip } from '@kieranklaassen/kkfonie-studio'
 
 const RATE = 48000
 const SOUND_SEC = 1

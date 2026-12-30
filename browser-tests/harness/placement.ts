@@ -6,7 +6,7 @@
 // second of noise through an audio track on a real OfflineAudioContext and
 // is measured here.
 
-import { renderOffline, type Clip } from '@kieranklaassen/live-mix'
+import { renderOffline, type Clip } from '@kieranklaassen/kkfonie-studio'
 
 const RATE = 48000
 const CLIP_SEC = 1

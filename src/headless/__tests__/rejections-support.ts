@@ -112,13 +112,13 @@ export async function say(host: ToolHost, said: Said): Promise<string> {
   return [...read.said, ...(await read.keep())].join('\n')
 }
 
-/** What an earlier live-mix did not keep of a folder: the way to each sound in it, for how many of all it stands, and where a copy of it or itself lay. */
+/** What an earlier kkfonie-studio did not keep of a folder: the way to each sound in it, for how many of all it stands, and where a copy of it or itself lay. */
 const SINCE = ['ways', 'counts', 'elsewhere', 'lay', 'part']
 
 /** So many of the sounds in a folder it kept. */
 const HELD_BEFORE = 8
 
-/** A record as an earlier live-mix kept it, with what they allowed in it. Another copy that they allowed was among that. */
+/** A record as an earlier kkfonie-studio kept it, with what they allowed in it. Another copy that they allowed was among that. */
 export function asKeptBefore({ except, twins, ...record }: JsonObject): JsonObject {
   if (!('ways' in record)) throw new Error('it has no folder with sounds')
   const without = ({ holds, ...its }: JsonObject): JsonObject => ({

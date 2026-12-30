@@ -1,6 +1,6 @@
 // A person's own sounds, as the tools work with them. Who keeps them, and
 // where, is the host's: on a computer it is the `DiskLibrary` of
-// `live-mix/node`, which these types are cut to.
+// `kkfonie-studio/node`, which these types are cut to.
 
 import { type SearchResult, type SoundQuery } from '../../library/search'
 import {

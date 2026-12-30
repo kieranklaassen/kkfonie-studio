@@ -51,7 +51,7 @@ pnpm install && pnpm build        # in the root: the site runs the library as bu
 cd site
 pnpm install
 pnpm labs                         # site/labs/*.cpp to site/public/labs/*.wasm
-pnpm dev                          # http://localhost:4321/live-mix/
+pnpm dev                          # http://localhost:4321/kkfonie-studio/
 ```
 
 The labs are built, never committed, so a lesson always runs the engine as it
@@ -79,7 +79,7 @@ holds that lesson and the home page and nothing else
 
 The site's address comes from two variables the build reads: `SITE_URL` (the
 origin, `https://kieranklaassen.github.io` when unset) and `SITE_BASE` (the
-path under it, `/live-mix` when unset; `/` for a domain of its own).
+path under it, `/kkfonie-studio` when unset; `/` for a domain of its own).
 
 ## What a change to the engine does to the site
 
@@ -106,7 +106,7 @@ Pages has to be switched on once, by an owner of the repository:
 
 Until then the workflow passes on `main` and says in a notice that nothing was
 published. After it, the next push to `main` (or a run of the workflow from the
-Actions tab) publishes to `https://kieranklaassen.github.io/live-mix/`.
+Actions tab) publishes to `https://kieranklaassen.github.io/kkfonie-studio/`.
 
 ## A domain
 
@@ -121,7 +121,7 @@ been looked up:
 | Name                 | What it takes                                                      |
 | -------------------- | ------------------------------------------------------------------ |
 | `learn.ambient.town` | Nothing to buy: one record on a domain already owned. The simplest |
-| `live-mix.dev`       | A purchase. The library's own name                                 |
+| `kkfonie-studio.dev` | A purchase. The library's own name                                 |
 | `livemix.audio`      | A purchase. The library's name, and what it is about               |
 | `signalpath.school`  | A purchase. Names the lessons, not the library                     |
 
@@ -129,7 +129,7 @@ The records, at whoever holds the domain's DNS:
 
 - **A sub-domain** (`learn.ambient.town`): one `CNAME` record, name `learn`,
   value `kieranklaassen.github.io`.
-- **A domain of its own** (`live-mix.dev`): four `A` records on the apex,
+- **A domain of its own** (`kkfonie-studio.dev`): four `A` records on the apex,
   `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and
   `185.199.111.153`; four `AAAA` records beside them,
   `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153` and

@@ -1,15 +1,15 @@
 /**
- * `@kieranklaassen/live-mix/headless` — the engine with no browser: a piece of
+ * `@kieranklaassen/kkfonie-studio/headless` — the engine with no browser: a piece of
  * music written as a document, a recipe of a sound effect, a score or a patch
  * to samples, the same ones every time, with a report on what came out and its
  * notes as text and as a MIDI file. And the tools with which a model makes and
  * measures all of it.
  *
  * Nothing here needs Node either. In Node, import
- * `@kieranklaassen/live-mix/node` as well: it reads the library's own files
+ * `@kieranklaassen/kkfonie-studio/node` as well: it reads the library's own files
  * from disk, where `fetch` cannot.
  *
- * @module live-mix/headless
+ * @module kkfonie-studio/headless
  */
 
 export {

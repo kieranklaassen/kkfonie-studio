@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Ableton Link, through the plug-in host: a desktop app that has the host beside its page can join a session in which the programs on a network keep one tempo and beat. A page in a browser tab cannot. `NativeLink` (`./native`) has the tempo, the beat, and start and stop, and `LinkAudioSender` sends the sound of a node into the session. The host holds Ableton's library unless you build the host with `--no-link`. A host binary with that library falls under the GPL, version 2 or later, or under a licence for Link that you hold. Every host binary, with Link or without it, also falls under the terms of JUCE: the AGPLv3, or a JUCE licence that you hold.

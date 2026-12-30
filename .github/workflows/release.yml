@@ -136,7 +136,7 @@ jobs:
       - name: Tag and release
         run: |
           gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes "
-          \`npm install @kieranklaassen/live-mix@$VERSION\`
+          \`npm install @kieranklaassen/kkfonie-studio@$VERSION\`
 
           [What changed]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/v$VERSION/CHANGELOG.md)"
         env:

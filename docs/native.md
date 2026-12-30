@@ -3,7 +3,7 @@
 A browser cannot load a VST3 or an Audio Unit. A desktop application can run a
 small native program next to its page that does, and hand the page's audio to
 it. This is that program (the **plug-in host**, `native/host`, built with JUCE)
-and the entry that talks to it (`@kieranklaassen/live-mix/native`). A hosted
+and the entry that talks to it (`@kieranklaassen/kkfonie-studio/native`). A hosted
 plug-in is a `Device` like the built-in ones: it sits in a strip's inserts or
 on an instrument track, takes `setParam`, appears in the registry, is written
 into a score and renders offline.
@@ -28,7 +28,7 @@ browser loses nothing by ignoring it.
 ## What you need
 
 - **A desktop shell** that starts the host and tells the page where it
-  listens. `@kieranklaassen/live-mix/native/shell` is the Node side of that
+  listens. `@kieranklaassen/kkfonie-studio/native/shell` is the Node side of that
   (build, start, stop); ambient-live's `desktop/` is a complete Electron shell
   in about 250 lines.
 - **A cross-origin isolated page.** The audio bridge shares memory between the
@@ -44,7 +44,7 @@ browser loses nothing by ignoring it.
 ## Building the host
 
 ```sh
-node node_modules/@kieranklaassen/live-mix/native/host/build.mjs --out build/plugin-host
+node node_modules/@kieranklaassen/kkfonie-studio/native/host/build.mjs --out build/plugin-host
 ```
 
 or, from this repository, `pnpm host:build` (which also builds the two test
@@ -60,7 +60,7 @@ Formats: VST3 everywhere, Audio Units on macOS as well.
 From Node:
 
 ```js
-import { buildPluginHost, pluginHostBinaryPath } from '@kieranklaassen/live-mix/native/shell'
+import { buildPluginHost, pluginHostBinaryPath } from '@kieranklaassen/kkfonie-studio/native/shell'
 
 const binary = buildPluginHost({ buildDir: 'build/plugin-host' }) // runs CMake
 pluginHostBinaryPath('build/plugin-host') // where an earlier build put it
@@ -69,7 +69,7 @@ pluginHostBinaryPath('build/plugin-host') // where an earlier build put it
 ## The shell's side
 
 ```js
-import { startPluginHost } from '@kieranklaassen/live-mix/native/shell'
+import { startPluginHost } from '@kieranklaassen/kkfonie-studio/native/shell'
 
 const host = await startPluginHost({ binary, dataDir: join(userData, 'plugin-host') })
 // hand { url: host.url, token: host.token } to the page, then on quit:
@@ -95,7 +95,7 @@ import {
   NativeHostClient,
   findNativeHost,
   scanNativeDevices,
-} from '@kieranklaassen/live-mix/native'
+} from '@kieranklaassen/kkfonie-studio/native'
 
 const address = findNativeHost() // null in a browser tab
 const client = await NativeHostClient.connect(address)
@@ -366,7 +366,7 @@ buffer. Those need a person at a Mac.
 
 ## Testing an application without the host
 
-`@kieranklaassen/live-mix/testing` has `FakePluginHost`: the control protocol
+`@kieranklaassen/kkfonie-studio/testing` has `FakePluginHost`: the control protocol
 over a fake socket, with two plug-ins (`FAKE_REVERB`, `FAKE_SYNTH`) and a
 record of what it was asked. It moves no audio.
 
@@ -439,7 +439,7 @@ The connection closes when the plug-in is unloaded.
 
 ## Licensing
 
-live-mix is MIT. The host is built with JUCE, which has its own terms: the
+kkfonie-studio is MIT. The host is built with JUCE, which has its own terms: the
 **host binary** you build falls under the AGPLv3, or under the JUCE licence
 you hold if you have one. That concerns the binary and distributing it, not
 this package's JavaScript, which contains no JUCE code. Read JUCE's licence

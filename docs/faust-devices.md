@@ -118,7 +118,7 @@ it (`0.5 + 0.5·tanh((|x| − 0.5) / 0.5)`). With output gain at 0 dB nothing
 leaves above 0 dBFS. The knee is a waveshaper without oversampling; it only
 works on what outruns the attack.
 
-From `@kieranklaassen/live-mix/dsp`: `createHallReverb(ctx, options)` and
+From `@kieranklaassen/kkfonie-studio/dsp`: `createHallReverb(ctx, options)` and
 `createFetLimiter(ctx, options)` return a `WasmDevice` over the committed
 artefact, exactly like `createPlateReverb`; `HALL_REVERB_DEVICE` /
 `FET_LIMITER_DEVICE` are the definitions and `HALL_REVERB_PARAMS` /
@@ -178,5 +178,5 @@ together; the CI cache key follows the script's hash.
   its notice go along: it is in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md), beside
   that of the C library in the `.wasm` files.
 - The `.dsp` sources, the shims and the generated C++ and TypeScript are
-  therefore live-mix's and carry the repository's MIT licence. Each generated
+  therefore kkfonie-studio's and carry the repository's MIT licence. Each generated
   header keeps the library credits Faust emits in `metadata()`.

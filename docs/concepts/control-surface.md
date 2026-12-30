@@ -24,7 +24,7 @@ import {
   OscInput,
   controlEventsFromMidi,
   isMapped,
-} from '@kieranklaassen/live-mix'
+} from '@kieranklaassen/kkfonie-studio'
 
 const surface = new ControlSurface({ engine })
 surface.registerDevice('pad-filter', filter) // → { kind: 'device', device: 'pad-filter', param: 'frequency' }

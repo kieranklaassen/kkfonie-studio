@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Twenty-one effects and four instruments for ambient music: the pitch, drive, lo-fi, glitch, looping and reverb devices the library lacked. Each is a spec device on `cpp/kit` with a native test that measures what it claims, six or more presets of its own, a description of every control, and a place in the factory bank. Each was built by one worker and checked by a second. None is an emulation of a product, and none has been listened to: every trait is held by a measurement.

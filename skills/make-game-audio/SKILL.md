@@ -2,7 +2,7 @@
 name: make-game-audio
 description: Makes all the sound of a game, which is music that changes with what happens, ambience, sound effects, stings and spoken lines. It plays that through before there is a game, and bakes it into files from which a game in a web page plays by name. Use it when someone makes a game and wants its music, its sounds or its atmosphere, wants music that follows danger, a place or the time of day, or has pieces and sounds already that are to work together in a game.
 license: MIT
-compatibility: Needs the tools of Live Mix, as an MCP server or as the command live-mix, which runs on Node 22 or newer.
+compatibility: Needs the tools of Kkfonie Studio, as an MCP server or as the command kkfonie-studio, which runs on Node 22 or newer.
 ---
 
 # Make the sound of a game
@@ -18,24 +18,24 @@ Look for `music_guide` among your tools. Its name can have more in front of it. 
 If it is not, try the command. It has every tool by its name, and prints what the tool answers, or with `help` what it takes:
 
 ```sh
-live-mix --version
-live-mix find-sounds text="rain on a roof"
-live-mix help make-music
+kkfonie-studio --version
+kkfonie-studio find-sounds text="rain on a roof"
+kkfonie-studio help make-music
 ```
 
-What is too long for a line goes into a file as JSON: `live-mix make-music piece.json`, where the file holds `{"piece": {…}}`.
+What is too long for a line goes into a file as JSON: `kkfonie-studio make-music piece.json`, where the file holds `{"piece": {…}}`.
 
-A long piece or a whole game takes minutes to make, so give such a command ten of them, or let it run in the background. Where it is ended before it is done, nothing that you wrote is lost: `live-mix make-music from=first-light@draft` goes on from a piece called "First light", and the same bake sent again makes only the rest.
+A long piece or a whole game takes minutes to make, so give such a command ten of them, or let it run in the background. Where it is ended before it is done, nothing that you wrote is lost: `kkfonie-studio make-music from=first-light@draft` goes on from a piece called "First light", and the same bake sent again makes only the rest.
 
 If neither is there, ask the person whether you may install it, and where. It runs on their computer and needs Node 22. The second line builds it from its repository, which takes a minute or two and 2 GB of memory. Give it a folder of its own, outside of any project:
 
 ```sh install
 mkdir live-mix-program && cd live-mix-program && npm init -y
-npm install --allow-git=root github:kieranklaassen/live-mix
-./node_modules/.bin/live-mix --version
+npm install --allow-git=root github:kieranklaassen/kkfonie-studio
+./node_modules/.bin/kkfonie-studio --version
 ```
 
-If npm says that a script of it was blocked, leave that so: it has run by then. From then on type the command with its place, as in the last line, and not `npx live-mix`, which asks npm for a name that is not this program's. If they would rather not, say that you cannot make any sound without it, and stop there.
+If npm says that a script of it was blocked, leave that so: it has run by then. From then on type the command with its place, as in the last line, and not `npx kkfonie-studio`, which asks npm for a name that is not this program's. If they would rather not, say that you cannot make any sound without it, and stop there.
 
 <!-- /getting the tools -->
 
@@ -140,4 +140,4 @@ The folder in the answer is all the game needs. The answer says how much a playe
 
 ## Whose recordings they are
 
-A game hands its files to all who play it, and a sound or a layer that is one bought recording is that recording. Many licences allow it in music, as in a layer of several parts, not by itself. The answer of the bake names each recording from elsewhere but the lines: tell the person which, and pass its words of credit on as they stand. Where nobody knows the terms of one, ask, or put a sound of Live Mix in its place.
+A game hands its files to all who play it, and a sound or a layer that is one bought recording is that recording. Many licences allow it in music, as in a layer of several parts, not by itself. The answer of the bake names each recording from elsewhere but the lines: tell the person which, and pass its words of credit on as they stand. Where nobody knows the terms of one, ask, or put a built-in sound in its place.

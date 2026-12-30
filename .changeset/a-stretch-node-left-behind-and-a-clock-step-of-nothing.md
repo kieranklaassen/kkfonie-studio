@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 `renderOffline`, `renderStems` and `scheduleAhead` refuse a `tickSec` of 0 or less, which hung the page, and one that is not a number, which gave a silent render. A stretch node that could not take its configuration or the channels of its sample drops what it had taken, where a stretch track left another one holding it with every try.

@@ -9,10 +9,10 @@ import { type GameBank } from '../../game/types'
 /** How many names of a kind are told behind the first. */
 const NAMED = 12
 
-const INSTALL = 'npm install --allow-git=root github:kieranklaassen/live-mix'
+const INSTALL = 'npm install --allow-git=root github:kieranklaassen/kkfonie-studio'
 const DEVICE_IMPORTS = [
-  "import { NODE_DEVICES } from '@kieranklaassen/live-mix'",
-  "import { describeStockWasmDevice } from '@kieranklaassen/live-mix/dsp'",
+  "import { NODE_DEVICES } from '@kieranklaassen/kkfonie-studio'",
+  "import { describeStockWasmDevice } from '@kieranklaassen/kkfonie-studio/dsp'",
 ]
 const DEVICE =
   'const device = (id) => describeStockWasmDevice(id) ?? NODE_DEVICES.find((each) => each.id === id)'
@@ -47,7 +47,7 @@ export function gameCode(base: string, bank: GameBank): string {
   const names = (field: 'music' | 'ambience' | 'rooms' | 'dials' | 'stings' | 'lines'): string[] =>
     Object.keys(bank[field] ?? {})
   return [
-    "import { createGameAudio } from '@kieranklaassen/live-mix/game'",
+    "import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'",
     ...(isLive ? DEVICE_IMPORTS : []),
     '',
     `const base = ${text(base)}`,

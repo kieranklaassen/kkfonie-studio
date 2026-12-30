@@ -1,6 +1,6 @@
 # Stem separation
 
-`@kieranklaassen/live-mix/separation` takes a finished track apart: its stems
+`@kieranklaassen/kkfonie-studio/separation` takes a finished track apart: its stems
 and a remainder, the remainder being the track minus every stem. A separator
 says which stems it answers with, and one that says none answers four: vocals,
 drums, bass and other. The parts added together are the track again, to the
@@ -36,7 +36,7 @@ import {
   createHybridModel,
   createSegmentSeparator,
   separateTrack,
-} from '@kieranklaassen/live-mix/separation'
+} from '@kieranklaassen/kkfonie-studio/separation'
 
 const session = await ort.InferenceSession.create(modelBytes, { executionProviders: ['wasm'] })
 const separator = createSegmentSeparator(createHybridModel({ Tensor: ort.Tensor, session }))
@@ -51,8 +51,8 @@ const separation = await separateTrack({ channels, sampleRate }, separator, {
 
 ```ts
 // On the page, where there is an AudioBuffer to keep a part in.
-import { ScoreDocument, createScore, renderScore } from '@kieranklaassen/live-mix'
-import { separationTracks } from '@kieranklaassen/live-mix/separation'
+import { ScoreDocument, createScore, renderScore } from '@kieranklaassen/kkfonie-studio'
+import { separationTracks } from '@kieranklaassen/kkfonie-studio/separation'
 
 const document = new ScoreDocument(createScore())
 const laid = separationTracks(document.score, separation)
@@ -118,7 +118,7 @@ A separator says its stems in `stems`, a list in the order a desk lists them.
 A separator that says none answers the four, in the order of `STEM_NAMES`.
 
 ```ts
-import { partNames, separateTrack, type Separator } from '@kieranklaassen/live-mix/separation'
+import { partNames, separateTrack, type Separator } from '@kieranklaassen/kkfonie-studio/separation'
 
 const separator: Separator<'vocals' | 'accompaniment'> = {
   sampleRate: 44100,
@@ -245,7 +245,7 @@ splitting and the tracks for nothing. The library calls no service and names
 none: this is the interface a host fills.
 
 ```ts
-import { type Channels, type Separator } from '@kieranklaassen/live-mix/separation'
+import { type Channels, type Separator } from '@kieranklaassen/kkfonie-studio/separation'
 
 // The host's own: where the sound is sent, how it is signed in, and how the
 // stems come back are its to write. Nothing of it is in the library.
@@ -482,7 +482,7 @@ one-stem models, a set of models each kept for the one stem it was tuned for,
 and one model's vocals beside another's three.
 
 ```ts
-import { joinSeparators } from '@kieranklaassen/live-mix/separation'
+import { joinSeparators } from '@kieranklaassen/kkfonie-studio/separation'
 
 // One model's drums, bass and other beside another's vocals.
 const joined = joinSeparators([
@@ -528,7 +528,7 @@ part is replaced, in its place, by the second separator's stems in their
 order and then by what they leave of the part.
 
 ```ts
-import { splitPart } from '@kieranklaassen/live-mix/separation'
+import { splitPart } from '@kieranklaassen/kkfonie-studio/separation'
 
 // separation.names: ['vocals', 'drums', 'bass', 'other']
 const kit = await splitPart(separation, 'drums', drumSeparator)
