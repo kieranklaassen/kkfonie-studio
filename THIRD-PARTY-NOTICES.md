@@ -275,6 +275,17 @@ under the MIT licence, with the same words as the [licence of Kkfonie Studio](./
 conventions: Copyright (c) Meta Platforms, Inc. and affiliates. It is under the MIT licence,
 with the same words as the [licence of Kkfonie Studio](./LICENSE). No model goes out with Kkfonie Studio.
 
+## How a pianist plays
+
+Werner Goebl recorded 22 pianists playing four excerpts for
+[The Vienna 4x22 Piano Corpus](https://doi.org/10.21939/4X22) (1999), licensed under
+[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+
+We measured when the pianists struck each note, how hard they struck it and how long they held it.
+`src/headless/music/performing` uses those measurements to vary touch, timing and tempo.
+`docs/performing.md` lists the figures we used and the adjustments we made. Kkfonie Studio
+includes none of the corpus files.
+
 ## The visuals
 
 The shaders of `src/visuals`, and the face of the device plates in
