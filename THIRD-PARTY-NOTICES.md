@@ -275,6 +275,16 @@ under the MIT licence, with the same words as the [licence of Kkfonie Studio](./
 conventions: Copyright (c) Meta Platforms, Inc. and affiliates. It is under the MIT licence,
 with the same words as the [licence of Kkfonie Studio](./LICENSE). No model goes out with Kkfonie Studio.
 
+## How a pianist plays
+
+When a piece is played by a hand, how hard, how early and how long each note is struck follows
+figures in `touch.ts`, `timing.ts` and `bend.ts` of `src/headless/music/performing`. Many of them
+were measured in [The Vienna 4x22 Piano Corpus](https://doi.org/10.21939/4X22) by Werner Goebl
+(1999), which is under the
+[Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/).
+We worked the figures out from its performances and changed some of them. None of its recordings or
+files is in Kkfonie Studio. `docs/performing.md` says which figures come from it.
+
 ## The visuals
 
 The shaders of `src/visuals`, and the face of the device plates in

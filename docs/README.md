@@ -39,10 +39,10 @@ One page per idea.
 
 ## Consumers
 
-Notes on two apps that use the package. They describe an older version.
+Notes on two apps that use the package.
 
-- [Breathwork Live](./consumers/breathwork-live.md)
-- [Ambient Town](./consumers/ambient-live.md)
+- [Breathwork Live](./consumers/breathwork-live.md): a voice over music, on a locked iPhone
+- [Ambient Town](./consumers/ambient-live.md): these notes describe an older version
 
 ## Reference
 
