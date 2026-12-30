@@ -58,7 +58,7 @@ describe('a thing that only the title of some music says', () => {
     const { text, own } = await ask(SONGS, 'footsteps', {})
     expect(own).toEqual([])
     expect(paragraphsOf(text)[0]).toBe('Nothing in the library is that.')
-    expect(paragraphsOf(text)[1]).toMatch(/^What comes with Live Mix:\n- /)
+    expect(paragraphsOf(text)[1]).toMatch(/^What comes with Kkfonie Studio:\n- /)
   })
 
   it.each([

@@ -97,5 +97,5 @@ export function unmet(found: Found, text = '', told: readonly string[] = []): st
 export const askNext = ({ own, bank }: Found): string =>
   [
     ...(own ? [ASK_FOLDERS] : []),
-    ...(bank ? ['A "kind" alone lists what comes with Live Mix.'] : []),
+    ...(bank ? ['A "kind" alone lists what comes with Kkfonie Studio.'] : []),
   ].join(' ')

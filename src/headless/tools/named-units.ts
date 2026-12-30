@@ -917,7 +917,7 @@ function wholeOfOther(its: Meant, whole: Whole): readonly WhatIsOut[] | Wrong {
   if (kind === undefined || kind === 'recipe') {
     if (whole === 'instrument') return { wrong: `${called} is played by no instrument.`, instead }
     const from = kind
-      ? 'comes with Live Mix and'
+      ? 'comes with Kkfonie Studio and'
       : readWorkName(id).version === undefined
         ? 'is not in the library, and'
         : 'was made here and'
@@ -928,7 +928,7 @@ function wholeOfOther(its: Meant, whole: Whole): readonly WhatIsOut[] | Wrong {
     return [{ what: 'instrument', id: instrument, name: device?.name ?? instrument }]
   }
   return {
-    wrong: `${called} comes with Live Mix and lies in no folder.`,
+    wrong: `${called} comes with Kkfonie Studio and lies in no folder.`,
     instead: hasPresets(instrument)
       ? `${instead} "whole":"instrument" rejects ${instrument} with all its presets.`
       : instead,

@@ -365,7 +365,7 @@ describe('all that goes with several sounds', () => {
       ...{ of, said, liked: ['2', '4'], more },
       ...{ reject: ['3', '5'], whole: 'folder' },
     })
-    expect(why).toBe('slowed-tape-piano comes with Live Mix and lies in no folder.')
+    expect(why).toBe('slowed-tape-piano comes with Kkfonie Studio and lies in no folder.')
     const [first, second] = [
       {
         of: 'trial-of-keys@1',
@@ -400,7 +400,7 @@ describe('all that goes with several sounds', () => {
 
   it('is refused by itself where none of them has it', async () => {
     const none =
-      'comes with Live Mix and lies in no folder. Leave "whole" out to reject it alone. "whole":"instrument" rejects felt-piano with all its presets.'
+      'comes with Kkfonie Studio and lies in no folder. Leave "whole" out to reject it alone. "whole":"instrument" rejects felt-piano with all its presets.'
     expect(await wrongIn(host, { of, reject: ['4', '5'], whole: 'folder' })).toEqual([
       `felt-piano with the preset "Bare" ${none}`,
       `slowed-tape-piano ${none}`,

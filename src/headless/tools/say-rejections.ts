@@ -231,7 +231,7 @@ async function madeSaid(
   if (!its || rejected.by({ id: its.id, kind: 'recipe' })) return []
   const call = JSON.stringify({ ...(why !== '' && { said: why }), reject: [its.id] })
   return [
-    `It is ${its.id} as that comes with Live Mix, which is still offered: keep_verdict ${call} rejects it too.`,
+    `It is ${its.id} as that comes with Kkfonie Studio, which is still offered: keep_verdict ${call} rejects it too.`,
   ]
 }
 

@@ -264,7 +264,7 @@ describe('all that goes with a sound', () => {
     [
       'felt-piano',
       'folder',
-      /felt-piano comes with Live Mix and lies in no folder\..*"instrument"/,
+      /felt-piano comes with Kkfonie Studio and lies in no folder\..*"instrument"/,
     ],
     ['felt-piano: Bare', 'series', /lies in no folder\..*"instrument"/],
     ['footstep-gravel', 'folder', /lies in no folder\. Leave "whole" out/],
@@ -339,7 +339,7 @@ describe('all that goes with a sound', () => {
   it('is not a folder that is called like a number of the trial', async () => {
     const its = hostWith({ library: libraryOf({ [PACKS]: kicks('1', ['Low'], 1) }) })
     const [wrong] = await wrongIn(its, { of: await trialOfAll(), reject: ['1'], whole: 'folder' })
-    expect(wrong).toContain('felt-piano with the preset "Felt" comes with Live Mix')
+    expect(wrong).toContain('felt-piano with the preset "Felt" comes with Kkfonie Studio')
     // Without a trial it can only be the folder.
     await say(its, { reject: ['1'], whole: 'folder' })
     expect(await keptIn(its)).toMatchObject([{ what: 'folder', id: '1' }])
