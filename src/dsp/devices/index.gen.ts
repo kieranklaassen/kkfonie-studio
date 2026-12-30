@@ -1019,7 +1019,7 @@ export const GENERATED_WASM_DEVICES = [
   { id: 'tamer', instrument: false, samples: false, zones: false, meters: 13, memoryMb: 4 },
   { id: 'tanpura', instrument: true, samples: false, zones: false, meters: 0, memoryMb: 4 },
   { id: 'tape', instrument: false, samples: false, zones: false, meters: 6, memoryMb: 4 },
-  { id: 'tape-echo', instrument: false, samples: false, zones: false, meters: 2, memoryMb: 4 },
+  { id: 'tape-echo', instrument: false, samples: false, zones: false, meters: 2, memoryMb: 6 },
   { id: 'tape-loop', instrument: false, samples: false, zones: false, meters: 5, memoryMb: 24 },
   { id: 'tape-orchestra', instrument: true, samples: false, zones: false, meters: 0, memoryMb: 4 },
   { id: 'thesis', instrument: true, samples: false, zones: false, meters: 0, memoryMb: 4 },

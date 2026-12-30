@@ -254,6 +254,7 @@ function loadManifest(dir) {
     experimental: manifest.experimental === true,
     latencySamples: manifest.latencySamples,
     memoryMb,
+    kkf: manifest.kkfSha256 !== undefined,
     vector: manifest.vector === true,
     fingers: manifest.fingers === true,
     params,
@@ -562,6 +563,7 @@ ${devices
 function shellEntries(devices) {
   const build = devices
     .map((device) => {
+      if (device.kkf) return `  node scripts/verify-kkf.mjs ${device.id} "$out_dir"`
       const extras = []
       if (device.instrument) extras.push('_device_note_on', '_device_note_off')
       if (device.fingers) extras.push('_device_note_finger')

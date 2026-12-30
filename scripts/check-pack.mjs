@@ -17,6 +17,7 @@ import { createInterface } from 'node:readline'
 import { parseArgs } from 'node:util'
 
 import { rolldown } from 'rolldown'
+import { verifyKkf } from './verify-kkf.mjs'
 
 const { to } = parseArgs({ options: { to: { type: 'string' } } }).values
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
@@ -225,6 +226,7 @@ try {
   const installed = join(app, 'node_modules', pkg.name)
   mkdirSync(installed, { recursive: true })
   execFileSync('tar', ['-xzf', tarball, '-C', installed, '--strip-components=1'])
+  verifyKkf(join(installed, 'dist/wasm'))
   copyFileSync('scripts/check-install.mjs', join(app, 'check-install.mjs'))
   // One that leaves a thread running would never end by itself.
   execFileSync(process.execPath, ['check-install.mjs'], {

@@ -4,7 +4,8 @@
 # Requires Emscripten (EMSDK_VERSION below; `brew install emscripten` or
 # emsdk). Output has no JS glue: the worklet instantiates the raw module with
 # an empty import object. Consumers never run this — the .wasm files are
-# committed and CI verifies that rebuilding reproduces them byte for byte.
+# committed. CI compares rebuilt C++ modules byte for byte and checks the
+# pinned checksum for modules built privately with KKF.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

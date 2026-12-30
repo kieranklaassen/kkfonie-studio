@@ -39,6 +39,12 @@ CXX="${CXX:-c++}"
 
 if [ "$mode" = "--native-only" ]; then exit 0; fi
 
+kkf=$(node -e "console.log(require('./$manifest').kkfSha256 !== undefined)")
+if [ "$kkf" = true ]; then
+  node scripts/verify-kkf.mjs "$id" src/dsp/wasm
+  exec node scripts/smoke-wasm-device.mjs "$id"
+fi
+
 if ! command -v emcc >/dev/null 2>&1; then
   echo "emcc not found: native harness passed, .wasm not built." >&2
   exit 1
