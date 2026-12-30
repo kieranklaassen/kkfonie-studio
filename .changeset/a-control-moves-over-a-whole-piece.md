@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A control moves over a whole piece, and by an LFO. `"moves"` stands on a part, a group, a

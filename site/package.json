@@ -1,9 +1,9 @@
 {
-  "name": "live-mix-site",
+  "name": "kkfonie-studio-site",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "The public site of live-mix: lessons, docs, devices. A project of its own, with its own lockfile; see docs/site.md.",
+  "description": "The public site of kkfonie-studio: lessons, docs, devices. A project of its own, with its own lockfile; see docs/site.md.",
   "engines": {
     "node": ">=22.22"
   },
@@ -27,7 +27,7 @@
     "@astrojs/sitemap": "3.7.4",
     "@fontsource-variable/jetbrains-mono": "5.3.0",
     "@fontsource-variable/jost": "5.3.0",
-    "@kieranklaassen/live-mix": "link:..",
+    "@kieranklaassen/kkfonie-studio": "link:..",
     "astro": "7.4.0",
     "katex": "^0.16.22",
     "mermaid": "12.2.0",

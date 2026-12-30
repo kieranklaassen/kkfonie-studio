@@ -1,6 +1,6 @@
-import '@kieranklaassen/live-mix/react/styles.css'
-import { type Engine } from '@kieranklaassen/live-mix'
-import { LiveMixProvider, MixerView, TransportBar } from '@kieranklaassen/live-mix/react'
+import '@kieranklaassen/kkfonie-studio/react/styles.css'
+import { type Engine } from '@kieranklaassen/kkfonie-studio'
+import { LiveMixProvider, MixerView, TransportBar } from '@kieranklaassen/kkfonie-studio/react'
 
 // The hooks subscribe to the engine's change events; the kit is themed
 // through --lm-* CSS variables. Pass `engine={null}` until the start gesture.

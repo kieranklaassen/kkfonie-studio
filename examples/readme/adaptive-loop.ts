@@ -1,5 +1,5 @@
-import { createEngine, type Clip } from '@kieranklaassen/live-mix'
-import { loadDuckerProcessor } from '@kieranklaassen/live-mix/dsp'
+import { createEngine, type Clip } from '@kieranklaassen/kkfonie-studio'
+import { loadDuckerProcessor } from '@kieranklaassen/kkfonie-studio/dsp'
 
 // A 32-second loop with two layers: the transport re-pins on every pass, and
 // a clip that starts at 0 restarts with it.

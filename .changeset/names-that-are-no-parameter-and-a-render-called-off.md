@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 `limitRendered` and the registry's `ducker` take only their own parameters from what was saved. A value named `constructor` or `toString` was used as the limiter's ceiling, and one named `windowSize`, `reportHz`, `createNode` or `processorUrl` among the ducker's `params` as that option of its host. `renderPatch` looks at its abort signal before the first block as well, so a short render that was called off is no longer rendered to the end.

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Five packs of a hundred presets each, about the bells with a moving third, the

@@ -19,7 +19,12 @@ network, no file access, no dependencies. Decoding the audio the zones name is t
 host's business.
 
 ```ts
-import { parseSfz, writeSfz, parseDspreset, writeDspreset } from '@kieranklaassen/live-mix/dsp'
+import {
+  parseSfz,
+  writeSfz,
+  parseDspreset,
+  writeDspreset,
+} from '@kieranklaassen/kkfonie-studio/dsp'
 
 const { map, hints, unsupported, warnings } = parseSfz(text, { include: (path) => files.get(path) })
 // map: a ZoneMap; hints: { attackSec?, releaseSec? } for the device's Attack and Release
@@ -235,7 +240,7 @@ straight line, not with its square.
 names:
 
 ```ts
-import { INSTRUMENT_FILES, readInstrumentFile } from '@kieranklaassen/live-mix/library'
+import { INSTRUMENT_FILES, readInstrumentFile } from '@kieranklaassen/kkfonie-studio/library'
 
 // INSTRUMENT_FILES says what each kind is handed over as: a text, a text that was
 // packed with gzip and is unpacked by now, or bytes.
@@ -249,7 +254,7 @@ It opens nothing. For each sound it asks `host.sound(named, stretch?)`, with all
 that the file says of where the sound lay: its name, its path from the instrument,
 from the top of a library or a pack and from the top of the disk, its size and its
 length. Whoever opens files looks for it and decides what may be opened. In Node
-that is the library of `@kieranklaassen/live-mix/node`. It reads the text of an `.sfz`
+that is the library of `@kieranklaassen/kkfonie-studio/node`. It reads the text of an `.sfz`
 or a `.dspreset` in UTF-8, in UTF-16, or in one byte for each letter, as older
 programs wrote it.
 
@@ -492,7 +497,7 @@ a piece that plays the one before is told that there is no such entry.
 
 A sound that is named by its id is that one, wherever it lies by now. Of any other a file
 says where it lay when the instrument was saved, and by now it can lie somewhere else. The
-library of `@kieranklaassen/live-mix/node` looks for it in this order, and only inside the
+library of `@kieranklaassen/kkfonie-studio/node` looks for it in this order, and only inside the
 folders that a person named:
 
 1. at its whole path, where that leads into one of those folders;

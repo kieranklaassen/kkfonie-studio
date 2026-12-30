@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Nine devices of beats, pulses, noise and breath: six instruments and three effects, each named for its technique and described by what is heard. Each is a spec device on `cpp/kit` with a native test that measures what it claims, presets of its own (twenty-three or twenty-four on an instrument; sixteen on Ear Shift, twenty-four on Band Pulse and on Winding Down), a description of every control, and a plate of its own colour with a display. The bank gains thirty presets for each instrument and ten chains for each effect. Every preset takes its figure from a rate or a shape that research has used, or from a place where beating is already an instrument (paired bars, a struck bowl, a detuned rank, two strings on one note), and its description gives the figure and what is heard. Each device was built by one worker and checked by a second. None is an emulation of a product, and none has been listened to: every trait is held by a measurement, and `docs/devices.md` says for each one what is weak or unproven and where a first listen should go.

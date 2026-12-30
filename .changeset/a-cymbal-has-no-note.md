@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 There are cymbals that have no note. Seven sound recipes are new: `ride-cymbal`, `ride-bell`,

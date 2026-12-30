@@ -7,10 +7,10 @@ import {
   createScore,
   defaultStrip,
   masterDestination,
-} from '@kieranklaassen/live-mix'
-import { bounceScore } from '@kieranklaassen/live-mix/headless'
-import { Pool } from '@kieranklaassen/live-mix/node'
-import released from '@kieranklaassen/live-mix/package.json' with { type: 'json' }
+} from '@kieranklaassen/kkfonie-studio'
+import { bounceScore } from '@kieranklaassen/kkfonie-studio/headless'
+import { Pool } from '@kieranklaassen/kkfonie-studio/node'
+import released from '@kieranklaassen/kkfonie-studio/package.json' with { type: 'json' }
 
 if (LIVE_MIX_VERSION !== released.version) {
   throw new Error(`version ${released.version} says that it is ${LIVE_MIX_VERSION}`)

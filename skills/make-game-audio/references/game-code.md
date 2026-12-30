@@ -5,13 +5,13 @@ What the code of a game calls, and a page that tries a baked folder.
 Put the folder `game_audio` where the page is served from. The game needs the package too. Ask before you install it:
 
 ```sh install
-npm install --allow-git=root github:kieranklaassen/live-mix
+npm install --allow-git=root github:kieranklaassen/kkfonie-studio
 ```
 
 The names in this code are those of the small station in [make-game-audio](../SKILL.md):
 
 ```js
-import { createGameAudio } from '@kieranklaassen/live-mix/game'
+import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'
 
 const base = '/game_audio/small-station/'
 const bank = await (await fetch(`${base}bank.json`)).json()
@@ -71,7 +71,7 @@ Two loops may do. Make each state a piece of its own in one key, tempo and lengt
 A button for each name and a slider for each dial. Save it as `try.js` beside `game_audio`, with an `index.html` that says `<script type="module" src="try-page.js"></script>`. Then `npx --yes esbuild try.js --bundle --format=esm --outfile=try-page.js --servedir=.` serves both, and says where. The first press only wakes the sound.
 
 ```js
-import { createGameAudio } from '@kieranklaassen/live-mix/game'
+import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'
 
 const base = '/game_audio/small-station/'
 const bank = await (await fetch(`${base}bank.json`)).json()
@@ -117,6 +117,6 @@ await audio.prepare()
 }
 ```
 
-One bar goes round in 2 s: write sections for a minute. The game plays the notes itself, so a dial can turn a control within a bar. Every part is an instrument of Live Mix: `describe_sounds` names its controls, and `"device": 1` turns one of its first effect. A part here also takes `level`, `pan`, a `layer`, and `room`: what goes into the room, in dB. The page hands in the instruments, as the answer of the bake says.
+One bar goes round in 2 s: write sections for a minute. The game plays the notes itself, so a dial can turn a control within a bar. Every part is a built-in instrument: `describe_sounds` names its controls, and `"device": 1` turns one of its first effect. A part also takes `level`, `pan`, a `layer`, and `room`: its send, in dB. The page hands in the instruments, as the bake's answer says.
 
-Where the game's code makes the music, `player` takes the place of `piece`, with its name there. A rehearsal is silent then.
+Where the game's code makes the music, `player` takes the place of `piece`, with its name there. Then a rehearsal is silent.

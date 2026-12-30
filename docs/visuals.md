@@ -1,6 +1,6 @@
 # Visuals
 
-`@kieranklaassen/live-mix/visuals` draws pictures that follow the music: two hundred and forty-one shader styles, four bends that work on what was drawn, sixteen palettes and film grain over all of it. A picture is drawn from what a piece is doing at that moment: where the playhead is, which sounds play and how loud, the level and the spectrum of what is heard, a performer's dials, the keys and the live input.
+`@kieranklaassen/kkfonie-studio/visuals` draws pictures that follow the music: two hundred and forty-one shader styles, four bends that work on what was drawn, sixteen palettes and film grain over all of it. A picture is drawn from what a piece is doing at that moment: where the playhead is, which sounds play and how loud, the level and the spectrum of what is heard, a performer's dials, the keys and the live input.
 
 The entry stands beside the audio engine, not on it. It imports nothing from the rest of the library but the JSON types, so a page that only draws loads none of the engine, and a host that only keeps a piece's visuals takes the model without a browser. The model, the signals and the frame are plain functions of their arguments. The ear, the rig, the stage and `showVisuals` need a browser, and a style's shader is a script of its own that is loaded the first time that style is drawn.
 
@@ -15,7 +15,7 @@ import {
   createEar,
   emptyVisualSet,
   showVisuals,
-} from '@kieranklaassen/live-mix/visuals'
+} from '@kieranklaassen/kkfonie-studio/visuals'
 
 const set = addVisual(emptyVisualSet(), 'dot-globe').set // a piece's visuals: plain data
 const ear = createEar(engine.context, engine.master) // or tapOf(anyAudioNode)

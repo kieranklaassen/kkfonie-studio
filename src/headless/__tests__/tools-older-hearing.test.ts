@@ -60,10 +60,10 @@ describe('the folders that an older version has read', () => {
     const library = readByOlder({ [PACK]: { files: 1204, seconds: 170 } })
     const all = await textOf(soundFoldersTool, {}, library)
     const said =
-      '1204 files in it were read by an older live-mix, in another way than now. add_sounds with it reads them again, in about 3 minutes.'
+      '1204 files in it were read by an older kkfonie-studio, in another way than now. add_sounds with it reads them again, in about 3 minutes.'
     expect(all).toContain(`"${PACK}" has 3 sounds: kick 3. ${said}`)
     expect(all).toContain(`"${OTHER}" has 1 sound: ambience 1.\n`)
-    expect(all.split('older live-mix')).toHaveLength(2)
+    expect(all.split('older kkfonie-studio')).toHaveLength(2)
     expect(await textOf(soundFoldersTool, { in: PACK }, library)).toContain(said)
     expect(await textOf(soundFoldersTool, { in: OTHER }, library)).not.toContain('older')
   })
@@ -75,7 +75,7 @@ describe('the folders that an older version has read', () => {
   ])('take so long that %i s are %s', async (seconds, said) => {
     const library = readByOlder({ [OTHER]: { files: 1, seconds } })
     expect(await textOf(soundFoldersTool, { in: OTHER }, library)).toContain(
-      `1 file in it was read by an older live-mix, in another way than now. add_sounds with it reads it again, in ${said}.`,
+      `1 file in it was read by an older kkfonie-studio, in another way than now. add_sounds with it reads it again, in ${said}.`,
     )
   })
 
@@ -85,9 +85,9 @@ describe('the folders that an older version has read', () => {
       [OTHER]: { files: 1, seconds: 0.2 },
     })
     const first = await textOf(findSoundsTool, { text: 'kick' }, library)
-    const told = first.split('\n').filter((line) => line.includes('older live-mix'))
+    const told = first.split('\n').filter((line) => line.includes('older kkfonie-studio'))
     expect(told).toEqual([
-      `An older live-mix has read "${PACK}" and "${OTHER}", so what is said of their sounds can be another thing today. add_sounds with each of them hears them again, in about 3 minutes for all.`,
+      `An older kkfonie-studio has read "${PACK}" and "${OTHER}", so what is said of their sounds can be another thing today. add_sounds with each of them hears them again, in about 3 minutes for all.`,
     ])
     const next = await textOf(findSoundsTool, { text: 'kick' }, library)
     expect(next).toBe(first.replace(`${told[0]}\n\n`, ''))
@@ -98,7 +98,7 @@ describe('the folders that an older version has read', () => {
     const elsewhere = await textOf(findSoundsTool, { text: 'kick', from: 'built-in' }, library)
     expect(elsewhere).not.toContain('older')
     expect(await textOf(findSoundsTool, { text: 'kick' }, library)).toContain(
-      `An older live-mix has read "${PACK}", so what is said of its sounds can be another thing today. add_sounds with it hears them again, in less than a minute.`,
+      `An older kkfonie-studio has read "${PACK}", so what is said of its sounds can be another thing today. add_sounds with it hears them again, in less than a minute.`,
     )
   })
 
@@ -114,7 +114,7 @@ describe('the folders that an older version has read', () => {
       return textOf(makeMusic, { piece, check: true }, library)
     }
     const saidOf = (path: string) =>
-      `An older live-mix has read "${path}", so what is said of its sounds can be another thing today. add_sounds with it hears them again, in less than a minute.`
+      `An older kkfonie-studio has read "${path}", so what is said of its sounds can be another thing today. add_sounds with it hears them again, in less than a minute.`
     expect(await checked('felt-piano')).not.toContain('older')
     expect((await checked('Umbrella Bell')).split('\n')).toContain(saidOf(OTHER))
     expect(await checked('Umbrella Bell')).not.toContain('older')

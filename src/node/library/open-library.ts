@@ -184,7 +184,7 @@ export class OpenLibrary {
   forget(id: string): Promise<void> {
     const others = () => this.folders.filter(({ kept }) => kept.id !== id)
     return this.writer.write(async () => {
-      // On disk first. An older live-mix can give the next folder this id, and with it whatever is left there under it.
+      // On disk first. An older kkfonie-studio can give the next folder this id, and with it whatever is left there under it.
       const rest = SoundLibrary.from(this.library.index(), undefined)
       rest.forget(id)
       await this.store.saveIndex(asKept(rest, others()))
@@ -271,7 +271,7 @@ function foldersOf({ folders, instrumentFiles, waiting }: Kept): HeldFolder[] {
   })
 }
 
-/** The number of the last id that was given. By what an older live-mix wrote it is the highest there is. */
+/** The number of the last id that was given. By what an older kkfonie-studio wrote it is the highest there is. */
 const lastGiven = ({ folders, given = 0 }: Kept): number =>
   Math.max(given, ...folders.map(({ id }) => Number(id.slice(1)) || 0))
 

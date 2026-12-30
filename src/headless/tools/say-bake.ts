@@ -446,7 +446,7 @@ function playedSaid({ bank: { music = {} }, isExplained }: Bake): string {
     ),
   )
   return [
-    `The game plays it with createGameAudio({ bank, base }) of @kieranklaassen/live-mix/game, as in the code below${isExplained ? `, which lies there as ${PLAY_FILE} too` : ''}. What else it can say, what is loaded when, and a page to try the folder are in music_guide under ${quoted(CODE_PAGE)}.`,
+    `The game plays it with createGameAudio({ bank, base }) of @kieranklaassen/kkfonie-studio/game, as in the code below${isExplained ? `, which lies there as ${PLAY_FILE} too` : ''}. What else it can say, what is loaded when, and a page to try the folder are in music_guide under ${quoted(CODE_PAGE)}.`,
     ...(own.length === 0
       ? []
       : [

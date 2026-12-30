@@ -230,7 +230,7 @@ describe('a whole document', () => {
     expect(await keptAs('rain@1')).toMatchObject({ recordings: ['lib:kick', 'lib:rain'] })
   })
 
-  it('is made again by another version of live-mix', async () => {
+  it('is made again by another version of kkfonie-studio', async () => {
     const by = (liveMix: string | undefined): void => {
       host = { ...host, liveMix }
     }
@@ -242,12 +242,12 @@ describe('a whole document', () => {
     expect(await done({ from: 'rain@1', change: { number: 3 } })).toMatch(/^rain@2 is made\./)
     expect(await done({ tune: RAIN })).toMatch(/^It is the same as rain@2/)
     // One is told again by its name, whoever made it, and whose report it is then.
-    expect(await done({ from: 'rain' })).not.toContain('live-mix 1.3.0')
+    expect(await done({ from: 'rain' })).not.toContain('kkfonie-studio 1.3.0')
     by('1.4.0')
     const again = await done({ from: 'rain' })
     expect(again).toMatch(/^This is rain@2\./)
     const older =
-      'Its report is that of live-mix 1.3.0, and this is 1.4.0: {"from":"rain@2","change":{}} makes it anew, with what is known today.'
+      'Its report is that of kkfonie-studio 1.3.0, and this is 1.4.0: {"from":"rain@2","change":{}} makes it anew, with what is known today.'
     expect(again.split('\n')).toContain(older)
     expect(await done({ from: 'rain@2', check: true })).toContain(older)
     by(undefined)
@@ -935,7 +935,7 @@ describe('a check', () => {
     const text = await done({ from: 'rain@1', check: true })
     expect(text).toBe(
       [
-        'rain@1 was checked anew, by what live-mix knows today. Nothing is wrong with it, and nothing was made.',
+        'rain@1 was checked anew, by what kkfonie-studio knows today. Nothing is wrong with it, and nothing was made.',
         '',
         'filled in or mended:',
         '- number: is 12, so it is 9',
@@ -978,7 +978,7 @@ describe('a check', () => {
     await done({ tune: RAIN })
     expect(await asked({ from: 'rain@1' })).toBe(
       [
-        'rain@1 was checked anew, by what live-mix knows today. Two of its notes rub, and nothing was made.',
+        'rain@1 was checked anew, by what kkfonie-studio knows today. Two of its notes rub, and nothing was made.',
         '',
         '1. B3 beside C4',
         '',
@@ -1003,7 +1003,7 @@ describe('a check', () => {
     expect(failed).toBe(true)
     expect(text).toBe(
       [
-        'rain@1 was checked anew, by what live-mix knows today.',
+        'rain@1 was checked anew, by what kkfonie-studio knows today.',
         'Nothing was made: one thing is wrong.',
         '- number: is too few',
         '',

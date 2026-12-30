@@ -14,12 +14,12 @@ import {
   renderOffline,
   type OfflineContextFactory,
   type PlanarAudio,
-} from '@kieranklaassen/live-mix'
+} from '@kieranklaassen/kkfonie-studio'
 import {
   createFetLimiter,
   createPlateReverb,
   createWorkletDucker,
-} from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio/dsp'
 import { DEFAULT_SESSION, buildSession } from '../session'
 
 /** Where a render's context is made: by the page, or in a frame of its own. */

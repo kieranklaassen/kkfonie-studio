@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 The newest word on a thing is the one that is told, and it is told where it is of use. Of two words

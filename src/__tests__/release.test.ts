@@ -359,7 +359,7 @@ describe('what goes along', () => {
 
   // The three parts of the MIT licence, as ours has them.
   const [GRANTED, KEPT, NOTHING_PROMISED] = MIT_LICENCE
-  const SAME_WORDS = 'the MIT licence, with the same words as the [licence of Live Mix](./LICENSE)'
+  const SAME_WORDS = 'the MIT licence, with the same words as the [licence of Kkfonie Studio](./LICENSE)'
   const SUN = 'software is freely granted, provided that this notice is preserved.'
 
   it.each([

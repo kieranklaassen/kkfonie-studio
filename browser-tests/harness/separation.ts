@@ -19,7 +19,7 @@
 // its part under the part's own name, far from nothing as the remainder is,
 // and some of what a split gives stands away from zero at both ends too.
 
-import { ScoreDocument, createScore, renderScore } from '@kieranklaassen/live-mix'
+import { ScoreDocument, createScore, renderScore } from '@kieranklaassen/kkfonie-studio'
 import {
   partNames,
   separateTrack,
@@ -29,7 +29,7 @@ import {
   type Separation,
   type Separator,
   type StemName,
-} from '@kieranklaassen/live-mix/separation'
+} from '@kieranklaassen/kkfonie-studio/separation'
 
 export interface SeparationCase {
   sampleRate: number

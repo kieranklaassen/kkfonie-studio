@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A change to a piece keeps what it does not name. Where a send, a hand, a tune, a hold or a pedal stands in

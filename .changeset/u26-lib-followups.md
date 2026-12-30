@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Breathwork Live U26 follow-ups: linear fade-outs on `AudioTrack` and

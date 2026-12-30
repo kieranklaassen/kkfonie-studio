@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 `bake_game_audio` and `rehearse_game_audio` tell what is wrong with the notes of the music in a

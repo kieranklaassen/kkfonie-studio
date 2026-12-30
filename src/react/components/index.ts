@@ -1,6 +1,6 @@
 // The styled kit (U25, R32): primitives and composite views over the U24
 // hooks, themed through `--lm-*` CSS variables. Import
-// `@kieranklaassen/live-mix/react/styles.css` for the defaults, or set the
+// `@kieranklaassen/kkfonie-studio/react/styles.css` for the defaults, or set the
 // tokens yourself (`themeStyle`, `jaxaZenLight`, `jaxaZenDark`, and the grid
 // themes `graphite`, `paper`, `water`, `dusk`, `night`, `sand`, `groovebox`,
 // `chalk`, `mist`).

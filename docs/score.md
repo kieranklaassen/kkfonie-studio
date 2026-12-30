@@ -9,7 +9,7 @@ but the engine's public API. Live input and in-flight gestures stay live —
 the document declares them, it does not carry their audio.
 
 ```ts
-import { createEngine, ScoreDocument, loadScore, parseScore } from '@kieranklaassen/live-mix'
+import { createEngine, ScoreDocument, loadScore, parseScore } from '@kieranklaassen/kkfonie-studio'
 
 const engine = createEngine({ context })
 const document = ScoreDocument.parse(json, { devices: engine.devices })

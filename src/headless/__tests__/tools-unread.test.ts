@@ -53,7 +53,7 @@ const closed = (kind: RecordKind): Error =>
   )
 const newer = (kind: RecordKind, name: string): Error =>
   new Error(
-    `"${pathOf(kind, name)}" was written by a newer live-mix, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.`,
+    `"${pathOf(kind, name)}" was written by a newer kkfonie-studio, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.`,
   )
 
 /** What a call says where nobody can say what there is of a kind. */
@@ -64,7 +64,7 @@ const allOf = (kind: Lost): string =>
 
 /**
  * Has these records of a kind be there no more for whoever reads them, as a
- * disk has it where a newer live-mix wrote them, or has none of that kind be
+ * disk has it where a newer kkfonie-studio wrote them, or has none of that kind be
  * read at all. It gives the line that says so. `isLost` picks some of them.
  */
 async function lose(
@@ -104,7 +104,7 @@ async function lose(
   return line
 }
 
-/** What is said of something that is offered again, though a newer live-mix wrote what was kept against it. */
+/** What is said of something that is offered again, though a newer kkfonie-studio wrote what was kept against it. */
 const comesBack = (its: string, name: string, again: string): string =>
   `${its} is left out again once what was kept against it can be read: ${newer('rejections', name).message} Then send ${again} again.`
 

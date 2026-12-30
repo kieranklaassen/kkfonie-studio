@@ -1,4 +1,4 @@
-// The program `live-mix`, apart from the process it runs in. An agent in a
+// The program `kkfonie-studio`, apart from the process it runs in. An agent in a
 // terminal and a person have the tools of `headless/tools` here, with the words
 // that a client of the server gets: each is a command of its own, and one
 // command is the server.
@@ -91,7 +91,7 @@ export async function command(options: CommandOptions = {}): Promise<number> {
     return await call(tool, sent, await host({ out: kept, waitMs: Infinity, cwd, pool }), around)
   } catch (error) {
     if (!(error instanceof NotRead)) throw error
-    print(`live-mix: ${error.message}`, stderr)
+    print(`kkfonie-studio: ${error.message}`, stderr)
     return NOT_READ
   }
 }
@@ -173,7 +173,7 @@ function print(text: string, stream: Writable): void {
   stream.write(`${text}\n`)
 }
 
-/** Whoever reads a stream may have had enough of it, as in `live-mix help | head -1`. */
+/** Whoever reads a stream may have had enough of it, as in `kkfonie-studio help | head -1`. */
 function unlessGone(error: Error): void {
   if (codeOf(error) !== 'EPIPE') throw error
 }

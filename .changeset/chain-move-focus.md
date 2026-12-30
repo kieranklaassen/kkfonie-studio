@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A move cell keeps the focus, and a carry scrolls back no further than the chain's start.

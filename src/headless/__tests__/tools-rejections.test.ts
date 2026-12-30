@@ -1187,7 +1187,7 @@ describe('a record that cannot be read', () => {
   const without = (field: string): JsonObject =>
     Object.fromEntries(Object.entries(WHOLE).filter(([name]) => name !== field))
   const UNREAD =
-    '1 rejection does not count here, so what was turned down may come up again: "by hand" cannot be understood: it is no record of live-mix, or was cut off. Take it away or mend it, then ask again.'
+    '1 rejection does not count here, so what was turned down may come up again: "by hand" cannot be understood: it is no record of kkfonie-studio, or was cut off. Take it away or mend it, then ask again.'
 
   it.each<[string, JsonObject]>([
     ['has a unit that nobody knows', { ...WHOLE, what: 'maker' }],

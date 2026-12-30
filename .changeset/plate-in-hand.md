@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A plate pressed with a finger or a pen is in hand (`lm-plate--held`) until a

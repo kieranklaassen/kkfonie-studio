@@ -6,7 +6,7 @@
 // rendered with a room per track and again with the shared room, and the two
 // are taken apart sample by sample.
 
-import { createEngine, createUtility, type SpaceOptions } from '@kieranklaassen/live-mix'
+import { createEngine, createUtility, type SpaceOptions } from '@kieranklaassen/kkfonie-studio'
 
 const RATE = 44100
 const RENDER_SEC = 9

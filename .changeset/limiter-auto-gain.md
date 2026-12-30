@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 `ambient-limiter` gains Auto gain: it turns a quiet mix up to the ceiling by itself and holds the setting.

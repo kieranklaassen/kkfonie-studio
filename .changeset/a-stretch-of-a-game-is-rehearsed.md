@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 What is bowed, blown or sung holds its note from one chord of a piece to the next, and a sound is brought no further up to its loudness than its peaks allow, so a tick stays a tick. A piece with such chords, or with a tick, a click or a snap of the fingers as its only drum, sounds different when it is made again; `"hold": 1` has each chord struck anew, as it was. A rehearsal of a game says what its end held down, as the problem `held_down` where that is more than 6 dB, and who was loudest.

@@ -31,7 +31,7 @@ Three knocks at a door, heard down a corridor. Save this as `three-knocks.json`:
 ```
 
 ```sh
-live-mix make-sound sound=three-knocks.json
+kkfonie-studio make-sound sound=three-knocks.json
 ```
 
 The answer names a WAV file of 1.7 s and a picture of it, and reports what was
@@ -41,7 +41,7 @@ Most sounds are best begun from one that ships ([all of them](#the-recipes-that-
 makes one of those as it is:
 
 ```sh
-live-mix make-sound from=door-close
+kkfonie-studio make-sound from=door-close
 ```
 
 It is kept under its title, which is "Door closes": `door-closes@1`.
@@ -93,7 +93,7 @@ An iron gate swings on a dry hinge and falls into its latch, four times over:
 ```
 
 ```sh
-live-mix make-sound sound=garden-gate.json
+kkfonie-studio make-sound sound=garden-gate.json
 ```
 
 - `layers` has the three things that happen. The names are your own. Each layer is of
@@ -482,7 +482,7 @@ Notes on an instrument of the package.
 
 `notes` is [the text of notes](./pieces.md#the-text-of-notes) of a piece, but `:1` is one
 second and bar lines mean nothing. `tuning` is one of [the tunings](./tuning.md#the-tunings). The ids of the instruments are in
-[devices.md](./devices.md), and `live-mix find-sounds text="music box" kind=instrument` finds
+[devices.md](./devices.md), and `kkfonie-studio find-sounds text="music box" kind=instrument` finds
 one by words. An instrument that plays sounds it is handed, such as `zone-sampler`, cannot be
 used here.
 
@@ -526,7 +526,7 @@ an object with a preset or controls of it. Up to six stand in one place. This se
 the whole sound, through a tape and then into echoes 240 ms apart:
 `"effects": ["tape", {"device": "analog-delay", "params": {"time": 240}}]`.
 
-`live-mix describe-sounds sounds='["analog-delay"]'` prints the presets and the controls of one.
+`kkfonie-studio describe-sounds sounds='["analog-delay"]'` prints the presets and the controls of one.
 
 A ready chain of the factory bank, such as `empty-stairwell`, stands for the effects in it. They
 count among the six, and it takes no preset and no controls. Two things are different from a
@@ -664,7 +664,7 @@ Water that boils in a pan with a loose lid:
 ```
 
 ```sh
-live-mix make-sound sound=pan-on-the-boil.json
+kkfonie-studio make-sound sound=pan-on-the-boil.json
 ```
 
 - A loop has to say its `seconds`, up to 120.
@@ -715,7 +715,7 @@ live-mix make-sound sound=pan-on-the-boil.json
 ```
 
 ```sh
-live-mix make-sound sound=cellar-door.json
+kkfonie-studio make-sound sound=cellar-door.json
 ```
 
 `door-close` has a slab, the air it pushes, the frame and a latch. Here the slab is
@@ -732,7 +732,7 @@ A sound that was made here is changed as [a piece is](./pieces.md#changing-a-pie
 `{"from": "garden-gate@1", "change": {"layers": {"latch": {"at": 1.6}}}}` makes
 `garden-gate@2`.
 
-In code, `readRecipe(document)` of `@kieranklaassen/live-mix/headless` answers with `value`, the
+In code, `readRecipe(document)` of `@kieranklaassen/kkfonie-studio/headless` answers with `value`, the
 recipe as it is read, `document`, what is kept of it, and `issues`.
 `renderSound(value, { variation: 0 })` makes the first of its variations, and the fourth has the
 number 3 ([a whole program](./headless.md#the-same-from-code)).
@@ -773,7 +773,7 @@ where that is too much.
 236 recipes ship in 12 families. Each can be made as it is, begun from, or read whole:
 
 ```sh
-live-mix describe-sounds sounds='["door-close"]'
+kkfonie-studio describe-sounds sounds='["door-close"]'
 ```
 
 <!-- table: bank -->
@@ -799,7 +799,7 @@ A part of a piece plays any of them too: `"sound": "rain-steady"`. Those of `dru
 ### Finding one
 
 ```sh
-live-mix find-sounds text="a heavy wooden door in a cellar" kind=recipe
+kkfonie-studio find-sounds text="a heavy wooden door in a cellar" kind=recipe
 ```
 
 A search reads ordinary words, of what a thing is, what it does and where. `kind` keeps
@@ -813,7 +813,7 @@ is no doorbell among the recipes: `text=doorbell` brings the bell of an elevator
 counter. So read the line beside each before you take it.
 
 In code `searchCatalogue(catalogueEntries(), { text, kind: 'recipe' })` of
-`@kieranklaassen/live-mix/headless` answers with the hits, each with why it was found and with
+`@kieranklaassen/kkfonie-studio/headless` answers with the hits, each with why it was found and with
 `meets`, the share of what was asked for that it meets. The tools show nothing under 0.5. What is
 over it can still be only near: that bell of an elevator has 0.88.
 

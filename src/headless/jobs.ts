@@ -1,6 +1,6 @@
 // Work that can be done on a thread of its own: each job has a name, takes
 // plain data and gives plain data back. Here the calling thread does them.
-// `@kieranklaassen/live-mix/node` has threads that do the same jobs.
+// `@kieranklaassen/kkfonie-studio/node` has threads that do the same jobs.
 
 import { type Patch } from '../core/devices/patch'
 import { type PlanarAudio } from '../core/render/encode'

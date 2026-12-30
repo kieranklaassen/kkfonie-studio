@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A chain or a preset keeps the values it holds for a hosted plug-in. They were refused (`has no parameter "p7"`) or dropped, since a plug-in's parameters are only known once it is loaded. What cannot be made is taken down whole and no longer stays connected: a hosted device in an offline render whose host does not open audio in time, a connection whose `hello` fails, a rack from a preset that names a missing device. A disposed `LinkAudioSender` or `LinkAudioReceiver` stays closed.

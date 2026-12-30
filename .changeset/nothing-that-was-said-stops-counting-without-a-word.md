@@ -1,13 +1,13 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 What a person said, turned down or wanted a piece read beside never stops counting without a word.
-A record that was cut off, that a newer live-mix wrote or that the system does not open is told of in
+A record that was cut off, that a newer kkfonie-studio wrote or that the system does not open is told of in
 one line of each answer that would have counted it: how much does not count, which file it is, why it
 cannot be read and what to do. Nothing stops for it: a piece, a sound and a trial are made, a search
 is answered, and a piece that is sent with a profile that cannot be read is kept as a draft. A record
-of a newer live-mix is neither written over nor deleted, one that the system does not open is not
+of a newer kkfonie-studio is neither written over nor deleted, one that the system does not open is not
 written over, and thousands of records are read a few at a time.
 
 What a person says while a record cannot be read is still their last word once it can be: a verdict

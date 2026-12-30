@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A change to a piece is laid on what it names, and nowhere else. A sign in a name tells it from the

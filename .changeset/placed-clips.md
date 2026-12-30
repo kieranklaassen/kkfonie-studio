@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A clip can say where it sits, apart from the other clips on its track: `Clip.pan` (left to right, ahead of the track's pan), `Clip.lowpassHz` (a low-pass on that clip alone) and `Clip.spaceDb` (how much of it goes into the track's space, in dB against the clip's own level). A clip with any of the three is placed: an audio track plays it through a trim, a low-pass and a panner of its own, so two clips of one source on one track can sound in different places at once, and a placed clip's `gainDb` reaches down to −60 dB. A mono clip placed in the centre is as loud as the same clip unplaced.

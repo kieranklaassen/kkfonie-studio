@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A reference beside the mix: the engine can play the tracks' own sound at the output in place of the mix.

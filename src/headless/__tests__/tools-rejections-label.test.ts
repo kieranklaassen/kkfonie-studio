@@ -289,7 +289,7 @@ describe('the word of a model on an instrument that the person turned down', () 
   it('is theirs once they say the same of it, also where that is written in the library alone', async () => {
     await label({ sound: keys, rejected: 'it hums' })
     expect(await listed()).toMatch(/^What a model turned down/m)
-    // An older live-mix keeps what a label says in no other place.
+    // An older kkfonie-studio keeps what a label says in no other place.
     await library.correct(keys, { by: 'person', rejected: 'it hums' })
     const text = await listed()
     expect(text).toContain(`"${keys}" ("Bright Keys") with all that it plays: "it hums"`)

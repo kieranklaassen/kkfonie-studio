@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Plates for the ambient effects (`./react`): twenty-two more skins in `DEVICE_SKINS`, so a chain drawn with `skin={deviceSkin}` shows each of them as its own object.

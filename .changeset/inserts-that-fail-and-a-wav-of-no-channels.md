@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 An insert that cannot be wired or was disposed first no longer silences its strip, and a WAV whose header names no channels is refused.

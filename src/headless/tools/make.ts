@@ -323,7 +323,7 @@ export async function makeWith<T>(
     const anyway = document
       ? await anywayLines(craft, document, { issues, sent, begins }, host)
       : []
-    const anew = looked && `${looked.name} was checked anew, by what live-mix knows today.`
+    const anew = looked && `${looked.name} was checked anew, by what kkfonie-studio knows today.`
     if (thing === null) return notMade(craft, issues, { older, anew, anyway, unkept }, draft, amiss)
     const its = document ?? start.document
     const foretold = await craft.before?.(thing, its, host, run, looked?.name)
@@ -593,7 +593,7 @@ async function versionNamed(name: string, works: Works): Promise<KeptWork | unde
 
 /**
  * Whether a work is what would be made now: of the same document, with the
- * same recordings at the places it names, by the same live-mix. One that was
+ * same recordings at the places it names, by the same kkfonie-studio. One that was
  * kept before that was written down is taken to be.
  */
 const isSameWork = (

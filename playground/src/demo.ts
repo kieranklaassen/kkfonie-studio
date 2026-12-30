@@ -33,13 +33,13 @@ import {
   type ScoreSlot,
   type ScoreSource,
   type SlotClip,
-} from '@kieranklaassen/live-mix'
-import { STOCK_WASM_DEVICES, type AssetOverrides } from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio'
+import { STOCK_WASM_DEVICES, type AssetOverrides } from '@kieranklaassen/kkfonie-studio/dsp'
 import {
   asAudioContext,
   createMockContext,
   type MockAudioContext,
-} from '@kieranklaassen/live-mix/testing'
+} from '@kieranklaassen/kkfonie-studio/testing'
 
 export type DemoMode = 'mock' | 'live'
 
@@ -301,7 +301,7 @@ const MASTER = { kind: 'master' } as const
 
 /** The demo arrangement as a score document (format 2). */
 export function demoScore(wasm: boolean): Score {
-  const score = createScore({ id: 'playground', name: 'live-mix playground' })
+  const score = createScore({ id: 'playground', name: 'kkfonie-studio playground' })
   score.transport.loop = { enabled: true, lengthSec: LOOP_SEC }
   score.transport.quantize = 'bar' // 120 BPM default tempo → a 2 s launch grid
   score.sources = TONES.map((tone) => ({ id: tone.id, durationSec: tone.durationSec }))

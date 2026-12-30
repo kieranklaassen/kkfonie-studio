@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 There are fifteen more tunings in `KEY_TUNINGS`, `KEY_TUNING_GROUPS` puts all of them in groups for a menu, and `KEY_TUNING_NOTES` says of each what it is, what it suits and where its twelve keys lie. A patch can have a tuning of its own (`Patch.tuning`) whatever its piece is in, and a headless piece takes `tuning`, as does each of its parts. The pitches of the nine tunings before are the same.

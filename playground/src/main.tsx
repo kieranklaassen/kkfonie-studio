@@ -1,4 +1,4 @@
-import '@kieranklaassen/live-mix/react/styles.css'
+import '@kieranklaassen/kkfonie-studio/react/styles.css'
 import './playground.css'
 
 import { StrictMode } from 'react'

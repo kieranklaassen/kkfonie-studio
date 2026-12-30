@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Six more ambient instruments, and a change in `InstrumentTrack.setDevice`: the device it takes off stays connected, so the release of the notes it held is heard. **Breaking:** the strip no longer disconnects that device, so dispose it yourself, or disconnect its output, once its tail has gone. The instruments are `wavetable`, `drone`, `atmosphere`, `bowed-string`, `choir` and `modal-bells`, registered by `registerStockWasmDevices()`.

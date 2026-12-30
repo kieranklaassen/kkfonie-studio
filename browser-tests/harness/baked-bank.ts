@@ -8,7 +8,7 @@ import {
   createGameAudio,
   type GameAudio,
   type GameBank,
-} from '@kieranklaassen/live-mix/game'
+} from '@kieranklaassen/kkfonie-studio/game'
 
 /** How often the engine looks at what is due while a render is made, in seconds. */
 const LOOK = 0.05

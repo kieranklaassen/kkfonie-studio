@@ -1,7 +1,7 @@
 // The sound of a game in its page. The bank is a file the game ships, and the
 // game says what happens in it by the names in there.
 
-import { createGameAudio } from '@kieranklaassen/live-mix/game'
+import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'
 
 const folder = '/game_audio/mountain-hut/'
 const bank: unknown = await (await fetch(`${folder}bank.json`)).json()

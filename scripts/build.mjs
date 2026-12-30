@@ -2,7 +2,7 @@
 // self-contained worklet processors, TypeScript for the declarations, a copy of
 // the committed .wasm artefacts into dist/, and the address each script looks
 // for those at.
-// Also the `prepare` script, so `github:kieranklaassen/live-mix#<sha>` installs
+// Also the `prepare` script, so `github:kieranklaassen/kkfonie-studio#<sha>` installs
 // build themselves with nothing but Node (no Emscripten: the .wasm is committed).
 
 import { build, stop, version } from 'esbuild'
@@ -63,7 +63,7 @@ const entries = [
 ]
 
 // Scripts that nobody imports by a name of the package: what the threads of
-// `./node` run, found by its address, and the program `live-mix`, which the
+// `./node` run, found by its address, and the program `kkfonie-studio`, which the
 // `bin` of package.json names.
 const programs = ['node/pool-worker', 'node/cli']
 

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Devices of the piece can lie on the picture (`./visuals`) as pedals, each with its place, its size

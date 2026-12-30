@@ -9,7 +9,7 @@ is copied into the library. What is known of them is kept in one folder of the l
 own, and the program sends none of it anywhere. A client of [the server](./mcp.md) is another matter: it
 gives each answer, with the names of the files in it, to the model it works with.
 
-How `live-mix` is installed is on [headless.md](./headless.md#install-it). Every
+How `kkfonie-studio` is installed is on [headless.md](./headless.md#install-it). Every
 command here is a tool of the server as well, under the same name with
 underscores.
 
@@ -18,7 +18,7 @@ underscores.
 Name a folder, look for something in it, and play it:
 
 ```sh
-live-mix add-sounds folder=~/Music/Samples
+kkfonie-studio add-sounds folder=~/Music/Samples
 ```
 
 ```text
@@ -32,14 +32,14 @@ sound_folders with {"in":"/home/you/Music/Samples"} tells what it has for a piec
 ```
 
 ```sh
-live-mix find-sounds text="dusty break" tempo=88 key="A minor"
+kkfonie-studio find-sounds text="dusty break" tempo=88 key="A minor"
 ```
 
 ```text
 In the library:
 - lib:vcd4gxtzuroc "Dusty break 92 bpm": beat, loop of 8 beats at 92 BPM, 5.2 s, fits the piece 4% slower, in "Dusty Room/Loops"
 
-What comes with Live Mix:
+What comes with Kkfonie Studio:
 - glitch-kit with the preset "Broken stream": instrument (drums), click, double, pop, crackle, pip, cut and 6 more
 …
 ```
@@ -80,7 +80,7 @@ bpm` a loop with a beat. Then save it as `window.json`:
 ```
 
 ```sh
-live-mix make-music window.json
+kkfonie-studio make-music window.json
 ```
 
 ```text
@@ -150,7 +150,7 @@ name alone, it lists the loops by tempo and key, the single sounds by kind and t
 instruments:
 
 ```sh
-live-mix sound-folders in="Dusty Room"
+kkfonie-studio sound-folders in="Dusty Room"
 ```
 
 ```text
@@ -269,7 +269,7 @@ picture of it, and a [`credit.txt`](#from-a-link).
 ## What is worked out about a sound
 
 ```sh
-live-mix describe-sounds sounds='["Dusty break 92 bpm","Upright"]' tempo=88 key="A minor"
+kkfonie-studio describe-sounds sounds='["Dusty break 92 bpm","Upright"]' tempo=88 key="A minor"
 ```
 
 ```text
@@ -513,7 +513,7 @@ Such a name says nothing here, and the sound alone decides.
 ## Putting it right
 
 ```sh
-live-mix label-sound sound=Upright family=piano name="Upright by the window" person=true
+kkfonie-studio label-sound sound=Upright family=piano name="Upright by the window" person=true
 ```
 
 ```text
@@ -548,7 +548,7 @@ which says that there is none, or that the sound can be used again. In a termina
 ```
 
 ```sh
-live-mix label-sound no-note.json
+kkfonie-studio label-sound no-note.json
 ```
 
 ```text
@@ -696,7 +696,7 @@ Where the first line says nothing of that kind, each word of the request is met 
 told of. Of what nothing is really that, only the nearest are told:
 
 ```sh
-live-mix find-sounds text="church organ" from=library
+kkfonie-studio find-sounds text="church organ" from=library
 ```
 
 ```text
@@ -760,7 +760,7 @@ names each of them by its id. This is `kit.json`, with drums out of two folders:
 ```
 
 ```sh
-live-mix make-instrument kit.json
+kkfonie-studio make-instrument kit.json
 ```
 
 ```text
@@ -869,7 +869,7 @@ instrument, with 85 keys: 78 of them sound the note that they are named after, a
 enough and have nothing else in them.
 
 ```sh
-live-mix make-instrument name="evening piano" of="Evening take"
+kkfonie-studio make-instrument name="evening piano" of="Evening take"
 ```
 
 ```text
@@ -992,7 +992,7 @@ the same wave.
 A change makes the next version, and nothing is written over:
 
 ```sh
-live-mix make-instrument from="attic machine" change='{"drums":{"clap":{"level":3.3},"crash":null}}'
+kkfonie-studio make-instrument from="attic machine" change='{"drums":{"clap":{"level":3.3},"crash":null}}'
 ```
 
 ```text
@@ -1074,8 +1074,8 @@ An `.sfz` is a text file, which a person can write and other samplers open. This
 ```
 
 ```sh
-live-mix add-sounds folder=~/Music/Samples
-live-mix describe-sounds sounds='["Upright"]'
+kkfonie-studio add-sounds folder=~/Music/Samples
+kkfonie-studio describe-sounds sounds='["Upright"]'
 ```
 
 ```text
@@ -1299,7 +1299,7 @@ Through the server it goes on after 40 seconds, as reading a folder does. The sa
 ## Sounds from Splice
 
 Splice has a server of its own for agents, `https://mcp.splice.com/mcp`. Each person adds
-it to their client and signs in there with their own account. Live Mix has no part in
+it to their client and signs in there with their own account. Kkfonie Studio has no part in
 that: it never asks for a password and has none of the credits.
 
 1. **What a person has already** lies in `~/Splice` on a Mac and in `Documents\Splice` on
@@ -1354,7 +1354,7 @@ and run it there with `node own-sounds.ts ~/Music/Samples`, which takes Node 22.
 //
 //   node own-sounds.ts ~/Music/Samples
 
-import { DiskLibrary } from '@kieranklaassen/live-mix/node'
+import { DiskLibrary } from '@kieranklaassen/kkfonie-studio/node'
 
 const [, , folder = '~/Music/Samples'] = process.argv
 
@@ -1384,7 +1384,7 @@ try {
 
 ### In Node
 
-`DiskLibrary` of `@kieranklaassen/live-mix/node` is what the tools stand on:
+`DiskLibrary` of `@kieranklaassen/kkfonie-studio/node` is what the tools stand on:
 
 | Method                                 | What it takes and gives                                                                                                                                                                                                                                                       |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1457,7 +1457,7 @@ only what ships, unless it is handed a `finder`.
 
 ### In a page
 
-`@kieranklaassen/live-mix/library` works on bytes, with no disk. Of Safari it needs 16.4 or later.
+`@kieranklaassen/kkfonie-studio/library` works on bytes, with no disk. Of Safari it needs 16.4 or later.
 A page hands in the files that somebody dropped on it:
 
 | Function                                                   | What it does                                                                                                                                    |

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 The kit that `make_instrument` hands over out of a drum loop has far fewer drums in it that are not

@@ -9,7 +9,7 @@ in Node.
 ## Offline render
 
 ```ts
-import { renderOffline, wavBlob } from '@kieranklaassen/live-mix'
+import { renderOffline, wavBlob } from '@kieranklaassen/kkfonie-studio'
 
 const result = await renderOffline({
   durationSec: 240,
@@ -191,7 +191,7 @@ alone keeps nothing. A context made in a frame goes when the frame does, so
 an app that renders more than once makes its contexts in a frame:
 
 ```ts
-import { createFramedOfflineContext, releaseOfflineContext } from '@kieranklaassen/live-mix'
+import { createFramedOfflineContext, releaseOfflineContext } from '@kieranklaassen/kkfonie-studio'
 
 const result = await renderOffline({
   durationSec: 60,
@@ -309,7 +309,7 @@ here was listened to.
 Recorders are **taps** — nothing is inserted into the audible path (R23):
 
 ```ts
-import { createRecorder, encodeWav } from '@kieranklaassen/live-mix'
+import { createRecorder, encodeWav } from '@kieranklaassen/kkfonie-studio'
 
 const take = createRecorder(engine.context, engine.master) // or a track, a bus, any { output } / AudioNode
 take.start()

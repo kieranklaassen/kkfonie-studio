@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 One piece rendered twice off the clock is one file: `AudioTrack` leaves a voice whose source has ended in the graph when its context is an `OfflineAudioContext`.

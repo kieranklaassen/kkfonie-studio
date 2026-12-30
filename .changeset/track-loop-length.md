@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A track can loop at a length of its own (`loopLengthSec`), so loops of unequal length slide against each other, and a lane can run on such a clock too. Playback also changes without it. From the second pass of a loop on, a start or a seek into the tail of a clip that runs over the loop's end plays that tail, and a playhead that a shortened loop moves plays the clips it lands in. Both were silent until those clips began again. A `LaneWriter` on a loop of 35.765 s no longer freezes the page.

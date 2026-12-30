@@ -37,7 +37,7 @@ export function wholePath(folder: string, computer = thisComputer()): string {
 }
 
 /**
- * The folder live-mix keeps its own files in: what `LIVE_MIX_HOME` names, or
+ * The folder kkfonie-studio keeps its own files in: what `LIVE_MIX_HOME` names, or
  * `~/.live-mix`. The library is in `library` under it.
  */
 export function home(env: NodeJS.ProcessEnv = process.env): string {

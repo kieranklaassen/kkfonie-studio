@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 `sound_folders` tells a folder of tens of thousands of sounds in a moment again: what is left out of it

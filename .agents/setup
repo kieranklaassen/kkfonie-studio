@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes a fresh Amp orb ready to work on live-mix. It runs again on an orb that
+# Makes a fresh Amp orb ready to work on kkfonie-studio. It runs again on an orb that
 # starts from an old snapshot, so every step skips what is already there.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."

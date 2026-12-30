@@ -1,4 +1,4 @@
-# The live-mix plug-in host: a small JUCE application that loads VST3 (and, on
+# The kkfonie-studio plug-in host: a small JUCE application that loads VST3 (and, on
 # macOS, Audio Unit) plug-ins and processes audio for a browser engine over a
 # local WebSocket. See docs/native.md for the protocol and native/host/README.md
 # for building.

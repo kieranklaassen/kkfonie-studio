@@ -11,22 +11,22 @@ const here = fileURLToPath(new URL('.', import.meta.url))
 const outdir = `${here}.build`
 
 const SUBPATHS = {
-  '@kieranklaassen/live-mix': '/dist/index.js',
-  '@kieranklaassen/live-mix/dsp': '/dist/dsp/index.js',
-  '@kieranklaassen/live-mix/testing': '/dist/testing/index.js',
-  '@kieranklaassen/live-mix/native': '/dist/native/index.js',
-  '@kieranklaassen/live-mix/separation': '/dist/separation/index.js',
-  '@kieranklaassen/live-mix/analysis': '/dist/analysis/index.js',
-  '@kieranklaassen/live-mix/visuals': '/dist/visuals/index.js',
-  '@kieranklaassen/live-mix/headless': '/dist/headless/index.js',
-  '@kieranklaassen/live-mix/game': '/dist/game/index.js',
+  '@kieranklaassen/kkfonie-studio': '/dist/index.js',
+  '@kieranklaassen/kkfonie-studio/dsp': '/dist/dsp/index.js',
+  '@kieranklaassen/kkfonie-studio/testing': '/dist/testing/index.js',
+  '@kieranklaassen/kkfonie-studio/native': '/dist/native/index.js',
+  '@kieranklaassen/kkfonie-studio/separation': '/dist/separation/index.js',
+  '@kieranklaassen/kkfonie-studio/analysis': '/dist/analysis/index.js',
+  '@kieranklaassen/kkfonie-studio/visuals': '/dist/visuals/index.js',
+  '@kieranklaassen/kkfonie-studio/headless': '/dist/headless/index.js',
+  '@kieranklaassen/kkfonie-studio/game': '/dist/game/index.js',
 }
 
 /** @type {import('esbuild').Plugin} */
 const servedPackage = {
   name: 'served-package',
   setup(builder) {
-    builder.onResolve({ filter: /^@kieranklaassen\/live-mix(\/.*)?$/ }, (args) => {
+    builder.onResolve({ filter: /^@kieranklaassen\/kkfonie-studio(\/.*)?$/ }, (args) => {
       const path = SUBPATHS[args.path]
       if (!path) throw new Error(`browser-tests: no served location for ${args.path}`)
       return { path, external: true }

@@ -1,5 +1,5 @@
-import { createEngine } from '@kieranklaassen/live-mix'
-import { createPlateReverb } from '@kieranklaassen/live-mix/dsp'
+import { createEngine } from '@kieranklaassen/kkfonie-studio'
+import { createPlateReverb } from '@kieranklaassen/kkfonie-studio/dsp'
 
 // Browsers start audio after a user gesture: run this from a click handler.
 const engine = createEngine({ context: new AudioContext(), master: { meter: true } })

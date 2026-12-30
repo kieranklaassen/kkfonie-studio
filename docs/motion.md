@@ -1,6 +1,6 @@
 # Motion
 
-`@kieranklaassen/live-mix/motion` animates the layers of a picture: a title, a caption, a clip in a frame. A layer arrives and leaves with a preset and can be keyframed in between. Every animated value is computed from the layer's motion fields and a time, and from nothing else. That is what lets a preview, a still taken at one moment and an export stepping frame by frame show the same motion.
+`@kieranklaassen/kkfonie-studio/motion` animates the layers of a picture: a title, a caption, a clip in a frame. A layer arrives and leaves with a preset and can be keyframed in between. Every animated value is computed from the layer's motion fields and a time, and from nothing else. That is what lets a preview, a still taken at one moment and an export stepping frame by frame show the same motion.
 
 The entry is plain functions. It imports nothing from the rest of the library, names no DOM, Web Audio or WebGL type, and keeps no value from one call to the next, so it runs in a browser, in a worker, in Node and on a server alike, and loading it loads none of the audio engine. It draws nothing: it gives nine numbers for a layer at a time, and the host's renderer places, scales, turns, fades and blurs the layer by them.
 
@@ -9,7 +9,7 @@ It was written for Cutroom, a video editor built on this library, and moved here
 ## Using it
 
 ```ts
-import { layerMotionAt, motionAt, resolveLayerMotion } from '@kieranklaassen/live-mix/motion'
+import { layerMotionAt, motionAt, resolveLayerMotion } from '@kieranklaassen/kkfonie-studio/motion'
 
 const length = layer.end - layer.start
 const resolved = resolveLayerMotion(layer.motion, { length, rest, profile }) // once per change

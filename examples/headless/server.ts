@@ -1,8 +1,8 @@
 // A server of its own with a choice of the tools: all but those that go to the
 // network, and with everything kept in one folder.
 
-import { HEADLESS_TOOLS, TOOL_INSTRUCTIONS } from '@kieranklaassen/live-mix/headless'
-import { nodeHost, serveStdio } from '@kieranklaassen/live-mix/node'
+import { HEADLESS_TOOLS, TOOL_INSTRUCTIONS } from '@kieranklaassen/kkfonie-studio/headless'
+import { nodeHost, serveStdio } from '@kieranklaassen/kkfonie-studio/node'
 
 const [, , out = 'live-mix'] = process.argv
 const host = await nodeHost({ out })

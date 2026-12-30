@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A part of a piece is played with the sustain pedal. `"pedal"` on a part, or for a part in a

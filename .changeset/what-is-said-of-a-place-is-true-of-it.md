@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 What a report says of a place is true of that place. `crowded_low_end` has the bars in which both

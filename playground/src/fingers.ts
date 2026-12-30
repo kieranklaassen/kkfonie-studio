@@ -15,7 +15,7 @@ import {
   PushDevice,
   PushFingers,
   type PushMidiAccessLike,
-} from '@kieranklaassen/live-mix'
+} from '@kieranklaassen/kkfonie-studio'
 
 import { FingerVoices } from './fingers-voice'
 

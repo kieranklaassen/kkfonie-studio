@@ -1,6 +1,6 @@
 # The site
 
-The public site of live-mix: thirty-two lessons on the signal processing the
+The public site of kkfonie-studio: thirty-two lessons on the signal processing the
 engine uses, in eight families of four on a map; the docs as pages; a page
 for every device; the API reference; search. A lesson is a long read in nine
 parts that runs the engine's own C++ in the page.
@@ -12,7 +12,7 @@ parts that runs the engine's own C++ in the page.
 ```sh
 pnpm install && pnpm build         # in the repository's root
 cd site && pnpm install
-pnpm labs && pnpm dev              # http://localhost:4321/live-mix/
+pnpm labs && pnpm dev              # http://localhost:4321/kkfonie-studio/
 bash scripts/lesson.sh compression # one lesson, checked alone
 bash scripts/check.sh              # everything the Site workflow runs
 ```

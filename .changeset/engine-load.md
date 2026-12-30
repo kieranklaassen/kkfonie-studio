@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 `engine.stats` reports real figures: where the browser has no `AudioContext.renderCapacity` and the page is cross-origin isolated, the engine measures its own worklet processors, and `loadSource` says which figure it is. A disposed WASM device stops taking processor time. A processor of your own (`definition.processor`) is now sent `{ type: 'dispose' }`: answer it by returning `false` from `process`, or that device goes on being rendered after `dispose()`.

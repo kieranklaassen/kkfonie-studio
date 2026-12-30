@@ -11,7 +11,7 @@ import {
   holdRenderAt,
   renderOffline,
   type SpaceOptions,
-} from '@kieranklaassen/live-mix'
+} from '@kieranklaassen/kkfonie-studio'
 
 const RATE = 48000
 const TONE_HZ = 440

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A model makes music and sound effects, and finds the sounds for them. `./headless` is the engine
@@ -26,7 +26,7 @@ library says of a sound or mark it as not to be used (`label_sound`). For a game
 its sound with a script of what happens in it (`rehearse_game_audio`), and make the files that it
 ships (`bake_game_audio`). There are three ways in. Code calls `callTool` over a host, which is
 `nodeHost({ out })` of `./node` on a person's machine. A terminal runs the package's new program,
-`live-mix <tool> <arguments>`. And a client of the Model Context Protocol starts `live-mix mcp`, or
+`kkfonie-studio <tool> <arguments>`. And a client of the Model Context Protocol starts `kkfonie-studio mcp`, or
 is answered by `serveStdio`. What is made lands in one folder as numbered versions of a WAV, its
 document, its report and a picture, with the notes of a piece as a MIDI file beside them, and
 nothing that is there already is ever written over. Only the files that a game ships keep their

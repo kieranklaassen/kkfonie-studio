@@ -668,7 +668,7 @@ describe('a piece that is read beside recordings', () => {
 
   it('is kept as well where the recordings it names cannot be read, and says why', async () => {
     const [later, cut] = [
-      'The profile "late pianos" cannot be read here: a later live-mix wrote it, or it was changed by hand. Update this one, or forget the profile and make it again.',
+      'The profile "late pianos" cannot be read here: a later kkfonie-studio wrote it, or it was changed by hand. Update this one, or forget the profile and make it again.',
       '"/home/me/.live-mix/profiles/late.json" cannot be understood.',
     ]
     const { get } = records

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 The kit (`./react`) has a field to paint sounds on: `Stroke` draws one sound as a pill around its waveform, `PaintField` the grid that it sits on, and the themes `graphite`, `paper` and `water` go with them. `analyzeSound`, in the main entry, says what kind of sound a sample is. A host that uses them and sets every token itself has to add `grid-line`, `grid-line-strong`, `rule`, `automation`, `row`, `col`, `brush-1` to `brush-8` and `brush-ink-1` to `brush-ink-8`.

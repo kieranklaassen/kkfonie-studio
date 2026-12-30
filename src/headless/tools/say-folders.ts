@@ -107,8 +107,8 @@ export function olderSaid(folders: readonly LibraryFolder[]): string[] {
   const paths = listedShort(older.map(({ path }) => pathSaid(path)))
   return [
     older.length === 1
-      ? `An older live-mix has read ${paths}, so what is said of its sounds can be another thing today. add_sounds with it hears them again, in ${time}.`
-      : `An older live-mix has read ${paths}, so what is said of their sounds can be another thing today. add_sounds with each of them hears them again, in ${time} for all.`,
+      ? `An older kkfonie-studio has read ${paths}, so what is said of its sounds can be another thing today. add_sounds with it hears them again, in ${time}.`
+      : `An older kkfonie-studio has read ${paths}, so what is said of their sounds can be another thing today. add_sounds with each of them hears them again, in ${time} for all.`,
   ]
 }
 
@@ -131,7 +131,7 @@ export function stateSaid({ there, scanning, waiting, lookedMs, older }: Library
   if (!older) return []
   const [were, them] = older.files === 1 ? ['was', 'it'] : ['were', 'them']
   return [
-    `${counted(older.files, 'file')} in it ${were} read by an older live-mix, in another way than now. add_sounds with it reads ${them} again, in ${aboutSaid(older.seconds)}.`,
+    `${counted(older.files, 'file')} in it ${were} read by an older kkfonie-studio, in another way than now. add_sounds with it reads ${them} again, in ${aboutSaid(older.seconds)}.`,
   ]
 }
 

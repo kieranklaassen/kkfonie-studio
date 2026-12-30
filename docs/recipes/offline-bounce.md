@@ -11,8 +11,8 @@ The `build` callback is the same code that builds the live session, run on a
 fresh engine over an offline context:
 
 ```ts
-import { renderOffline, wavBlob } from '@kieranklaassen/live-mix'
-import { createPlateReverb, createTruePeakLimiter } from '@kieranklaassen/live-mix/dsp'
+import { renderOffline, wavBlob } from '@kieranklaassen/kkfonie-studio'
+import { createPlateReverb, createTruePeakLimiter } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const bounce = await renderOffline({
   durationSec: 180,
@@ -60,7 +60,7 @@ the legacy main-thread `Ducker` and analyser meters cannot — use
 ## 2. Stems
 
 ```ts
-import { renderStems } from '@kieranklaassen/live-mix'
+import { renderStems } from '@kieranklaassen/kkfonie-studio'
 
 const stems = await renderStems({ durationSec: 180, stems: ['music', 'voice'], build })
 stems.master.audio // the full mix
@@ -75,7 +75,7 @@ share the master's alignment, so they sum back to it.
 ## 3. From a score
 
 ```ts
-import { ScoreDocument, renderScore, renderScoreStems } from '@kieranklaassen/live-mix'
+import { ScoreDocument, renderScore, renderScoreStems } from '@kieranklaassen/kkfonie-studio'
 
 const document = ScoreDocument.parse(json, { devices })
 const bounce = await renderScore(document.score, {
@@ -94,7 +94,7 @@ its demo document — agent edits included ([react § playground](../react.md#th
 ## 4. Prove render equals live
 
 ```ts
-import { maxAbsDifference } from '@kieranklaassen/live-mix'
+import { maxAbsDifference } from '@kieranklaassen/kkfonie-studio'
 
 const a = await renderOffline({ durationSec: 30, build })
 const b = await renderOffline({ durationSec: 30, build })
@@ -116,8 +116,8 @@ that renders there, and `createContext` takes it. The import of `./node` has the
 engine read its WebAssembly from the disk:
 
 ```ts
-import { headlessContext } from '@kieranklaassen/live-mix/headless'
-import '@kieranklaassen/live-mix/node'
+import { headlessContext } from '@kieranklaassen/kkfonie-studio/headless'
+import '@kieranklaassen/kkfonie-studio/node'
 
 const bounce = await renderOffline({ durationSec: 8, createContext: headlessContext(), build })
 ```
@@ -130,7 +130,10 @@ The goldens run on the recording mock instead, where nothing sounds and what the
 graph was told is kept:
 
 ```ts
-import { createMockOfflineContext, scheduleSnapshotOf } from '@kieranklaassen/live-mix/testing'
+import {
+  createMockOfflineContext,
+  scheduleSnapshotOf,
+} from '@kieranklaassen/kkfonie-studio/testing'
 
 const result = await renderOffline({
   durationSec: 8,

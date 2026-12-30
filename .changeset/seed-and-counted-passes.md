@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A seed, counted passes and chance on a clip, so what a piece leaves to chance plays the same way every time.

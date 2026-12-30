@@ -16,7 +16,7 @@ import {
   parseSessionScript,
   renderScriptToWav,
   scriptTools,
-} from '@kieranklaassen/live-mix'
+} from '@kieranklaassen/kkfonie-studio'
 
 // 1. A planner LLM fills SESSION_SCRIPT_SCHEMA (this library never calls a model).
 const script = parseSessionScript(jsonFromTheModel) // schema + semantics + canon

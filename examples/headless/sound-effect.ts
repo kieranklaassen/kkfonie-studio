@@ -3,7 +3,7 @@
 
 import { writeFile } from 'node:fs/promises'
 
-import { encodeWav } from '@kieranklaassen/live-mix'
+import { encodeWav } from '@kieranklaassen/kkfonie-studio'
 import {
   issueLine,
   readRecipe,
@@ -11,8 +11,8 @@ import {
   renderSound,
   reportSound,
   reportText,
-} from '@kieranklaassen/live-mix/headless'
-import '@kieranklaassen/live-mix/node'
+} from '@kieranklaassen/kkfonie-studio/headless'
+import '@kieranklaassen/kkfonie-studio/node'
 
 const creak = recipeNamed('door-creak')
 if (!creak) throw new Error('There is no such recipe.')

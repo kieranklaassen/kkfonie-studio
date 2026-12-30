@@ -1339,7 +1339,7 @@ describe('how much they spoke of, as {} tells it', () => {
       ...['code_5: pad: Is pad so?', 'code_5: bass: Is bass so?', 'code_4: Is it 4?'],
     ])
     expect(asked(left.slice(0, 1))).toEqual(['code_1: Is it 1?'])
-    // A code of a later version of live-mix has none.
+    // A code of a later version of kkfonie-studio has none.
     expect(asked(left.slice(0, 1).map((each) => ({ ...each, questions: [] })))).toEqual([])
   })
 

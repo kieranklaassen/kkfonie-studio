@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 
 import { expect, type Page, test } from '@playwright/test'
-import { encodeWav } from '@kieranklaassen/live-mix'
+import { encodeWav } from '@kieranklaassen/kkfonie-studio'
 
 import { collectPageErrors } from './page-errors'
 

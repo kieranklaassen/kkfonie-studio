@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 The visuals (`./visuals`) follow a performance, once a host hands it to the desk as `perform` in its `DeskReading`. With fewer sounds in, the visuals that paint for the whole piece leave one after another and the palette is calmer. The Tone dial filters the finished picture, the Space dial lets its light stay and spread, and the picture gets there together with the sound. Without `perform` every frame is the one it was.

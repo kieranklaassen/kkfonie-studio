@@ -40,7 +40,7 @@ export function playedAnew(
   const { kind, recordings: had } = before
   const { recordings: has } = after
   if (!had || !has || sameJson([...had], [...has])) return undefined
-  // Another live-mix can hear something else in the same recordings.
+  // Another kkfonie-studio can hear something else in the same recordings.
   if (new Set([before, after].flatMap(({ liveMix }) => liveMix ?? [])).size > 1) return UNSAID
   if (kind !== 'piece' && kind !== 'sound') {
     return sameJson(before.document, after.document) ? SOMEWHERE : UNSAID

@@ -593,7 +593,7 @@ describe('the folders', () => {
     await mine.add(others)
     expect(new Set([first, second, next, ...ids(mine)]).size).toBe(4)
 
-    // What an older live-mix kept has no number, and goes by the ids that are there.
+    // What an older kkfonie-studio kept has no number, and goes by the ids that are there.
     const file = join(home, 'library/folders.json')
     const kept = JSON.parse(await readFile(file, 'utf8')) as Record<string, unknown>
     const [folder] = kept.folders as readonly object[]
@@ -603,7 +603,7 @@ describe('the folders', () => {
     expect(ids(later)).toEqual(['f7', 'f8'])
   })
 
-  it('are known by what no other was before, also where an older live-mix writes beside this one', async () => {
+  it('are known by what no other was before, also where an older kkfonie-studio writes beside this one', async () => {
     const others = join(base, 'Others')
     await put('Kick.wav', wav(KICK))
     await put('Snare.wav', wav(SNARE), others)
@@ -852,7 +852,7 @@ describe('two that have one library open', () => {
 })
 
 describe('the own files of a library', () => {
-  it('are where live-mix keeps its own when no home is given, and not where it was started', async () => {
+  it('are where kkfonie-studio keeps its own when no home is given, and not where it was started', async () => {
     vi.stubEnv('LIVE_MIX_HOME', home)
     vi.spyOn(process, 'cwd').mockReturnValue(samples)
     for (const given of [{}, { home: '' }]) {

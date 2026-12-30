@@ -222,7 +222,7 @@ describe('what a person did to a version', () => {
     }
     await becomes(text.replace('"format": 1', '"format": 2').replace('0.1.0', '0.9.0'))
     await isSaid(
-      / was kept in format 2 by live-mix 0\.9\.0, and this one reads format 1: a later live-mix is needed\. /,
+      / was kept in format 2 by kkfonie-studio 0\.9\.0, and this one reads format 1: a later kkfonie-studio is needed\. /,
     )
     for (const [field, wrong] of [
       ['kind', '"song"'],

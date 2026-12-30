@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Play, and a seek while playing, start what is due there on the frame it was written for, where a looped sound could begin with a step. For this the transport of an `Engine` on a device starts and seeks a moment after the call: 10.7 ms at 48 kHz on a 128-frame buffer. **Breaking:** a caller that seeks to put the transport in step with another clock has to aim `transport.startLeadSec` further along, since the place it asks for is reached only then. `start(at)` is left where it was asked for.

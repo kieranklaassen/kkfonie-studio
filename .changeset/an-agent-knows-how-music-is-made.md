@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 An agent is told how music and sound effects are made with this package. It brings six skills, plain
@@ -13,5 +13,5 @@ answers with the same pages for a model that has no skill files, one page to a c
 the first one, which names all the others, when it is asked for nothing.
 
 The repository is a plug-in of agent programs as well. `claude plugin marketplace add
-kieranklaassen/live-mix` and `claude plugin install live-mix@live-mix` give an agent the skills and
-start `live-mix mcp` for it, once the package is on npm.
+kieranklaassen/kkfonie-studio` and `claude plugin install kkfonie-studio@kkfonie-studio` give an agent the skills and
+start `kkfonie-studio mcp` for it, once the package is on npm.

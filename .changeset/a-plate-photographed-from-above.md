@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Device plates have a second look, `studio`: the plate as a photograph from straight above, lit by one soft lamp from the upper left. Satin paint with a rolled edge, knobs of turned aluminium anodised in the plate's own colour (one kind of knob for each of the skin's caps), the display and the preset cell under glass let into the box, the `+n` and `Edit` cells as low caps, the lamp in a bezel on a hex nut. `<PlateLookProvider look="studio">` asks for it over any part of the page and `look="studio"` on a `DevicePlate` for one plate; `usePlateLook`, `useStudioLook`, `studioReady` and `studioPalette` are exported with them. The flat plate is still the default, and nothing changes without one of the two.

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A clip cut in two can sound as it did whole: `EngineOptions.joinClips` (and `AudioTrackOptions.joinClips`, `follows` and `followedBy` on `AudioTrack.play`). Off by default, and nothing a host plays changes until it asks.

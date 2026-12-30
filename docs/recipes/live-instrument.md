@@ -11,7 +11,7 @@ ambient-live runs this shape ([consumer guide](../consumers/ambient-live.md)).
 ## 1. A looping engine with the smallest buffer
 
 ```ts
-import { createEngine } from '@kieranklaassen/live-mix'
+import { createEngine } from '@kieranklaassen/kkfonie-studio'
 
 // From the start gesture; `interactive` asks for the smallest output buffer.
 const context = new AudioContext({ latencyHint: 'interactive' })
@@ -29,7 +29,7 @@ const engine = createEngine({
 ## 2. Three tracks into one plate
 
 ```ts
-import { createPlateReverb, createFeltPiano } from '@kieranklaassen/live-mix/dsp'
+import { createPlateReverb, createFeltPiano } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const plate = await createPlateReverb(context, { params: { mix: 0.35 } })
 engine.master.addInsert(plate) // the global reverb law: dry·(1−mix) + wet·mix
@@ -72,7 +72,7 @@ lands inside it (a seek, a throttled tab), and never double-fires — the
 ## 4. Keys
 
 ```ts
-import { MidiInput, controlEventsFromMidi, isMapped } from '@kieranklaassen/live-mix'
+import { MidiInput, controlEventsFromMidi, isMapped } from '@kieranklaassen/kkfonie-studio'
 
 const midi = new MidiInput() // navigator.requestMIDIAccess
 await midi.open()
@@ -111,7 +111,7 @@ immediate while clip and instrument tracks line up with the master's plugins.
 ## 6. Map the knobs
 
 ```ts
-import { ControlSurface } from '@kieranklaassen/live-mix'
+import { ControlSurface } from '@kieranklaassen/kkfonie-studio'
 
 const surface = new ControlSurface({ engine, levelMax: 1.5 })
 surface.registerDevice('plate', plate) // → { kind: 'device', device: 'plate', param: 'mix' | 'decay' | … }
@@ -136,7 +136,7 @@ same way through `OscInput({ url: 'ws://…' })`.
 ## 7. Bounce the loop
 
 ```ts
-import { renderOffline, wavBlob } from '@kieranklaassen/live-mix'
+import { renderOffline, wavBlob } from '@kieranklaassen/kkfonie-studio'
 
 const bounce = await renderOffline({
   durationSec: 32,

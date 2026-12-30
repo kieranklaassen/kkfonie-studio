@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A device of a chain is moved by taking its title bar or the grip at its left: a marker stands in the gap it would land in, and Escape leaves it where it was. **Breaking:** a device in `DeviceChainView` is no longer `draggable`, and the class `lm-chain__item--over` is gone; `lm-chain__marker` shows the gap. A style sheet that draws something between devices with `.lm-chain > * + *` has to name `.lm-chain__item` instead, since the marker and the carried name are children of `lm-chain` too.

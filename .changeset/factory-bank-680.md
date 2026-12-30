@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 The factory bank has four times the presets, twenty for each of the thirty-four stock instruments where there were five, and 140 more effect chains, twenty in each of the seven groups.

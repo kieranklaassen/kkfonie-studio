@@ -1,5 +1,5 @@
-import { Lfo, createEngine, deviceParamTarget } from '@kieranklaassen/live-mix'
-import { createHallReverb } from '@kieranklaassen/live-mix/dsp'
+import { Lfo, createEngine, deviceParamTarget } from '@kieranklaassen/kkfonie-studio'
+import { createHallReverb } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const engine = createEngine({ context: new AudioContext() })
 const keys = engine.addAudioTrack('keys')

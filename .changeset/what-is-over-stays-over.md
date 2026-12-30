@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 In a game a held sound ends again also where its id is a number or left out, and a piece that leaves
@@ -19,7 +19,7 @@ the files beside it. Two titles that come to the same name have a folder each, s
 baked over another. A call with a `format` or a `folder` is no longer answered with a bake of that
 game that was begun without them: it is told to wait for that one.
 
-`live-mix` ends in good order when it is told to. A call exits with 143 then, and with 129 when its
+`kkfonie-studio` ends in good order when it is told to. A call exits with 143 then, and with 129 when its
 terminal is closed, as with 130 at Ctrl-C, and the server with 0. No lock and nothing half made is
 left. `new Pool({ threads })` raises a `RangeError` for less than one thread, where nothing would
 ever be made, and with an `idleMs` of `Infinity` a thread no longer ends at once.

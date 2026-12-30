@@ -13,7 +13,7 @@ You write a piece as a JSON document, and \`make_music\` plays it, mixes it and 
 
 1. **Ask** what it is for, how long, how it should feel and where their sounds are. See what \`make_profile\` with \`{}\` lists: the recordings they gave before. If some are of the kind they want, send their name as \`profile\` with the piece. If none are, ask for three or more of that kind (topic "beside"). What they said of earlier pieces \`keep_verdict\` with \`{}\` tells (topic "learned", topic "said-before"), and a \`taste.md\` beside their music, which no tool finds. If it should tell a story or go somewhere, follow the steps of topic "make-music-from-a-story" in place of these: it names those here that it needs. Other kinds: topic "short-forms" for a commercial or a video, topic "sound-logos", topic "orchestra", topic "styles".
 2. **Write what happens**: one sentence, then a short film in words, by scenes, and a tune one can hum: topic "composing". If a recording is to have the tune, do step 3 first, and the film comes out of what it plays. The tune comes back, told differently each time, glitches too: topic "variation". Where a drum machine goes round, chords and bass stay one figure each to the end, without \`performing\`: topic "grooves". Who fills them: topic "layers", what comes when: topic "arranging". Where a chord is held or a synth plays, each scene says what opens and what stops: topic "movement". Other tunings: topic "tunings".
-3. **Find what leads**: a recording in which somebody plays, first of all one that they made themselves, or one instrument of theirs, whichever is more alive. How to ask for their folders and search them: topic "use-sound-libraries". Then others from beside it: topic "recordings". Single notes they recorded become an instrument: topic "make-instruments-from-samples". What comes with Live Mix is computed: it is for a deep bass or a pad behind them. In music for synths the one with the tune leads. With no recordings, or none in which somebody plays, say so and begin, with an instrument that was recorded key by key if they have one. If a computed one must have the tune: over C5 \`tine-piano\` has hardly an overtone, and whistles (topic "notation").
+3. **Find what leads**: a recording in which somebody plays, first of all one that they made themselves, or one instrument of theirs, whichever is more alive. How to ask for their folders and search them: topic "use-sound-libraries". Then others from beside it: topic "recordings". Single notes they recorded become an instrument: topic "make-instruments-from-samples". What comes with Kkfonie Studio is computed: it is for a deep bass or a pad behind them. In music for synths the one with the tune leads. With no recordings, or none in which somebody plays, say so and begin, with an instrument that was recorded key by key if they have one. If a computed one must have the tune: over C5 \`tine-piano\` has hardly an overtone, and whistles (topic "notation").
 4. **Know what each of them plays** before two sound together. \`read_notes\` says it of a recording: topic "lining-up". Of an instrument you learn it key by key: topic "notation". Whether a take fits a machine or a loop, and how it is laid on the beat: topic "glue".
 5. **Write** four bars with two or three parts and send them with \`"check": true\`, which only tells what is wrong and which notes rub: topic "document". A piano, and all that is struck and should ring, has a foot: topic "pedal", before its notes. Then a hand plays them with \`"performing": true\`: topic "performing". Beside a drum machine it goes on each part that a hand plays, the bass too, not on the machine, nor on a figure of bass or chords that goes round with it. Where bass and kick strike together, the bass rests for a quarter beat before: topic "mixing".
 6. **Make it**, and read topic "checking" beside the report. Stay at \`"loudness": -24\` until step 7, or a limiter evens out what you compare. Then read the pages of steps 2 to 5 again: much of it was passed over.
@@ -344,7 +344,7 @@ At the end of a commercial it is the last bar: in the same key and tempo, its st
 
 Many players at once: who leads, how they climb, how they end.
 
-What one hears in front is played by the person's own recorded instruments, each tried key by key first (topic "notation"). What comes with Live Mix is computed and fills up behind them. Here all of it is computed, so that you can try it:
+What one hears in front is played by the person's own recorded instruments, each tried key by key first (topic "notation"). What is built in is computed and fills up behind them. Here all of it is computed, so that you can try it:
 
 \`\`\`json piece
 {
@@ -2882,7 +2882,7 @@ The folder in the answer is all the game needs. The answer says how much a playe
 
 ## Whose recordings they are
 
-A game hands its files to all who play it, and a sound or a layer that is one bought recording is that recording. Many licences allow it in music, as in a layer of several parts, not by itself. The answer of the bake names each recording from elsewhere but the lines: tell the person which, and pass its words of credit on as they stand. Where nobody knows the terms of one, ask, or put a sound of Live Mix in its place.`,
+A game hands its files to all who play it, and a sound or a layer that is one bought recording is that recording. Many licences allow it in music, as in a layer of several parts, not by itself. The answer of the bake names each recording from elsewhere but the lines: tell the person which, and pass its words of credit on as they stand. Where nobody knows the terms of one, ask, or put a built-in sound in its place.`,
   },
   {
     topic: 'game-music',
@@ -3082,7 +3082,7 @@ What \`music\` and \`stings\` can say is in topic "game-music". A finished recor
 
 ## Sounds
 
-- \`sound\` is a recipe that comes with Live Mix, a sound that you made or one of the library, by the name that \`find_sounds\` tells. Or it is a recipe written out, as in topic "make-sound-effects".
+- \`sound\` is a built-in recipe, a sound that you made or one of the library, by the name that \`find_sounds\` tells. Or it is a recipe written out, as in topic "make-sound-effects".
 - What is heard often needs \`variations\`: 6 to 12 for a step, 4 for a door. One is drawn each time, never one of the last two.
 - Every ground is a sound of its own, such as \`step gravel\` and \`step wood\`.
 - \`gap\` is the least time to the next one, in seconds, and what comes sooner is dropped, never played late. \`voices\` is how many of it sound at once, and of more the softest makes way. Without them it is 0.05 and 4.
@@ -3095,7 +3095,7 @@ What \`music\` and \`stings\` can say is in topic "game-music". A finished recor
 - One ambience is on at a time, and goes over into the next in four seconds, or in those of \`over\` (topic "game-script"). Places with the same weather share one, and what only one of them has, such as surf, is a bed with a dial of that place, \`sea\`.
 - A bed with a \`dial\` is silent at 0 and whole at 1. At 0.5 it is 12 dB softer.
 - \`now_and_then\` plays a sound of the bank by itself, here every 15 to 60 seconds, and each time from another side if it is \`placed\`. Keep it rare. \`when\` asks here for a dial between 0 and 0.3. A single number is the least it has to be.
-- Beds and what is \`held\` have to go round. A recipe does with \`"loop": true\` and \`"seconds"\`, and where one does not, the answer says what to write. Most that come with Live Mix last 12 seconds. Make a bed 20 or longer, and no two that sound together equally long.
+- Beds and what is \`held\` have to go round. A recipe does with \`"loop": true\` and \`"seconds"\`, and where one does not, the answer says what to write. Most that come with Kkfonie Studio last 12 seconds. Make a bed 20 or longer, and no two that sound together equally long.
 - A room is heard around what is \`placed\`. Its \`space\` has a name, such as \`corridor\`, \`hall\`, \`street\` or \`forest\`: all are in topic "more-sound-kinds". Or it has measures, as in \`{ "decaySec": 2.5 }\`. \`wet\` is how much of it, in dB. \`muffle\`, from 0 to 1, is what its walls keep out: at 0.5 the ambience is 6 dB softer, and dull.
 - Many recipes have a place of their own, and would be heard in two. \`{ "from": "door-open", "space": null }\` takes it away.
 
@@ -3228,13 +3228,13 @@ What the code of a game calls, and a page that tries a baked folder.
 Put the folder \`game_audio\` where the page is served from. The game needs the package too. Ask before you install it:
 
 \`\`\`sh install
-npm install --allow-git=root github:kieranklaassen/live-mix
+npm install --allow-git=root github:kieranklaassen/kkfonie-studio
 \`\`\`
 
 The names in this code are those of the small station in topic "make-game-audio":
 
 \`\`\`js
-import { createGameAudio } from '@kieranklaassen/live-mix/game'
+import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'
 
 const base = '/game_audio/small-station/'
 const bank = await (await fetch(\`\${base}bank.json\`)).json()
@@ -3294,7 +3294,7 @@ Two loops may do. Make each state a piece of its own in one key, tempo and lengt
 A button for each name and a slider for each dial. Save it as \`try.js\` beside \`game_audio\`, with an \`index.html\` that says \`<script type="module" src="try-page.js"></script>\`. Then \`npx --yes esbuild try.js --bundle --format=esm --outfile=try-page.js --servedir=.\` serves both, and says where. The first press only wakes the sound.
 
 \`\`\`js
-import { createGameAudio } from '@kieranklaassen/live-mix/game'
+import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'
 
 const base = '/game_audio/small-station/'
 const bank = await (await fetch(\`\${base}bank.json\`)).json()
@@ -3340,9 +3340,9 @@ await audio.prepare()
 }
 \`\`\`
 
-One bar goes round in 2 s: write sections for a minute. The game plays the notes itself, so a dial can turn a control within a bar. Every part is an instrument of Live Mix: \`describe_sounds\` names its controls, and \`"device": 1\` turns one of its first effect. A part here also takes \`level\`, \`pan\`, a \`layer\`, and \`room\`: what goes into the room, in dB. The page hands in the instruments, as the answer of the bake says.
+One bar goes round in 2 s: write sections for a minute. The game plays the notes itself, so a dial can turn a control within a bar. Every part is a built-in instrument: \`describe_sounds\` names its controls, and \`"device": 1\` turns one of its first effect. A part also takes \`level\`, \`pan\`, a \`layer\`, and \`room\`: its send, in dB. The page hands in the instruments, as the bake's answer says.
 
-Where the game's code makes the music, \`player\` takes the place of \`piece\`, with its name there. A rehearsal is silent then.`,
+Where the game's code makes the music, \`player\` takes the place of \`piece\`, with its name there. Then a rehearsal is silent.`,
   },
   {
     topic: 'make-instruments-from-samples',
@@ -4756,7 +4756,7 @@ It tells what the library holds. On a Mac and on Windows it also names the folde
 
 If they do not know where, ask whether you may look for sound files by their names alone. Count the \`.wav\` and \`.aif\` files in Music, Downloads and Documents, on the desktop and on every disk, show where the most are, and add what they choose.
 
-If they have none, say that most of what comes with Live Mix is computed and not recorded, and offer to use what they record with a phone.
+If they have none, say that most built-in sounds are computed and not recorded, and offer to use what they record with a phone.
 
 \`\`\`json add_sounds
 { "folder": "~/Sounds" }
@@ -4764,7 +4764,7 @@ If they have none, say that most of what comes with Live Mix is computed and not
 
 - The folder is only read, and nothing leaves the computer. Say so when you ask.
 - Name the folder all packs lie in. Each can still be looked at by its name.
-- Every file is listened to once: what it is, whether it goes round, its tempo, key or note, how loud and bright it is. 20,000 sounds take about five minutes. A call answers within a minute and the reading goes on: the same call again waits for the rest, and you can search meanwhile. The command \`live-mix\` waits for all. Where it is cut off, send it again.
+- Every file is listened to once: what it is, whether it goes round, its tempo, key or note, how loud and bright it is. 20,000 sounds take about five minutes. A call answers within a minute and the reading goes on: the same call again waits for the rest, and you can search meanwhile. The command \`kkfonie-studio\` waits for all. Where it is cut off, send it again.
 - When something new is in the folder, send the same call: only that is read. After an update \`sound_folders\` tells what to read again.
 
 ## What it cannot open
@@ -4782,7 +4782,7 @@ The answer tells what it passed over, why, and what to do about it. Tell the per
 \`\`\`
 
 - Say the thing, how it is played and how it sounds. Other words for it are found too. "Warm", "dark", "bright", "deep", "dusty", "punchy", "dry", "soft" and "gritty" are measured against others of its kind. "Slow" is what begins late, or a slow loop. A mood is only found where somebody wrote it into a name.
-- The first line says what is not there: \`No "piano" in the library is called "felt" or anything like it\`. Then take the nearest, or what comes with Live Mix, and say so. Where \`"kind" leaves out 4 more that fit\`, ask without it.
+- The first line says what is not there: \`No "piano" in the library is called "felt" or anything like it\`. Then take the nearest, or what is built in, and say so. Where \`"kind" leaves out 4 more that fit\`, ask without it.
 - With the \`tempo\` and the \`key\` of your piece, each loop comes with what has to be done to it: "fits the piece 2% faster and 2 semitones up". Take the one that needs the least. Its length is changed by a quarter at most, and a piano or a voice bears less than drums.
 - \`like\` finds more of one that you have, \`in\` stays within one pack, and \`"seconds": [0, 1]\` leaves out what is longer.
 

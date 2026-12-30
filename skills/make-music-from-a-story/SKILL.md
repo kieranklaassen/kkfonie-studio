@@ -2,7 +2,7 @@
 name: make-music-from-a-story
 description: Makes a piece of music that tells something from its first note to its last, for one piano, a few players or a beat with recordings, as a WAV file. Use it when someone wants music that tells a story, the score of a film that does not exist, or a memory, a person or a place in music, when a piece is to have a beginning and an end, and when they say of one that it sounds mechanical or goes nowhere. Not for a track that keeps a floor moving, a sound logo, a bed under speech or a loop for a game. The skill make-music has pages for those.
 license: MIT
-compatibility: Needs the tools of Live Mix, as an MCP server or as the command live-mix, which runs on Node 22 or newer.
+compatibility: Needs the tools of Kkfonie Studio, as an MCP server or as the command kkfonie-studio, which runs on Node 22 or newer.
 ---
 
 # Make music from a story
@@ -18,24 +18,24 @@ Look for `music_guide` among your tools. Its name can have more in front of it. 
 If it is not, try the command. It has every tool by its name, and prints what the tool answers, or with `help` what it takes:
 
 ```sh
-live-mix --version
-live-mix find-sounds text="rain on a roof"
-live-mix help make-music
+kkfonie-studio --version
+kkfonie-studio find-sounds text="rain on a roof"
+kkfonie-studio help make-music
 ```
 
-What is too long for a line goes into a file as JSON: `live-mix make-music piece.json`, where the file holds `{"piece": {…}}`.
+What is too long for a line goes into a file as JSON: `kkfonie-studio make-music piece.json`, where the file holds `{"piece": {…}}`.
 
-A long piece or a whole game takes minutes to make, so give such a command ten of them, or let it run in the background. Where it is ended before it is done, nothing that you wrote is lost: `live-mix make-music from=first-light@draft` goes on from a piece called "First light", and the same bake sent again makes only the rest.
+A long piece or a whole game takes minutes to make, so give such a command ten of them, or let it run in the background. Where it is ended before it is done, nothing that you wrote is lost: `kkfonie-studio make-music from=first-light@draft` goes on from a piece called "First light", and the same bake sent again makes only the rest.
 
 If neither is there, ask the person whether you may install it, and where. It runs on their computer and needs Node 22. The second line builds it from its repository, which takes a minute or two and 2 GB of memory. Give it a folder of its own, outside of any project:
 
 ```sh install
 mkdir live-mix-program && cd live-mix-program && npm init -y
-npm install --allow-git=root github:kieranklaassen/live-mix
-./node_modules/.bin/live-mix --version
+npm install --allow-git=root github:kieranklaassen/kkfonie-studio
+./node_modules/.bin/kkfonie-studio --version
 ```
 
-If npm says that a script of it was blocked, leave that so: it has run by then. From then on type the command with its place, as in the last line, and not `npx live-mix`, which asks npm for a name that is not this program's. If they would rather not, say that you cannot make any sound without it, and stop there.
+If npm says that a script of it was blocked, leave that so: it has run by then. From then on type the command with its place, as in the last line, and not `npx kkfonie-studio`, which asks npm for a name that is not this program's. If they would rather not, say that you cannot make any sound without it, and stop there.
 
 <!-- /getting the tools -->
 

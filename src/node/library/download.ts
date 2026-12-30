@@ -138,7 +138,7 @@ const inWords = (bytes: number) =>
  */
 function aboutProxies({ env } = process): string {
   return env.https_proxy || env.HTTPS_PROXY || env.all_proxy || env.ALL_PROXY
-    ? ' This computer is set to use a proxy, and live-mix does not go through one.'
+    ? ' This computer is set to use a proxy, and kkfonie-studio does not go through one.'
     : ''
 }
 
@@ -218,7 +218,7 @@ function ask(
         host: hostOf(url),
         port: url.port || 443,
         path: url.pathname + url.search,
-        headers: { 'User-Agent': 'live-mix', Accept: '*/*' },
+        headers: { 'User-Agent': 'kkfonie-studio', Accept: '*/*' },
         // A connection of its own: one that is kept could be to another address.
         agent: false,
         lookup: given,

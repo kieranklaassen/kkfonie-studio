@@ -2,7 +2,7 @@
 
 Many players at once: who leads, how they climb, how they end.
 
-What one hears in front is played by the person's own recorded instruments, each tried key by key first ([notation](notation.md)). What comes with Live Mix is computed and fills up behind them. Here all of it is computed, so that you can try it:
+What one hears in front is played by the person's own recorded instruments, each tried key by key first ([notation](notation.md)). What is built in is computed and fills up behind them. Here all of it is computed, so that you can try it:
 
 ```json piece
 {

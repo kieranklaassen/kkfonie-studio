@@ -1,7 +1,7 @@
 # Third-party notices
 
-Live Mix is under the [MIT licence](./LICENSE). What is named here is other people's work, or
-follows it. Where a notice is printed, it has to go along with an app that ships Live Mix: put a
+Kkfonie Studio is under the [MIT licence](./LICENSE). What is named here is other people's work, or
+follows it. Where a notice is printed, it has to go along with an app that ships Kkfonie Studio: put a
 copy of this page and of [LICENSE](./LICENSE) with your app.
 
 The paths are those of the repository. In the package, what is built from `src` is in `dist`, and
@@ -54,7 +54,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 The other Faust functions in the two devices are by GRAME, but for `hadamard`, by Remy Muller,
 revised by Romain Michon. They are under the LGPL, version 2.1 or later, with an exception for
 what the Faust compiler makes of them: that may go out under any licence. Here it goes out under
-the licence of Live Mix.
+the licence of Kkfonie Studio.
 
 The picture of the hall reverb (`src/react/components/displays/reverb.ts`) has the delay lengths
 of `zita_rev_fdn`.
@@ -66,7 +66,7 @@ files of the devices. Each holds a few functions of Emscripten's runtime and of 
 musl: the ones that the device calls, most of them mathematics.
 
 Emscripten: Copyright (c) 2010-2014 Emscripten authors, see AUTHORS file. It is under the
-MIT licence, with the same words as the [licence of Live Mix](./LICENSE).
+MIT licence, with the same words as the [licence of Kkfonie Studio](./LICENSE).
 
 musl:
 
@@ -266,14 +266,14 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 `kWeightingCoefficients` in `src/core/analysis/loudness.ts`, and the same filter in
 `site/labs/level-and-loudness.cpp`, follow `ebur128_init_filter` of
 [libebur128](https://github.com/jiixyj/libebur128): Copyright (c) 2011 Jan Kokemüller. It is
-under the MIT licence, with the same words as the [licence of Live Mix](./LICENSE).
+under the MIT licence, with the same words as the [licence of Kkfonie Studio](./LICENSE).
 
 ## The separation of a track into stems
 
 `src/separation/segments.ts` levels a track, cuts it, weighs the pieces and joins them again as
 [Demucs](https://github.com/adefossez/demucs) does, and `src/separation/stft.ts` keeps its
 conventions: Copyright (c) Meta Platforms, Inc. and affiliates. It is under the MIT licence,
-with the same words as the [licence of Live Mix](./LICENSE). No model goes out with Live Mix.
+with the same words as the [licence of Kkfonie Studio](./LICENSE). No model goes out with Kkfonie Studio.
 
 ## The visuals
 
@@ -373,9 +373,9 @@ other people's code along, which their own files name.
 ## Pro UI
 
 `pro-ui/`, and `dist/pro-ui` which is built from it, are a copy of Pro UI, which is worked on in
-another repository. In the repository of Live Mix, `pro-ui/FROM.json` names that one, and the
+another repository. In the repository of Kkfonie Studio, `pro-ui/FROM.json` names that one, and the
 commit.
-The copy names no licence of its own, and goes out under the [licence of Live Mix](./LICENSE).
+The copy names no licence of its own, and goes out under the [licence of Kkfonie Studio](./LICENSE).
 
 ## Named, though nothing is asked for them
 

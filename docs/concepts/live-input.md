@@ -52,7 +52,7 @@ constant 80 ms) plus a hold, no timers. Load the processor once per context
 from the dsp entry:
 
 ```ts
-import { loadDuckerProcessor } from '@kieranklaassen/live-mix/dsp'
+import { loadDuckerProcessor } from '@kieranklaassen/kkfonie-studio/dsp'
 
 await loadDuckerProcessor(engine.context) // once, before the first worklet ducker
 const ducker = engine.addDucker(music, { mode: 'worklet', holdMs: 120 })

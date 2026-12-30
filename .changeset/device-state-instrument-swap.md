@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A score can hold the whole sound of a track: the instrument an instrument track plays can be changed in the document, and a device can carry state besides its parameters. **Breaking:** where a hosted instrument fails to load, `DeviceRegistry.create` no longer rejects. It answers with a stand-in that plays nothing, a `MissingNativeDevice`, and the track stays silent. To learn of it, pass `onLoadError` in the `defaults` of `registerNativeDevices`, or ask `isMissingNativeDevice(device)`.

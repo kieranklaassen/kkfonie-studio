@@ -1,5 +1,5 @@
 /**
- * `@kieranklaassen/live-mix/visuals` — pictures that follow the music: two hundred and forty-one
+ * `@kieranklaassen/kkfonie-studio/visuals` — pictures that follow the music: two hundred and forty-one
  * shader styles, four bends, sixteen palettes and film grain, drawn from what a
  * piece is doing at that moment (docs/visuals.md).
  *
@@ -22,7 +22,7 @@
  * a style's shader is loaded the first time it is drawn.
  * `src/visuals/__tests__/boundary.test.ts` holds it to that.
  *
- * @module live-mix/visuals
+ * @module kkfonie-studio/visuals
  */
 
 export {

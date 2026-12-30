@@ -47,7 +47,7 @@ export interface ToolHost {
   readonly works: Works
   /** What is being made now. */
   readonly making: Making
-  /** The version of live-mix, for works that outlive the program. Absent where none do. */
+  /** The version of kkfonie-studio, for works that outlive the program. Absent where none do. */
   readonly liveMix?: string
   /**
    * What a person said, what they do not want again and what they want a piece

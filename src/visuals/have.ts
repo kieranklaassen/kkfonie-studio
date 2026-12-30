@@ -2,6 +2,6 @@
 // up on with a reason, and whoever paints keeps the frame before it.
 
 export function have<T>(value: T | null | undefined, what: string): T {
-  if (value === null || value === undefined) throw new Error(`live-mix visuals: no ${what}`)
+  if (value === null || value === undefined) throw new Error(`kkfonie-studio visuals: no ${what}`)
   return value
 }

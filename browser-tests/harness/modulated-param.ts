@@ -5,8 +5,8 @@
 // offline render has no clock for a page to send values on: the swing can
 // only be there, and there from the first block, if the worklet works it out.
 
-import { createSaturator } from '@kieranklaassen/live-mix/dsp'
-import type { ParamModulation } from '@kieranklaassen/live-mix'
+import { createSaturator } from '@kieranklaassen/kkfonie-studio/dsp'
+import type { ParamModulation } from '@kieranklaassen/kkfonie-studio'
 
 const RATE = 48000
 const RENDER_SEC = 2

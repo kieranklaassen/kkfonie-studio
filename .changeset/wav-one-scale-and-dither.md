@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A 16 or 24 bit WAV file that the engine wrote is the same file, byte for byte, once it is read and written again at its depth, since `encodeWav` and `decodeWav` now go by one scale. So each such file differs from the one that was written before, by at most one step in a sample, and a sample of exactly 1 is written one step low. A 32 bit float file has the same bytes as before. With the new option `dither: { seed }` a 16 or 24 bit file is dithered, and the same sound and seed give the same file.

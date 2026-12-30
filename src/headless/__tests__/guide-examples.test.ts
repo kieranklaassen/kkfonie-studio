@@ -47,7 +47,7 @@ describe('the pages under skills/', () => {
       stdin: { contents: code },
       // An install has the package under this name, and here are its sources.
       alias: {
-        '@kieranklaassen/live-mix/game': fileURLToPath(
+        '@kieranklaassen/kkfonie-studio/game': fileURLToPath(
           new URL('../../game/index.ts', import.meta.url),
         ),
       },
@@ -104,7 +104,7 @@ const BANK = { title: 'A small game', sounds: { door: { sound: 'door-close' } } 
 const LATE = '~/Sounds/Announcer/The last train is late.wav'
 /** What a page does with the bank above, once it is baked. */
 const PLAYED = [
-  "import { createGameAudio } from '@kieranklaassen/live-mix/game'",
+  "import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'",
   "const base = '/game_audio/a-small-game/'",
   'const bank = await (await fetch(`${base}bank.json`)).json()',
   'const audio = createGameAudio({ bank, base })',
@@ -223,7 +223,7 @@ describe('an example that does what it says', () => {
     [
       'a call of the guide, whose pages name one another',
       ['json music_guide', { topic: 'sound-kinds' }],
-      ['sh', 'live-mix music-guide topic=sound-kinds'],
+      ['sh', 'kkfonie-studio music-guide topic=sound-kinds'],
     ],
     ['an instrument in a file', ['sfz', SFZ]],
     [
@@ -243,7 +243,10 @@ describe('an example that does what it says', () => {
       ['json make_instrument', { from: 'evening piano@1', change: { notes: { 'F#3': null } } }],
       ['json piece', { ...ONE_BAR, parts: { bass: { sound: 'evening piano@2' } } }],
     ],
-    ['what is typed', ['sh', 'live-mix --version\nlive-mix find-sounds text="rain on a roof"']],
+    [
+      'what is typed',
+      ['sh', 'kkfonie-studio --version\nkkfonie-studio find-sounds text="rain on a roof"'],
+    ],
     ['what a person types to install something', ['sh install', 'npm install something']],
   ])('is taken: %s', async (_, ...blocks) => {
     expect(await problemsIn(page(...blocks))).toEqual([])
@@ -370,7 +373,7 @@ describe('an example that does not', () => {
       'the code of a page that takes the engine from somewhere else',
       'does not begin with',
       ['json bake_game_audio', { bank: BANK }],
-      ['js', PLAYED.replace('live-mix/game', 'live-mix')],
+      ['js', PLAYED.replace('kkfonie-studio/game', 'kkfonie-studio')],
     ],
     [
       'a line of notes with a note that there is none of',
@@ -419,7 +422,11 @@ describe('an example that does not', () => {
       'two bowls',
       ['json make_instrument', { from: 'two bowls', change: { notes: { G3: null } } }],
     ],
-    ['a command that there is none of', 'find-sound', ['sh', 'live-mix find-sound text=rain']],
+    [
+      'a command that there is none of',
+      'find-sound',
+      ['sh', 'kkfonie-studio find-sound text=rain'],
+    ],
     ['a command of another program', 'npm install', ['sh', 'npm install something']],
     ['a block that does not say what it is', 'json', ['json', ONE_BAR]],
     ['a block that says nothing', 'what it is', ['', 'D4:4']],
@@ -442,7 +449,7 @@ describe('an example that does not', () => {
 
 describe('a name in passing', () => {
   it.each([
-    ['a tool', 'Call `find_sounds` first, or type `live-mix find-sounds text=rain`.'],
+    ['a tool', 'Call `find_sounds` first, or type `kkfonie-studio find-sounds text=rain`.'],
     ['what comes with the package', 'Start from `door-close`, with `sub-bass` under it.'],
     ['a word that a tool takes', 'Ask for `one-shot`.'],
     ['a problem that a report tells of', 'What it calls `silent_part` is turned up.'],
@@ -461,7 +468,7 @@ describe('a name in passing', () => {
 
   it.each([
     ['a tool', 'Call `find_sound` first.', 'find_sound'],
-    ['a tool in what is typed', 'Type `live-mix make_musik piece.json`.', 'make_musik'],
+    ['a tool in what is typed', 'Type `kkfonie-studio make_musik piece.json`.', 'make_musik'],
     ['a tool that is named without marks', 'Call find_sound first.', 'find_sound'],
     ['what would come with the package', 'Start from `door-shut-softly`.', 'door-shut-softly'],
   ])('is told of where it is not: %s', async (_, text, said) => {

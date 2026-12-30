@@ -1,6 +1,6 @@
 # The sound of a game
 
-A game says what happens in it, and where. `@kieranklaassen/live-mix/game` decides
+A game says what happens in it, and where. `@kieranklaassen/kkfonie-studio/game` decides
 what of that is heard, when and how loud, out of one document: the bank.
 
 So the code of a game holds names and no sound. A foot comes down:
@@ -22,9 +22,9 @@ page finds it only from there ([more on installing it](./headless.md#install-it)
 Then make a door into the folder that your page is served from:
 
 ```sh
-npm install --allow-git=root github:kieranklaassen/live-mix
+npm install --allow-git=root github:kieranklaassen/kkfonie-studio
 export PATH="$PWD/node_modules/.bin:$PATH"
-live-mix make-sound from=door-creak --out public
+kkfonie-studio make-sound from=door-creak --out public
 ```
 
 The file is `public/door-creaks/door-creaks@1.wav`. A page with one button plays it:
@@ -35,7 +35,7 @@ The file is `public/door-creaks/door-creaks@1.wav`. A page with one button plays
 // The least a page needs to play a sound by its name: a file, a bank that names
 // it, and a press, before which a browser lets nothing sound.
 
-import { createGameAudio } from '@kieranklaassen/live-mix/game'
+import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'
 
 const door = { url: 'door-creaks/door-creaks@1.wav', start: 0, frames: 480_000, sampleRate: 48_000 }
 const bank = { sounds: { door: { files: [door] } } }
@@ -73,7 +73,7 @@ A game about a hut in the mountains, all of whose sound is called by a name:
 // The sound of a game in its page. The bank is a file the game ships, and the
 // game says what happens in it by the names in there.
 
-import { createGameAudio } from '@kieranklaassen/live-mix/game'
+import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'
 
 const folder = '/game_audio/mountain-hut/'
 const bank: unknown = await (await fetch(`${folder}bank.json`)).json()
@@ -311,8 +311,8 @@ which a program can call by itself:
 // What is wrong with a bank, all of it at once, and what a game can play of it
 // all the same.
 
-import { readBank } from '@kieranklaassen/live-mix/game'
-import { issueLine } from '@kieranklaassen/live-mix/headless'
+import { readBank } from '@kieranklaassen/kkfonie-studio/game'
+import { issueLine } from '@kieranklaassen/kkfonie-studio/headless'
 
 const { value, issues } = readBank({
   sounds: { step: { sond: 'footstep-snow' }, door: { sound: 'door-creak', level: 40 } },
@@ -628,9 +628,9 @@ control of one in the middle of a phrase. Each part says what plays it:
 // Music that a game plays from notes while it runs, and not from files, so that
 // a dial can turn a control of an instrument in the middle of a phrase.
 
-import { NODE_DEVICES } from '@kieranklaassen/live-mix'
-import { describeStockWasmDevice } from '@kieranklaassen/live-mix/dsp'
-import { createGameAudio } from '@kieranklaassen/live-mix/game'
+import { NODE_DEVICES } from '@kieranklaassen/kkfonie-studio'
+import { describeStockWasmDevice } from '@kieranklaassen/kkfonie-studio/dsp'
+import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'
 
 /** The notes of a phrase of four seconds: a low A twice a second, and three keys over it. */
 const notes = {
@@ -1072,8 +1072,8 @@ sound in the page, out of its recipe:
 // sound out of its recipe. This is for whoever is still writing the bank. A game
 // that ships has files, which are there sooner and leave the page alone.
 
-import { createGameAudio, type SoundSource } from '@kieranklaassen/live-mix/game'
-import { issueLine, readRecipe, renderSound } from '@kieranklaassen/live-mix/headless'
+import { createGameAudio, type SoundSource } from '@kieranklaassen/kkfonie-studio/game'
+import { issueLine, readRecipe, renderSound } from '@kieranklaassen/kkfonie-studio/headless'
 
 const bank = {
   sounds: {
@@ -1116,8 +1116,8 @@ by itself is handed in: a context, a clock, and what makes the sounds.
 // What a game plays and what it drops, asked with no page, as a test asks it.
 // Nothing sounds: the context is a stand-in, and the time is moved by hand.
 
-import { createGameAudio } from '@kieranklaassen/live-mix/game'
-import { asAudioContext, createMockOfflineContext } from '@kieranklaassen/live-mix/testing'
+import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'
+import { asAudioContext, createMockOfflineContext } from '@kieranklaassen/kkfonie-studio/testing'
 
 const bank = { sounds: { step: { sound: 'footstep-snow', gap: 0.2 } } }
 const context = asAudioContext(createMockOfflineContext({ sampleRate: 48_000, length: 480_000 }))
@@ -1172,8 +1172,8 @@ It has to be the stand-in for an offline context. The one for a live context,
 has nothing ready, so a sound is `missing` when it is first asked for, and in the
 loop above all three times.
 
-To have the sound of it as well, import `@kieranklaassen/live-mix/node`, take a
-`HeadlessContext` of `@kieranklaassen/live-mix/headless` for the context, move the
+To have the sound of it as well, import `@kieranklaassen/kkfonie-studio/node`, take a
+`HeadlessContext` of `@kieranklaassen/kkfonie-studio/headless` for the context, move the
 clock in a `suspend` of it every tenth of a second, and render real sounds. What
 `startRendering` answers with is what the game would play.
 
@@ -1188,12 +1188,12 @@ run in a worklet cannot be had there.
 
 Two tools make a bank into a game's files, and play it before there is a game. How an
 agent goes about it, and what makes the music of a game work, is in the skill
-[make-game-audio](https://github.com/kieranklaassen/live-mix/tree/main/skills/make-game-audio).
+[make-game-audio](https://github.com/kieranklaassen/kkfonie-studio/tree/main/skills/make-game-audio).
 
 `bake_game_audio` makes everything in a bank into one folder, which the game ships:
 
 ```sh
-live-mix bake-game-audio bank=mountain-hut.json --out public
+kkfonie-studio bake-game-audio bank=mountain-hut.json --out public
 ```
 
 ````
@@ -1207,16 +1207,16 @@ Once it is decoded that is 95.1 MB. The largest: music.evening (74.4 MB), sounds
 
 dials: "storm" turns ambience.outside.beds.storm and ambience.outside.now_and_then.owl. "danger" turns music.evening.layers.drums.
 
-The game plays it with createGameAudio({ bank, base }) of @kieranklaassen/live-mix/game, as in the code below, which lies there as how-to-play.md too. What else it can say, what is loaded when, and a page to try the folder are in music_guide under "game-code".
+The game plays it with createGameAudio({ bank, base }) of @kieranklaassen/kkfonie-studio/game, as in the code below, which lies there as how-to-play.md too. What else it can say, what is loaded when, and a page to try the folder are in music_guide under "game-code".
 
 For the person, with the folder: pass this on as it stands. The names in it are those of this bank.
 How long the music plays before nothing new comes: "evening" 72.7 s.
 How long until the music follows a dial that is turned from one end to the other: "evening" up to 16.4 s, since a layer comes and goes where a section ends.
 ```sh
-npm install --allow-git=root github:kieranklaassen/live-mix
+npm install --allow-git=root github:kieranklaassen/kkfonie-studio
 ```
 ```js
-import { createGameAudio } from '@kieranklaassen/live-mix/game'
+import { createGameAudio } from '@kieranklaassen/kkfonie-studio/game'
 
 const base = '/game_audio/mountain-hut/'
 const bank = await (await fetch(`${base}bank.json`)).json()
@@ -1261,7 +1261,7 @@ audio.sting('found')
   address of its own, in `base`. All of it can go out with the game: what a recording of
   yours is called, and where it lies, is not in there.
 - **A second bake makes only what changed.** A level, a dial or a room costs
-  nothing. After an update of live-mix it makes everything anew, once, for another build
+  nothing. After an update of kkfonie-studio it makes everything anew, once, for another build
   can make a sound otherwise. Nothing that a bake did not make is written over. A bake
   knows its own files by their names alone: one that somebody changed by hand is written
   over when its sound is made anew, and goes with `"tidy"` once nothing uses it. A file
@@ -1462,7 +1462,7 @@ would be more than 600, the most there are, it says to do that earlier in the sc
 With that in `steps.json`:
 
 ```sh
-live-mix rehearse-game-audio steps.json
+kkfonie-studio rehearse-game-audio steps.json
 ```
 
 ```
@@ -1509,7 +1509,7 @@ snow, goes in to the fire and then down into the cellar. Saved as
 ```
 
 ```sh
-live-mix rehearse-game-audio bank=mountain-hut.json script=evening-walk.json
+kkfonie-studio rehearse-game-audio bank=mountain-hut.json script=evening-walk.json
 ```
 
 Of the 41 s that come of it the report tells this among other things:
@@ -1652,7 +1652,7 @@ made, and a hole only shows once the music is.
 
 Looked at is all music of the bank, live or not, and each sting that is a piece. Where the
 bank has a piece by its name, what a person called fine of it stays fine, and the report of
-the finished piece counts as well, if this build of live-mix made it. That report has heard
+the finished piece counts as well, if this build of kkfonie-studio made it. That report has heard
 each part as a whole. A second note that a sound has over a few of its keys shows only there,
 and what it alone has comes after all that is told without it. Nothing of a report is told of a
 piece that is written into the bank or stands there with a change. So once the change of such a
@@ -1688,9 +1688,9 @@ how much that was:
 Of its 10 things 1 was made, and 9 were there from before.
 ```
 
-Two calls of `live-mix` on the command line are two programs, and between them nothing is
+Two calls of `kkfonie-studio` on the command line are two programs, and between them nothing is
 held: there each rehearsal makes everything anew. A program that stays open is the quick way,
-which is [`live-mix mcp`](./mcp.md), or one of your own that hands the same `held` to each
+which is [`kkfonie-studio mcp`](./mcp.md), or one of your own that hands the same `held` to each
 call ([its host](./headless.md#the-same-from-code)).
 
 | Processor time, in s                | The first round | One cue moved | One sound changed | A bake after that |

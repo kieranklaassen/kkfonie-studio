@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 What is under the playhead sounds. Until now the `Scheduler` only handed over clips whose start fell inside the lookahead window, so Play in the middle of a clip, or a seek into one while playing, left that clip silent until its start came round again. A clip with equal-power fades still waits for its start. An offline render that starts partway into a score now includes the clips already in progress there, so it sounds different from before.

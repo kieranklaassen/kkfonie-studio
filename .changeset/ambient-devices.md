@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Twenty-eight devices for ambient music, registered by `registerStockWasmDevices()`, each with presets of its own. Seven are instruments: `ember`, `thesis`, `grain-synth`, `sampler`, `fm-glass`, `tine-piano` and `organ`. The effects are reverbs (`shimmer`, `expanse`, `spring-reverb`, `bloom-reverb`, `sympathetic`), delays (`tape-loop`, `reverse-delay`, `grain-delay`), modulation (`chorus`, `flanger`, `phaser`, `tremolo`, `rotary`) and others, such as `saturator`, `tape` and `grain-cloud`.

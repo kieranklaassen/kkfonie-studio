@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Ableton Push 2 and Push 3 as a control surface with feedback: pads, buttons, encoders, touch strip, LEDs and the display.

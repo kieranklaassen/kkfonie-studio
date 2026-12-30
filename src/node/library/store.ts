@@ -102,7 +102,7 @@ export interface KeptIndex {
 export interface Kept extends Omit<KeptIndex, 'index'> {
   readonly library: SoundLibrary
   readonly folders: readonly KeptFolder[]
-  /** The number of the last id that was given to a folder. Absent where an older live-mix wrote the folders. */
+  /** The number of the last id that was given to a folder. Absent where an older kkfonie-studio wrote the folders. */
   readonly given?: number
 }
 
@@ -118,7 +118,7 @@ export class Store {
 
   private constructor(readonly folder: string) {}
 
-  /** Opens the files of a library under the folder that live-mix keeps its own in. */
+  /** Opens the files of a library under the folder that kkfonie-studio keeps its own in. */
   static async open(home: string): Promise<Store> {
     const folder = join(home, 'library')
     try {
@@ -143,7 +143,7 @@ export class Store {
     return (await this.isNew(INDEX)) || (await this.isNew(FOLDERS))
   }
 
-  /** Reads all of it. What cannot be understood counts as not there, but for what a newer live-mix wrote. */
+  /** Reads all of it. What cannot be understood counts as not there, but for what a newer kkfonie-studio wrote. */
   async load(): Promise<Kept> {
     // A new folder is written before what is in it, so that none is missing here.
     const index = await this.read(INDEX)
@@ -231,7 +231,7 @@ export class Store {
     if (has(kept, { version: 'number' }) && Number(kept.version) > 1) {
       // It is in order, and two programs that each set the other's aside would go on for ever.
       throw new Error(
-        `"${path}" was written by a newer live-mix, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.`,
+        `"${path}" was written by a newer kkfonie-studio, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.`,
       )
     }
     if (!isOurs(kept)) this.strange.add(name)

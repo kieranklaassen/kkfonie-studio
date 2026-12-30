@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Eighteen devices: nine instruments, two effects and seven mixing desks. Each is a spec device on `cpp/kit` with a native test that measures what it claims, presets of its own, a description of every control, and a plate of its own colour with a display that draws the device's own law. Every instrument has twenty presets or more in the bank, every effect a set of chains.

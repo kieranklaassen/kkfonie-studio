@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A controller mapped to a parameter that is a list of choices writes one of the choices; it wrote a place between two (`type: 1.488`) into the device and the score. A target that is mapped to another source starts afresh, so the first press of a new button works and a fader with pickup does not jump. A MIDI port that is pulled out and plugged in again is heard, and `OscInput.open()` settles when the input is closed while it connects. In an OSC pattern a character class no longer matches a `/`.

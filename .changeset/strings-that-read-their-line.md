@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 The bowed strings play a line of plain notes as a player would. This is Solo Violin, Solo Viola, Solo Cello, Double Bass and String Section.
@@ -10,4 +10,4 @@ The bowed strings play a line of plain notes as a player would. This is Solo Vio
 - A finger lands a few cents beside its note, and its roll waits and then opens.
 - Joined notes no longer sink into a hole between them.
 
-What a preset of these five sounds like changes. Its loudness stays what it was, within about 2 dB, so a piece keeps its balance; the section's Pulse of short bows is 4 dB softer. [docs/bowed-strings.md](https://github.com/kieranklaassen/live-mix/blob/main/docs/bowed-strings.md) says how it works.
+What a preset of these five sounds like changes. Its loudness stays what it was, within about 2 dB, so a piece keeps its balance; the section's Pulse of short bows is 4 dB softer. [docs/bowed-strings.md](https://github.com/kieranklaassen/kkfonie-studio/blob/main/docs/bowed-strings.md) says how it works.

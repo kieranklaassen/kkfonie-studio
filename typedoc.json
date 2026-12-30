@@ -1,6 +1,6 @@
 {
   "$schema": "https://typedoc.org/schema.json",
-  "name": "@kieranklaassen/live-mix",
+  "name": "@kieranklaassen/kkfonie-studio",
   "entryPoints": [
     "src/index.ts",
     "src/dsp/index.ts",
@@ -36,5 +36,5 @@
   },
   "sort": ["kind", "alphabetical"],
   "gitRevision": "main",
-  "sourceLinkTemplate": "https://github.com/kieranklaassen/live-mix/blob/{gitRevision}/{path}#L{line}"
+  "sourceLinkTemplate": "https://github.com/kieranklaassen/kkfonie-studio/blob/{gitRevision}/{path}#L{line}"
 }

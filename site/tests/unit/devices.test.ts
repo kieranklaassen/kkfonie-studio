@@ -4,8 +4,8 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { DeviceRegistry, devices as nodeDevices } from '@kieranklaassen/live-mix'
-import { registerStockWasmDevices } from '@kieranklaassen/live-mix/dsp'
+import { DeviceRegistry, devices as nodeDevices } from '@kieranklaassen/kkfonie-studio'
+import { registerStockWasmDevices } from '@kieranklaassen/kkfonie-studio/dsp'
 import {
   catalogue,
   catalogueEntry,

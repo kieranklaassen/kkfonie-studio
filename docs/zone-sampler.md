@@ -32,7 +32,7 @@ An instrument is a zone map, plain JSON, and a table of decoded audio keyed by
 the names the zones use:
 
 ```ts
-import { type ZoneMap, type ZoneSample } from '@kieranklaassen/live-mix/dsp'
+import { type ZoneMap, type ZoneSample } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const map: ZoneMap = {
   name: 'Three notes',
@@ -137,7 +137,7 @@ Zones whose sound is not in the table are left out and named in `missing`.
 `renderPatch` takes the same instrument, prepared once:
 
 ```ts
-import { prepareZoneLoad, renderPatch } from '@kieranklaassen/live-mix/dsp'
+import { prepareZoneLoad, renderPatch } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const zones = prepareZoneLoad(map, samples, capacity) // capacity: the definition's `zones`
 const audio = await renderPatch(patch, { phrase, zones: zones.load })

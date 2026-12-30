@@ -375,7 +375,7 @@ describe('a piece that the bank has by its name', () => {
     ])
   })
 
-  it('is told nothing of a report that another version of live-mix made', async () => {
+  it('is told nothing of a report that another version of kkfonie-studio made', async () => {
     const lines = said(await clashesIn(byName, await withSecondNote({ liveMix: '0.0.1' })))
     expect(lines).toEqual([expect.stringMatching(/"voice" rubs with "keys"/)])
   })

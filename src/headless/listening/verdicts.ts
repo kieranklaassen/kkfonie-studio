@@ -89,7 +89,7 @@ export interface Choice {
 
 /** What a report said, and by what: a change that was offered is left out. */
 export interface ReportSaid {
-  /** The version of live-mix that made it. Absent where nobody knows. */
+  /** The version of kkfonie-studio that made it. Absent where nobody knows. */
   readonly liveMix?: string
   /** The name of the recordings it was read beside. */
   readonly profile?: string

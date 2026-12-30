@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A console fader and meter for the kit (`./react`), and the grounds and depth a workstation is drawn with.

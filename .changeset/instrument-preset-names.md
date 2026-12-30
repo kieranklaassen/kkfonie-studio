@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Two presets and one mode have new names. The first preset of `string-machine` is now "Ensemble strings", the first of `bowed-string` is "Sustained swell", and the value 1 of that instrument's Mode reads "Sustain". A saved piece or patch that names a preset as it was called before still loads the same sound, since the devices list the old names in `formerPresets`.

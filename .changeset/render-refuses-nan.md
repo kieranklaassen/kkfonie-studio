@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 `renderPatch` throws for a render with a NaN in it, as it does for one with an infinity, where it handed the render back scaled as if it were sound. No stock device puts one out. `generateSound` takes a mode named like something every object has (`constructor`, `toString`) as major, as it takes any mode that is no mode. All 2,600 factory sounds are the same samples as before.

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Device plates: an effect in a chain can be drawn as an object of its own instead of a grey panel.

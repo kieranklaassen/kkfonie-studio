@@ -239,7 +239,7 @@ describe('what cannot be understood', () => {
     ])
   })
 
-  it('is left as it is when a newer live-mix wrote it, and whoever asks is told', async () => {
+  it('is left as it is when a newer kkfonie-studio wrote it, and whoever asks is told', async () => {
     const store = await filled()
     await store.correct(madeId(0), { by: 'person', name: 'Mine' })
     const later = JSON.stringify({ version: 2, sounds: 'another way' })
@@ -247,14 +247,14 @@ describe('what cannot be understood', () => {
       const before = await textOf(name)
       await writeFile(at(name), later)
       await expect((await Store.open(home)).load()).rejects.toThrow(
-        `"${at(name)}" was written by a newer live-mix, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.`,
+        `"${at(name)}" was written by a newer kkfonie-studio, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.`,
       )
       expect(await textOf(name)).toBe(later)
       await writeFile(at(name), before)
     }
     await writeFile(at('corrections.json'), later)
     const saying = store.correct(madeId(1), { by: 'person', name: 'New' })
-    await expect(saying).rejects.toThrow('a newer live-mix')
+    await expect(saying).rejects.toThrow('a newer kkfonie-studio')
     expect(await textOf('corrections.json')).toBe(later)
     expect(await names()).toEqual(['corrections.json', 'folders.json', 'index.json'])
   })

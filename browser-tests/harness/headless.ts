@@ -12,13 +12,13 @@ import {
   type PlanarAudio,
   type Score,
   type ScoreAudioTrack,
-} from '@kieranklaassen/live-mix'
+} from '@kieranklaassen/kkfonie-studio'
 import {
   asAudioContext,
   bounceScore,
   HeadlessContext,
   seededDevices,
-} from '@kieranklaassen/live-mix/headless'
+} from '@kieranklaassen/kkfonie-studio/headless'
 
 const RATE = 48000
 

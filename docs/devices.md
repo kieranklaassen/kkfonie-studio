@@ -63,7 +63,7 @@ repository of Kieran Klaassen, one of plug-ins, which is private.
 | `plate-reverb`      | ambient-live's plate (Dattorro 1997)                                          | reverb       | mix, decay, damping, predelayMs                                                                                                                                    | 10,383 B | —                                                           | 7.5 µs / block, 0.28 %                                      |                  |
 | `spectral-drifter`  | kkfonie Bloom `SpectralDrifter` (de-JUCEd)                                    | other        | mix, bloom, direction, season, seed, interval, decay, ageMode, age                                                                                                 | 12,930 B | 18.5 µs / block, 0.69 %                                     | 43.4 µs / block, 1.63 % (Atonal/Scatter, bloom 1)           |                  |
 | `stereo-widener`    | kkfonie StereoWidener                                                         | spatial      | width                                                                                                                                                              | 3,878 B  | —                                                           | 3.8 µs / block, 0.14 %                                      |                  |
-| `true-peak-limiter` | live-mix (BS.1770 true-peak brickwall)                                        | master stage | ceilingDb, releaseMs, inputGainDb                                                                                                                                  | 5,813 B  | —                                                           | 6.3 µs / block, 0.23 %                                      |                  |
+| `true-peak-limiter` | kkfonie-studio (BS.1770 true-peak brickwall)                                  | master stage | ceilingDb, releaseMs, inputGainDb                                                                                                                                  | 5,813 B  | —                                                           | 6.3 µs / block, 0.23 %                                      |                  |
 
 Costs for the devices that predate this page were measured with the same Node
 harness when it was introduced (U37); their native harnesses do not print a
@@ -87,209 +87,209 @@ hold 8 notes).
 
 | Device id         | Name               | Source              | Kind       | Params | `.wasm`   | Native cost per block | wasm cost per block (Node) | Latency (samples) | Memory (MB) |
 | ----------------- | ------------------ | ------------------- | ---------- | ------ | --------- | --------------------- | -------------------------- | ----------------- | ----------- |
-| `acid-bass`       | Acid Bass          | live-mix            | instrument | 10     | 22,322 B  | 32.9 µs, 1.24 %       | 17.6 µs, 0.66 %            | 0                 | 4           |
-| `acoustic-guitar` | Acoustic Guitar    | live-mix            | instrument | 10     | 28,418 B  | 55.8 µs, 2.09 %       | 32.5 µs, 1.22 %            | 0                 | 4           |
-| `afterglow`       | Afterglow          | live-mix            | instrument | 12     | 32,285 B  | 18.6 µs, 0.70 %       | 37.9 µs, 1.42 %            | 0                 | 4           |
-| `ambient-comp`    | Ambient Compressor | live-mix            | dynamics   | 9      | 11,205 B  | 3.8 µs, 0.14 %        | 5.5 µs, 0.21 %             | 0                 | 4           |
-| `ambient-eq`      | Ambient EQ         | live-mix            | eq         | 8      | 28,200 B  | 16.3 µs, 0.61 %       | 21.3 µs, 0.80 %            | 0                 | 4           |
-| `ambient-limiter` | Ambient Limiter    | live-mix            | dynamics   | 5      | 9,318 B   | 10.0 µs, 0.38 %       | 12.0 µs, 0.45 %            | 77                | 4           |
-| `analog-delay`    | Analog Delay       | live-mix            | delay      | 12     | 19,255 B  | 28.2 µs, 1.06 %       | 18.3 µs, 0.68 %            | 0                 | 4           |
-| `analog-drive`    | Analog Drive       | live-mix            | drive      | 10     | 33,308 B  | 79.8 µs, 2.99 %       | 31.5 µs, 1.18 %            | 39                | 4           |
-| `around`          | Around             | live-mix            | spatial    | 9      | 17,383 B  | 6.8 µs, 0.26 %        | 7.6 µs, 0.29 %             | 0                 | 4           |
-| `atmosphere`      | Atmosphere         | live-mix            | instrument | 10     | 33,556 B  | 44.5 µs, 1.67 %       | 34.8 µs, 1.31 %            | 0                 | 4           |
-| `aurora`          | Aurora             | live-mix            | instrument | 10     | 23,749 B  | 34.3 µs, 1.29 %       | 28.9 µs, 1.08 %            | 0                 | 4           |
+| `acid-bass`       | Acid Bass          | kkfonie-studio      | instrument | 10     | 22,322 B  | 32.9 µs, 1.24 %       | 17.6 µs, 0.66 %            | 0                 | 4           |
+| `acoustic-guitar` | Acoustic Guitar    | kkfonie-studio      | instrument | 10     | 28,418 B  | 55.8 µs, 2.09 %       | 32.5 µs, 1.22 %            | 0                 | 4           |
+| `afterglow`       | Afterglow          | kkfonie-studio      | instrument | 12     | 32,285 B  | 18.6 µs, 0.70 %       | 37.9 µs, 1.42 %            | 0                 | 4           |
+| `ambient-comp`    | Ambient Compressor | kkfonie-studio      | dynamics   | 9      | 11,205 B  | 3.8 µs, 0.14 %        | 5.5 µs, 0.21 %             | 0                 | 4           |
+| `ambient-eq`      | Ambient EQ         | kkfonie-studio      | eq         | 8      | 28,200 B  | 16.3 µs, 0.61 %       | 21.3 µs, 0.80 %            | 0                 | 4           |
+| `ambient-limiter` | Ambient Limiter    | kkfonie-studio      | dynamics   | 5      | 9,318 B   | 10.0 µs, 0.38 %       | 12.0 µs, 0.45 %            | 77                | 4           |
+| `analog-delay`    | Analog Delay       | kkfonie-studio      | delay      | 12     | 19,255 B  | 28.2 µs, 1.06 %       | 18.3 µs, 0.68 %            | 0                 | 4           |
+| `analog-drive`    | Analog Drive       | kkfonie-studio      | drive      | 10     | 33,308 B  | 79.8 µs, 2.99 %       | 31.5 µs, 1.18 %            | 39                | 4           |
+| `around`          | Around             | kkfonie-studio      | spatial    | 9      | 17,383 B  | 6.8 µs, 0.26 %        | 7.6 µs, 0.29 %             | 0                 | 4           |
+| `atmosphere`      | Atmosphere         | kkfonie-studio      | instrument | 10     | 33,556 B  | 44.5 µs, 1.67 %       | 34.8 µs, 1.31 %            | 0                 | 4           |
+| `aurora`          | Aurora             | kkfonie-studio      | instrument | 10     | 23,749 B  | 34.3 µs, 1.29 %       | 28.9 µs, 1.08 %            | 0                 | 4           |
 | `auto-filter`     | Auto Filter        | kkfonie Tatami      | eq         | 12     | 23,170 B  | 21.0 µs, 0.79 %       | 22.8 µs, 0.86 %            | 31                | 4           |
-| `band-pulse`      | Band Pulse         | live-mix            | modulation | 7      | 15,707 B  | 14.7 µs, 0.55 %       | 11.0 µs, 0.41 %            | 0                 | 4           |
-| `bent-blade`      | Bent Blade         | live-mix            | instrument | 21     | 50,474 B  | 72.8 µs, 2.73 %       | 67.7 µs, 2.54 %            | 0                 | 4           |
-| `binaural`        | Binaural           | live-mix            | instrument | 11     | 33,141 B  | 21.7 µs, 0.81 %       | 32.7 µs, 1.23 %            | 0                 | 4           |
+| `band-pulse`      | Band Pulse         | kkfonie-studio      | modulation | 7      | 15,707 B  | 14.7 µs, 0.55 %       | 11.0 µs, 0.41 %            | 0                 | 4           |
+| `bent-blade`      | Bent Blade         | kkfonie-studio      | instrument | 21     | 50,474 B  | 72.8 µs, 2.73 %       | 67.7 µs, 2.54 %            | 0                 | 4           |
+| `binaural`        | Binaural           | kkfonie-studio      | instrument | 11     | 33,141 B  | 21.7 µs, 0.81 %       | 32.7 µs, 1.23 %            | 0                 | 4           |
 | `bloom-reverb`    | Bloom              | kkfonie Bloom       | reverb     | 8      | 25,205 B  | 68.9 µs, 2.58 %       | 82.4 µs, 3.09 %            | 0                 | 4           |
-| `bowed-string`    | Bow                | live-mix            | instrument | 12     | 34,141 B  | 85.8 µs, 3.22 %       | 108.2 µs, 4.06 %           | 0                 | 4           |
-| `bowls`           | Bowls              | live-mix            | reverb     | 10     | 37,560 B  | 35.7 µs, 1.34 %       | 25.9 µs, 0.97 %            | 0                 | 4           |
-| `breath`          | Breath             | live-mix            | modulation | 11     | 24,103 B  | 6.2 µs, 0.23 %        | 6.4 µs, 0.24 %             | 0                 | 4           |
-| `breath-pacer`    | Breath Pacer       | live-mix            | instrument | 13     | 39,281 B  | 34.4 µs, 1.29 %       | 28.4 µs, 1.06 %            | 0                 | 4           |
-| `broadcast-desk`  | Broadcast Desk     | live-mix            | drive      | 21     | 64,731 B  | 79.1 µs, 2.96 %       | 73.2 µs, 2.74 %            | 31                | 4           |
-| `bronze-vowels`   | Bronze Vowels      | live-mix            | instrument | 22     | 59,636 B  | 64.8 µs, 2.43 %       | 50.8 µs, 1.91 %            | 0                 | 4           |
-| `buzzing-bridge`  | Buzzing Bridge     | live-mix            | texture    | 14     | 41,868 B  | 52.8 µs, 1.98 %       | 46.8 µs, 1.75 %            | 0                 | 4           |
-| `canon`           | Canon              | live-mix            | delay      | 12     | 32,045 B  | 13.3 µs, 0.50 %       | 10.0 µs, 0.37 %            | 0                 | 32          |
-| `cascade`         | Cascade            | live-mix            | texture    | 12     | 29,332 B  | 23.3 µs, 0.87 %       | 28.6 µs, 1.07 %            | 0                 | 16          |
-| `cassette-desk`   | Cassette Desk      | live-mix            | drive      | 15     | 72,654 B  | 73.9 µs, 2.77 %       | 69.7 µs, 2.62 %            | 191               | 4           |
-| `chamber-strings` | Chamber Strings    | live-mix            | instrument | 10     | 38,707 B  | 55.5 µs, 2.08 %       | 44.3 µs, 1.66 %            | 0                 | 4           |
-| `channel-strip`   | Channel Strip      | live-mix            | dynamics   | 24     | 52,226 B  | 53.5 µs, 2.00 %       | 50.3 µs, 1.89 %            | 78                | 4           |
-| `choir`           | Choir              | live-mix            | instrument | 12     | 33,143 B  | 66.9 µs, 2.51 %       | 46.7 µs, 1.75 %            | 0                 | 4           |
-| `chord-clock`     | Chord Clock        | live-mix            | instrument | 22     | 43,365 B  | 60.6 µs, 2.27 %       | 63.5 µs, 2.38 %            | 0                 | 4           |
-| `chord-harp`      | Chord Harp         | live-mix            | instrument | 8      | 28,108 B  | 90.2 µs, 3.38 %       | 15.4 µs, 0.58 %            | 0                 | 4           |
+| `bowed-string`    | Bow                | kkfonie-studio      | instrument | 12     | 34,141 B  | 85.8 µs, 3.22 %       | 108.2 µs, 4.06 %           | 0                 | 4           |
+| `bowls`           | Bowls              | kkfonie-studio      | reverb     | 10     | 37,560 B  | 35.7 µs, 1.34 %       | 25.9 µs, 0.97 %            | 0                 | 4           |
+| `breath`          | Breath             | kkfonie-studio      | modulation | 11     | 24,103 B  | 6.2 µs, 0.23 %        | 6.4 µs, 0.24 %             | 0                 | 4           |
+| `breath-pacer`    | Breath Pacer       | kkfonie-studio      | instrument | 13     | 39,281 B  | 34.4 µs, 1.29 %       | 28.4 µs, 1.06 %            | 0                 | 4           |
+| `broadcast-desk`  | Broadcast Desk     | kkfonie-studio      | drive      | 21     | 64,731 B  | 79.1 µs, 2.96 %       | 73.2 µs, 2.74 %            | 31                | 4           |
+| `bronze-vowels`   | Bronze Vowels      | kkfonie-studio      | instrument | 22     | 59,636 B  | 64.8 µs, 2.43 %       | 50.8 µs, 1.91 %            | 0                 | 4           |
+| `buzzing-bridge`  | Buzzing Bridge     | kkfonie-studio      | texture    | 14     | 41,868 B  | 52.8 µs, 1.98 %       | 46.8 µs, 1.75 %            | 0                 | 4           |
+| `canon`           | Canon              | kkfonie-studio      | delay      | 12     | 32,045 B  | 13.3 µs, 0.50 %       | 10.0 µs, 0.37 %            | 0                 | 32          |
+| `cascade`         | Cascade            | kkfonie-studio      | texture    | 12     | 29,332 B  | 23.3 µs, 0.87 %       | 28.6 µs, 1.07 %            | 0                 | 16          |
+| `cassette-desk`   | Cassette Desk      | kkfonie-studio      | drive      | 15     | 72,654 B  | 73.9 µs, 2.77 %       | 69.7 µs, 2.62 %            | 191               | 4           |
+| `chamber-strings` | Chamber Strings    | kkfonie-studio      | instrument | 10     | 38,707 B  | 55.5 µs, 2.08 %       | 44.3 µs, 1.66 %            | 0                 | 4           |
+| `channel-strip`   | Channel Strip      | kkfonie-studio      | dynamics   | 24     | 52,226 B  | 53.5 µs, 2.00 %       | 50.3 µs, 1.89 %            | 78                | 4           |
+| `choir`           | Choir              | kkfonie-studio      | instrument | 12     | 33,143 B  | 66.9 µs, 2.51 %       | 46.7 µs, 1.75 %            | 0                 | 4           |
+| `chord-clock`     | Chord Clock        | kkfonie-studio      | instrument | 22     | 43,365 B  | 60.6 µs, 2.27 %       | 63.5 µs, 2.38 %            | 0                 | 4           |
+| `chord-harp`      | Chord Harp         | kkfonie-studio      | instrument | 8      | 28,108 B  | 90.2 µs, 3.38 %       | 15.4 µs, 0.58 %            | 0                 | 4           |
 | `chorus`          | Chorus             | kkfonie Tatami      | modulation | 8      | 12,666 B  | 24.3 µs, 0.91 %       | 18.7 µs, 0.70 %            | 0                 | 4           |
-| `clarinet`        | Clarinet           | live-mix            | instrument | 8      | 26,190 B  | 86.2 µs, 3.23 %       | 39.6 µs, 1.49 %            | 0                 | 4           |
-| `climbing-gong`   | Climbing Gong      | live-mix            | instrument | 21     | 58,048 B  | 58.3 µs, 2.19 %       | 52.6 µs, 1.97 %            | 0                 | 4           |
-| `clock-room`      | Clock Room         | live-mix            | instrument | 21     | 66,792 B  | 68.3 µs, 2.56 %       | 64.1 µs, 2.41 %            | 0                 | 4           |
-| `closed-eyes`     | Closed Eyes        | live-mix            | instrument | 22     | 67,179 B  | 39.4 µs, 1.48 %       | 43.1 µs, 1.62 %            | 0                 | 4           |
-| `club-kit`        | Club Kit           | live-mix            | instrument | 10     | 35,998 B  | 24.1 µs, 0.90 %       | 1.8 µs, 0.07 %             | 0                 | 4           |
-| `club-mixer`      | Club Mixer         | live-mix            | drive      | 15     | 61,405 B  | 37.1 µs, 1.39 %       | 38.3 µs, 1.44 %            | 31                | 4           |
-| `coloured-noise`  | Coloured Noise     | live-mix            | instrument | 10     | 40,480 B  | 21.5 µs, 0.81 %       | 16.8 µs, 0.63 %            | 0                 | 4           |
-| `common-air`      | Common Air         | live-mix            | instrument | 22     | 61,100 B  | 74.6 µs, 2.80 %       | 78.2 µs, 2.93 %            | 0                 | 4           |
-| `common-tones`    | Common Tones       | live-mix            | texture    | 9      | 22,763 B  | 18.7 µs, 0.70 %       | 28.3 µs, 1.06 %            | 4608              | 8           |
-| `constellation`   | Constellation      | live-mix            | delay      | 10     | 33,746 B  | 17.8 µs, 0.67 %       | 21.5 µs, 0.80 %            | 0                 | 8           |
-| `currents`        | Currents           | live-mix            | modulation | 10     | 20,109 B  | 14.9 µs, 0.56 %       | 9.4 µs, 0.35 %             | 0                 | 4           |
-| `deep-roots`      | Deep Roots         | live-mix            | instrument | 22     | 56,888 B  | 25.0 µs, 0.94 %       | 24.1 µs, 0.90 %            | 0                 | 4           |
-| `distance`        | Distance           | live-mix            | spatial    | 9      | 31,693 B  | 19.7 µs, 0.74 %       | 27.5 µs, 1.03 %            | 0                 | 4           |
-| `double-bass`     | Double Bass        | live-mix            | instrument | 24     | 87,160 B  | 104.9 µs, 3.93 %      | 173.1 µs, 6.49 %           | 0                 | 4           |
-| `drone`           | Drone              | live-mix            | instrument | 13     | 32,220 B  | 56.1 µs, 2.11 %       | 73.5 µs, 2.75 %            | 0                 | 4           |
-| `droplets`        | Droplets           | live-mix            | instrument | 12     | 30,128 B  | 6.0 µs, 0.22 %        | 8.7 µs, 0.33 %             | 0                 | 4           |
-| `drum-kit`        | Drum Kit           | live-mix            | instrument | 10     | 29,156 B  | 17.9 µs, 0.67 %       | 0.7 µs, 0.03 %             | 0                 | 4           |
-| `dry-brush`       | Dry Brush          | live-mix            | instrument | 21     | 57,758 B  | 81.4 µs, 3.05 %       | 61.8 µs, 2.32 %            | 0                 | 4           |
-| `dusk`            | Dusk               | live-mix            | instrument | 10     | 23,428 B  | 36.8 µs, 1.38 %       | 31.7 µs, 1.19 %            | 0                 | 4           |
-| `ear-shift`       | Ear Shift          | live-mix            | spatial    | 4      | 15,710 B  | 27.7 µs, 1.04 %       | 15.2 µs, 0.57 %            | 0                 | 4           |
-| `echo-memory`     | Echo Memory        | live-mix            | delay      | 12     | 25,341 B  | 27.2 µs, 1.02 %       | 16.4 µs, 0.61 %            | 0                 | 20          |
+| `clarinet`        | Clarinet           | kkfonie-studio      | instrument | 8      | 26,190 B  | 86.2 µs, 3.23 %       | 39.6 µs, 1.49 %            | 0                 | 4           |
+| `climbing-gong`   | Climbing Gong      | kkfonie-studio      | instrument | 21     | 58,048 B  | 58.3 µs, 2.19 %       | 52.6 µs, 1.97 %            | 0                 | 4           |
+| `clock-room`      | Clock Room         | kkfonie-studio      | instrument | 21     | 66,792 B  | 68.3 µs, 2.56 %       | 64.1 µs, 2.41 %            | 0                 | 4           |
+| `closed-eyes`     | Closed Eyes        | kkfonie-studio      | instrument | 22     | 67,179 B  | 39.4 µs, 1.48 %       | 43.1 µs, 1.62 %            | 0                 | 4           |
+| `club-kit`        | Club Kit           | kkfonie-studio      | instrument | 10     | 35,998 B  | 24.1 µs, 0.90 %       | 1.8 µs, 0.07 %             | 0                 | 4           |
+| `club-mixer`      | Club Mixer         | kkfonie-studio      | drive      | 15     | 61,405 B  | 37.1 µs, 1.39 %       | 38.3 µs, 1.44 %            | 31                | 4           |
+| `coloured-noise`  | Coloured Noise     | kkfonie-studio      | instrument | 10     | 40,480 B  | 21.5 µs, 0.81 %       | 16.8 µs, 0.63 %            | 0                 | 4           |
+| `common-air`      | Common Air         | kkfonie-studio      | instrument | 22     | 61,100 B  | 74.6 µs, 2.80 %       | 78.2 µs, 2.93 %            | 0                 | 4           |
+| `common-tones`    | Common Tones       | kkfonie-studio      | texture    | 9      | 22,763 B  | 18.7 µs, 0.70 %       | 28.3 µs, 1.06 %            | 4608              | 8           |
+| `constellation`   | Constellation      | kkfonie-studio      | delay      | 10     | 33,746 B  | 17.8 µs, 0.67 %       | 21.5 µs, 0.80 %            | 0                 | 8           |
+| `currents`        | Currents           | kkfonie-studio      | modulation | 10     | 20,109 B  | 14.9 µs, 0.56 %       | 9.4 µs, 0.35 %             | 0                 | 4           |
+| `deep-roots`      | Deep Roots         | kkfonie-studio      | instrument | 22     | 56,888 B  | 25.0 µs, 0.94 %       | 24.1 µs, 0.90 %            | 0                 | 4           |
+| `distance`        | Distance           | kkfonie-studio      | spatial    | 9      | 31,693 B  | 19.7 µs, 0.74 %       | 27.5 µs, 1.03 %            | 0                 | 4           |
+| `double-bass`     | Double Bass        | kkfonie-studio      | instrument | 24     | 87,160 B  | 104.9 µs, 3.93 %      | 173.1 µs, 6.49 %           | 0                 | 4           |
+| `drone`           | Drone              | kkfonie-studio      | instrument | 13     | 32,220 B  | 56.1 µs, 2.11 %       | 73.5 µs, 2.75 %            | 0                 | 4           |
+| `droplets`        | Droplets           | kkfonie-studio      | instrument | 12     | 30,128 B  | 6.0 µs, 0.22 %        | 8.7 µs, 0.33 %             | 0                 | 4           |
+| `drum-kit`        | Drum Kit           | kkfonie-studio      | instrument | 10     | 29,156 B  | 17.9 µs, 0.67 %       | 0.7 µs, 0.03 %             | 0                 | 4           |
+| `dry-brush`       | Dry Brush          | kkfonie-studio      | instrument | 21     | 57,758 B  | 81.4 µs, 3.05 %       | 61.8 µs, 2.32 %            | 0                 | 4           |
+| `dusk`            | Dusk               | kkfonie-studio      | instrument | 10     | 23,428 B  | 36.8 µs, 1.38 %       | 31.7 µs, 1.19 %            | 0                 | 4           |
+| `ear-shift`       | Ear Shift          | kkfonie-studio      | spatial    | 4      | 15,710 B  | 27.7 µs, 1.04 %       | 15.2 µs, 0.57 %            | 0                 | 4           |
+| `echo-memory`     | Echo Memory        | kkfonie-studio      | delay      | 12     | 25,341 B  | 27.2 µs, 1.02 %       | 16.4 µs, 0.61 %            | 0                 | 20          |
 | `ember`           | Ember              | kkfonie Tatami      | instrument | 43     | 37,239 B  | 55.8 µs, 2.09 %       | 75.8 µs, 2.84 %            | 16                | 4           |
-| `ensemble-poly`   | Ensemble Poly      | live-mix            | instrument | 24     | 59,977 B  | 192.9 µs, 7.23 %      | 96.3 µs, 3.61 %            | 0                 | 4           |
-| `expanse`         | Expanse            | live-mix            | reverb     | 11     | 31,432 B  | 60.4 µs, 2.27 %       | 33.3 µs, 1.25 %            | 0                 | 6           |
-| `falling`         | Falling            | live-mix            | texture    | 11     | 22,598 B  | 14.5 µs, 0.54 %       | 29.3 µs, 1.10 %            | 0                 | 10          |
-| `feedback`        | Feedback           | live-mix            | instrument | 11     | 30,214 B  | 15.7 µs, 0.59 %       | 33.1 µs, 1.24 %            | 0                 | 4           |
-| `fingertip`       | Fingertip          | live-mix            | instrument | 22     | 72,897 B  | 73.6 µs, 2.76 %       | 80.5 µs, 3.02 %            | 0                 | 4           |
-| `flame-organ`     | Flame Organ        | live-mix            | instrument | 18     | 55,970 B  | 70.9 µs, 2.66 %       | 88.9 µs, 3.33 %            | 0                 | 4           |
+| `ensemble-poly`   | Ensemble Poly      | kkfonie-studio      | instrument | 24     | 59,977 B  | 192.9 µs, 7.23 %      | 96.3 µs, 3.61 %            | 0                 | 4           |
+| `expanse`         | Expanse            | kkfonie-studio      | reverb     | 11     | 31,432 B  | 60.4 µs, 2.27 %       | 33.3 µs, 1.25 %            | 0                 | 6           |
+| `falling`         | Falling            | kkfonie-studio      | texture    | 11     | 22,598 B  | 14.5 µs, 0.54 %       | 29.3 µs, 1.10 %            | 0                 | 10          |
+| `feedback`        | Feedback           | kkfonie-studio      | instrument | 11     | 30,214 B  | 15.7 µs, 0.59 %       | 33.1 µs, 1.24 %            | 0                 | 4           |
+| `fingertip`       | Fingertip          | kkfonie-studio      | instrument | 22     | 72,897 B  | 73.6 µs, 2.76 %       | 80.5 µs, 3.02 %            | 0                 | 4           |
+| `flame-organ`     | Flame Organ        | kkfonie-studio      | instrument | 18     | 55,970 B  | 70.9 µs, 2.66 %       | 88.9 µs, 3.33 %            | 0                 | 4           |
 | `flanger`         | Flanger            | kkfonie Tatami      | modulation | 7      | 11,926 B  | 11.9 µs, 0.45 %       | 10.4 µs, 0.39 %            | 0                 | 4           |
-| `flock`           | Flock              | live-mix            | instrument | 11     | 31,243 B  | 16.0 µs, 0.60 %       | 32.5 µs, 1.22 %            | 0                 | 4           |
-| `flute`           | Flute              | live-mix            | instrument | 9      | 25,369 B  | 76.8 µs, 2.88 %       | 44.2 µs, 1.66 %            | 0                 | 4           |
-| `fm-bass`         | FM Bass            | live-mix            | instrument | 10     | 20,995 B  | 24.0 µs, 0.90 %       | 4.4 µs, 0.16 %             | 0                 | 4           |
-| `fm-glass`        | Glass              | live-mix            | instrument | 12     | 26,809 B  | 90.2 µs, 3.38 %       | 42.0 µs, 1.57 %            | 0                 | 4           |
-| `fog`             | Fog                | live-mix            | reverb     | 9      | 27,090 B  | 34.7 µs, 1.30 %       | 15.2 µs, 0.57 %            | 0                 | 4           |
-| `freq-shifter`    | Frequency Shifter  | live-mix            | pitch      | 10     | 14,333 B  | 26.8 µs, 1.01 %       | 18.9 µs, 0.71 %            | 0                 | 4           |
-| `generations`     | Generations        | live-mix            | texture    | 9      | 44,594 B  | 35.4 µs, 1.33 %       | 35.5 µs, 1.33 %            | 0                 | 32          |
-| `glimmer`         | Glimmer            | live-mix            | modulation | 9      | 24,163 B  | 11.8 µs, 0.44 %       | 11.0 µs, 0.41 %            | 2304              | 4           |
-| `glints`          | Glints             | live-mix            | texture    | 10     | 22,764 B  | 8.9 µs, 0.34 %        | 13.9 µs, 0.52 %            | 0                 | 4           |
-| `glitch`          | Glitch             | live-mix            | texture    | 12     | 21,163 B  | 10.3 µs, 0.38 %       | 5.3 µs, 0.20 %             | 0                 | 10          |
-| `glitch-kit`      | Glitch Kit         | live-mix            | instrument | 9      | 30,863 B  | 2.6 µs, 0.10 %        | 0.6 µs, 0.02 %             | 0                 | 4           |
-| `glow-organ`      | Glow Organ         | live-mix            | instrument | 21     | 80,982 B  | 53.6 µs, 2.01 %       | 49.2 µs, 1.84 %            | 0                 | 4           |
-| `glue-desk`       | Glue Desk          | live-mix            | drive      | 24     | 64,273 B  | 39.5 µs, 1.48 %       | 38.8 µs, 1.46 %            | 31                | 4           |
-| `graft`           | Graft              | live-mix            | instrument | 12     | 49,489 B  | 30.2 µs, 1.13 %       | 56.3 µs, 2.11 %            | 0                 | 4           |
-| `grain-cloud`     | Cloud              | live-mix            | texture    | 12     | 15,870 B  | 18.4 µs, 0.69 %       | 23.8 µs, 0.89 %            | 0                 | 10          |
-| `grain-delay`     | Grain Delay        | live-mix            | delay      | 11     | 17,855 B  | 27.2 µs, 1.02 %       | 32.8 µs, 1.23 %            | 0                 | 10          |
-| `grain-synth`     | Grain              | live-mix            | instrument | 14     | 32,018 B  | 61.6 µs, 2.31 %       | 72.0 µs, 2.70 %            | 0                 | 12          |
-| `guitar`          | Guitar             | live-mix            | instrument | 10     | 30,037 B  | 48.6 µs, 1.82 %       | 27.3 µs, 1.02 %            | 0                 | 4           |
-| `half-speed`      | Half Speed         | live-mix            | pitch      | 10     | 27,007 B  | 48.4 µs, 1.82 %       | 33.6 µs, 1.26 %            | 0                 | 8           |
-| `hand-horn`       | Hand Horn          | live-mix            | instrument | 16     | 45,946 B  | 35.5 µs, 1.33 %       | 22.7 µs, 0.85 %            | 0                 | 4           |
-| `handpan`         | Handpan            | live-mix            | instrument | 9      | 25,680 B  | 21.4 µs, 0.80 %       | 10.2 µs, 0.38 %            | 0                 | 4           |
-| `harp`            | Harp               | live-mix            | instrument | 10     | 28,801 B  | 14.2 µs, 0.53 %       | 17.1 µs, 0.64 %            | 0                 | 4           |
-| `haze`            | Haze               | live-mix            | reverb     | 9      | 43,419 B  | 105 µs, 3.9 %         | 59.7 µs, 2.24 %            | 0                 | 4           |
-| `horns`           | Horns              | live-mix            | instrument | 9      | 34,673 B  | 53.2 µs, 2.00 %       | 43.9 µs, 1.64 %            | 0                 | 4           |
-| `howl`            | Howl               | live-mix            | drive      | 10     | 27,611 B  | 33.3 µs, 1.25 %       | 34.4 µs, 1.29 %            | 0                 | 4           |
-| `ice`             | Ice                | live-mix            | instrument | 11     | 34,542 B  | 10.2 µs, 0.38 %       | 20.9 µs, 0.78 %            | 0                 | 4           |
-| `imprint`         | Imprint            | live-mix            | eq         | 8      | 28,075 B  | 15.4 µs, 0.58 %       | 22.1 µs, 0.83 %            | 2304              | 4           |
-| `iron-desk`       | Iron Desk          | live-mix            | drive      | 13     | 63,678 B  | 76.5 µs, 2.87 %       | 76.6 µs, 2.87 %            | 31                | 4           |
-| `isochronic`      | Isochronic         | live-mix            | instrument | 12     | 32,671 B  | 25.4 µs, 0.95 %       | 26.1 µs, 0.98 %            | 0                 | 4           |
-| `ladder-bass`     | Ladder Bass        | live-mix            | instrument | 10     | 19,637 B  | 34.0 µs, 1.28 %       | 0.8 µs, 0.03 %             | 0                 | 4           |
-| `late-vibrato`    | Late Vibrato       | live-mix            | modulation | 10     | 22,584 B  | 18.1 µs, 0.68 %       | 16.0 µs, 0.60 %            | 960               | 4           |
+| `flock`           | Flock              | kkfonie-studio      | instrument | 11     | 31,243 B  | 16.0 µs, 0.60 %       | 32.5 µs, 1.22 %            | 0                 | 4           |
+| `flute`           | Flute              | kkfonie-studio      | instrument | 9      | 25,369 B  | 76.8 µs, 2.88 %       | 44.2 µs, 1.66 %            | 0                 | 4           |
+| `fm-bass`         | FM Bass            | kkfonie-studio      | instrument | 10     | 20,995 B  | 24.0 µs, 0.90 %       | 4.4 µs, 0.16 %             | 0                 | 4           |
+| `fm-glass`        | Glass              | kkfonie-studio      | instrument | 12     | 26,809 B  | 90.2 µs, 3.38 %       | 42.0 µs, 1.57 %            | 0                 | 4           |
+| `fog`             | Fog                | kkfonie-studio      | reverb     | 9      | 27,090 B  | 34.7 µs, 1.30 %       | 15.2 µs, 0.57 %            | 0                 | 4           |
+| `freq-shifter`    | Frequency Shifter  | kkfonie-studio      | pitch      | 10     | 14,333 B  | 26.8 µs, 1.01 %       | 18.9 µs, 0.71 %            | 0                 | 4           |
+| `generations`     | Generations        | kkfonie-studio      | texture    | 9      | 44,594 B  | 35.4 µs, 1.33 %       | 35.5 µs, 1.33 %            | 0                 | 32          |
+| `glimmer`         | Glimmer            | kkfonie-studio      | modulation | 9      | 24,163 B  | 11.8 µs, 0.44 %       | 11.0 µs, 0.41 %            | 2304              | 4           |
+| `glints`          | Glints             | kkfonie-studio      | texture    | 10     | 22,764 B  | 8.9 µs, 0.34 %        | 13.9 µs, 0.52 %            | 0                 | 4           |
+| `glitch`          | Glitch             | kkfonie-studio      | texture    | 12     | 21,163 B  | 10.3 µs, 0.38 %       | 5.3 µs, 0.20 %             | 0                 | 10          |
+| `glitch-kit`      | Glitch Kit         | kkfonie-studio      | instrument | 9      | 30,863 B  | 2.6 µs, 0.10 %        | 0.6 µs, 0.02 %             | 0                 | 4           |
+| `glow-organ`      | Glow Organ         | kkfonie-studio      | instrument | 21     | 80,982 B  | 53.6 µs, 2.01 %       | 49.2 µs, 1.84 %            | 0                 | 4           |
+| `glue-desk`       | Glue Desk          | kkfonie-studio      | drive      | 24     | 64,273 B  | 39.5 µs, 1.48 %       | 38.8 µs, 1.46 %            | 31                | 4           |
+| `graft`           | Graft              | kkfonie-studio      | instrument | 12     | 49,489 B  | 30.2 µs, 1.13 %       | 56.3 µs, 2.11 %            | 0                 | 4           |
+| `grain-cloud`     | Cloud              | kkfonie-studio      | texture    | 12     | 15,870 B  | 18.4 µs, 0.69 %       | 23.8 µs, 0.89 %            | 0                 | 10          |
+| `grain-delay`     | Grain Delay        | kkfonie-studio      | delay      | 11     | 17,855 B  | 27.2 µs, 1.02 %       | 32.8 µs, 1.23 %            | 0                 | 10          |
+| `grain-synth`     | Grain              | kkfonie-studio      | instrument | 14     | 32,018 B  | 61.6 µs, 2.31 %       | 72.0 µs, 2.70 %            | 0                 | 12          |
+| `guitar`          | Guitar             | kkfonie-studio      | instrument | 10     | 30,037 B  | 48.6 µs, 1.82 %       | 27.3 µs, 1.02 %            | 0                 | 4           |
+| `half-speed`      | Half Speed         | kkfonie-studio      | pitch      | 10     | 27,007 B  | 48.4 µs, 1.82 %       | 33.6 µs, 1.26 %            | 0                 | 8           |
+| `hand-horn`       | Hand Horn          | kkfonie-studio      | instrument | 16     | 45,946 B  | 35.5 µs, 1.33 %       | 22.7 µs, 0.85 %            | 0                 | 4           |
+| `handpan`         | Handpan            | kkfonie-studio      | instrument | 9      | 25,680 B  | 21.4 µs, 0.80 %       | 10.2 µs, 0.38 %            | 0                 | 4           |
+| `harp`            | Harp               | kkfonie-studio      | instrument | 10     | 28,801 B  | 14.2 µs, 0.53 %       | 17.1 µs, 0.64 %            | 0                 | 4           |
+| `haze`            | Haze               | kkfonie-studio      | reverb     | 9      | 43,419 B  | 105 µs, 3.9 %         | 59.7 µs, 2.24 %            | 0                 | 4           |
+| `horns`           | Horns              | kkfonie-studio      | instrument | 9      | 34,673 B  | 53.2 µs, 2.00 %       | 43.9 µs, 1.64 %            | 0                 | 4           |
+| `howl`            | Howl               | kkfonie-studio      | drive      | 10     | 27,611 B  | 33.3 µs, 1.25 %       | 34.4 µs, 1.29 %            | 0                 | 4           |
+| `ice`             | Ice                | kkfonie-studio      | instrument | 11     | 34,542 B  | 10.2 µs, 0.38 %       | 20.9 µs, 0.78 %            | 0                 | 4           |
+| `imprint`         | Imprint            | kkfonie-studio      | eq         | 8      | 28,075 B  | 15.4 µs, 0.58 %       | 22.1 µs, 0.83 %            | 2304              | 4           |
+| `iron-desk`       | Iron Desk          | kkfonie-studio      | drive      | 13     | 63,678 B  | 76.5 µs, 2.87 %       | 76.6 µs, 2.87 %            | 31                | 4           |
+| `isochronic`      | Isochronic         | kkfonie-studio      | instrument | 12     | 32,671 B  | 25.4 µs, 0.95 %       | 26.1 µs, 0.98 %            | 0                 | 4           |
+| `ladder-bass`     | Ladder Bass        | kkfonie-studio      | instrument | 10     | 19,637 B  | 34.0 µs, 1.28 %       | 0.8 µs, 0.03 %             | 0                 | 4           |
+| `late-vibrato`    | Late Vibrato       | kkfonie-studio      | modulation | 10     | 22,584 B  | 18.1 µs, 0.68 %       | 16.0 µs, 0.60 %            | 960               | 4           |
 | `lattice`         | Lattice            | kkfonie Lattice     | pitch      | 59     | 34,723 B  | 52.7 µs, 1.98 %       | 62.2 µs, 2.33 %            | 0                 | 4           |
-| `lift`            | Lift               | live-mix            | dynamics   | 11     | 17,472 B  | 8.2 µs, 0.31 %        | 8.3 µs, 0.31 %             | 288               | 4           |
-| `low-bitrate`     | Low Bitrate        | live-mix            | texture    | 10     | 32,898 B  | 11.7 µs, 0.44 %       | 12.6 µs, 0.47 %            | 4096              | 4           |
-| `magnet-piano`    | Magnet Piano       | live-mix            | instrument | 12     | 28,672 B  | 11.8 µs, 0.44 %       | 19.3 µs, 0.72 %            | 0                 | 4           |
-| `mallets`         | Mallets            | live-mix            | instrument | 10     | 27,223 B  | 27.3 µs, 1.02 %       | 2.3 µs, 0.09 %             | 0                 | 4           |
-| `melt`            | Melt               | live-mix            | texture    | 9      | 23,052 B  | 21.3 µs, 0.80 %       | 15.5 µs, 0.58 %            | 0                 | 8           |
-| `micro-looper`    | Micro Looper       | live-mix            | delay      | 10     | 40,216 B  | 40.5 µs, 1.52 %       | 43.2 µs, 1.62 %            | 0                 | 16          |
-| `modal-bells`     | Bells              | live-mix            | instrument | 12     | 24,210 B  | 58.5 µs, 2.20 %       | 40.6 µs, 1.52 %            | 0                 | 4           |
-| `murmuration`     | Murmuration        | live-mix            | modulation | 10     | 23,818 B  | 25.9 µs, 0.97 %       | 19.4 µs, 0.73 %            | 0                 | 4           |
-| `night-drum`      | Night Drum         | live-mix            | instrument | 21     | 56,166 B  | 58.7 µs, 2.20 %       | 51.7 µs, 1.94 %            | 0                 | 4           |
-| `noise-floor`     | Noise Floor        | live-mix            | texture    | 8      | 44,023 B  | 20.0 µs, 0.75 %       | 15.7 µs, 0.59 %            | 0                 | 4           |
-| `octaves`         | Octaves            | live-mix            | pitch      | 10     | 65,517 B  | 95.7 µs, 3.59 %       | 48.2 µs, 1.81 %            | 0                 | 4           |
-| `orbits`          | Orbits             | live-mix            | delay      | 9      | 29,264 B  | 17.1 µs, 0.64 %       | 20.6 µs, 0.77 %            | 0                 | 32          |
-| `organ`           | Reed Organ         | live-mix            | instrument | 13     | 23,100 B  | 127.0 µs, 4.76 %      | 70.4 µs, 2.64 %            | 0                 | 4           |
-| `outdoors`        | Outdoors           | live-mix            | instrument | 9      | 103,411 B | 81.2 µs, 3.05 %       | 35.4 µs, 1.33 %            | 0                 | 4           |
-| `overtone`        | Overtone           | live-mix            | instrument | 12     | 26,084 B  | 38.1 µs, 1.43 %       | 45.1 µs, 1.69 %            | 0                 | 4           |
-| `overtone-singer` | Overtone Singer    | live-mix            | eq         | 11     | 18,920 B  | 8.5 µs, 0.32 %        | 12.1 µs, 0.46 %            | 0                 | 4           |
-| `pad-follower`    | Pad Follower       | live-mix            | texture    | 10     | 47,099 B  | 41.8 µs, 1.57 %       | 38.3 µs, 1.43 %            | 0                 | 4           |
-| `patina`          | Patina             | live-mix            | texture    | 8      | 36,191 B  | 39.8 µs, 1.49 %       | 29.2 µs, 1.10 %            | 271               | 4           |
-| `pedal-steel`     | Pedal Steel        | live-mix            | instrument | 9      | 31,754 B  | 25.7 µs, 0.97 %       | 23.6 µs, 0.88 %            | 0                 | 4           |
+| `lift`            | Lift               | kkfonie-studio      | dynamics   | 11     | 17,472 B  | 8.2 µs, 0.31 %        | 8.3 µs, 0.31 %             | 288               | 4           |
+| `low-bitrate`     | Low Bitrate        | kkfonie-studio      | texture    | 10     | 32,898 B  | 11.7 µs, 0.44 %       | 12.6 µs, 0.47 %            | 4096              | 4           |
+| `magnet-piano`    | Magnet Piano       | kkfonie-studio      | instrument | 12     | 28,672 B  | 11.8 µs, 0.44 %       | 19.3 µs, 0.72 %            | 0                 | 4           |
+| `mallets`         | Mallets            | kkfonie-studio      | instrument | 10     | 27,223 B  | 27.3 µs, 1.02 %       | 2.3 µs, 0.09 %             | 0                 | 4           |
+| `melt`            | Melt               | kkfonie-studio      | texture    | 9      | 23,052 B  | 21.3 µs, 0.80 %       | 15.5 µs, 0.58 %            | 0                 | 8           |
+| `micro-looper`    | Micro Looper       | kkfonie-studio      | delay      | 10     | 40,216 B  | 40.5 µs, 1.52 %       | 43.2 µs, 1.62 %            | 0                 | 16          |
+| `modal-bells`     | Bells              | kkfonie-studio      | instrument | 12     | 24,210 B  | 58.5 µs, 2.20 %       | 40.6 µs, 1.52 %            | 0                 | 4           |
+| `murmuration`     | Murmuration        | kkfonie-studio      | modulation | 10     | 23,818 B  | 25.9 µs, 0.97 %       | 19.4 µs, 0.73 %            | 0                 | 4           |
+| `night-drum`      | Night Drum         | kkfonie-studio      | instrument | 21     | 56,166 B  | 58.7 µs, 2.20 %       | 51.7 µs, 1.94 %            | 0                 | 4           |
+| `noise-floor`     | Noise Floor        | kkfonie-studio      | texture    | 8      | 44,023 B  | 20.0 µs, 0.75 %       | 15.7 µs, 0.59 %            | 0                 | 4           |
+| `octaves`         | Octaves            | kkfonie-studio      | pitch      | 10     | 65,517 B  | 95.7 µs, 3.59 %       | 48.2 µs, 1.81 %            | 0                 | 4           |
+| `orbits`          | Orbits             | kkfonie-studio      | delay      | 9      | 29,264 B  | 17.1 µs, 0.64 %       | 20.6 µs, 0.77 %            | 0                 | 32          |
+| `organ`           | Reed Organ         | kkfonie-studio      | instrument | 13     | 23,100 B  | 127.0 µs, 4.76 %      | 70.4 µs, 2.64 %            | 0                 | 4           |
+| `outdoors`        | Outdoors           | kkfonie-studio      | instrument | 9      | 103,411 B | 81.2 µs, 3.05 %       | 35.4 µs, 1.33 %            | 0                 | 4           |
+| `overtone`        | Overtone           | kkfonie-studio      | instrument | 12     | 26,084 B  | 38.1 µs, 1.43 %       | 45.1 µs, 1.69 %            | 0                 | 4           |
+| `overtone-singer` | Overtone Singer    | kkfonie-studio      | eq         | 11     | 18,920 B  | 8.5 µs, 0.32 %        | 12.1 µs, 0.46 %            | 0                 | 4           |
+| `pad-follower`    | Pad Follower       | kkfonie-studio      | texture    | 10     | 47,099 B  | 41.8 µs, 1.57 %       | 38.3 µs, 1.43 %            | 0                 | 4           |
+| `patina`          | Patina             | kkfonie-studio      | texture    | 8      | 36,191 B  | 39.8 µs, 1.49 %       | 29.2 µs, 1.10 %            | 271               | 4           |
+| `pedal-steel`     | Pedal Steel        | kkfonie-studio      | instrument | 9      | 31,754 B  | 25.7 µs, 0.97 %       | 23.6 µs, 0.88 %            | 0                 | 4           |
 | `phaser`          | Phaser             | kkfonie Tatami      | modulation | 9      | 14,298 B  | 13.9 µs, 0.52 %       | 10.9 µs, 0.41 %            | 0                 | 4           |
-| `pitch-shifter`   | Pitch Shifter      | live-mix            | pitch      | 12     | 50,960 B  | 64.8 µs, 2.43 %       | 41.7 µs, 1.56 %            | 0                 | 6           |
-| `prepared-piano`  | Prepared Piano     | live-mix            | instrument | 11     | 31,857 B  | 12.1 µs, 0.45 %       | 29.3 µs, 1.10 %            | 0                 | 4           |
-| `prism`           | Prism              | live-mix            | delay      | 12     | 26,410 B  | 20.8 µs, 0.78 %       | 25.3 µs, 0.95 %            | 2304              | 16          |
-| `pulses`          | Pulses             | live-mix            | modulation | 12     | 13,470 B  | 5.5 µs, 0.21 %        | 7.6 µs, 0.29 %             | 0                 | 4           |
-| `punch-desk`      | Punch Desk         | live-mix            | drive      | 15     | 56,705 B  | not measured          | 54.1 µs, 2.03 %            | 31                | 4           |
-| `radio`           | Radio              | live-mix            | texture    | 9      | 33,188 B  | 25.8 µs, 0.97 %       | 22.2 µs, 0.83 %            | 0                 | 4           |
-| `re-amp`          | Re-amp             | live-mix            | drive      | 10     | 53,528 B  | 98.6 µs, 3.70 %       | 62.5 µs, 2.34 %            | 39                | 4           |
-| `returning-wave`  | Returning Wave     | live-mix            | instrument | 22     | 53,937 B  | 54.0 µs, 2.02 %       | 48.5 µs, 1.82 %            | 0                 | 4           |
-| `reveal`          | Reveal             | live-mix            | dynamics   | 9      | 25,441 B  | 18.1 µs, 0.68 %       | 18.7 µs, 0.70 %            | 2304              | 4           |
-| `reverse-delay`   | Reverse Delay      | live-mix            | delay      | 8      | 15,057 B  | 17.1 µs, 0.64 %       | 13.2 µs, 0.50 %            | 0                 | 20          |
-| `rewind`          | Rewind             | live-mix            | instrument | 12     | 33,769 B  | 4.9 µs, 0.18 %        | 8.2 µs, 0.31 %             | 0                 | 4           |
-| `ribbon`          | Ribbon             | live-mix            | instrument | 24     | 69,890 B  | 76.0 µs, 2.85 %       | 68.3 µs, 2.56 %            | 0                 | 4           |
-| `ridge-lines`     | Ridge Lines        | live-mix            | instrument | 22     | 66,348 B  | 97.7 µs, 3.66 %       | 66.2 µs, 2.48 %            | 0                 | 4           |
-| `ring`            | Ring               | live-mix            | modulation | 12     | 21,746 B  | 9.2 µs, 0.35 %        | 7.1 µs, 0.27 %             | 0                 | 4           |
-| `ringing-order`   | Ringing Order      | live-mix            | instrument | 21     | 60,010 B  | 42.9 µs, 1.61 %       | 49.2 µs, 1.85 %            | 0                 | 4           |
-| `rose-window`     | Rose Window        | live-mix            | instrument | 22     | 53,711 B  | 72.0 µs, 2.70 %       | 56.8 µs, 2.13 %            | 0                 | 4           |
-| `rotary`          | Rotary             | live-mix            | modulation | 9      | 16,495 B  | 25.3 µs, 0.95 %       | 27.2 µs, 1.02 %            | 0                 | 4           |
-| `sampler`         | Sampler            | live-mix            | instrument | 13     | 27,588 B  | 46.8 µs, 1.76 %       | 30.9 µs, 1.16 %            | 0                 | 24          |
+| `pitch-shifter`   | Pitch Shifter      | kkfonie-studio      | pitch      | 12     | 50,960 B  | 64.8 µs, 2.43 %       | 41.7 µs, 1.56 %            | 0                 | 6           |
+| `prepared-piano`  | Prepared Piano     | kkfonie-studio      | instrument | 11     | 31,857 B  | 12.1 µs, 0.45 %       | 29.3 µs, 1.10 %            | 0                 | 4           |
+| `prism`           | Prism              | kkfonie-studio      | delay      | 12     | 26,410 B  | 20.8 µs, 0.78 %       | 25.3 µs, 0.95 %            | 2304              | 16          |
+| `pulses`          | Pulses             | kkfonie-studio      | modulation | 12     | 13,470 B  | 5.5 µs, 0.21 %        | 7.6 µs, 0.29 %             | 0                 | 4           |
+| `punch-desk`      | Punch Desk         | kkfonie-studio      | drive      | 15     | 56,705 B  | not measured          | 54.1 µs, 2.03 %            | 31                | 4           |
+| `radio`           | Radio              | kkfonie-studio      | texture    | 9      | 33,188 B  | 25.8 µs, 0.97 %       | 22.2 µs, 0.83 %            | 0                 | 4           |
+| `re-amp`          | Re-amp             | kkfonie-studio      | drive      | 10     | 53,528 B  | 98.6 µs, 3.70 %       | 62.5 µs, 2.34 %            | 39                | 4           |
+| `returning-wave`  | Returning Wave     | kkfonie-studio      | instrument | 22     | 53,937 B  | 54.0 µs, 2.02 %       | 48.5 µs, 1.82 %            | 0                 | 4           |
+| `reveal`          | Reveal             | kkfonie-studio      | dynamics   | 9      | 25,441 B  | 18.1 µs, 0.68 %       | 18.7 µs, 0.70 %            | 2304              | 4           |
+| `reverse-delay`   | Reverse Delay      | kkfonie-studio      | delay      | 8      | 15,057 B  | 17.1 µs, 0.64 %       | 13.2 µs, 0.50 %            | 0                 | 20          |
+| `rewind`          | Rewind             | kkfonie-studio      | instrument | 12     | 33,769 B  | 4.9 µs, 0.18 %        | 8.2 µs, 0.31 %             | 0                 | 4           |
+| `ribbon`          | Ribbon             | kkfonie-studio      | instrument | 24     | 69,890 B  | 76.0 µs, 2.85 %       | 68.3 µs, 2.56 %            | 0                 | 4           |
+| `ridge-lines`     | Ridge Lines        | kkfonie-studio      | instrument | 22     | 66,348 B  | 97.7 µs, 3.66 %       | 66.2 µs, 2.48 %            | 0                 | 4           |
+| `ring`            | Ring               | kkfonie-studio      | modulation | 12     | 21,746 B  | 9.2 µs, 0.35 %        | 7.1 µs, 0.27 %             | 0                 | 4           |
+| `ringing-order`   | Ringing Order      | kkfonie-studio      | instrument | 21     | 60,010 B  | 42.9 µs, 1.61 %       | 49.2 µs, 1.85 %            | 0                 | 4           |
+| `rose-window`     | Rose Window        | kkfonie-studio      | instrument | 22     | 53,711 B  | 72.0 µs, 2.70 %       | 56.8 µs, 2.13 %            | 0                 | 4           |
+| `rotary`          | Rotary             | kkfonie-studio      | modulation | 9      | 16,495 B  | 25.3 µs, 0.95 %       | 27.2 µs, 1.02 %            | 0                 | 4           |
+| `sampler`         | Sampler            | kkfonie-studio      | instrument | 13     | 27,588 B  | 46.8 µs, 1.76 %       | 30.9 µs, 1.16 %            | 0                 | 24          |
 | `saturator`       | Saturator          | kkfonie Tatami      | drive      | 9      | 23,626 B  | 46.1 µs, 1.73 %       | 40.5 µs, 1.52 %            | 39                | 4           |
-| `scale-filter`    | Scale Filter       | live-mix            | eq         | 11     | 26,396 B  | 32.5 µs, 1.22 %       | 30.9 µs, 1.16 %            | 9216              | 4           |
-| `seasons`         | Seasons            | live-mix            | texture    | 10     | 33,248 B  | 28.9 µs, 1.08 %       | 41.3 µs, 1.55 %            | 0                 | 4           |
-| `setting-glass`   | Setting Glass      | live-mix            | instrument | 22     | 47,862 B  | 50.7 µs, 1.90 %       | 52.7 µs, 1.98 %            | 0                 | 4           |
-| `shaped-reverb`   | Shaped Reverb      | live-mix            | reverb     | 12     | 34,325 B  | 57.2 µs, 2.15 %       | 35.5 µs, 1.33 %            | 0                 | 6           |
-| `shimmer`         | Shimmer            | live-mix            | reverb     | 10     | 26,901 B  | 70.4 µs, 2.64 %       | 39.1 µs, 1.47 %            | 0                 | 4           |
-| `shortwave`       | Shortwave          | live-mix            | instrument | 12     | 34,955 B  | 14.3 µs, 0.53 %       | 20.0 µs, 0.75 %            | 0                 | 4           |
-| `sift`            | Sift               | live-mix            | texture    | 10     | 27,130 B  | 39.0 µs, 1.46 %       | 50.8 µs, 1.91 %            | 4352              | 4           |
-| `silent-keys`     | Silent Keys        | live-mix            | reverb     | 38     | 29,996 B  | 25.9 µs, 0.97 %       | 22.1 µs, 0.83 %            | 0                 | 4           |
-| `sine-shadow`     | Sine Shadow        | live-mix            | texture    | 10     | 54,445 B  | 19.0 µs, 0.71 %       | 19.5 µs, 0.73 %            | 0                 | 4           |
-| `singing-sand`    | Singing Sand       | live-mix            | instrument | 21     | 58,057 B  | 133.4 µs, 5.00 %      | 75.3 µs, 2.82 %            | 0                 | 4           |
-| `size`            | Size               | live-mix            | pitch      | 9      | 25,645 B  | 24.8 µs, 0.93 %       | 33.6 µs, 1.26 %            | 2304              | 4           |
-| `skipping-stone`  | Skipping Stone     | live-mix            | delay      | 10     | 23,593 B  | 8.6 µs, 0.32 %        | 9.4 µs, 0.35 %             | 0                 | 12          |
-| `slow-accord`     | Slow Accord        | live-mix            | instrument | 22     | 63,686 B  | 35.3 µs, 1.32 %       | 36.9 µs, 1.39 %            | 0                 | 4           |
-| `solo-cello`      | Solo Cello         | live-mix            | instrument | 23     | 87,522 B  | 107.1 µs, 4.02 %      | 159.4 µs, 5.98 %           | 0                 | 4           |
-| `solo-viola`      | Solo Viola         | live-mix            | instrument | 24     | 89,200 B  | 112.3 µs, 4.21 %      | 151.6 µs, 5.69 %           | 0                 | 4           |
-| `solo-violin`     | Solo Violin        | live-mix            | instrument | 24     | 89,190 B  | 117.4 µs, 4.40 %      | 152.1 µs, 5.70 %           | 0                 | 4           |
-| `spectral-blur`   | Spectral Blur      | live-mix            | texture    | 9      | 18,615 B  | 42.8 µs, 1.60 %       | 53.1 µs, 1.99 %            | 2304              | 4           |
-| `spiral`          | Spiral             | live-mix            | reverb     | 9      | 36,414 B  | 67.7 µs, 2.54 %       | 69.4 µs, 2.60 %            | 0                 | 4           |
-| `spread`          | Spread             | live-mix            | spatial    | 10     | 18,739 B  | 26.7 µs, 1.0 %        | 14.1 µs, 0.53 %            | 0                 | 4           |
-| `spring-reverb`   | Spring             | live-mix            | reverb     | 9      | 22,946 B  | 33.2 µs, 1.25 %       | 26.1 µs, 0.98 %            | 0                 | 4           |
-| `spun-wire`       | Spun Wire          | live-mix            | instrument | 22     | 50,041 B  | 75.3 µs, 2.82 %       | 89.0 µs, 3.34 %            | 0                 | 4           |
-| `staircase`       | Staircase          | live-mix            | instrument | 11     | 28,945 B  | 18.1 µs, 0.68 %       | 34.9 µs, 1.31 %            | 0                 | 4           |
-| `standing-water`  | Standing Water     | live-mix            | instrument | 20     | 66,342 B  | 69.1 µs, 2.59 %       | 45.9 µs, 1.72 %            | 0                 | 4           |
-| `step-line`       | Step Line          | live-mix            | instrument | 24     | 42,297 B  | 44.1 µs, 1.65 %       | 43.1 µs, 1.61 %            | 0                 | 4           |
-| `stereo-detune`   | Stereo Detune      | live-mix            | spatial    | 8      | 25,561 B  | 51.9 µs, 1.95 %       | 28.9 µs, 1.08 %            | 0                 | 4           |
-| `still-point`     | Still Point        | live-mix            | instrument | 8      | 26,426 B  | 16.2 µs, 0.61 %       | 20.9 µs, 0.78 %            | 0                 | 4           |
-| `stops`           | Stops              | live-mix            | pitch      | 12     | 26,397 B  | 14.3 µs, 0.54 %       | 18.7 µs, 0.70 %            | 4608              | 4           |
-| `stretch`         | Stretch            | live-mix            | texture    | 9      | 69,009 B  | 38.0 µs, 1.43 %       | 45.0 µs, 1.69 %            | 0                 | 24          |
-| `string-bass`     | String Bass        | live-mix            | instrument | 10     | 27,976 B  | 20.4 µs, 0.77 %       | 6.2 µs, 0.23 %             | 0                 | 4           |
-| `string-machine`  | String Machine     | live-mix            | instrument | 10     | 19,113 B  | 31.0 µs, 1.16 %       | 22.4 µs, 0.84 %            | 0                 | 4           |
-| `string-section`  | String Section     | live-mix            | instrument | 23     | 121,760 B | 120.1 µs, 4.50 %      | 122.3 µs, 4.59 %           | 0                 | 8           |
-| `struck-filters`  | Struck Filters     | live-mix            | instrument | 23     | 59,841 B  | 117.9 µs, 4.42 %      | 11.6 µs, 0.43 %            | 0                 | 4           |
-| `sub-bass`        | Sub Bass           | live-mix            | instrument | 10     | 18,949 B  | 20.4 µs, 0.76 %       | 20.6 µs, 0.77 %            | 0                 | 4           |
-| `sustainer`       | Sustain            | live-mix            | texture    | 11     | 41,796 B  | 23.9 µs, 0.90 %       | 23.8 µs, 0.89 %            | 0                 | 4           |
-| `swarm-reverb`    | Swarm Reverb       | live-mix            | reverb     | 12     | 28,358 B  | 51.3 µs, 1.93 %       | 31.6 µs, 1.18 %            | 0                 | 4           |
-| `swell`           | Swell              | live-mix            | dynamics   | 8      | 4,842 B   | 3.9 µs, 0.15 %        | 5.2 µs, 0.20 %             | 960               | 4           |
+| `scale-filter`    | Scale Filter       | kkfonie-studio      | eq         | 11     | 26,396 B  | 32.5 µs, 1.22 %       | 30.9 µs, 1.16 %            | 9216              | 4           |
+| `seasons`         | Seasons            | kkfonie-studio      | texture    | 10     | 33,248 B  | 28.9 µs, 1.08 %       | 41.3 µs, 1.55 %            | 0                 | 4           |
+| `setting-glass`   | Setting Glass      | kkfonie-studio      | instrument | 22     | 47,862 B  | 50.7 µs, 1.90 %       | 52.7 µs, 1.98 %            | 0                 | 4           |
+| `shaped-reverb`   | Shaped Reverb      | kkfonie-studio      | reverb     | 12     | 34,325 B  | 57.2 µs, 2.15 %       | 35.5 µs, 1.33 %            | 0                 | 6           |
+| `shimmer`         | Shimmer            | kkfonie-studio      | reverb     | 10     | 26,901 B  | 70.4 µs, 2.64 %       | 39.1 µs, 1.47 %            | 0                 | 4           |
+| `shortwave`       | Shortwave          | kkfonie-studio      | instrument | 12     | 34,955 B  | 14.3 µs, 0.53 %       | 20.0 µs, 0.75 %            | 0                 | 4           |
+| `sift`            | Sift               | kkfonie-studio      | texture    | 10     | 27,130 B  | 39.0 µs, 1.46 %       | 50.8 µs, 1.91 %            | 4352              | 4           |
+| `silent-keys`     | Silent Keys        | kkfonie-studio      | reverb     | 38     | 29,996 B  | 25.9 µs, 0.97 %       | 22.1 µs, 0.83 %            | 0                 | 4           |
+| `sine-shadow`     | Sine Shadow        | kkfonie-studio      | texture    | 10     | 54,445 B  | 19.0 µs, 0.71 %       | 19.5 µs, 0.73 %            | 0                 | 4           |
+| `singing-sand`    | Singing Sand       | kkfonie-studio      | instrument | 21     | 58,057 B  | 133.4 µs, 5.00 %      | 75.3 µs, 2.82 %            | 0                 | 4           |
+| `size`            | Size               | kkfonie-studio      | pitch      | 9      | 25,645 B  | 24.8 µs, 0.93 %       | 33.6 µs, 1.26 %            | 2304              | 4           |
+| `skipping-stone`  | Skipping Stone     | kkfonie-studio      | delay      | 10     | 23,593 B  | 8.6 µs, 0.32 %        | 9.4 µs, 0.35 %             | 0                 | 12          |
+| `slow-accord`     | Slow Accord        | kkfonie-studio      | instrument | 22     | 63,686 B  | 35.3 µs, 1.32 %       | 36.9 µs, 1.39 %            | 0                 | 4           |
+| `solo-cello`      | Solo Cello         | kkfonie-studio      | instrument | 23     | 87,522 B  | 107.1 µs, 4.02 %      | 159.4 µs, 5.98 %           | 0                 | 4           |
+| `solo-viola`      | Solo Viola         | kkfonie-studio      | instrument | 24     | 89,200 B  | 112.3 µs, 4.21 %      | 151.6 µs, 5.69 %           | 0                 | 4           |
+| `solo-violin`     | Solo Violin        | kkfonie-studio      | instrument | 24     | 89,190 B  | 117.4 µs, 4.40 %      | 152.1 µs, 5.70 %           | 0                 | 4           |
+| `spectral-blur`   | Spectral Blur      | kkfonie-studio      | texture    | 9      | 18,615 B  | 42.8 µs, 1.60 %       | 53.1 µs, 1.99 %            | 2304              | 4           |
+| `spiral`          | Spiral             | kkfonie-studio      | reverb     | 9      | 36,414 B  | 67.7 µs, 2.54 %       | 69.4 µs, 2.60 %            | 0                 | 4           |
+| `spread`          | Spread             | kkfonie-studio      | spatial    | 10     | 18,739 B  | 26.7 µs, 1.0 %        | 14.1 µs, 0.53 %            | 0                 | 4           |
+| `spring-reverb`   | Spring             | kkfonie-studio      | reverb     | 9      | 22,946 B  | 33.2 µs, 1.25 %       | 26.1 µs, 0.98 %            | 0                 | 4           |
+| `spun-wire`       | Spun Wire          | kkfonie-studio      | instrument | 22     | 50,041 B  | 75.3 µs, 2.82 %       | 89.0 µs, 3.34 %            | 0                 | 4           |
+| `staircase`       | Staircase          | kkfonie-studio      | instrument | 11     | 28,945 B  | 18.1 µs, 0.68 %       | 34.9 µs, 1.31 %            | 0                 | 4           |
+| `standing-water`  | Standing Water     | kkfonie-studio      | instrument | 20     | 66,342 B  | 69.1 µs, 2.59 %       | 45.9 µs, 1.72 %            | 0                 | 4           |
+| `step-line`       | Step Line          | kkfonie-studio      | instrument | 24     | 42,297 B  | 44.1 µs, 1.65 %       | 43.1 µs, 1.61 %            | 0                 | 4           |
+| `stereo-detune`   | Stereo Detune      | kkfonie-studio      | spatial    | 8      | 25,561 B  | 51.9 µs, 1.95 %       | 28.9 µs, 1.08 %            | 0                 | 4           |
+| `still-point`     | Still Point        | kkfonie-studio      | instrument | 8      | 26,426 B  | 16.2 µs, 0.61 %       | 20.9 µs, 0.78 %            | 0                 | 4           |
+| `stops`           | Stops              | kkfonie-studio      | pitch      | 12     | 26,397 B  | 14.3 µs, 0.54 %       | 18.7 µs, 0.70 %            | 4608              | 4           |
+| `stretch`         | Stretch            | kkfonie-studio      | texture    | 9      | 69,009 B  | 38.0 µs, 1.43 %       | 45.0 µs, 1.69 %            | 0                 | 24          |
+| `string-bass`     | String Bass        | kkfonie-studio      | instrument | 10     | 27,976 B  | 20.4 µs, 0.77 %       | 6.2 µs, 0.23 %             | 0                 | 4           |
+| `string-machine`  | String Machine     | kkfonie-studio      | instrument | 10     | 19,113 B  | 31.0 µs, 1.16 %       | 22.4 µs, 0.84 %            | 0                 | 4           |
+| `string-section`  | String Section     | kkfonie-studio      | instrument | 23     | 121,760 B | 120.1 µs, 4.50 %      | 122.3 µs, 4.59 %           | 0                 | 8           |
+| `struck-filters`  | Struck Filters     | kkfonie-studio      | instrument | 23     | 59,841 B  | 117.9 µs, 4.42 %      | 11.6 µs, 0.43 %            | 0                 | 4           |
+| `sub-bass`        | Sub Bass           | kkfonie-studio      | instrument | 10     | 18,949 B  | 20.4 µs, 0.76 %       | 20.6 µs, 0.77 %            | 0                 | 4           |
+| `sustainer`       | Sustain            | kkfonie-studio      | texture    | 11     | 41,796 B  | 23.9 µs, 0.90 %       | 23.8 µs, 0.89 %            | 0                 | 4           |
+| `swarm-reverb`    | Swarm Reverb       | kkfonie-studio      | reverb     | 12     | 28,358 B  | 51.3 µs, 1.93 %       | 31.6 µs, 1.18 %            | 0                 | 4           |
+| `swell`           | Swell              | kkfonie-studio      | dynamics   | 8      | 4,842 B   | 3.9 µs, 0.15 %        | 5.2 µs, 0.20 %             | 960               | 4           |
 | `sympathetic`     | Sympathetic        | kkfonie Sympathetic | reverb     | 7      | 31,992 B  | 19.7 µs, 0.74 %       | 23.1 µs, 0.87 %            | 0                 | 4           |
-| `tamer`           | Tamer              | live-mix            | eq         | 6      | 35,182 B  | 46.2 µs, 1.73 %       | 14.2 µs, 0.53 %            | 0                 | 4           |
-| `tanpura`         | Tanpura            | live-mix            | instrument | 8      | 30,393 B  | 58.6 µs, 2.20 %       | 55.0 µs, 2.06 %            | 0                 | 4           |
-| `tape`            | Tape               | live-mix            | texture    | 10     | 22,263 B  | 45.2 µs, 1.70 %       | 33.7 µs, 1.27 %            | 415               | 4           |
-| `tape-echo`       | Tape Echo          | live-mix            | delay      | 10     | 16,147 B  | 19.5 µs, 0.73 %       | 18.3 µs, 0.69 %            | 0                 | 4           |
-| `tape-loop`       | Tape Loop          | live-mix            | delay      | 10     | 18,730 B  | 19.3 µs, 0.72 %       | 21.3 µs, 0.80 %            | 0                 | 24          |
-| `tape-orchestra`  | Tape Orchestra     | live-mix            | instrument | 12     | 41,483 B  | 28.8 µs, 1.08 %       | 32.8 µs, 1.23 %            | 0                 | 4           |
+| `tamer`           | Tamer              | kkfonie-studio      | eq         | 6      | 35,182 B  | 46.2 µs, 1.73 %       | 14.2 µs, 0.53 %            | 0                 | 4           |
+| `tanpura`         | Tanpura            | kkfonie-studio      | instrument | 8      | 30,393 B  | 58.6 µs, 2.20 %       | 55.0 µs, 2.06 %            | 0                 | 4           |
+| `tape`            | Tape               | kkfonie-studio      | texture    | 10     | 22,263 B  | 45.2 µs, 1.70 %       | 33.7 µs, 1.27 %            | 415               | 4           |
+| `tape-echo`       | Tape Echo          | kkfonie-studio      | delay      | 10     | 16,147 B  | 19.5 µs, 0.73 %       | 18.3 µs, 0.69 %            | 0                 | 4           |
+| `tape-loop`       | Tape Loop          | kkfonie-studio      | delay      | 10     | 18,730 B  | 19.3 µs, 0.72 %       | 21.3 µs, 0.80 %            | 0                 | 24          |
+| `tape-orchestra`  | Tape Orchestra     | kkfonie-studio      | instrument | 12     | 41,483 B  | 28.8 µs, 1.08 %       | 32.8 µs, 1.23 %            | 0                 | 4           |
 | `thesis`          | Thesis             | kkfonie Thesis      | instrument | 15     | 36,421 B  | 21.1 µs, 0.79 %       | 19.6 µs, 0.73 %            | 0                 | 4           |
-| `three-waves`     | Three Waves        | live-mix            | instrument | 24     | 30,794 B  | 71.4 µs, 2.68 %       | 58.1 µs, 2.18 %            | 0                 | 4           |
-| `tierce-bells`    | Tierce Bells       | live-mix            | instrument | 18     | 40,014 B  | 47.0 µs, 1.76 %       | 32.4 µs, 1.22 %            | 0                 | 4           |
-| `tine-piano`      | Tine               | live-mix            | instrument | 11     | 17,742 B  | 76.9 µs, 2.88 %       | 44.9 µs, 1.68 %            | 0                 | 4           |
-| `tremolo`         | Tremolo            | live-mix            | modulation | 9      | 12,884 B  | 7.7 µs, 0.29 %        | 8.1 µs, 0.30 %             | 0                 | 4           |
-| `turned-time`     | Turned Time        | live-mix            | instrument | 22     | 47,569 B  | 52.0 µs, 1.95 %       | 45.6 µs, 1.71 %            | 0                 | 4           |
-| `twin-bars`       | Twin Bars          | live-mix            | instrument | 9      | 25,988 B  | 40.5 µs, 1.52 %       | 18.3 µs, 0.69 %            | 0                 | 4           |
-| `two-echoes`      | Two Echoes         | live-mix            | delay      | 20     | 63,134 B  | 84.2 µs, 3.16 %       | 70.3 µs, 2.64 %            | 0                 | 8           |
-| `two-gates`       | Two Gates          | live-mix            | instrument | 24     | 62,539 B  | 56.9 µs, 2.13 %       | 35.7 µs, 1.34 %            | 0                 | 4           |
-| `undervoice`      | Undervoice         | live-mix            | instrument | 22     | 55,534 B  | 65.2 µs, 2.44 %       | 67.2 µs, 2.52 %            | 0                 | 4           |
-| `underwater`      | Underwater         | live-mix            | texture    | 10     | 25,841 B  | 32.0 µs, 1.20 %       | 22.4 µs, 0.84 %            | 0                 | 4           |
-| `unsung-voice`    | Unsung Voice       | live-mix            | instrument | 22     | 71,693 B  | 48.5 µs, 1.82 %       | 42.7 µs, 1.60 %            | 0                 | 4           |
-| `valve-desk`      | Valve Desk         | live-mix            | drive      | 16     | 58,062 B  | 66.1 µs, 2.48 %       | 60.7 µs, 2.28 %            | 31                | 4           |
-| `vessel`          | Vessel             | live-mix            | texture    | 9      | 26,968 B  | 13.9 µs, 0.52 %       | 20.3 µs, 0.76 %            | 0                 | 4           |
-| `vintage-digital` | Vintage Digital    | live-mix            | texture    | 8      | 28,499 B  | 71.7 µs, 2.69 %       | 15.5 µs, 0.58 %            | 129               | 4           |
-| `vinyl`           | Vinyl              | live-mix            | texture    | 10     | 37,003 B  | 38.0 µs, 1.43 %       | 26.6 µs, 1.00 %            | 0                 | 8           |
-| `vowel-reverb`    | Vowel Reverb       | live-mix            | reverb     | 12     | 42,778 B  | 106.1 µs, 3.98 %      | 53.0 µs, 1.99 %            | 0                 | 4           |
-| `walking-voices`  | Walking Voices     | live-mix            | instrument | 22     | 74,645 B  | 143.5 µs, 5.38 %      | 42.1 µs, 1.58 %            | 0                 | 4           |
-| `warp`            | Warp               | live-mix            | pitch      | 9      | 32,438 B  | 12.9 µs, 0.48 %       | 12.7 µs, 0.48 %            | 4608              | 4           |
-| `wavetable`       | Wavetable          | live-mix            | instrument | 12     | 25,229 B  | 48.4 µs, 1.82 %       | 35.9 µs, 1.34 %            | 0                 | 5           |
-| `weather`         | Weather            | live-mix            | texture    | 10     | 30,937 B  | 12.0 µs, 0.45 %       | 11.9 µs, 0.45 %            | 0                 | 4           |
-| `west-coast`      | West Coast         | live-mix            | instrument | 12     | 31,237 B  | 115.7 µs, 4.34 %      | 8.2 µs, 0.31 %             | 0                 | 4           |
-| `wheel-and-dog`   | Wheel and Dog      | live-mix            | instrument | 20     | 36,101 B  | 58.1 µs, 2.18 %       | 38.7 µs, 1.45 %            | 0                 | 4           |
-| `wind-harp`       | Wind Harp          | live-mix            | instrument | 12     | 35,654 B  | 17.7 µs, 0.67 %       | 29.2 µs, 1.10 %            | 0                 | 4           |
-| `winding-down`    | Winding Down       | live-mix            | modulation | 7      | 15,604 B  | 13.1 µs, 0.49 %       | 17.1 µs, 0.64 %            | 0                 | 4           |
-| `wire-lantern`    | Wire Lantern       | live-mix            | instrument | 20     | 61,363 B  | 47.1 µs, 1.77 %       | 46.2 µs, 1.73 %            | 0                 | 4           |
-| `zither`          | Zither             | live-mix            | instrument | 13     | 50,006 B  | 50.8 µs, 1.91 %       | 27.9 µs, 1.05 %            | 0                 | 4           |
-| `zone-sampler`    | Zone Sampler       | live-mix            | instrument | 7      | 32,368 B  | 48.0 µs, 1.80 %       | 6.5 µs, 0.24 %             | 0                 | 64          |
+| `three-waves`     | Three Waves        | kkfonie-studio      | instrument | 24     | 30,794 B  | 71.4 µs, 2.68 %       | 58.1 µs, 2.18 %            | 0                 | 4           |
+| `tierce-bells`    | Tierce Bells       | kkfonie-studio      | instrument | 18     | 40,014 B  | 47.0 µs, 1.76 %       | 32.4 µs, 1.22 %            | 0                 | 4           |
+| `tine-piano`      | Tine               | kkfonie-studio      | instrument | 11     | 17,742 B  | 76.9 µs, 2.88 %       | 44.9 µs, 1.68 %            | 0                 | 4           |
+| `tremolo`         | Tremolo            | kkfonie-studio      | modulation | 9      | 12,884 B  | 7.7 µs, 0.29 %        | 8.1 µs, 0.30 %             | 0                 | 4           |
+| `turned-time`     | Turned Time        | kkfonie-studio      | instrument | 22     | 47,569 B  | 52.0 µs, 1.95 %       | 45.6 µs, 1.71 %            | 0                 | 4           |
+| `twin-bars`       | Twin Bars          | kkfonie-studio      | instrument | 9      | 25,988 B  | 40.5 µs, 1.52 %       | 18.3 µs, 0.69 %            | 0                 | 4           |
+| `two-echoes`      | Two Echoes         | kkfonie-studio      | delay      | 20     | 63,134 B  | 84.2 µs, 3.16 %       | 70.3 µs, 2.64 %            | 0                 | 8           |
+| `two-gates`       | Two Gates          | kkfonie-studio      | instrument | 24     | 62,539 B  | 56.9 µs, 2.13 %       | 35.7 µs, 1.34 %            | 0                 | 4           |
+| `undervoice`      | Undervoice         | kkfonie-studio      | instrument | 22     | 55,534 B  | 65.2 µs, 2.44 %       | 67.2 µs, 2.52 %            | 0                 | 4           |
+| `underwater`      | Underwater         | kkfonie-studio      | texture    | 10     | 25,841 B  | 32.0 µs, 1.20 %       | 22.4 µs, 0.84 %            | 0                 | 4           |
+| `unsung-voice`    | Unsung Voice       | kkfonie-studio      | instrument | 22     | 71,693 B  | 48.5 µs, 1.82 %       | 42.7 µs, 1.60 %            | 0                 | 4           |
+| `valve-desk`      | Valve Desk         | kkfonie-studio      | drive      | 16     | 58,062 B  | 66.1 µs, 2.48 %       | 60.7 µs, 2.28 %            | 31                | 4           |
+| `vessel`          | Vessel             | kkfonie-studio      | texture    | 9      | 26,968 B  | 13.9 µs, 0.52 %       | 20.3 µs, 0.76 %            | 0                 | 4           |
+| `vintage-digital` | Vintage Digital    | kkfonie-studio      | texture    | 8      | 28,499 B  | 71.7 µs, 2.69 %       | 15.5 µs, 0.58 %            | 129               | 4           |
+| `vinyl`           | Vinyl              | kkfonie-studio      | texture    | 10     | 37,003 B  | 38.0 µs, 1.43 %       | 26.6 µs, 1.00 %            | 0                 | 8           |
+| `vowel-reverb`    | Vowel Reverb       | kkfonie-studio      | reverb     | 12     | 42,778 B  | 106.1 µs, 3.98 %      | 53.0 µs, 1.99 %            | 0                 | 4           |
+| `walking-voices`  | Walking Voices     | kkfonie-studio      | instrument | 22     | 74,645 B  | 143.5 µs, 5.38 %      | 42.1 µs, 1.58 %            | 0                 | 4           |
+| `warp`            | Warp               | kkfonie-studio      | pitch      | 9      | 32,438 B  | 12.9 µs, 0.48 %       | 12.7 µs, 0.48 %            | 4608              | 4           |
+| `wavetable`       | Wavetable          | kkfonie-studio      | instrument | 12     | 25,229 B  | 48.4 µs, 1.82 %       | 35.9 µs, 1.34 %            | 0                 | 5           |
+| `weather`         | Weather            | kkfonie-studio      | texture    | 10     | 30,937 B  | 12.0 µs, 0.45 %       | 11.9 µs, 0.45 %            | 0                 | 4           |
+| `west-coast`      | West Coast         | kkfonie-studio      | instrument | 12     | 31,237 B  | 115.7 µs, 4.34 %      | 8.2 µs, 0.31 %             | 0                 | 4           |
+| `wheel-and-dog`   | Wheel and Dog      | kkfonie-studio      | instrument | 20     | 36,101 B  | 58.1 µs, 2.18 %       | 38.7 µs, 1.45 %            | 0                 | 4           |
+| `wind-harp`       | Wind Harp          | kkfonie-studio      | instrument | 12     | 35,654 B  | 17.7 µs, 0.67 %       | 29.2 µs, 1.10 %            | 0                 | 4           |
+| `winding-down`    | Winding Down       | kkfonie-studio      | modulation | 7      | 15,604 B  | 13.1 µs, 0.49 %       | 17.1 µs, 0.64 %            | 0                 | 4           |
+| `wire-lantern`    | Wire Lantern       | kkfonie-studio      | instrument | 20     | 61,363 B  | 47.1 µs, 1.77 %       | 46.2 µs, 1.73 %            | 0                 | 4           |
+| `zither`          | Zither             | kkfonie-studio      | instrument | 13     | 50,006 B  | 50.8 µs, 1.91 %       | 27.9 µs, 1.05 %            | 0                 | 4           |
+| `zone-sampler`    | Zone Sampler       | kkfonie-studio      | instrument | 7      | 32,368 B  | 48.0 µs, 1.80 %       | 6.5 µs, 0.24 %             | 0                 | 64          |
 
 What the table does not show:
 
@@ -1092,7 +1092,7 @@ over its first swell. An export that ends in this limiter with Auto gain on
 leaves it out of the graph and runs the render through it afterwards:
 
 ```ts
-import { limitRendered } from '@kieranklaassen/live-mix/dsp'
+import { limitRendered } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const { autoGainDb } = await limitRendered(audio, { ceiling: -0.3, autoGain: 12 })
 ```
@@ -1212,7 +1212,7 @@ key action and damper felt; a `GhostPool` fades stolen voices; on the bus a
 grit, `StereoWidener` width, `FeltReverb` (the Bloom/Tides 8-line FDN) and a
 soft limiter. Those ten sources are kkfonie's (`device.json` lists every
 SHA-256 and what was changed); `felt_voice.h`, `felt_synth.h` and
-`felt_piano_device.*` are live-mix's JUCE-free `FeltVoice`,
+`felt_piano_device.*` are kkfonie-studio's JUCE-free `FeltVoice`,
 `juce::Synthesiser` and `PluginProcessor::processBlock`.
 
 Notes and pedals. The worklet host's `noteOn(id, frequency, gain)` becomes a

@@ -1,11 +1,11 @@
 /*
  * The site's own rules. Colours and radii come from the React kit's tokens
- * (@kieranklaassen/live-mix/react/styles.css), so a page and a device plate on it are one look:
+ * (@kieranklaassen/kkfonie-studio/react/styles.css), so a page and a device plate on it are one look:
  * the kit's Paper scheme, or its Graphite when the system asks for dark (layouts/Base.astro).
  * What is added here: the two typefaces, reading sizes, the page's frame and its hairlines, and
  * one colour per role of a signal.
  */
-@import '@kieranklaassen/live-mix/react/styles.css';
+@import '@kieranklaassen/kkfonie-studio/react/styles.css';
 
 :root {
   --read: 17px;

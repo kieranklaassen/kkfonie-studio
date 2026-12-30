@@ -65,7 +65,7 @@ async function bakeNamed(
   const { games, making } = host
   if (!games) {
     return refused(
-      'Nothing is written to a disk here, so no game could ship what is baked. It is baked where live-mix runs on a computer: from a terminal, or as a server of tools.',
+      'Nothing is written to a disk here, so no game could ship what is baked. It is baked where kkfonie-studio runs on a computer: from a terminal, or as a server of tools.',
     )
   }
   if (bank && from !== undefined) {

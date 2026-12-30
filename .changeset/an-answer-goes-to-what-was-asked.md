@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 An answer goes to what was asked about. Where a report says the same of two parts, `make_reel` and

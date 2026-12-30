@@ -337,9 +337,9 @@ describe('what is said of music that a game plays note by note', () => {
     expect(found).not.toContain(undefined)
     // The code below has it whole, and nothing is found under a part of a name.
     expect([...text.matchAll(/^import .+ from '(.+)'$/gm)].map(([, from]) => from)).toEqual([
-      '@kieranklaassen/live-mix/game',
-      '@kieranklaassen/live-mix',
-      '@kieranklaassen/live-mix/dsp',
+      '@kieranklaassen/kkfonie-studio/game',
+      '@kieranklaassen/kkfonie-studio',
+      '@kieranklaassen/kkfonie-studio/dsp',
     ])
     expect(text).toContain('\nconst device = (id) => ')
     expect(text).toContain('createGameAudio({ bank, base, device })')

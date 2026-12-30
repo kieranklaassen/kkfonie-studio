@@ -452,7 +452,7 @@ describe('the library', () => {
       return { ...sound, heard: { ...heard, version: HEARING_VERSION - 1 } }
     })
     await writeFile(kept, JSON.stringify({ ...index, sounds }))
-    const read = (paths: string) => `An older live-mix has read ${paths}, so what is said of`
+    const read = (paths: string) => `An older kkfonie-studio has read ${paths}, so what is said of`
     const found = async (host: NodeHost) =>
       (await callTool(findSoundsTool, { text: 'Quellbrunn' }, host)).text
     const played = async (host: NodeHost) => (await checked('Quellbrunn', host)).text

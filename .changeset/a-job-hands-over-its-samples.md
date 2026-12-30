@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 `Workers.run` of `./headless` is told which samples of a job nobody needs afterwards: `gives`, in its

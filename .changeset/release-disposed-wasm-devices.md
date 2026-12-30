@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A disposed WASM device gives its memory back at once, and an engine's inserts are disposed with it:

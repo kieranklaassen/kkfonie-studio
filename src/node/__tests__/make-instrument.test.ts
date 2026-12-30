@@ -497,7 +497,7 @@ describe('a check of one that is there', () => {
     const { text, data } = await attic.call({ from: 'attic machine@1', check: true })
     const lines = text.split('\n')
     expect(lines[0]).toBe(
-      'attic machine@1 was checked anew, by what live-mix knows today, and nothing was kept: it is a kit of 5 drums out of 6 recordings.',
+      'attic machine@1 was checked anew, by what kkfonie-studio knows today, and nothing was kept: it is a kit of 5 drums out of 6 recordings.',
     )
     expect(lines).toContain('- snare: "SD 1" and "SD 2" in turn')
     expect(data).toEqual({ name: 'attic machine', checked: true })

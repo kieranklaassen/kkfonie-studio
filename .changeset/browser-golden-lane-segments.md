@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 An automation ramp no longer jumps in a browser. A ramp that is handed to the graph after its

@@ -34,9 +34,9 @@ In a folder of its own:
 ```sh
 mkdir live-mix-program && cd live-mix-program
 npm init -y && npm pkg set type=module
-npm install --allow-git=root github:kieranklaassen/live-mix
+npm install --allow-git=root github:kieranklaassen/kkfonie-studio
 export PATH="$PWD/node_modules/.bin:$PATH"
-live-mix --version
+kkfonie-studio --version
 ```
 
 The last line prints the version and which build of it this is, as `0.2.1+1a2b3c4d`. The
@@ -45,17 +45,17 @@ minute or two and 2 GB of memory. npm 12 takes a package from a repository only 
 is told to, as `--allow-git=root` does. It may warn at the end that a script of the
 package was blocked: that script has run by then.
 
-A release from npm comes built, so `npm install @kieranklaassen/live-mix@latest` in place
+A release from npm comes built, so `npm install @kieranklaassen/kkfonie-studio@latest` in place
 of the third line needs neither the wait nor the 2 GB, from the first release on.
-`npx live-mix`, without the scope, would ask npm for a name that is not this program's.
+`npx kkfonie-studio`, without the scope, would ask npm for a name that is not this program's.
 
 `export PATH` holds for the terminal it is typed in. Without it the program is
-`./node_modules/.bin/live-mix`.
+`./node_modules/.bin/kkfonie-studio`.
 
-The third line again, in the same folder, brings the newest. `live-mix sound-folders`
+The third line again, in the same folder, brings the newest. `kkfonie-studio sound-folders`
 says then whether a folder of yours is to be read again. In a project whose
 `package.json` names one commit npm 12 refuses that line: write the new commit into it,
-as `github:kieranklaassen/live-mix#<sha>`.
+as `github:kieranklaassen/kkfonie-studio#<sha>`.
 
 The command works in any folder. A program of your own that imports the package
 finds it only from inside this folder, or from another one that it is installed in.
@@ -66,11 +66,11 @@ Look for a sound, make a piece, change it. The first asks for an electric piano
 in plain words:
 
 ```sh
-live-mix find-sounds text="soft electric piano" kind=instrument limit=4
+kkfonie-studio find-sounds text="soft electric piano" kind=instrument limit=4
 ```
 
 ```
-What comes with Live Mix:
+What comes with Kkfonie Studio:
 - tine-piano with the preset "Soft suitcase": instrument (keys), C1 to C8
 - ember-tine-keys: instrument (keys), C1 to C8. A sine with a triangle an octave up and a quick filter bark, fading while held, panned gently from side to side.
 - tines-over-felt: instrument (keys), C1 to C8. A clean electric piano that opens up the harder it is struck, with a felt piano quietly under every note, in a small room.
@@ -132,7 +132,7 @@ as `first-light.json`:
 ```
 
 ```sh
-live-mix make-music first-light.json
+kkfonie-studio make-music first-light.json
 ```
 
 ```
@@ -188,7 +188,7 @@ turns one setting of the chain by its name: how wide the whole is. A change name
 what is different:
 
 ```sh
-live-mix make-music from=first-light change='{"parts":{"tune":{"pan":-0.3},"keys":{"pan":0.4}},"mix":{"moves":{"stereo-widener.width":0.56}}}'
+kkfonie-studio make-music from=first-light change='{"parts":{"tune":{"pan":-0.3},"keys":{"pan":0.4}},"mix":{"moves":{"stereo-widener.width":0.56}}}'
 ```
 
 It answers with a report of the same kind. Among the lines that differ are these:
@@ -219,7 +219,7 @@ Save this as `first-piece.ts` in the folder the package is installed in, with
 
 import { readFile, writeFile } from 'node:fs/promises'
 
-import { encodeWav } from '@kieranklaassen/live-mix'
+import { encodeWav } from '@kieranklaassen/kkfonie-studio'
 import {
   checkPiece,
   issueLine,
@@ -228,8 +228,8 @@ import {
   reportPiece,
   reportText,
   sheetOf,
-} from '@kieranklaassen/live-mix/headless'
-import { Pool } from '@kieranklaassen/live-mix/node'
+} from '@kieranklaassen/kkfonie-studio/headless'
+import { Pool } from '@kieranklaassen/kkfonie-studio/node'
 
 const [, , file = 'first-light.json'] = process.argv
 const { piece: written } = JSON.parse(await readFile(file, 'utf8'))
@@ -297,7 +297,7 @@ one, up to one for each core (`threads`), and ends one that had nothing to do fo
 another place. `threads` is 1 or more, and anything less raises a `RangeError`.
 `await pool.close()` ends them all.
 
-Import `@kieranklaassen/live-mix/node` in Node even where nothing of it is
+Import `@kieranklaassen/kkfonie-studio/node` in Node even where nothing of it is
 called. The engine loads its WebAssembly modules with `fetch`, and that import
 has it read them from the disk. Without it a render ends with `fetch failed`.
 
@@ -311,7 +311,7 @@ has it read them from the disk. Without it a render ends with `fetch failed`.
 
 import { writeFile } from 'node:fs/promises'
 
-import { encodeWav } from '@kieranklaassen/live-mix'
+import { encodeWav } from '@kieranklaassen/kkfonie-studio'
 import {
   issueLine,
   readRecipe,
@@ -319,8 +319,8 @@ import {
   renderSound,
   reportSound,
   reportText,
-} from '@kieranklaassen/live-mix/headless'
-import '@kieranklaassen/live-mix/node'
+} from '@kieranklaassen/kkfonie-studio/headless'
+import '@kieranklaassen/kkfonie-studio/node'
 
 const creak = recipeNamed('door-creak')
 if (!creak) throw new Error('There is no such recipe.')
@@ -375,9 +375,9 @@ import {
   encodeWav,
   masterDestination,
   type PlanarAudio,
-} from '@kieranklaassen/live-mix'
-import { bounceScore } from '@kieranklaassen/live-mix/headless'
-import '@kieranklaassen/live-mix/node'
+} from '@kieranklaassen/kkfonie-studio'
+import { bounceScore } from '@kieranklaassen/kkfonie-studio/headless'
+import '@kieranklaassen/kkfonie-studio/node'
 
 const RATE = 48_000
 
@@ -459,8 +459,8 @@ renders one instrument with its effects.
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
-import { callTool, HEADLESS_TOOLS } from '@kieranklaassen/live-mix/headless'
-import { nodeHost } from '@kieranklaassen/live-mix/node'
+import { callTool, HEADLESS_TOOLS } from '@kieranklaassen/kkfonie-studio/headless'
+import { nodeHost } from '@kieranklaassen/kkfonie-studio/node'
 
 // What is made is kept under `out`. A call waits for as long as its work takes.
 const host = await nodeHost({ out: join(homedir(), 'live-mix'), waitMs: Infinity })
@@ -516,7 +516,7 @@ answer that nothing can be kept there. What keeps them in a place of your own is
 type `Records`. Its `all` leaves out what it cannot read and tells the function that it may
 be handed of each, so that an answer can say what does not count. What it tells is an
 `Unread`: the `path` where the record lies, and `why` it cannot be read, which is `newer`
-where a later live-mix wrote it, `broken` where it was cut off or is no record, and `closed`
+where a later kkfonie-studio wrote it, `broken` where it was cut off or is no record, and `closed`
 where the program may not open it. `where` can be left out. It gives the path of a record by
 its kind and its name. With it an answer knows which record it is that cannot be read, and
 says nothing of one that counts all the same, such as a rejection that the library has too.
@@ -541,7 +541,7 @@ without.
 
 | Way in                   | How a tool is called                                 | Page               |
 | ------------------------ | ---------------------------------------------------- | ------------------ |
-| A terminal               | `live-mix make-music first-light.json`               | [mcp.md](./mcp.md) |
+| A terminal               | `kkfonie-studio make-music first-light.json`         | [mcp.md](./mcp.md) |
 | Code                     | `callTool(tool, sent, host)` out of `HEADLESS_TOOLS` | above              |
 | A client of the protocol | `tools/call` with the name `make_music`              | [mcp.md](./mcp.md) |
 
@@ -575,7 +575,7 @@ the network). No tool changes or deletes a file that it did not make. The record
 [kept apart](#what-is-kept-and-where) from the output folder.
 
 Arguments that a tool does not have are refused, with the nearest one it does
-have. `live-mix help make-music` prints what a tool does and takes.
+have. `kkfonie-studio help make-music` prints what a tool does and takes.
 
 What a person calls something that was made for them is often not its name: they
 speak of "the foggy one". No tool takes that for the thing itself. The answer says that
@@ -623,7 +623,7 @@ A document with mistakes is not made. All of them are told at once, and it is
 kept as a draft, so that the next call sends only what puts it right:
 
 ```sh
-live-mix make-music from=first-light change='{"tempo":84,"parts":{"bass":{"sond":"string-bass"}}}'
+kkfonie-studio make-music from=first-light change='{"tempo":84,"parts":{"bass":{"sond":"string-bass"}}}'
 ```
 
 ```
@@ -742,7 +742,7 @@ It answers with the notes, the chords and the drum strokes by bars and beats, in
 makes no sound:
 
 ```sh
-live-mix read-notes of=first-light section=B
+kkfonie-studio read-notes of=first-light section=B
 ```
 
 ```
@@ -888,18 +888,18 @@ rest.
 
 ### `describe_sounds`
 
-| Input of `describe_sounds` | What it is                                                                                                                                                                               |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sounds`                   | Needed. A list of one to six, each by its id or its name. A preset stands after its device: `tape: Hot glue`. In a terminal one name can stand by itself: `live-mix describe-sounds owl` |
-| `tempo`                    | Of the piece they are for, 20 to 300. It tells how a loop comes to it                                                                                                                    |
-| `key`                      | Of the piece they are for                                                                                                                                                                |
+| Input of `describe_sounds` | What it is                                                                                                                                                                                     |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sounds`                   | Needed. A list of one to six, each by its id or its name. A preset stands after its device: `tape: Hot glue`. In a terminal one name can stand by itself: `kkfonie-studio describe-sounds owl` |
+| `tempo`                    | Of the piece they are for, 20 to 300. It tells how a loop comes to it                                                                                                                          |
+| `key`                      | Of the piece they are for                                                                                                                                                                      |
 
 Of an instrument or an effect it tells every control with its range, where it stands
 unless it is set and what it does, and every preset. Where the keys of an instrument are not
 equally loud, it tells how far apart they are, and which:
 
 ```sh
-live-mix describe-sounds sounds='["felt-piano","delay"]'
+kkfonie-studio describe-sounds sounds='["felt-piano","delay"]'
 ```
 
 Of whatever ships it tells every figure that was measured of it, and what that was counted
@@ -944,7 +944,7 @@ back, and [report.md](./report.md) has them in full.
 Sounds are chosen like this:
 
 ```sh
-live-mix try-sounds sounds='["felt-piano","tine-piano: Soft suitcase","organ"]' as=chords
+kkfonie-studio try-sounds sounds='["felt-piano","tine-piano: Soft suitcase","organ"]' as=chords
 ```
 
 It writes one file, in which each of the three plays the same four bars, equally loud,
@@ -952,14 +952,14 @@ after as many ticks as its number. What the person says of them goes back by tho
 numbers, and what was heard third is offered by no search again:
 
 ```sh
-live-mix keep-verdict of=trial-of-chords@1 said="the second, and never that organ" liked='["2"]' reject='["3"]'
+kkfonie-studio keep-verdict of=trial-of-chords@1 said="the second, and never that organ" liked='["2"]' reject='["3"]'
 ```
 
 On another day the name of something with no version in it tells all that they said of
 each of its versions, and of a piece first what they called wrong and stand by:
 
 ```sh
-live-mix keep-verdict of=rainy-window
+kkfonie-studio keep-verdict of=rainy-window
 ```
 
 ### The five for a person's own sounds
@@ -1029,7 +1029,7 @@ live-mix/
   folder for each title, in which a bake writes over the files that a bake made.
 - **The same is not made twice.** Where a document is that of the newest version,
   the answer says so and gives its report. It is made again all the same once
-  live-mix is another build, or a recording in it is another or was put right
+  kkfonie-studio is another build, or a recording in it is another or was put right
   as something else.
 - **The same document gives the same file**, to the byte, with one thread or
   many. All chance is drawn from the `seed` in the document.
@@ -1076,7 +1076,7 @@ what was kept does not count, where the first of it lies, why it cannot be read 
 do, as it does where all of a folder cannot be read. Only a call that asks for that very
 record, that would have to write over one it may not, or that would keep or take back
 something where nothing can be read, does not do what it was asked, and says why. What a
-newer live-mix wrote is neither written over nor deleted by this one. What the system does
+newer kkfonie-studio wrote is neither written over nor deleted by this one. What the system does
 not let the program open is not written over either, since nobody could say what is lost with
 it. What was cut off is written over by what is kept there next. What else lies in these
 folders is passed over, such as what an editor left there or a copy under another name.
@@ -1308,7 +1308,7 @@ Ran while this page was written, on a Linux container with 4 processors and Node
 22.23: every command on this page and every example. The commands and the examples
 ran on a program bundled from the sources. The install ran apart from them, with
 npm 12 and no more memory than Node takes by itself, and what it had installed
-found sounds, made a piece and made a sound effect over `live-mix mcp`. It ran once
+found sounds, made a piece and made a sound effect over `kkfonie-studio mcp`. It ran once
 more where 2 GB of memory were all that it could have. The WAV files of the command
 line and of `first-piece.ts` are the same to the byte, and so are those of one
 thread and of four.

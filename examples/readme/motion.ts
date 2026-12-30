@@ -1,4 +1,8 @@
-import { type LayerMotion, motionAt, resolveLayerMotion } from '@kieranklaassen/live-mix/motion'
+import {
+  type LayerMotion,
+  motionAt,
+  resolveLayerMotion,
+} from '@kieranklaassen/kkfonie-studio/motion'
 
 // A title on screen for four seconds: it pops in, drifts to the right on a
 // spring and fades out. Motion is plain data, stored with the layer.

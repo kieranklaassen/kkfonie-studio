@@ -213,7 +213,7 @@ function describeMissingProcessor(error: unknown): unknown {
   if (name !== 'InvalidStateError') return error
   return new Error(
     `live-mix: "${GATE_PROCESSOR_NAME}" is not registered in this AudioContext; ` +
-      'await loadGateProcessor(ctx) from @kieranklaassen/live-mix/dsp before creating a WorkletGate',
+      'await loadGateProcessor(ctx) from @kieranklaassen/kkfonie-studio/dsp before creating a WorkletGate',
     { cause: error },
   )
 }

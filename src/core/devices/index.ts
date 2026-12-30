@@ -1,7 +1,7 @@
 // Devices: the contract, the stock node devices, the registry and presets.
 // `devices` is the default registry, pre-seeded with the node devices so they
 // appear in every consumer's list; WASM devices join through
-// `registerStockWasmDevices()` from `@kieranklaassen/live-mix/dsp`.
+// `registerStockWasmDevices()` from `@kieranklaassen/kkfonie-studio/dsp`.
 
 import { NODE_DEVICES } from './native'
 import { RACK_DESCRIPTOR } from './Rack'

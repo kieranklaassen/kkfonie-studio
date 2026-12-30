@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A loop that is cut at its hits and moved to the key or the tempo of a piece keeps what follows its hits as it is in the loop, frame for frame. It was made longer or shorter by jumps before, which left one note in ten 19 cents off or more, and only what swells or slides all the way to the next hit still is. On 25 made loops nine notes in ten are within 4.3 cents now. A piece that moves a loop which is cut at its hits sounds different in that loop when it is made again, and moving it can take up to about twice as long.

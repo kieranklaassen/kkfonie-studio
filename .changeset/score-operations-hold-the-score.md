@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 An operation that would leave a score that `validateScore` refuses throws a `ScoreOperationError` and changes nothing, where it was taken and every later render failed. A device that cannot be loaded no longer takes the inserts after it off the strip. **Breaking:** in a `batch` a record has to come after what it names, so a `return.add` before the `track.add` that sends to it. `clip.replaceFrom` needs a finite `fromSec`. A stored log or version chain stops at an operation that is refused now.

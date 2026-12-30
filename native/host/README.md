@@ -1,11 +1,11 @@
-# live-mix plug-in host
+# kkfonie-studio plug-in host
 
 A small JUCE application that loads VST3 plug-ins (and Audio Units on macOS)
 and processes audio for a page over a WebSocket on the loopback interface. It
 is also the page's way into an Ableton Link session, Link Audio included. A
 desktop shell starts it next to its page; the page talks to it through
-`@kieranklaassen/live-mix/native`. The guides and the protocol are in
-[docs/native.md](https://github.com/kieranklaassen/live-mix/blob/main/docs/native.md) and [docs/link.md](https://github.com/kieranklaassen/live-mix/blob/main/docs/link.md).
+`@kieranklaassen/kkfonie-studio/native`. The guides and the protocol are in
+[docs/native.md](https://github.com/kieranklaassen/kkfonie-studio/blob/main/docs/native.md) and [docs/link.md](https://github.com/kieranklaassen/kkfonie-studio/blob/main/docs/link.md).
 
 ## Build
 
@@ -51,7 +51,7 @@ bar of its own; plug-in editor windows still show.
 ## Run
 
 A shell normally starts it with `startPluginHost` from
-`@kieranklaassen/live-mix/native/shell`. By hand:
+`@kieranklaassen/kkfonie-studio/native/shell`. By hand:
 
 ```sh
 live-mix-plugin-host [--port N] [--token T] [--data-dir DIR] [--stay-alive]
@@ -114,6 +114,6 @@ test fixtures, not something to ship.
 
 The sources here are MIT like the rest of the repository. A binary built from
 them links JUCE, and falls under JUCE's terms: the AGPLv3, or the JUCE licence
-you hold. See [docs/native.md](https://github.com/kieranklaassen/live-mix/blob/main/docs/native.md#licensing). The default
+you hold. See [docs/native.md](https://github.com/kieranklaassen/kkfonie-studio/blob/main/docs/native.md#licensing). The default
 build also links Ableton Link (GPL v2 or later, or Ableton's proprietary
-licence): [docs/link.md](https://github.com/kieranklaassen/live-mix/blob/main/docs/link.md#licensing).
+licence): [docs/link.md](https://github.com/kieranklaassen/kkfonie-studio/blob/main/docs/link.md#licensing).

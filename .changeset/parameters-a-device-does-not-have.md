@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A parameter a device does not have: a value saved for one no longer stops a render, and a name every object answers to is no longer taken for one.

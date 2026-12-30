@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 An instrument that `make_instrument` makes out of one recording is made of the whole notes in it. Each

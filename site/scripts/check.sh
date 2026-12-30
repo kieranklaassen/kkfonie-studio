@@ -59,11 +59,11 @@ if [ "${1:-}" = "--root" ]; then
   # The API reference is TypeDoc's, written once above: copied in, not written again.
   SITE_API_REUSE=1 node scripts/build-api.mjs "$out"
   SITE_BASE=/ node scripts/check-links.mjs "$out"
-  if grep -rl --include='*.html' 'href="/live-mix/' "$out" | head -1 | grep -q .; then
-    echo "A page built for a domain's root still links under /live-mix/." >&2
+  if grep -rl --include='*.html' 'href="/kkfonie-studio/' "$out" | head -1 | grep -q .; then
+    echo "A page built for a domain's root still links under /kkfonie-studio/." >&2
     exit 1
   fi
-  echo "Built for a domain's root: no link names /live-mix/."
+  echo "Built for a domain's root: no link names /kkfonie-studio/."
 fi
 
 printf '\nThe site holds.\n'

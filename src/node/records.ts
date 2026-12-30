@@ -91,7 +91,7 @@ async function filesIn(folder: string): Promise<string[]> {
   }
 }
 
-/** Keeps records under the folder that live-mix keeps its own in. It makes no folder before something is kept. */
+/** Keeps records under the folder that kkfonie-studio keeps its own in. It makes no folder before something is kept. */
 export function diskRecords(home: string): Records {
   const pathOf = (kind: RecordKind, name: string): string => join(home, kind, fileOf(kind, name))
   const list = async (kind: RecordKind): Promise<string[]> =>

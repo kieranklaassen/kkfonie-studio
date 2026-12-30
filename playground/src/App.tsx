@@ -5,7 +5,7 @@ import {
   type ScoreDocument,
   type StripHost,
   type ToolResult,
-} from '@kieranklaassen/live-mix'
+} from '@kieranklaassen/kkfonie-studio'
 import {
   ChannelStripView,
   DeviceChainView,
@@ -25,7 +25,7 @@ import {
   useTransport,
   type LiveMixThemeName,
   type StripKind,
-} from '@kieranklaassen/live-mix/react'
+} from '@kieranklaassen/kkfonie-studio/react'
 import { useEffect, useState, type CSSProperties } from 'react'
 
 import { LOOP_SEC, createDemo, renderDemo, type Demo, type DemoMode, type DemoRender } from './demo'
@@ -82,7 +82,7 @@ export function App() {
     <div className="pg-page" data-lm-theme={themeEntry.attr} style={themeVars(theme)}>
       <header className="pg-header">
         <h1>
-          <span>live-mix</span> playground
+          <span>kkfonie-studio</span> playground
         </h1>
         <span className="pg-mode">
           {demo

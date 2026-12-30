@@ -1,4 +1,9 @@
-import { AgentController, ScoreDocument, createEngine, loadScore } from '@kieranklaassen/live-mix'
+import {
+  AgentController,
+  ScoreDocument,
+  createEngine,
+  loadScore,
+} from '@kieranklaassen/kkfonie-studio'
 
 const engine = createEngine({ context: new AudioContext() })
 const json = await (await fetch('/scores/night-drive.json')).text()

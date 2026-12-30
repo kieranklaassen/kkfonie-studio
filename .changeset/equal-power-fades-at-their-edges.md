@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A clip with `fadeCurve: 'equalPower'` and no fade-in, no fade-out, or fades longer than itself no longer throws while its voice is made.

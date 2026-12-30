@@ -39,7 +39,7 @@ Two bars of drums. Save this as `two-dusty-bars.json`:
 ```
 
 ```sh
-live-mix make-music piece=two-dusty-bars.json
+kkfonie-studio make-music piece=two-dusty-bars.json
 ```
 
 `piece=` takes a file that holds the piece alone. A file that is named by itself holds
@@ -141,7 +141,7 @@ A tune, a piano, a bass and drums in a small room, 47 s of them:
 ```
 
 ```sh
-live-mix make-music piece=kettle-on-the-stove.json
+kkfonie-studio make-music piece=kettle-on-the-stove.json
 ```
 
 From the top:
@@ -284,8 +284,8 @@ Two commands find what to write here. The first looks through both kinds by word
 second prints the presets of an instrument and its controls, each with its range:
 
 ```sh
-live-mix find-sounds text="warm slow pad" kind=instrument
-live-mix describe-sounds sounds='["felt-piano"]'
+kkfonie-studio find-sounds text="warm slow pad" kind=instrument
+kkfonie-studio describe-sounds sounds='["felt-piano"]'
 ```
 
 An instrument that ships plays any note. The second command says between which ones it is
@@ -662,8 +662,8 @@ made of a browser's own nodes: `compressor`, `gate`, `ducker`, `filter`, `eq3`,
 words, and print the presets and the controls of an effect:
 
 ```sh
-live-mix find-sounds text="warm old tape" kind=effect
-live-mix describe-sounds sounds='["tape","compressor"]'
+kkfonie-studio find-sounds text="warm old tape" kind=effect
+kkfonie-studio describe-sounds sounds='["tape","compressor"]'
 ```
 
 ## Spaces
@@ -1077,7 +1077,7 @@ up. Make `two-dusty-bars` first, since its `break` is that:
 ```
 
 ```sh
-live-mix make-music piece=dusty-bars-cut-up.json
+kkfonie-studio make-music piece=dusty-bars-cut-up.json
 ```
 
 A piece is written from where it begins to where it ends. Bars, groups, rests and
@@ -1567,7 +1567,7 @@ be made first.
 ```
 
 ```sh
-live-mix make-music kettle-late-at-night.json
+kkfonie-studio make-music kettle-late-at-night.json
 ```
 
 It becomes `kettle-on-the-stove@2`, and the first stays as it was. With another `title`
@@ -1743,7 +1743,7 @@ for one that plays a recording with those that were heard in it
 page:
 
 ```sh
-live-mix read-notes of=kettle-on-the-stove@1 section=A part=bass
+kkfonie-studio read-notes of=kettle-on-the-stove@1 section=A part=bass
 ```
 
 ```

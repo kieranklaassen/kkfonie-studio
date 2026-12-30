@@ -9,9 +9,9 @@ import {
   encodeWav,
   masterDestination,
   type PlanarAudio,
-} from '@kieranklaassen/live-mix'
-import { bounceScore } from '@kieranklaassen/live-mix/headless'
-import '@kieranklaassen/live-mix/node'
+} from '@kieranklaassen/kkfonie-studio'
+import { bounceScore } from '@kieranklaassen/kkfonie-studio/headless'
+import '@kieranklaassen/kkfonie-studio/node'
 
 const RATE = 48_000
 

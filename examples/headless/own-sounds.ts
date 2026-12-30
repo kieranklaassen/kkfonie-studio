@@ -3,7 +3,7 @@
 //
 //   node own-sounds.ts ~/Music/Samples
 
-import { DiskLibrary } from '@kieranklaassen/live-mix/node'
+import { DiskLibrary } from '@kieranklaassen/kkfonie-studio/node'
 
 const [, , folder = '~/Music/Samples'] = process.argv
 

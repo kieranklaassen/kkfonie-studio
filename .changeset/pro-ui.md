@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 Pro UI (`./pro-ui`): 104 controls for professional software, as web components for React, Rails and plain HTML. It imports nothing from the engine, so an app without sound can use it. `docs/pro-ui.md` documents it.

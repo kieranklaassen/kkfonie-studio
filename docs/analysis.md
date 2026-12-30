@@ -1,6 +1,6 @@
 # Measuring
 
-`@kieranklaassen/live-mix/analysis` says what a stretch of sound measures:
+`@kieranklaassen/kkfonie-studio/analysis` says what a stretch of sound measures:
 how loud it is, how high it peaks, where its level lies from low to high, and
 how its left and right stand to each other. It works on plain arrays, a chunk
 at a time, with no Web Audio and no DOM, so a worker reads a file by slices
@@ -17,7 +17,7 @@ reaches seven files of arithmetic and no package.
 
 ```ts
 // In a worker, or anywhere else: a stretch as it is read.
-import { Measurer } from '@kieranklaassen/live-mix/analysis'
+import { Measurer } from '@kieranklaassen/kkfonie-studio/analysis'
 
 const measurer = new Measurer(sampleRate, 2) // one or two channels
 for await (const [left, right] of slicesOfTheFile) {
@@ -29,7 +29,7 @@ postMessage(measurement) // plain numbers and nulls
 
 ```ts
 // A whole buffer in hand.
-import { measure } from '@kieranklaassen/live-mix/analysis'
+import { measure } from '@kieranklaassen/kkfonie-studio/analysis'
 
 const measurement = measure([left, right], sampleRate)
 ```

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A mix can name a ready chain, and a piece that says nothing of its loudness comes out at -14 LUFS and

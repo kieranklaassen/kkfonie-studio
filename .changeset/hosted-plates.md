@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 A hosted plug-in has a plate of its own (`./react`): a chain drawn with `skin={deviceSkin}` no longer shows it as a grey panel between the plates.

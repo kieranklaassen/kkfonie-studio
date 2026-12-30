@@ -9,14 +9,14 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
 import { expect, test } from '@playwright/test'
-import { ParamLane, renderOffline } from '@kieranklaassen/live-mix'
-import { createPlateReverb } from '@kieranklaassen/live-mix/dsp'
+import { ParamLane, renderOffline } from '@kieranklaassen/kkfonie-studio'
+import { createPlateReverb } from '@kieranklaassen/kkfonie-studio/dsp'
 import {
   createMockOfflineContext,
   type MockAudioContext,
   type MockOfflineAudioContext,
   type ScheduleSnapshot,
-} from '@kieranklaassen/live-mix/testing'
+} from '@kieranklaassen/kkfonie-studio/testing'
 
 import { compareFingerprints } from '../harness/fingerprint'
 import type { HarnessResult } from '../harness/main'

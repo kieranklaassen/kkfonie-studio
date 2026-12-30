@@ -79,7 +79,7 @@ function said(data: unknown): Said | null {
 
 const openChannel = (name: string): VisualLine => {
   if (typeof BroadcastChannel === 'undefined')
-    throw new Error('live-mix visuals: no BroadcastChannel')
+    throw new Error('kkfonie-studio visuals: no BroadcastChannel')
   return new BroadcastChannel(name) as unknown as VisualLine
 }
 const clockNow = (): number => performance.now()

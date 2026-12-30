@@ -76,7 +76,7 @@ const ofNewer = (name: string): string =>
   JSON.stringify({ version: 2, name, record: { other: true } })
 
 describe('a list of records', () => {
-  it('tells of each that a newer live-mix wrote, that was cut off or that is none', async () => {
+  it('tells of each that a newer kkfonie-studio wrote, that was cut off or that is none', async () => {
     const [, newer, cut, other] = await keep('verdicts', 'a', 'b', 'c', 'd', 'e')
     await writeFile(newer, ofNewer('b'))
     const text = await readFile(cut, 'utf8')
@@ -95,7 +95,7 @@ describe('a list of records', () => {
     expect(all.map(({ name }) => name)).toEqual(['a', 'e'])
   })
 
-  it('takes one for that of a newer live-mix by its version alone, whatever else is in it', async () => {
+  it('takes one for that of a newer kkfonie-studio by its version alone, whatever else is in it', async () => {
     const [path] = await keep('verdicts', 'a', 'b')
     for (const its of [{ version: 2 }, { version: 3, name: 7, record: [] }]) {
       await writeFile(path, JSON.stringify(its))
@@ -183,11 +183,11 @@ describe('a record that is kept again', () => {
 })
 
 describe('a record that is taken away', () => {
-  it('stays where a newer live-mix wrote it, and that is said as it is where it is kept again', async () => {
+  it('stays where a newer kkfonie-studio wrote it, and that is said as it is where it is kept again', async () => {
     const [path] = await keep('rejections', 'a')
     await writeFile(path, ofNewer('a'))
     const records = diskRecords(home)
-    const said = `"${path}" was written by a newer live-mix, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.`
+    const said = `"${path}" was written by a newer kkfonie-studio, and this one would not understand it. Update this one, or name another folder in LIVE_MIX_HOME.`
     await expect(records.keep('rejections', 'a', {})).rejects.toThrow(said)
     await expect(records.drop('rejections', 'a')).rejects.toThrow(said)
     expect(await readFile(path, 'utf8')).toBe(ofNewer('a'))

@@ -1,5 +1,5 @@
 /*
- * @kieranklaassen/live-mix/react/styles.css — default theme and component
+ * @kieranklaassen/kkfonie-studio/react/styles.css — default theme and component
  * rules for the React kit (U25, R32). Every colour, size and font is a
  * `--lm-*` custom property: set them on `:root`, on a wrapper, or through
  * `data-lm-theme="dark"`, and never override the component rules. The

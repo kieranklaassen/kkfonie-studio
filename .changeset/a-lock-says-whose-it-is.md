@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A program that is ended while it opens a library, keeps an instrument or bakes a game's sound keeps

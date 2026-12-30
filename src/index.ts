@@ -1,10 +1,10 @@
 /**
- * `@kieranklaassen/live-mix` — engine core.
+ * `@kieranklaassen/kkfonie-studio` — engine core.
  *
  * Import-safe under SSR: nothing here reads `window` or constructs an
  * `AudioContext` at module load.
  *
- * @module live-mix
+ * @module kkfonie-studio
  */
 
 /** The version in package.json, which scripts/build.mjs puts here. */

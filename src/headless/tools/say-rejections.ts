@@ -120,7 +120,7 @@ export async function rejectedSaid(
     ...(ended.length === 0 ? [] : [endedSaid(ended)]),
     ...(wasOfAny
       ? [
-          `What an earlier live-mix kept against ${id} is of this one alone now: another ${id}, in another folder, is offered again until it is rejected there.`,
+          `What an earlier kkfonie-studio kept against ${id} is of this one alone now: another ${id}, in another folder, is offered again until it is rejected there.`,
         ]
       : []),
     ...(its?.said === undefined ? [] : [`${its.said}.`]),

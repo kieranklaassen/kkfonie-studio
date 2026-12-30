@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Tamer: an effect that finds the tones that ring out above the bed of sound around them, as they happen, and turns only those down.

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A wind, a singer and a lone string player who perform a part (`performing`) sound one note at a time, also where what plays them is a recording: a note ends where the next one is struck, where both were heard for about a fifth of a second. A piece in which one of them performs on recordings is made again, once, and sounds different there. `"performing": { "hand": "strings", "solo": true }` says that one player plays the part, and `"solo": false` that several do.

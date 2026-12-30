@@ -1,5 +1,5 @@
 /**
- * `@kieranklaassen/live-mix/analysis`: what a stretch of sound measures.
+ * `@kieranklaassen/kkfonie-studio/analysis`: what a stretch of sound measures.
  * Loudness (ITU-R BS.1770-4, EBU Tech 3341 and 3342), peaks, crest factor,
  * the level in seven bands, and how left and right stand to each other.
  *
@@ -8,7 +8,7 @@
  * it without holding the whole of it. Nothing here needs a DOM or Web Audio,
  * and nothing here is reached from `.`.
  *
- * @module live-mix/analysis
+ * @module kkfonie-studio/analysis
  */
 
 export { Measurer, measure } from './measure'

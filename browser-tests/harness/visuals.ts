@@ -21,7 +21,7 @@ import {
   type VisualFilter,
   type VisualFrame,
   type VisualSet,
-} from '@kieranklaassen/live-mix/visuals'
+} from '@kieranklaassen/kkfonie-studio/visuals'
 
 const WIDTH = 320
 const HEIGHT = 180

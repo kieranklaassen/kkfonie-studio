@@ -17,14 +17,14 @@ The program takes a piece or a sound as it is ([how to install
 it](../docs/headless.md#install-it)). From this folder:
 
 ```sh
-live-mix make-music piece=pieces/kettle-on-the-stove.json
-live-mix make-sound sound=sounds/three-knocks.json
+kkfonie-studio make-music piece=pieces/kettle-on-the-stove.json
+kkfonie-studio make-sound sound=sounds/three-knocks.json
 ```
 
 Two of the pieces need another one to be made first. `dusty-bars-cut-up.json`
 cuts what `two-dusty-bars.json` makes, and `kettle-late-at-night.json` changes the
 piece above. That one is a whole call and not a piece, so it is given with no
-name before it: `live-mix make-music pieces/kettle-late-at-night.json`.
+name before it: `kkfonie-studio make-music pieces/kettle-late-at-night.json`.
 
 What holds them:
 

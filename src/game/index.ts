@@ -1,4 +1,4 @@
-// The sound of a game behind one object: `@kieranklaassen/live-mix/game`.
+// The sound of a game behind one object: `@kieranklaassen/kkfonie-studio/game`.
 //
 // This entry has the engine and nothing that comes with sounds of its own. All
 // the instruments that play music note by note are together several times as

@@ -18,7 +18,7 @@ import {
   arbitratedControlWriter,
   createEngine,
   loadScore,
-} from '@kieranklaassen/live-mix'
+} from '@kieranklaassen/kkfonie-studio'
 
 const engine = createEngine({ context })
 const document = ScoreDocument.parse(json, { devices: engine.devices })

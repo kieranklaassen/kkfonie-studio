@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 `StretchTrack` (U31 follow-up): a scheduler-driven clip track over

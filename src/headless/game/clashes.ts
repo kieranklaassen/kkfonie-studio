@@ -107,7 +107,7 @@ async function wrongIn(
  * What the report of a finished piece has against its notes, where the bank has that piece by its
  * name. Its ear hears all of a part, and so what a few struck keys do not give away: a second note
  * that a sound has over some of its keys, or what rings on into the next chord. A report that
- * another version of live-mix made goes by other rules, and nothing is told of it.
+ * another version of kkfonie-studio made goes by other rules, and nothing is told of it.
  */
 async function onceMade(
   { kept }: Thing,

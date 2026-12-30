@@ -38,7 +38,7 @@ let assetReader: AssetReader | undefined
 /**
  * Have the library's own files read by `reader`, for a host whose `fetch`
  * cannot read where they are: Node's takes no `file:` address, and
- * `@kieranklaassen/live-mix/node` sets a reader that does. Handed nothing,
+ * `@kieranklaassen/kkfonie-studio/node` sets a reader that does. Handed nothing,
  * every file is fetched again.
  */
 export function setAssetReader(reader: AssetReader | undefined): void {

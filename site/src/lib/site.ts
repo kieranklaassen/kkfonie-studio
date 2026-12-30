@@ -3,12 +3,12 @@ import { execSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 
-export const REPO = 'kieranklaassen/live-mix'
+export const REPO = 'kieranklaassen/kkfonie-studio'
 export const REPO_URL = `https://github.com/${REPO}`
 // The repository is where the linked library is. Asked of Node, not worked out from this file's
 // own address: inside a built page this code runs from a bundle in another folder.
 export const REPO_ROOT = path.dirname(
-  createRequire(import.meta.url).resolve('@kieranklaassen/live-mix/package.json'),
+  createRequire(import.meta.url).resolve('@kieranklaassen/kkfonie-studio/package.json'),
 )
 
 function commit(): string {

@@ -27,7 +27,7 @@ import {
   KEY_TUNING_LABELS,
   tuneKey,
   tuningOf,
-} from '@kieranklaassen/live-mix/dsp'
+} from '@kieranklaassen/kkfonie-studio/dsp'
 
 const piece = { tuning: 'equal', root: 2 } as const // on D
 const patch = { ...preset, tuning: 'neutral' } as const

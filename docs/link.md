@@ -7,7 +7,7 @@ of the same library since Link 4, carries audio between them on that beat grid,
 so your program can show up in another as a channel to record, and a track of
 another program can come out of a node in your graph.
 
-live-mix joins a Link session through the plug-in host
+kkfonie-studio joins a Link session through the plug-in host
 ([native.md](./native.md)). The host is built with Ableton's own library, so
 what goes over the network is their implementation, not a rewrite of the
 protocol.
@@ -38,7 +38,7 @@ hosted plug-ins.
 ## Joining a session
 
 ```ts
-import { NativeHostClient, NativeLink } from '@kieranklaassen/live-mix/native'
+import { NativeHostClient, NativeLink } from '@kieranklaassen/kkfonie-studio/native'
 
 const client = await NativeHostClient.connect(address) // as for hosted plug-ins
 const link = await NativeLink.open(client)
@@ -95,7 +95,7 @@ of the two (`getOutputTimestamp`, so the output latency the browser knows about
 is in it):
 
 ```ts
-import { OutputClock } from '@kieranklaassen/live-mix/native'
+import { OutputClock } from '@kieranklaassen/kkfonie-studio/native'
 
 const output = new OutputClock(audioContext)
 setInterval(() => output.sample(), 100) // keep it current
@@ -151,7 +151,7 @@ it as an offset, or close it).
 ## When the tempo changes
 
 Link has one tempo, and any peer can move it. What that means for clips on a
-timeline is the application's choice. live-mix keeps time in seconds, so there
+timeline is the application's choice. kkfonie-studio keeps time in seconds, so there
 are two:
 
 - **Clips keep their second.** Nothing to do but show the new tempo; the
@@ -179,7 +179,7 @@ yourself.
 ## Sending audio: Link Audio
 
 ```ts
-import { LinkAudioSender } from '@kieranklaassen/live-mix/native'
+import { LinkAudioSender } from '@kieranklaassen/kkfonie-studio/native'
 
 await link.set({ audio: true })
 const main = await LinkAudioSender.create(audioContext, client, link, { name: 'Main' })
@@ -205,7 +205,7 @@ receiver can line it up with its own timeline.
 ## Receiving audio: Link Audio in
 
 ```ts
-import { LinkAudioReceiver } from '@kieranklaassen/live-mix/native'
+import { LinkAudioReceiver } from '@kieranklaassen/kkfonie-studio/native'
 
 await link.set({ audio: true }) // peers' channels are listed while Link Audio is on
 const channel = link.state.channels.find((entry) => entry.name === 'Drums')
@@ -318,7 +318,7 @@ browser reports was never compared with sound), and Windows.
 
 ## Testing an application without the host
 
-`FakePluginHost` (`@kieranklaassen/live-mix/testing`) answers the Link
+`FakePluginHost` (`@kieranklaassen/kkfonie-studio/testing`) answers the Link
 messages too, with a session a test moves by hand:
 
 ```ts

@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 Ten more effects for ambient music, each built on one idea no other device in the library has: echoes placed like stars or like a skipping stone, loops that turn against each other or wear away through a room, a tail that melts, grains that fall, sparks, a cloud with no tail, a sound that walks away, and a round from one line. Each is a spec device on `cpp/kit` with a native test that measures what it claims, sixteen presets of its own, a description of every control, and a plate of its own colour with a display that shows what the device is doing and can be taken hold of. Each was built by one worker and checked by a second, who measured it again and put right what that found. None is an emulation of a product, and none has been listened to: every trait is held by a measurement, and `docs/devices.md` says for each one where a first listen should go.

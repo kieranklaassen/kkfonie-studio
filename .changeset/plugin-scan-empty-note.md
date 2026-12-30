@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 An empty `scan-in-progress.txt` left by an earlier host no longer makes the scan unfinished.

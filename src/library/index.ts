@@ -1,13 +1,13 @@
 /**
- * `@kieranklaassen/live-mix/library` — a person's own sounds. A file is read,
+ * `@kieranklaassen/kkfonie-studio/library` — a person's own sounds. A file is read,
  * listened to and told apart: a kick or a pad, a hit or a loop, its note, key
  * and tempo, and how sure each of these is. What was found is kept with what
  * people say of it, and is found again by words.
  *
  * It works on bytes and plain data alone. A page hands in the files a person
- * dropped on it; in Node, `@kieranklaassen/live-mix/node` scans their folders.
+ * dropped on it; in Node, `@kieranklaassen/kkfonie-studio/node` scans their folders.
  *
- * @module live-mix/library
+ * @module kkfonie-studio/library
  */
 
 export {

@@ -1,5 +1,5 @@
 /**
- * `@kieranklaassen/live-mix/react` — React bindings (U24 hooks, U25 kit; R32).
+ * `@kieranklaassen/kkfonie-studio/react` — React bindings (U24 hooks, U25 kit; R32).
  *
  * Hooks over the engine's change events through `useSyncExternalStore`, plus
  * frame-sampled readings (playhead, meters) at a bounded rate, and the styled
@@ -11,7 +11,7 @@
  * `requestAnimationFrame` at module load, and every hook and component
  * renders on the server from the same snapshot it uses on the client.
  *
- * @module live-mix/react
+ * @module kkfonie-studio/react
  */
 
 export {

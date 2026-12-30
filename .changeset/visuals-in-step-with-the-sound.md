@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 The visuals (`./visuals`) come in with the sound. A level that the picture follows comes up in about 30 ms, where it took 120, and a style that is placed for a stretch of beats is all there an eighth of a beat after its start, where it came in over a whole beat. So a picture is no longer the same frame for frame as before: it rises sooner, and a style on a stretch is there at its start. `SyncScope` measures how far the picture is behind the sound.

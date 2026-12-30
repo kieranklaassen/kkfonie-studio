@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A linear clip with no fade of its own no longer clicks where it starts or ends. Where its end would be a step, a clip that is cut partway through its sound, or ends with a sound made to loop, now sounds on for 5 ms past its end, fading; `voice.endTime` is still the clip's end. A sound made to loop comes up over 5 ms at its start, and one that just stops partway through a wave fades over its last 5 ms. A looped sound that follows itself is still unbroken.

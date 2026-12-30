@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': minor
+'@kieranklaassen/kkfonie-studio': minor
 ---
 
 The report of a piece says when it stands in too much room: `wet` is said where its rooms, half a second after something is played, are less than 27.5 dB softer than what is played by then, and it names the part and the room that give most of that. **Breaking:** `reportPiece` raises an error for a piece that `renderPiece` made with `onlySound` and that sends a part to a space. Leave `onlySound` out where a report is wanted.

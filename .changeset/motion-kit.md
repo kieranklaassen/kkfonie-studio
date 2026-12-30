@@ -1,5 +1,5 @@
 ---
-'@kieranklaassen/live-mix': patch
+'@kieranklaassen/kkfonie-studio': patch
 ---
 
 A motion entry (`./motion`): how a layer of a picture arrives, leaves and moves between, as plain functions of time. It is Cutroom's motion engine, moved here whole so other projects can use it; `docs/motion.md` documents it.

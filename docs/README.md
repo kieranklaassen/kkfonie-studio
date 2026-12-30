@@ -1,4 +1,4 @@
-# live-mix documentation
+# kkfonie-studio documentation
 
 Everything here is prose you can read on GitHub; the API reference is
 generated from the fourteen public entries and lives in CI, not in git.

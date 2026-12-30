@@ -173,10 +173,10 @@ describe('a folder that is added', () => {
     )
     // The first look after an update reads all of it once more, and nothing in it is new.
     expect(await told({ read: 40, again: 40, known: 0 })).toContain(
-      '40 files have not changed and were read again, since an older live-mix had read them in another way. It took 1 s.',
+      '40 files have not changed and were read again, since an older kkfonie-studio had read them in another way. It took 1 s.',
     )
     expect(await told({ read: 3, again: 1, known: 8 })).toContain(
-      '2 files are new, and were read now. 1 file has not changed and was read again, since an older live-mix had read it in another way. 8 were known already.',
+      '2 files are new, and were read now. 1 file has not changed and was read again, since an older kkfonie-studio had read it in another way. 8 were known already.',
     )
   })
 
@@ -492,7 +492,7 @@ describe('a folder that takes longer to read than a call waits', () => {
     expect(readings).toHaveLength(2)
     readings[1].end({ read: 2, known: 10, seconds: 4 })
     expect(await textOf(next)).toContain(
-      '9 files are new, and were read now. 2 files have not changed and were read again, since an older live-mix had read them in another way. 1 was known already. It took 104 s.',
+      '9 files are new, and were read now. 2 files have not changed and were read again, since an older kkfonie-studio had read them in another way. 1 was known already. It took 104 s.',
     )
     // And now somebody has heard it.
     const third = call({ folder: PACK }, host)

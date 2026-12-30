@@ -18,7 +18,7 @@ when a hand arrives.
 ## Lanes
 
 ```ts
-import { ParamLane, nodeDeviceParam } from '@kieranklaassen/live-mix'
+import { ParamLane, nodeDeviceParam } from '@kieranklaassen/kkfonie-studio'
 
 const cutoff = new ParamLane({ min: 20, max: 20_000 })
 cutoff.add({ timeSec: 0, value: 400 })
@@ -97,7 +97,7 @@ visual = audio rule (KD9) made concrete.
 ## The matrix
 
 ```ts
-import { Lfo, ExternalPhase, deviceParamTarget } from '@kieranklaassen/live-mix'
+import { Lfo, ExternalPhase, deviceParamTarget } from '@kieranklaassen/kkfonie-studio'
 
 const breath = new ExternalPhase({ phaseOffset: -0.25 }) // sine starts at its trough
 const target = deviceParamTarget(filter, 'frequency') // min/max/taper from the ParamSpec
@@ -127,7 +127,7 @@ stock processor moves its own parameters instead (`ModulatedDevice`,
 `isModulatedDevice(device)`):
 
 ```ts
-import { isModulatedDevice, modulatedParamValue } from '@kieranklaassen/live-mix'
+import { isModulatedDevice, modulatedParamValue } from '@kieranklaassen/kkfonie-studio'
 
 if (isModulatedDevice(device)) {
   device.modulate('cutoff', {
