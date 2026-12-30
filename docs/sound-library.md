@@ -38,7 +38,7 @@ kkfonie-studio find-sounds text="dusty break" tempo=88 key="A minor"
 In the library:
 - lib:vcd4gxtzuroc "Dusty break 92 bpm": beat, loop of 8 beats at 92 BPM, 5.2 s, fits the piece 4% slower, in "Dusty Room/Loops"
 
-What comes with Live Mix:
+What comes with Kkfonie Studio:
 - glitch-kit with the preset "Broken stream": instrument (drums), click, double, pop, crackle, pip, cut and 6 more
 …
 ```

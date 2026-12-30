@@ -218,7 +218,7 @@ describe('a search for a sound by the words of a title', () => {
     const host = await hostWith(['Zibble'])
     expect(await find({ text: 'zibble' }, host)).toBe(
       [
-        'Nothing is really that. A "kind" alone lists what comes with Live Mix.',
+        'Nothing is really that. A "kind" alone lists what comes with Kkfonie Studio.',
         lineOf('zibble@1'),
       ].join('\n\n'),
     )

@@ -86,7 +86,7 @@ kkfonie-studio find-sounds text="soft electric piano" kind=instrument limit=4
 ```
 
 ```
-What comes with Live Mix:
+What comes with Kkfonie Studio:
 - tine-piano with the preset "Soft suitcase": instrument (keys), C1 to C8
 - ember-tine-keys: instrument (keys), C1 to C8. A sine with a triangle an octave up and a quick filter bark, fading while held, panned gently from side to side.
 - tines-over-felt: instrument (keys), C1 to C8. A clean electric piano that opens up the harder it is struck, with a felt piano quietly under every note, in a small room.

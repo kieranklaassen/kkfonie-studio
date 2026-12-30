@@ -105,7 +105,7 @@ async function entryMeant(
     return `${name} is ${what} that was made here, and ${tool} changes it. ${ONLY_OWN}${rejects}`
   }
   if (!isPlace(asked) && (await isInPackage(asked))) {
-    return `${quoted(asked)} comes with Live Mix. ${ONLY_OWN}${whoRejects(asked, said)}`
+    return `${quoted(asked)} comes with Kkfonie Studio. ${ONLY_OWN}${whoRejects(asked, said)}`
   }
   const place = await placeNamed(library, asked)
   if ('within' in place && (place.within.whole || place.within.path === '')) {

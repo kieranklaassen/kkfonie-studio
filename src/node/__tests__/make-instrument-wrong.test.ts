@@ -389,7 +389,7 @@ describe('a call', () => {
       '- name: is "...", and a name has a letter or a digit in it',
     ])
     expect(await wrong({ name: 'Felt Piano', of: 'low e' })).toEqual([
-      '- name: "Felt Piano" is a sound that comes with Live Mix, and a piece that says it plays that. Another name is free, such as "my Felt Piano"',
+      '- name: "Felt Piano" is a sound that comes with Kkfonie Studio, and a piece that says it plays that. Another name is free, such as "my Felt Piano"',
     ])
     // A piece has this name here, and the sound is called so all the same.
     for (const kind of ['piece', 'sound'] as const) {

@@ -259,7 +259,7 @@ The second line that comes back:
     "content": [
       {
         "type": "text",
-        "text": "What comes with Live Mix:\n- owl: sound effect (creatures), 1.9 s, plays D2 to D6. An owl hoots twice in a forest at night.\n\nA part plays one with {\"sound\":\"owl\"}. make_sound makes another of a sound effect: {\"from\":\"owl\"}. describe_sounds has all that is known of any."
+        "text": "What comes with Kkfonie Studio:\n- owl: sound effect (creatures), 1.9 s, plays D2 to D6. An owl hoots twice in a forest at night.\n\nA part plays one with {\"sound\":\"owl\"}. make_sound makes another of a sound effect: {\"from\":\"owl\"}. describe_sounds has all that is known of any."
       }
     ],
     "isError": false

@@ -501,7 +501,7 @@ describe('what is no sound of their own and is turned down by a label', () => {
 
   it.each<readonly [sound: string, isFolder: boolean, start: string, no: string]>([
     ['Kicks', true, '"Kicks" is a folder', 'Nothing in the folder "/home/me/Packs/Kicks" is'],
-    ['felt-piano', false, '"felt-piano" comes with Live Mix.', 'felt-piano is not'],
+    ['felt-piano', false, '"felt-piano" comes with Kkfonie Studio.', 'felt-piano is not'],
     ['door@1', false, 'door@1 is a sound that was made here', 'door@1 "Door" is not'],
   ])(
     'is told which tool does that, with their word in the call: %s',

@@ -146,11 +146,11 @@ function bankListed(all: readonly CatalogueEntry[], { kind }: Asked, rejected: R
     families.set(entry.family, [...(families.get(entry.family) ?? []), entry.id])
   }
   if (families.size === 0) {
-    return `Nothing${all.length > 0 ? ' else' : ''} that comes with Live Mix is of that kind and lasts that long.`
+    return `Nothing${all.length > 0 ? ' else' : ''} that comes with Kkfonie Studio is of that kind and lasts that long.`
   }
   const isPlayed = kind === 'instrument' || kind === 'effect'
   return headed(
-    `What comes with Live Mix, by its family${isPlayed ? '. Most have presets too' : ''}:`,
+    `What comes with Kkfonie Studio, by its family${isPlayed ? '. Most have presets too' : ''}:`,
     [...families].map(([family, ids]) => `${family}: ${ids.join(', ')}`),
   )
 }
@@ -302,7 +302,7 @@ async function findSounds(
     said.push(headed('Made here before:', await listedLines(told.made, host, rejected)))
   }
   if (told.bank.length > 0) {
-    said.push(headed('What comes with Live Mix:', await shippedLines(told.bank)))
+    said.push(headed('What comes with Kkfonie Studio:', await shippedLines(told.bank)))
   }
   let without: readonly string[] = []
   if (isList) {
@@ -318,7 +318,7 @@ async function findSounds(
       lines.length === 0 ? [] : [headed(heading, lines)]
     const nearest = [
       ...near('The nearest in the library:', own?.nearest.map(ownLine)),
-      ...near('The nearest of what comes with Live Mix:', await shippedLines(bank?.nearest)),
+      ...near('The nearest of what comes with Kkfonie Studio:', await shippedLines(bank?.nearest)),
     ]
     without = await inTheWay(asked, search)
     const next = without.length + nearest.length === 0 ? [...noneNear(found), askNext(found)] : []
@@ -360,7 +360,7 @@ export const findSoundsTool: HeadlessTool = {
   name: 'find_sounds',
   title: 'Find a sound',
   description: [
-    "Finds sounds by ordinary words: first the person's own recordings, loops and instruments, and then the instruments, effects and sound effects that come with Live Mix. Every answer begins with what a piece calls the sound by.",
+    "Finds sounds by ordinary words: first the person's own recordings, loops and instruments, and then the instruments, effects and sound effects that come with Kkfonie Studio. Every answer begins with what a piece calls the sound by.",
     'Say what piece it is for, and the loops that have to be changed least for its tempo and its key come first, each with what is changed:',
     '{"text":"sad cello","kind":"loop","tempo":100,"key":"E minor"}',
     'Words can say what it is (kick, choir, rain), how it sounds (warm, dusty, far away) and what it is called. Ask for one thing at a time: a drum loop in one call, a bass in the next.',
@@ -376,13 +376,13 @@ export const findSoundsTool: HeadlessTool = {
         type: 'string',
         enum: SOUND_KINDS,
         description:
-          'instrument: plays notes or drums. loop: a recording that goes round or on. one-shot: a recording that is played once. effect: what a part goes through, such as a reverb, a tape or a compressor. recipe: a sound effect of Live Mix, such as a door, steps or thunder.',
+          'instrument: plays notes or drums. loop: a recording that goes round or on. one-shot: a recording that is played once. effect: what a part goes through, such as a reverb, a tape or a compressor. recipe: a sound effect of Kkfonie Studio, such as a door, steps or thunder.',
       },
       from: {
         type: 'string',
         enum: ['library', 'built-in', 'made'],
         description:
-          'Only the person\'s own sounds, only what comes with Live Mix, or only what was made here, the last first. With no "text" all that was made is listed.',
+          'Only the person\'s own sounds, only what comes with Kkfonie Studio, or only what was made here, the last first. With no "text" all that was made is listed.',
       },
       in: {
         type: 'string',

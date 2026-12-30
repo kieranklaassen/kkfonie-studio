@@ -97,10 +97,10 @@ export function wrongWith(asked: Asked, library: ToolLibrary | undefined): strin
   }
   const [own, bank] = [ofLibrary(asked), ofBank(asked)]
   if (own.length > 0 && bank.length > 0) {
-    return `${listed(own)} ${own.length === 1 ? 'looks' : 'look'} among the person's own sounds, and ${listed(bank)} only in what comes with Live Mix. Leave one of them out.`
+    return `${listed(own)} ${own.length === 1 ? 'looks' : 'look'} among the person's own sounds, and ${listed(bank)} only in what comes with Kkfonie Studio. Leave one of them out.`
   }
   if (own.length > 0 && !library) {
-    return `There is no library of a person's own sounds here. Without ${listed(own)} it looks through what comes with Live Mix.`
+    return `There is no library of a person's own sounds here. Without ${listed(own)} it looks through what comes with Kkfonie Studio.`
   }
   if (asked.like?.trim() === '') {
     return '"like" is empty. It is the id or the name of a sound in the library, as this tool gives it.'

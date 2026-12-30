@@ -200,7 +200,7 @@ describe('a search for a sound', () => {
     expect(headings(answer).slice(0, 3)).toEqual([
       'In the library:',
       'Made here before:',
-      'What comes with Live Mix:',
+      'What comes with Kkfonie Studio:',
     ])
     expect(answer.text).toContain(
       '- footsteps-on-wet-gravel@1 "Footsteps on wet gravel": a sound that was made here, 2 s',

@@ -347,7 +347,7 @@ describe('what comes with the package', () => {
     expect(both.own).toHaveLength(4)
     expect(both.builtIn).toHaveLength(2)
     expect(both.text.indexOf('In the library')).toBeLessThan(
-      both.text.indexOf('What comes with Live Mix:'),
+      both.text.indexOf('What comes with Kkfonie Studio:'),
     )
     const alone = await told({ text: 'cello', limit: 4, from: 'built-in' })
     expect(alone.own).toEqual([])
@@ -398,7 +398,7 @@ describe('what comes with the package', () => {
     expect(text).toContain(
       'Nothing is really that. There is something without "kind": engine-idle, engine-start and steam-hiss.',
     )
-    expect(text).toContain('\n\nThe nearest of what comes with Live Mix:\n- ')
+    expect(text).toContain('\n\nThe nearest of what comes with Kkfonie Studio:\n- ')
     expect(text).toContain('Breath engine')
   })
 
@@ -416,7 +416,7 @@ describe('what comes with the package', () => {
   it('is listed by its family where only a kind is said', async () => {
     const effects = await told({ kind: 'effect' })
     expect(effects.text).toMatch(
-      /^What comes with Live Mix, by its family\. Most have presets too:/,
+      /^What comes with Kkfonie Studio, by its family\. Most have presets too:/,
     )
     expect(effects.text).toMatch(/^- space: .*\bhall-reverb\b/m)
     expect(effects.text).not.toContain('tape-echo-wash')
@@ -428,10 +428,10 @@ describe('what comes with the package', () => {
     // What a person has of it is there to choose from, so it is told, and nothing else is listed.
     const own = await told({ kind: 'loop' })
     expect(own.own).toContain('Dusty Break 92bpm')
-    expect(own.text).not.toContain('What comes with Live Mix')
+    expect(own.text).not.toContain('What comes with Kkfonie Studio')
 
     const round = await told({ kind: 'loop', from: 'built-in' })
-    expect(round.text).toMatch(/^What comes with Live Mix, by its family:/)
+    expect(round.text).toMatch(/^What comes with Kkfonie Studio, by its family:/)
     expect(round.text).toContain('rain-light')
     expect(round.text).not.toContain('footstep-gravel')
     const once = await told({ kind: 'one-shot', from: 'built-in' })
@@ -440,7 +440,7 @@ describe('what comes with the package', () => {
 
     expect((await told({ kind: 'recipe', seconds: [0, 0.1] })).text).not.toContain('rain-light')
     expect((await told({ kind: 'recipe', seconds: [500, 600] })).text).toBe(
-      'Nothing that comes with Live Mix is of that kind and lasts that long.',
+      'Nothing that comes with Kkfonie Studio is of that kind and lasts that long.',
     )
   })
 })
@@ -459,7 +459,7 @@ describe('a request without words', () => {
       const { text, own } = await told(asked, { library: single })
       expect(own).toEqual([])
       expect(text).toMatch(
-        /^The person's own folders hold no loop\.\n\nWhat comes with Live Mix, by its family:\n- /,
+        /^The person's own folders hold no loop\.\n\nWhat comes with Kkfonie Studio, by its family:\n- /,
       )
       expect(text).toContain('rain-light')
       expect(text).not.toContain('footstep-gravel')
@@ -468,7 +468,7 @@ describe('a request without words', () => {
     expect(text).toMatch(/^The person's own folders hold no instrument\.\n\nWhat comes with /)
     // It is not said of folders that nobody has named.
     const none = await told({ kind: 'loop' }, { library: libraryOf({}, []) })
-    expect(none.text).toMatch(/^What comes with Live Mix, by its family:\n- /)
+    expect(none.text).toMatch(/^What comes with Kkfonie Studio, by its family:\n- /)
     expect(none.text).not.toContain('hold no loop')
   })
 
@@ -526,7 +526,7 @@ describe('what is not there', () => {
     const asked = { text: 'qwertzuiop' }
     const unmet = 'Nothing has to do with "qwertzuiop".'
     const library = 'sound_folders tells what there is in the library.'
-    const builtIn = 'A "kind" alone lists what comes with Live Mix.'
+    const builtIn = 'A "kind" alone lists what comes with Kkfonie Studio.'
     expect((await told(asked)).text).toBe(
       `Nothing is really that. ${library} ${builtIn}\n\n${unmet}`,
     )
@@ -542,7 +542,7 @@ describe('what is not there', () => {
     const { text, own, builtIn } = await told({ text: 'thunder' })
     expect(own).toEqual([])
     expect(builtIn.length).toBeGreaterThan(0)
-    expect(text).toMatch(/^Nothing in the library is that\.\n\nWhat comes with Live Mix:\n- /)
+    expect(text).toMatch(/^Nothing in the library is that\.\n\nWhat comes with Kkfonie Studio:\n- /)
   })
 
   it('is said where a person has only others of its kind, and the example is what is called so', async () => {
@@ -602,7 +602,7 @@ describe('what is not there', () => {
     )
     const builtIn = { ...nowhere, from: 'built-in', kind: 'recipe' }
     expect((await told(builtIn)).text).toBe(
-      'Nothing is really that. A "kind" alone lists what comes with Live Mix.',
+      'Nothing is really that. A "kind" alone lists what comes with Kkfonie Studio.',
     )
   })
 })
@@ -621,15 +621,15 @@ describe('how a sound is used', () => {
 describe('a call that cannot be followed', () => {
   it.each<[string, JsonObject, Partial<ToolHost>?]>([
     [
-      '"in" and "like" look among the person\'s own sounds, and "kind": "effect" only in what comes with Live Mix. Leave one of them out.',
+      '"in" and "like" look among the person\'s own sounds, and "kind": "effect" only in what comes with Kkfonie Studio. Leave one of them out.',
       { in: 'Field', like: 'Dumpster', kind: 'effect' },
     ],
     [
-      '"in" looks among the person\'s own sounds, and "from": "built-in" only in what comes with Live Mix. Leave one of them out.',
+      '"in" looks among the person\'s own sounds, and "from": "built-in" only in what comes with Kkfonie Studio. Leave one of them out.',
       { in: 'Field', from: 'built-in' },
     ],
     [
-      'There is no library of a person\'s own sounds here. Without "in" it looks through what comes with Live Mix.',
+      'There is no library of a person\'s own sounds here. Without "in" it looks through what comes with Kkfonie Studio.',
       { in: 'Field', text: 'rain' },
       { library: undefined },
     ],
@@ -1052,7 +1052,7 @@ describe('what was rejected', () => {
       expect((await told(asked)).text).toContain(alone.id)
       const { text } = await told(asked, await after([{ reject: [alone.id] }]))
       expect(text).toContain(
-        'Nothing else that comes with Live Mix is of that kind and lasts that long.',
+        'Nothing else that comes with Kkfonie Studio is of that kind and lasts that long.',
       )
     })
 
