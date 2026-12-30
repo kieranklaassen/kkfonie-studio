@@ -1,43 +1,41 @@
 # Recipe: adding a C++ or Faust device
 
-The F3 flow from the plan: Kieran wants a kkfonie effect in a session; the
-C++ is compiled against the device ABI, the `.wasm` and the parameter table
-land in the library, both apps list the device with a generated panel, the
-JUCE build is unchanged. One DSP source, two hosts (KD3, KTD5, KTD10).
+This page adds a WASM device whose files you write by hand: a port of
+existing C++ you want to keep unchanged, or a Faust device. The device lands
+in the library with its `.wasm` and parameter table, and every app lists it
+with a generated panel.
 
-For Faust the C++ is generated: follow [faust-devices.md § Adding a Faust device](../faust-devices.md#adding-a-faust-device)
-for the `.dsp` → C++ step, then continue from step 3 here.
+A new device written for this library is easier as a spec device: one
+manifest, one class, and everything else generated. See
+[adding-a-spec-device.md](./adding-a-spec-device.md). Its
+[rules](./adding-a-spec-device.md#the-class) hold here too: no allocation in
+`process()`, no exceptions or RTTI, smoothed parameters, denormals flushed in
+every feedback path, bad input survivable.
 
-## 0. Rules the DSP must obey
+For Faust the C++ is generated: follow
+[faust-devices.md § Adding a Faust device](../faust-devices.md#adding-a-faust-device)
+for the `.dsp` to C++ step, then continue from step 3 here.
 
-- `process()` allocates nothing; state is static or allocated in `init`.
-- No exceptions, no RTTI (`-fno-exceptions -fno-rtti`), no `<iostream>`.
-- Flush denormals in software in every feedback path — WASM has no
-  flush-to-zero, and a Freeverb tail otherwise idles in a −116 dBFS limit
-  cycle forever (Ether's port measured it). `flush_denormal` is in
-  `cpp/common/dsp_util.h`.
-- Parameter changes are smoothed inside the device (5 ms ramps are the house
-  rule), because the host sends a bare value over the `MessagePort`.
-- Stereo in, stereo out, `kMaxBlockFrames` ≥ 2048; the worklet feeds 128-frame
-  blocks.
-- Keep the origin source byte-identical where you can and put the adaptation
-  in a separate `*_device.{h,cpp}`; record the origin files and their SHA-256
-  in `device.json` so the copy can be audited against kkfonie.
-
-## 1. The C++ — `cpp/devices/<name>/`
+## 1. The C++: `cpp/devices/<name>/`
 
 ```
 cpp/devices/tilt-eq/
-  TiltEq.h / TiltEq.cpp       the DSP (copied from kkfonie unchanged, or new)
+  TiltEq.h / TiltEq.cpp       the DSP (copied from its source unchanged, or new)
   tilt_eq_device.h / .cpp     livemix::TiltEqDevice: params enum, ramps, in/out buffers, process(frames)
   device_api.cpp              the flat C ABI over one static instance
   device.json                 id, name, wasm path, params path, source { repository, commit, files[{ path, copiedTo, sha256 }] }
 ```
 
-The device class owns four `float[kMaxBlockFrames]` buffers and exposes
-`init(sample_rate)`, `set_param(Param, float)`, `in_left/right()`,
-`out_left/right()`, `process(frames)`. `device_api.cpp` is boilerplate — copy
-`cpp/devices/stereo-widener/device_api.cpp` and rename the type:
+Keep a ported source byte for byte where you can and put the changes in the
+separate `*_device.{h,cpp}`. Record each source file and its SHA-256 in
+`device.json`, so the copy can be checked against where it came from.
+
+The device class owns four `float[kMaxBlockFrames]` buffers
+(`kMaxBlockFrames` at least 2048; the worklet sends 128-frame blocks) and
+exposes `init(sample_rate)`, `set_param(Param, float)`, `in_left/right()`,
+`out_left/right()` and `process(frames)`. Stereo in, stereo out. For
+`device_api.cpp`, copy `cpp/devices/stereo-widener/device_api.cpp` and
+rename the type:
 
 ```cpp
 extern "C" {
@@ -52,21 +50,21 @@ void   device_process(int frames) { g_device.process(frames); }
 }
 ```
 
-Instruments additionally export `device_note_on(id, frequency, gain)` and
-`device_note_off(id)` (Felt is the precedent: `EXTRA_EXPORTS` in the build
-script, `NoteDevice` on the TypeScript side).
+An instrument also exports `device_note_on(id, frequency, gain)` and
+`device_note_off(id)`. Felt is the example: `EXTRA_EXPORTS` in the build
+script, and `NoteDevice` on the TypeScript side.
 
-## 2. The native harness — `cpp/test/<name>_test.cpp`
+## 2. The native harness: `cpp/test/<name>_test.cpp`
 
-A parity test with the system compiler, no browser: feed a known signal,
-compare against the origin (a recorded golden, an analytic expectation, or
-the kkfonie class run side by side), and assert the invariants that matter
-(silence in → exact zero out after the tail; no NaN; a param sweep is
-click-free). Add its compile line to `scripts/test-native.sh`; `pnpm
-test:native` runs it. Measure CPU here too: the harness prints µs per 128
-frames at 48 kHz, which `docs/devices.md` records against the 5 % gate.
+A test built with the system compiler, no browser. Feed a known signal and
+compare with the source (a recorded golden, an analytic expectation, or the
+original class run side by side). Assert what matters: exact zero after the
+tail when the input stops, no NaN, a click-free parameter sweep. Add its
+compile line to `scripts/test-native.sh`; `pnpm test:native` runs it. Print
+the cost of a 128-frame block at 48 kHz too, for the
+[CPU budget](../devices.md#cpu-budget).
 
-## 3. The parameter table — `src/dsp/devices/<name>.ts`
+## 3. The parameter table: `src/dsp/devices/<name>.ts`
 
 ```ts
 import { type ParamSpec } from '../../core/params'
@@ -101,7 +99,7 @@ export function createTiltEq(
 The `wasm` path is `../wasm/<name>.wasm` on purpose: it resolves from
 `src/dsp/devices/` in the source tree and from `dist/dsp/` in the build.
 
-## 4. Build the artefact and commit it
+## 4. Build the `.wasm` and commit it
 
 ```sh
 # add a build_device block to scripts/build-wasm.sh
@@ -113,52 +111,51 @@ build_device tilt-eq \
 pnpm build:wasm      # emsdk 4.0.15 → src/dsp/wasm/tilt-eq.wasm
 ```
 
-The `.wasm` is committed; consumers never run Emscripten. CI (and
+The `.wasm` is committed, so users never run Emscripten. CI (and
 `scripts/ci-local.sh`) rebuilds every device with the pinned emsdk and fails
 if a byte differs, so build with exactly 4.0.15.
 
 ## 5. Register it
 
-- `src/dsp/registry.ts`: a descriptor with name, category, presets, then add
-  it to `STOCK_WASM_DEVICES` (order is append-only):
+In `src/dsp/registry.ts`, write a descriptor and add it to
+`STOCK_WASM_DEVICES` (add at the end; the order only grows):
 
 ```ts
 export const TILT_EQ_DESCRIPTOR = wasmDeviceDescriptor(TILT_EQ_DEVICE, {
   name: 'Tilt EQ',
   category: 'eq',
   presets: { Flat: { tilt: 0 }, Bright: { tilt: 3 }, Warm: { tilt: -3 } },
-  // experimental: true  — when over the CPU gate; docs/devices.md says why
+  // experimental: true when over the CPU budget (docs/devices.md)
 })
 ```
 
-- `src/dsp/index.ts`: export the params, device, factory and types.
-- Tests that enumerate devices: `src/__tests__/public-entry.test.ts` (pins),
+Then:
+
+- export the params, device, factory and types from `src/dsp/index.ts`;
+- update the tests that list devices: `src/__tests__/public-entry.test.ts`,
   `src/dsp/__tests__/device-contract.test.ts` (a row per device: contract,
-  bypass, latency), the registry and factory tests.
-- `scripts/ci-local.sh` / `ci.yml` check nothing new — the artefact list is
-  `src/dsp/wasm/*.wasm`.
+  bypass, latency), and the registry and factory tests.
 
-## 6. Document and measure
+## 6. Document it
 
-`docs/devices.md` gets a section: origin (repo, commit, files), parameters
-(id, range, default, what it does), deviations from the origin and why, the
-`.wasm` size, and CPU (native and wasm-in-Node at 48 kHz/128) against the 5 %
-gate; over the gate means `experimental: true` until an iPhone figure clears
-it. A changeset (`patch`) names the device.
+Add a row to [Devices not in the generated list](../devices.md#devices-not-in-the-generated-list)
+with its params and where it came from, and a line under the
+[CPU budget](../devices.md#cpu-budget) if it costs over 3 %. Over 5 % means
+`experimental: true`. Add a changeset (`patch`) that names the device.
 
 ## 7. Use it
 
 ```ts
-import { createTiltEq } from '@kieranklaassen/kkfonie-studio/dsp'
+import { devices } from '@kieranklaassen/kkfonie-studio'
+import { createTiltEq, registerStockWasmDevices } from '@kieranklaassen/kkfonie-studio/dsp'
 
 const tilt = await createTiltEq(engine.context, { params: { tilt: 2 } })
 music.strip.addInsert(tilt)
-// or, through the registry every UI enumerates:
+
+// or through the registry every UI lists:
 registerStockWasmDevices()
 const same = await devices.create('tilt-eq', engine.context, { preset: 'Bright' })
 ```
 
-Both apps see it in `devices.list()` and get a generated `DevicePanel` for it
-with no app change (R31). If kkfonie should share the source rather than a
-copy, that is the open vendoring question (KTD10) — keep the copy and the SHA
-until it is decided.
+Every app sees it in `devices.list()` and gets a generated `DevicePanel` for
+it with no change of its own.

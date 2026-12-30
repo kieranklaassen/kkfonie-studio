@@ -22,4 +22,4 @@ without that word.
 
 Merging the pull request "chore: version packages (merging it publishes to npm)", which
 the release workflow opens, does what its title says once the run after it is approved:
-[Releasing](../docs/contributing.md#releasing).
+[Releasing](../docs/releasing.md).

@@ -51,7 +51,7 @@ U29 wiring keeps every schema and result payload identical for the model:
 the session hooks (`setMusicVolume` so its dip stays its own, `steer` or
 `library` + `replaceUpcoming`, `extendSection`, `advanceSection`,
 `setBreathPace`, `isSpeaking`, `headroomSec`, `describe`) — see
-[agent-api.md § Consumer wiring notes](../agent-api.md#consumer-wiring-notes).
+[agent-api.md § Consumer wiring notes](../agent-api.md).
 
 ## Install and build
 

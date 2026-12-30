@@ -21,7 +21,7 @@ const browserTests = tseslint.configs.recommended.map((config) => ({
 }))
 
 // The README snippets: type-checked against src/ through examples/tsconfig.json
-// and compared verbatim with README.md by src/__tests__/readme-examples.test.ts.
+// and compared verbatim with README.md and docs/examples.md by src/__tests__/readme-examples.test.ts.
 const examples = tseslint.configs.recommended.map((config) => ({
   ...config,
   files: ['examples/**/*.ts', 'examples/**/*.tsx'],

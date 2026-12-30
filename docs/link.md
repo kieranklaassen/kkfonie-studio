@@ -3,39 +3,9 @@
 [Ableton Link](https://www.ableton.com/link/) keeps the tempo, the beat and
 (optionally) start and stop of every Link program on a local network together:
 desktop programs, hardware, phone apps, another copy of yours. Link Audio, part
-of the same library since Link 4, carries audio between them on that beat grid,
-so your program can show up in another as a channel to record, and a track of
-another program can come out of a node in your graph.
-
-kkfonie-studio joins a Link session through the plug-in host
-([native.md](./native.md)). The host is built with Ableton's own library, so
-what goes over the network is their implementation, not a rewrite of the
-protocol.
-
-|                                      | Browser tab | Desktop shell with the plug-in host |
-| ------------------------------------ | ----------- | ----------------------------------- |
-| Tempo, beat and bar with the session | no          | yes                                 |
-| Start/stop sync                      | no          | yes                                 |
-| Sending audio to peers (Link Audio)  | no          | yes                                 |
-| Receiving audio from peers           | no          | yes                                 |
-
-**Why not in a browser tab.** Link peers find each other by multicast UDP
-(`224.76.78.75:20808`) and talk over UDP after that. A page has no UDP: not
-through `fetch`, WebSocket, WebRTC or WebTransport. Something outside the page
-has to be the peer, and here that is the host a desktop shell already runs for
-hosted plug-ins.
-
-```
- page                                         plug-in host                network
- NativeLink ◄── JSON, …/control ──────────►  LinkSession  ◄── Link ───►  other peers
-   beat ⇄ performance.now() ⇄ AudioContext     (Ableton's library)
- LinkAudioSender
-   tap worklet ─► pump worker ── float32, …/link-audio ──►  a Link Audio channel
- LinkAudioReceiver
-   playout worklet ◄─ intake worker ◄── float32, …/link-audio-in ──  a peer's channel
-```
-
-## Joining a session
+of the same library since Link 4, sends audio between them on that beat grid.
+With it your app can join a Link session, send its master to other programs and
+play a channel another program sends.
 
 ```ts
 import { NativeHostClient, NativeLink } from '@kieranklaassen/kkfonie-studio/native'
@@ -52,9 +22,39 @@ if (link.available) {
 }
 ```
 
-`link.available` is false when the host was built without Link
-(`--no-link`); every call is then a no-op that answers with an idle state, so
-an application needs no second code path.
+Link runs through the plug-in host ([native](./native.md)), so it works in a
+desktop shell and not in a browser tab: Link peers find each other by multicast
+UDP (`224.76.78.75:20808`), and a page has no UDP. The host is built with
+Ableton's own library, so what goes over the network is their implementation.
+
+```
+ page                                         plug-in host                network
+ NativeLink ◄── JSON, …/control ──────────►  LinkSession  ◄── Link ───►  other peers
+   beat ⇄ performance.now() ⇄ AudioContext     (Ableton's library)
+ LinkAudioSender
+   tap worklet ─► pump worker ── float32, …/link-audio ──►  a Link Audio channel
+ LinkAudioReceiver
+   playout worklet ◄─ intake worker ◄── float32, …/link-audio-in ──  a peer's channel
+```
+
+## Joining a session
+
+`link.available` is false when the host was built without Link (`--no-link`).
+Every call then does nothing and returns an idle state, so you need no second
+code path.
+
+`NativeLink.open(client, options)`:
+
+| Option                             | Default             | What it does                                    |
+| ---------------------------------- | ------------------- | ----------------------------------------------- |
+| `now`                              | `performance.now()` | The page's clock in ms                          |
+| `syncIntervalMs`                   | 1000                | How often the clock offset is measured; 0 never |
+| `firstSyncs`                       | 6                   | Round trips measured before `open` resolves     |
+| `setIntervalFn`, `clearIntervalFn` | globals             | Timers                                          |
+
+`link.set(settings)` changes any of `enabled`, `name`, `bpm`, `quantum`,
+`startStopSync` and `audio`. `link.refresh()` asks the host again,
+`link.dispose()` stops listening.
 
 `link.state` is the session as the host last described it:
 
@@ -70,18 +70,15 @@ an application needs no second code path.
 | `audio`          | Link Audio is on: channels are announced and listed                        |
 | `channels`       | The Link Audio channels peers send (`id`, `name`, `peerName`); not our own |
 
-Peers share the **tempo** and the **place in the bar** (the beat modulo the
-quantum). They do not share the beat count: your beat 64 and a peer's bar 9 can
-be the same moment.
+Peers share the tempo and the place in the bar (the beat modulo the quantum),
+not the beat count: your beat 64 and a peer's bar 9 can be the same moment.
 
 The host leaves the session when the last page that used Link disconnects.
 
 ## Where the beat is
 
-A session is described as one beat at one moment on the host's clock. The page
-has a different clock, so `NativeLink` measures how far apart the two are
-(`linkPing` round trips over the loopback connection, a few to start and one a
-second after; the shortest recent trip wins) and answers in page time:
+`NativeLink` measures the offset between the host's clock and the page's
+(`linkPing` round trips; the shortest recent one wins) and answers in page time:
 
 ```ts
 link.beatAt() // the beat now
@@ -89,10 +86,8 @@ link.beatAt(performance.now() + 250) // a quarter second from now
 link.localMsAtBeat(128) // when beat 128 falls, as a performance.now()
 ```
 
-To schedule audio you need one more step, from page time to the
-`AudioContext`'s clock. `OutputClock` does that with the browser's own pairing
-of the two (`getOutputTimestamp`, so the output latency the browser knows about
-is in it):
+`OutputClock` turns page time into `AudioContext` time with the browser's
+`getOutputTimestamp`, so the output latency the browser knows about is included:
 
 ```ts
 import { OutputClock } from '@kieranklaassen/kkfonie-studio/native'
@@ -112,22 +107,21 @@ const atMs = await link.start(0, { playing: true })
 transport.start(output.contextTimeAt(atMs))
 ```
 
-Alone in a session, the beat falls exactly when asked (now, by default). With
-peers, it falls at the next moment that has the same place in the bar, so
-nobody else's beat moves: asking for beat 0 means "start on the next bar
-line". The answer is when that is. `playing: true` also tells peers with
-start/stop sync that the transport started; `link.stop()` that it stopped.
+`link.start(beat, { atMs?, playing? })` returns when `beat` falls. Alone in a
+session, that is when you asked (now by default). With peers, it is the next
+moment with the same place in the bar, so asking for beat 0 means "start on the
+next bar line". `playing: true` also tells peers with start/stop sync that the
+transport started; `link.stop(atMs?)` that it stopped.
 
-When a peer starts the shared transport, `state.playing` turns true in
-`onChange`. `await link.followStart(beat)` puts your `beat` where that start
-falls for this program and answers when.
+When a peer starts the shared transport, `state.playing` turns true.
+`await link.followStart(beat)` puts your `beat` where that start falls and
+returns when.
 
 ## Staying in time
 
-An audio device and the system clock are two crystals; over minutes they drift
-apart by milliseconds. A program that started on the beat stays on it by
-comparing, a few times a second, where its transport is with where the session
-says it should be, and sliding the transport by the difference:
+The audio device and the system clock drift apart by milliseconds over minutes.
+To stay on the beat, compare a few times a second where your transport is with
+where the session says it should be, and slide the transport by the difference:
 
 ```ts
 const sessionBeat = link.beatAt(output.localMsAt(audioContext.currentTime))
@@ -135,46 +129,36 @@ const errorSec = (beatsOf(transport.position()) - sessionBeat) * (60 / link.stat
 transport.nudge(-errorSec) // Transport.nudge slides a running transport
 ```
 
-`Transport.nudge(deltaSec)` moves the position of a playing transport without
-re-pinning it or telling listeners; clips already scheduled keep playing and
-later ones start by the new position. Use it for corrections of a few
-milliseconds. A large difference (a peer joined with a tempo of its own and
-the session jumped) is a `seek`.
+`Transport.nudge(deltaSec)` moves a playing transport without telling listeners.
+Scheduled clips keep playing and later ones start by the new position. Use it
+for corrections of a few milliseconds; use `seek` for a large jump.
 
-A transport can also be run faster or slower by hand (`transport.setRate`, the
-tape). `nudge` takes timeline seconds whatever the rate, so the arithmetic
-above holds, but a correction would undo the hand's work as fast as it is
-done: a host that offers both stops correcting while the rate is not 1, and
-decides what the distance to the session's bar means once it is 1 again (keep
-it as an offset, or close it).
+`nudge` takes timeline seconds at any `transport.setRate`, but correcting while
+the rate is not 1 undoes the rate change. Stop correcting while the rate is not
+1, and decide afterwards whether to keep the offset or close it.
 
 ## When the tempo changes
 
-Link has one tempo, and any peer can move it. What that means for clips on a
-timeline is the application's choice. kkfonie-studio keeps time in seconds, so there
-are two:
+Any peer can change the tempo. The library keeps time in seconds, so you choose:
 
-- **Clips keep their second.** Nothing to do but show the new tempo; the
-  timeline no longer lines up with the session's bars.
-- **Clips keep their beat.** The timeline is stretched: every `startSec` and
-  the loop length are multiplied by `oldBpm / newBpm`, while each clip's audio
-  plays at its own speed and pitch.
+- Clips keep their second: just show the new tempo. The timeline no longer lines
+  up with the session's bars.
+- Clips keep their beat: every `startSec` and the loop length are multiplied by
+  `oldBpm / newBpm`, while each clip's audio keeps its speed and pitch.
 
-For the second, three calls keep a playing transport in its bar and keep what
-is sounding sounding:
+For the second, keep a playing transport in its bar and sounding clips sounding
+like this:
 
 ```ts
 renderer.stretchTimeline(oldBpm / newBpm) // ScoreRenderer: announce the next edit
 document.apply({ type: 'batch', ops: [loopLengthOp, ...clipStartOps] })
 ```
 
-The renderer then stretches the transport with the clips
-(`Transport.rescale`) and moves the clips under `Scheduler.rescale`, which takes
-every start already handed over along to its clip's new position. Without the
-announcement the same edit is a loop change and a field of moved clips: the
-transport lands in another bar and sounding clips are cut. Without a score
-document, call `scheduler.rescale(() => { transport.rescale(ratio); /* move the clips */ })`
-yourself.
+The renderer then stretches the transport with the clips (`Transport.rescale`)
+and moves already scheduled starts with `Scheduler.rescale`. Without the
+announcement the same edit lands in another bar and cuts sounding clips. Without
+a score document, call `scheduler.rescale(() => { transport.rescale(ratio); /*
+move the clips */ })` yourself.
 
 ## Sending audio: Link Audio
 
@@ -186,21 +170,23 @@ const main = await LinkAudioSender.create(audioContext, client, link, { name: 'M
 engine.master.addTap(main.input) // a copy of the master, after its inserts and limiter
 ```
 
-Peers now see a channel `Main` from the peer called whatever `name` was set to
-in `link.set`. Audio leaves the machine only while some peer listens to the
-channel. Each block is stamped with the beat it is heard at here, so the
-receiver can line it up with its own timeline.
+Peers now see a channel `Main` from your peer `name`. Audio leaves the machine
+only while some peer listens. Each block is stamped with the beat it is heard
+at here, so the receiver can line it up.
 
-- Mono or stereo (`channels: 1 | 2`), 16-bit on the wire (Link Audio's format),
-  at the context's sample rate.
-- `offsetMs` shifts when blocks are said to be heard, for an output the browser
-  cannot see the latency of (a Bluetooth speaker).
-- `main.onStatus` reports `open` and `closed`; `main.onStats` how many blocks
-  went out and how many were dropped because the connection to the host was
-  backed up.
-- The tap worklet and the pump worker are `worklets/link-tap.js` and
-  `worklets/link-audio.js` in the package. Unlike hosted plug-ins this path
-  shares no memory, so it does not need a cross-origin isolated page.
+| Option                    | Default                                                        | What it does                                                                                                      |
+| ------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `name`                    | required                                                       | The channel's name                                                                                                |
+| `channels`                | 2                                                              | 1 or 2                                                                                                            |
+| `offsetMs`                | 0                                                              | Shifts when blocks are said to be heard, for an output whose latency the browser cannot see (a Bluetooth speaker) |
+| `clockIntervalMs`         | 100                                                            | How often the pump gets the clock again                                                                           |
+| `now`                     | `performance.now()`                                            |                                                                                                                   |
+| `processorUrl`, `pumpUrl` | the package's `worklets/link-tap.js`, `worklets/link-audio.js` |                                                                                                                   |
+
+It is 16-bit on the wire (Link Audio's format), at the context's sample rate.
+`main.onStatus` reports `open` and `closed`; `main.onStats` the blocks sent and
+those dropped because the connection to the host was backed up. This path shares
+no memory, so the page need not be cross-origin isolated.
 
 ## Receiving audio: Link Audio in
 
@@ -213,108 +199,65 @@ const drums = await LinkAudioReceiver.create(audioContext, client, link, { chann
 drums.output.connect(track.input) // or wherever a microphone would go
 ```
 
-`state.channels` is every channel the session's other peers send, each with an
-`id` (for `create`), its `name` and its `peerName`. An id lasts as long as the
-channel does; the two names are what a person recognises it by from one
-session to the next. This program's own channels are not in the list.
+`state.channels` lists every channel other peers send, with an `id` (for
+`create`), its `name` and its `peerName`. The id lasts as long as the channel;
+use the names to find it again in a later session. `drums.output` is a stereo
+source node (a mono channel comes out of both sides). `dispose()` stops
+listening. `client.info.linkAudioReceive` says whether the host supports
+receiving; `create` throws if not.
 
-`drums.output` is a stereo source node (a mono channel comes out of both
-sides). The peer sends the channel for as long as some receiver in the session
-lives; `dispose()` ends this one. `client.info.linkAudioReceive` says whether
-the host can do this at all: a host built before it could cannot, and `create`
-says so.
+| Option                      | Default                                                             | What it does                                                |
+| --------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `channel`                   | required                                                            | The `id` from `link.state.channels`                         |
+| `delayMs`                   | measured                                                            | A fixed delay behind the sender instead of the measured one |
+| `offsetMs`                  | 0                                                                   | As on the sender                                            |
+| `clockIntervalMs`           | 100                                                                 | How often the intake gets the clock again                   |
+| `now`                       | `performance.now()`                                                 |                                                             |
+| `processorUrl`, `intakeUrl` | the package's `worklets/link-source.js`, `worklets/link-receive.js` |                                                             |
 
-**On the beat, a fixed delay late.** Every block a peer sends says the beat
-its first frame was heard on there, which is a moment on the clock all peers
-share. The receiver plays each sample a fixed delay after its moment:
+Every sample plays a fixed delay after the moment the sender heard it:
 
 ```
  heard at the sender at T   ─►   leaves `output` at the context time heard here at T + delaySec
 ```
 
-A delay there has to be: the block has to cross the network, and what a
-context renders now is only heard after its output latency. `delaySec` is
-what covers both. The receiver listens to the first quarter second of the
-channel, takes the latest block it saw plus a margin, and holds that; it is
-`null` until then and `onDelay` says when it is known. Between two programs
-on one machine it comes to the output latency plus about 25 ms (65 ms in
-headless Chromium, whose stand-in audio device is slow). It grows when blocks
-keep arriving too late for it (`onDelay` again) and never shrinks. Pass
-`delayMs` to hold a figure of your own instead: the same on every run, at the
-price of silence whenever a block is later than that.
+The delay covers the network and your output latency. The receiver measures
+the first quarter second of the channel and holds what it needs plus a margin.
+`delaySec` is `null` until then; `onDelay` says when it is known, and again
+when late blocks make it grow. It never shrinks. On one machine it is about the
+output latency plus 25 ms. With `delayMs` you get the same delay every run, and
+silence whenever a block arrives later than that.
 
-So monitoring a channel is `delaySec` behind the peer's own speakers, always
-by the same amount. A **recording** of `output` can be put exactly where it
-was played: move it earlier by `delaySec`, plus whatever lies between your
-transport and the output (a master chain's latency) if, as above, you keep
-the transport in step by where it is _heard_.
+So monitoring is always `delaySec` behind the peer. To place a recording of
+`output` where it was played, move it earlier by `delaySec`, plus any latency
+between your transport and the output.
 
-**Two sample clocks.** The peer's audio device and yours count their own
-samples, at another rate (44.1 against 48 kHz) or at the same rate a few
-parts in a million apart. The playout reads the stream between its samples at
-whatever speed keeps every block on its moment, so it neither runs dry nor
-piles up, and a channel at another rate plays at its own pitch. The speed
-never changes by more than 0.2 %. When your own output moves by more than
-5 ms (another device, a dropped buffer: everything is heard that much later
-from there on), the playout goes to the new place at once, with a fade in of a
-millisecond, instead of sliding there for seconds.
+The two machines' sample clocks differ (44.1 against 48 kHz, or a few parts per
+million). The playout reads the stream at whatever speed keeps every block on
+its moment, never changing speed by more than 0.2 %, and a channel at another
+sample rate keeps its pitch. When your own output jumps by more than 5 ms, the
+playout jumps too, with a 1 ms fade in.
 
-- 16-bit on the wire (Link Audio's format), mono or stereo, at the sender's
-  sample rate.
-- A block the network loses is silence for its length; what follows is still
-  on its moment. `drums.onStats` reports, once a second, the blocks that
-  arrived, the ones that were lost and the frames played as silence because
-  their sound had not arrived (`starvedFrames`; a peer that sends nothing
-  counts here too).
-- `offsetMs`, as on the sender, shifts when the context is said to be heard,
-  for an output whose latency the browser cannot see.
-- The playout worklet and the intake worker are `worklets/link-source.js` and
-  `worklets/link-receive.js` in the package. No shared memory, so no
-  cross-origin isolation is needed for this either.
+- 16-bit on the wire, mono or stereo, at the sender's sample rate.
+- A lost block is silence for its length; the rest stays on time.
+  `drums.onStats` reports, once a second, blocks arrived, blocks lost, and
+  `starvedFrames` played as silence (a silent peer counts here too).
+- No shared memory, so no cross-origin isolation needed.
 
 ## Limits
 
-- **Desktop only**, for the reason at the top.
-- **One tempo.** Link has no tempo map and no time signature: one tempo for
-  everyone, and a quantum each peer picks for itself.
-- **Timing rests on what the browser reports** about its output latency. Where
-  that is wrong, tempo and bar still match and the sound is early or late by a
-  constant; `offsetMs` on the sender and an offset in your own scheduling
-  correct it.
-- **Network.** Peers need to reach each other by multicast on the same
-  network. Guest Wi-Fi, some VPNs and firewalls block it. On macOS the first
-  use raises the system's "find devices on your local network" prompt for the
-  application (the host's `Info.plist` carries the reason text).
-
-## What has been checked, and where
-
-In CI on Linux and macOS, against a second peer on the same machine that is
-Ableton's library and nothing else (`native/host/test/link/LinkPeer.cpp`):
-
-- `native/host/test/link.test.mjs`, the host over its protocol (both
-  platforms): finds the peer; tempo both ways; both read the same place in the
-  bar at the same moment; a start with peers waits for its place in the bar;
-  start/stop both ways; a Link Audio channel is announced with its names, and
-  impulses sent on beats 2 and 3 arrive at the peer on those beats; a channel
-  the peer sends is listed, and listened to it arrives whole and in order,
-  each click the peer puts on a beat stamped within one of its frames of that
-  beat (0.02 ms measured); the host leaves the session when the page goes.
-- `browser-tests/specs/native-link.spec.ts`, a page in Chromium with a real
-  `AudioContext` (Linux): the same for tempo, bar and start/stop through
-  `NativeLink`, and clicks scheduled on a beat with `OutputClock` reach the
-  peer over Link Audio within a millisecond of that beat (0.01 to 0.15 ms
-  measured). The other way round, a channel the peer sends at 44.1 kHz comes
-  out of a `LinkAudioReceiver` in the page's 48 kHz context with its clicks
-  within 0.04 ms of their beat, nothing lost and nothing starved.
-- Unit tests for the clock arithmetic, `NativeLink` against `FakePluginHost`,
-  the tap, the pump, the sender, the timeline stretch, and the receiving side:
-  the playout against a simulated sender (another sample rate, a clock that
-  runs fast, lost and late blocks, a sender that stops and starts), the intake
-  and the receiver.
-
-Not checked: any Link program other than the library itself, two machines
-on a real network, a real audio output (the tests have none, so the latency a
-browser reports was never compared with sound), and Windows.
+- Desktop only.
+- One tempo. Link has no tempo map and no time signature; each peer picks its
+  own quantum.
+- Timing relies on the output latency the browser reports. Where that is wrong,
+  tempo and bar still match but the sound is early or late by a constant; fix it
+  with `offsetMs`.
+- Peers must reach each other by multicast on the same network. Guest Wi-Fi,
+  some VPNs and firewalls block it. On macOS the first use shows the system's
+  local network prompt (the host's `Info.plist` has the reason text).
+- Tested in CI on Linux and macOS against Ableton's library on the same machine.
+  Untested: other Link programs, two machines on a real network, real audio
+  output, and Windows.
 
 ## Testing an application without the host
 

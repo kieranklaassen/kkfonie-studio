@@ -1,30 +1,29 @@
 # Zone Sampler
 
-`zone-sampler` is a multi-sample instrument: many recordings, each mapped to
-a range of keys and velocities, played back repitched. It stands beside
-`sampler`, which plays one recording across all the keys. It is a spec device
-(`cpp/devices/zone-sampler/`), built, described and registered like every
-other one ([devices.md](./devices.md)), and it takes its instrument through
-`WasmDevice.loadZones`.
+`zone-sampler` plays a multi-sample instrument: many recordings, each mapped
+to a range of keys and velocities, played back repitched. `sampler` plays one
+recording across all the keys. You load the instrument with
+`WasmDevice.loadZones`. To read instruments made by other samplers, see
+[instrument-formats.md](./instrument-formats.md).
 
-Until an instrument is loaded it plays three built-in looped tones, on the C
-below middle C, middle C and the C above, so the device and its presets sound
-without any files.
+Until you load an instrument it plays three built-in looped tones on C3, C4
+and C5, so the device and its presets sound without any files. They have
+nothing above about 2.6 kHz.
 
 ## Parameters
 
-| Parameter  | Range              | Default | What it does                                                          |
-| ---------- | ------------------ | ------- | --------------------------------------------------------------------- |
-| `tune`     | -24 to 24 st       | 0       | Transposes the whole instrument                                       |
-| `fine`     | -100 to 100 cents  | 0       | Fine tune                                                             |
-| `attack`   | 0.001 to 8 s (log) | 0.003   | Time a note takes to rise                                             |
-| `release`  | 0.01 to 12 s (log) | 0.4     | Time a note takes to die away once its key is let go                  |
-| `tone`     | 200 to 18000 Hz    | 14000   | A low-pass over the whole instrument                                  |
-| `velocity` | 0 to 1             | 0.7     | How much a note's level follows how hard it is played; 0 is one level |
-| `volume`   | -48 to 6 dB        | -9      | Output level                                                          |
+| Parameter  | Range                 | Default | What it does                                                          |
+| ---------- | --------------------- | ------- | --------------------------------------------------------------------- |
+| `tune`     | -24 to 24 st          | 0       | Transposes the whole instrument                                       |
+| `fine`     | -100 to 100 cents     | 0       | Fine tune                                                             |
+| `attack`   | 0.001 to 8 s (log)    | 0.003   | Time a note takes to rise                                             |
+| `release`  | 0.01 to 12 s (log)    | 0.4     | Time a note takes to die away once its key is let go                  |
+| `tone`     | 200 to 18000 Hz (log) | 14000   | A low-pass over the whole instrument                                  |
+| `velocity` | 0 to 1                | 0.7     | How much a note's level follows how hard it is played; 0 is one level |
+| `volume`   | -48 to 6 dB           | -9      | Output level                                                          |
 
-Pitch, tone and volume are smoothed per sample. Presets: Keys, Soft keys, Slow
-swell, Short and bright, Octave down, Even touch.
+Pitch, tone and volume are smoothed per sample. It has sixteen presets, listed
+in [devices-generated.md](./devices-generated.md).
 
 ## The zone map
 
@@ -102,8 +101,8 @@ takes to go. The device does nothing with it. It is for whoever strikes the note
 ### On the audio thread
 
 Voices, zones and the sample pool are allocated when the device is made.
-Playing takes no memory, no locks and no I/O; loading copies into the pool
-from a message, fades what is sounding out over 8 ms and swaps the table.
+Playing takes no memory, no locks and no I/O. A load copies into the pool,
+fades out what is sounding over 8 ms and swaps the table.
 
 ## Memory, and what happens over budget
 
@@ -155,15 +154,5 @@ get its buffer, a block of fields, add zones. A zone crosses as twenty floats
 `sampler`'s single-sound path (`loadSample`) also works here: it maps the one
 sound to every key with middle C as its root.
 
-## What is tested, and what is not
-
-`cpp/test/zone_sampler_test.cpp` holds the device to the instrument
-conformance checks and to its own behaviour (pitch on keys inside, between
-and beyond three zones, velocity layers, round robin, loops and crossfades,
-stealing, refusals, block-size independence).
-`src/dsp/__tests__/zone-sampler-wasm.test.ts` renders a three-zone instrument
-through the shipped module offline and checks the pitch and the zone on each
-key, and drives the worklet's messages and `loadZones`.
-
-Nobody has listened to it yet, and it has not been loaded with an instrument
-made by another tool.
+The tests are `cpp/test/zone_sampler_test.cpp` and
+`src/dsp/__tests__/zone-sampler-wasm.test.ts`.

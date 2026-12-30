@@ -4,7 +4,7 @@
 //
 // npm takes a release out of a workflow only for a package that it has already.
 // The first version is published by hand, and until then nothing is due here
-// (docs/contributing.md, "The first version"). A push that names a version and
+// (docs/releasing.md, "The first version"). A push that names a version and
 // leaves no release text waiting comes from a merged version pull request: whoever
 // merged it expects a release, so that one fails where npm has no package yet.
 //
@@ -26,7 +26,7 @@ if (published) {
 } else {
   const first =
     `npm has no ${name} yet, and its first version is published by hand: ` +
-    'see "The first version" in docs/contributing.md.'
+    'see "The first version" in docs/releasing.md.'
   if (waiting.length === 0) {
     console.error(`${first} Nothing was published for ${version}.`)
     process.exit(1)

@@ -38,7 +38,6 @@ const STANDS: readonly (readonly [place: string, names: RegExp, why: string])[] 
   ['.changeset/ableton-push.md', /ableton/i, 'whose manual of the controller the driver follows'],
   ['src/core/control/push/', /ableton/i, 'the names of its ports, and its manual'],
   ['src/testing/virtual-push.ts', /ableton/i, 'the names of its ports'],
-  ['docs/README.md', /garageband/i, 'a page on the files of that program'],
   ['docs/instrument-formats.md', /garageband/i, 'the files that are read'],
   ['.changeset/a-persons-own-sounds.md', /garageband/i, 'the files that are read'],
   ['docs/sound-library.md', /ableton|garageband|kontakt|logic pro/i, 'folders and files on a disk'],

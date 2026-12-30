@@ -43,7 +43,7 @@ U27 gave the Live page MIDI learn over a pure `midi-map.ts` (format 1,
 value)` with an exhaustive switch over `reverb.*`, `master.gain`,
 `{synth,clips,input}.{level,pan}` and `input.monitor`. U36 generalised that
 layer into the library's `ControlSurface`; the migration
-([control-surface.md § Migration path](../control-surface.md#migration-path-for-ambient-live-u27--library))
+([control-surface.md § Migration path](../control-surface.md#saving))
 maps each id to a `ControlTarget`, loads stored tables through
 `ambientLiveMidiMapMigration`, replaces `use-midi-map.ts` with
 `useControlSurface`/`useLearn`, and deletes `midi-map.ts`, `parseMidiEvent`

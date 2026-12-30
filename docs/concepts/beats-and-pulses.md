@@ -1,17 +1,16 @@
 # Beats and pulses: the techniques, and what is known
 
-**The beat and breath family is nine devices**: six instruments (Binaural,
+The beat and breath family is nine devices: six instruments (Binaural,
 Isochronic, Coloured Noise, Breath Pacer, Still Point, Twin Bars) and three
 effects (Ear Shift, Band Pulse, Winding Down). Each is a musical instrument or
-effect first, named for its technique and described by what is heard. This
-page says what each technique is, what research has measured, and where a
-two-ear beat survives in a mix. Nothing here is a treatment, and nothing here
-promises a listener anything.
+effect, named for its technique. This page says what each technique is, what
+research has measured, and where a two-ear beat survives in a mix. Nothing
+here is a treatment, and nothing here promises a listener anything.
 
-Their controls and presets are listed in
-[devices-generated.md](../devices-generated.md), what each costs and what its
-checker found weak in [devices.md](../devices.md), and the laws they share in
-the [family recipe](../recipes/beat-and-breath-family.md).
+Controls and presets: [devices-generated.md](../devices-generated.md). Cost
+and known weak points: [devices.md](../devices.md). Where each preset's figure
+comes from: [beats-and-pulses-presets.md](../beats-and-pulses-presets.md). The
+laws the family shares: the [family recipe](../recipes/beat-and-breath-family.md).
 
 ## What each technique is
 
@@ -23,29 +22,27 @@ signals meet [[1]](#sources). It needs headphones, tones under about 1 kHz
 (clearest near 400 to 500 Hz) and rates to about 30 Hz, and it is about 3 dB
 deep. Some listeners hear it weakly or not at all [[2]](#sources).
 
-Binaural plays each key as a pair Beat (0.5 to 40 Hz) apart, half of Beat
-above and below the key, with the key folded by octaves into 80 Hz to 1 kHz.
-Twin Bars strikes two bars Beat (0.5 to 20 Hz) apart on every partial. Ear
-Shift moves the band between Low (60 to 400 Hz, 60 as it starts) and High
-(400 to 2,000 Hz, 1,000 as it starts) up in the left ear and down in the
-right, by half of Beat (0.5 to 40 Hz) each; a note within an octave of either
-edge is part shifted and wavers in each ear at half of Beat.
+- Binaural plays each key as a pair Beat (0.5 to 40 Hz) apart, with the key
+  folded by octaves into 80 Hz to 1 kHz.
+- Twin Bars strikes two bars Beat (0.5 to 20 Hz) apart on every partial.
+- Ear Shift shifts the band between Low (60 to 400 Hz, default 60) and High
+  (400 to 2,000 Hz, default 1,000) up by half of Beat (0.5 to 40 Hz) in the
+  left ear and down in the right. A note within an octave of either edge is
+  shifted in part and wavers in each ear at half of Beat.
 
 ### A beat in the air
 
-The same two tones in both ears. They add to one tone whose loudness swings at
-the difference, down to silence. It works on speakers and at any pitch.
-Binaural, Twin Bars and Ear Shift give it at Ears 0; Binaural's Cross Layout
-gives it in each ear at any Ears, two tones Beat apart in each, while the two
-ears differ by half of Beat.
+The same two tones in both ears. They add to one tone whose loudness swings
+at the difference, down to silence. It works on speakers and at any pitch.
+Binaural, Twin Bars and Ear Shift give it at Ears 0. Binaural's Cross Layout
+gives two tones Beat apart in each ear at any Ears.
 
 ### A pulsed tone
 
-One tone switched on and off evenly. Isochronic pulses each key, a tone or
-with Air a band of noise at the key, at Rate (0.5 to 40 Hz): on for Duty (0.1
-to 0.9) of each period, with edges of Edge (2 to 50 ms), falling by Depth, to
-silence at 1. Keys under 80 Hz sound an octave or more up. It works on
-speakers.
+One tone switched on and off evenly. Isochronic pulses each key (a tone, or
+with Air a band of noise) at Rate (0.5 to 40 Hz): on for Duty (0.1 to 0.9) of
+each period, with edges of Edge (2 to 50 ms), falling by Depth, to silence
+at 1. Keys under 80 Hz sound an octave or more up. It works on speakers.
 
 |                | Between the ears                  | In the air                      | Pulsed tone                                    |
 | -------------- | --------------------------------- | ------------------------------- | ---------------------------------------------- |
@@ -57,47 +54,28 @@ speakers.
 
 After [[3]](#sources) and [[1]](#sources).
 
-### Pulsing a band of music
+### The other devices
 
-Band Pulse pulses only the band between Low (60 to 400 Hz) and High (400 to
-4,000 Hz) of the sound fed to it, at Rate (0.5 to 40 Hz), with the same Duty,
-Edge and Depth. Sound an octave outside the band keeps its level; nearer the
-band it is pulsed in part. The gap is only as deep as the band is wide: at
-Depth 1 the middle of a band four octaves wide falls 40 dB or more, and the
-middle of the band as it starts (200 Hz to 1 kHz) falls 22.5 dB. At Depth 0 every
-frequency leaves at the level it came in, turned in phase, which can lift a
-peak. It needs no headphones.
-
-### Noise colours
-
-White noise is level in every hertz, pink falls 3 dB an octave and brown 6 dB.
-A held key of Coloured Noise opens one bed: Colour runs from white (0) through
-pink (0.5) to brown (1) at one level, Low cut and High cut trim it, Tint adds
-a soft ringing band at each held key, and Drift is a slow, unpaced swell, each
-one from half of Drift time (2 to 30 s) to one and a half times it. Nothing
-beats.
-
-### Paced breathing
-
-The sound sets a pace and the listener breathes with it. Breath Pacer shapes a
-swell of air and tone by In, Hold, Out and Rest in seconds, with a soft mark
-at the key at the start of In and one a fifth below at the start of Out. In 5
-and Out 5 is six breaths a minute. Slow to and Over lengthen the cycle, to at
-most twice over at most 30 minutes.
-
-### Two musical ideas
-
-**A sine that sweeps through held tones.** Still Point sweeps one sine back
-and forth from Reach (0.1 to 12 semitones) below the lowest held key to Reach
-above the highest, a pass in Time (4 to 120 s). The beat against each key
-slows to stillness as they meet and speeds away after. It is a beat in the
-air.
-
-**A pulse that seems to slow without end.** Winding Down lays 2 to 5 Layers of
-one pulse, each twice as fast as the next, over the sound fed to it, and only
-turns it down. They halve together every Halving (4 to 120 s) and fade in and
-out around Rate (1 to 8 Hz), so the pulse seems always to slow, or with
-Direction to quicken.
+- Band Pulse pulses only the band between Low (60 to 400 Hz) and High (400
+  to 4,000 Hz) of the sound fed to it, with Rate, Duty, Edge and Depth as on
+  Isochronic. At Depth 1 the middle of the default band (200 Hz to 1 kHz)
+  falls 22.5 dB. At Depth 0 the level is kept but the phase turns, which can
+  lift a peak.
+- Coloured Noise plays a noise bed per held key. Colour runs from white (0)
+  through pink (0.5) to brown (1). Low cut and High cut trim it, Tint adds a
+  soft ringing band at each key, and Drift is a slow unpaced swell, each one
+  between half and one and a half times Drift time (2 to 30 s). Nothing beats.
+- Breath Pacer sets a pace to breathe with: a swell of air and tone shaped by
+  In, Hold, Out and Rest in seconds, with a soft mark at the key at In and a
+  fifth below at Out. In 5 and Out 5 is six breaths a minute. Slow to and
+  Over lengthen the cycle, to at most twice, over at most 30 minutes.
+- Still Point sweeps one sine from Reach (0.1 to 12 semitones) below the
+  lowest held key to Reach above the highest, a pass every Time (4 to 120 s).
+  The beat against each key slows to stillness as they meet.
+- Winding Down lays 2 to 5 Layers of one pulse, each twice as fast as the
+  next, over the sound fed to it, and only turns it down. They halve together
+  every Halving (4 to 120 s) and fade around Rate (1 to 8 Hz), so the pulse
+  seems always to slow, or with Direction to quicken.
 
 ## What research supports and what it does not
 
@@ -147,66 +125,16 @@ None of it is a promise about a listener.
 - **A pulsed tone has few studies of its own.** One trial of 37 adults
   measured no significant alpha change [[21]](#sources).
 
-## Where the presets come from
-
-Every preset of the family, a device's own and the bank's, is drawn from a row
-of these two tables, or from a plain musical use of the device. Its
-description gives the figure and what is heard.
-
-### Science rows
-
-| Row                       | Setting                                                                                           | Devices                                                                                   | Why this figure                                                                                                                                                                                         |
-| ------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| S1 slow movement          | Beat 0.5 to 3 Hz                                                                                  | Binaural, Ear Shift, Twin Bars                                                            | A two-ear beat this slow is heard as movement inside the head [[1]](#sources).                                                                                                                          |
-| S2 slow wave              | Pulse or swell, 0.5 to 1 Hz                                                                       | Isochronic, Band Pulse; Coloured Noise at Drift time 2 s, where each swell lasts 1 to 3 s | Studies of deep sleep timed noise bursts near 0.85 to 0.93 Hz to each person's own slow rhythm [[22]](#sources) [[23]](#sources). Free-running, it is untested.                                         |
-| S3 three to four a second | 3 to 4 Hz                                                                                         | All beat and pulse devices                                                                | Loudness fluctuation is sensed most strongly near 4 Hz [[24]](#sources).                                                                                                                                |
-| S4 six a second           | 4 to 8 Hz                                                                                         | All beat and pulse devices                                                                | Studies have played 6 Hz for 30 minutes [[25]](#sources); results are mixed.                                                                                                                            |
-| S5 ten a second           | 8 to 13 Hz                                                                                        | All; best as real pulsing                                                                 | In one study, as a review reports it, real pulsing gave the larger response at every rate tested [[3]](#sources).                                                                                       |
-| S6 fourteen a second      | 12 to 15 Hz                                                                                       | Isochronic, Band Pulse                                                                    | No study of listening at this rate was found.                                                                                                                                                           |
-| S7 sixteen to twenty      | 16 to 20 Hz, Depth under about 0.6                                                                | Isochronic, Band Pulse, Binaural                                                          | One study, linked to the music's seller, pulsed music's 200 Hz to 1 kHz band at 12 to 20 Hz [[26]](#sources).                                                                                           |
-| S8 forty a second         | 40 Hz; Duty 0.1 to 0.2 for clicks                                                                 | Isochronic, Band Pulse, Binaural at Ears 0 or Cross                                       | The hearing system follows this rate most strongly [[5]](#sources); it is past a two-ear beat's limit [[1]](#sources).                                                                                  |
-| S9 carriers               | 100 to 300 Hz for comfort, 400 to 500 Hz for the clearest beat, none over 1 kHz                   | Binaural, Ear Shift, Still Point                                                          | The beat is heard best near 440 Hz and is gone above about 1 kHz [[1]](#sources); lower tones were rated more comfortable [[27]](#sources).                                                             |
-| S10 glides                | 10 to 12 Hz down to 6, 4 or 2 over 8 to 20 minutes, or 8 up to 16; 0.5 up to 3 Hz over one minute | Binaural, Isochronic (Target, Glide)                                                      | A common practice, untested against a fixed rate. In the one study near it the beat swept from 0 to 3 Hz each minute, for ten adults [[28]](#sources); a Glide here runs once and then stays at Target. |
-| S11 breath, even          | In 5, Out 5 (6 a minute); 5.5, 5.5; 6, 6 (5 a minute)                                             | Breath Pacer                                                                              | The range studied is 4.5 to 6.5 breaths a minute [[29]](#sources), peaking near 5.5 on average [[30]](#sources).                                                                                        |
-| S12 breath, long out      | In 4, Out 6                                                                                       | Breath Pacer                                                                              | Two small trials measured no difference from an even split [[31]](#sources).                                                                                                                            |
-| S13 breath with holds     | 3, 1, 4, 2; 4, 4, 4, 4; In 4, Hold 7, Out 8                                                       | Breath Pacer                                                                              | Common counts. The last two (3.75 and about 3.2 breaths a minute) are slower than the range studied.                                                                                                    |
-| S14 breath slowing        | 5 s a breath to 10 s over 5 to 15 minutes (Slow to 2)                                             | Breath Pacer                                                                              | It ends at 6 breaths a minute, inside the range studied [[29]](#sources).                                                                                                                               |
-| S15 marks                 | A soft mark at the key at In, one a fifth below at Out                                            | Breath Pacer (Marks)                                                                      | In one comparison marks alone were hardest to follow and a swell of noise most pleasant [[32]](#sources).                                                                                               |
-| S16 noise colours         | White, pink, brown; a pink bed 10 dB or more under tones                                          | Coloured Noise, Binaural (Bed)                                                            | Slopes of 0, 3 and 6 dB an octave. The 10 dB is a habit, not a finding.                                                                                                                                 |
-| S17 rocking               | A swell every 3 to 5 s                                                                            | Coloured Noise (Drift time)                                                               | A bed rocked every 4 seconds was studied [[33]](#sources); one small study used the rate in sound [[2]](#sources).                                                                                      |
-| S18 endless slowing       | Halving every 8 to 120 s, 3 to 5 Layers                                                           | Winding Down                                                                              | The rhythm form of a pitch illusion of tones an octave apart [[34]](#sources).                                                                                                                          |
-| S19 a pulse losing pace   | 1 to 1.2 Hz, slowing over minutes                                                                 | Isochronic (Target 0.8, Glide), Winding Down                                              | A habit of design with no published trial.                                                                                                                                                              |
-
-### Music rows
-
-| Row                              | Setting                                                                            | Devices                                                   | Why this figure                                                                                                                                                                    |
-| -------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| M1 paired bars                   | Two metal bars 5.5 to 9 Hz apart, bass to treble                                   | Twin Bars (Metal), Binaural                               | Paired bars a fixed number of hertz apart shimmer at one rate on every note.                                                                                                       |
-| M2 struck bowl                   | Partials in pairs 0.8 to 8 Hz apart, long Decay, soft Mallet                       | Twin Bars (Metal or Glass)                                | A hammered bowl is never quite round, so each mode splits in two.                                                                                                                  |
-| M3 glass bowl                    | Beat 0.8 to 2.5 Hz, a very long ring                                               | Twin Bars (Glass)                                         | Glass rings long on few partials.                                                                                                                                                  |
-| M4 wooden bars                   | Short Decay, a quick flutter                                                       | Twin Bars (Wood, Beat 6 to 12)                            | A short note needs a quick beat.                                                                                                                                                   |
-| M5 detuned rank                  | A second rank 0.5 to 5 Hz off the first                                            | Binaural or Ear Shift at Ears 0                           | A rank of pipes tuned off the first makes held notes waver.                                                                                                                        |
-| M6 unison strings                | Two strings 0.5 to 2 Hz apart                                                      | Binaural at Ears 0, long Release                          | Two strings on one note give a quick loud start and a slow quiet tail.                                                                                                             |
-| M7 sweep through held tones      | A sine crossing held notes over 30 to 120 s                                        | Still Point (Reach 0.5 to 2)                              | The beat slows, stills and quickens.                                                                                                                                               |
-| M8 near-unison drone             | Tones a fraction of a hertz apart, kept soft                                       | Still Point (Reach 0.1 to 0.3), Binaural (Beat 0.5 to 1)  | Small beats are heard only among soft tones.                                                                                                                                       |
-| M9 beat in time with the piece   | Tempo / 60 times 1, 2, 3, 4, 6 or 8: at 60 bpm 1 to 8 Hz, at 120 bpm 4, 8 or 16 Hz | All beat and pulse devices                                | No device receives a tempo, so the figure is set by hand.                                                                                                                          |
-| M10 pure intervals               | Keys a fifth, a fourth or an octave apart                                          | Bank presets whose words say which keys to hold           | They do not beat alone, so the device's beat is heard against stillness.                                                                                                           |
-| M11 low hum felt more than heard | A pair 40 Hz apart at 200 and 240 Hz                                               | Binaural (Beat 40, Ears 0, the key at 220 Hz), Isochronic | Small speakers cannot give 40 to 80 Hz, and no key of these two sounds under 80 Hz.                                                                                                |
-| M12 a room and a little noise    | A reverb blending tones and bed                                                    | Bank presets and chains                                   | A reverb's tail holds both ears' tones in each ear (measured below), so a preset keeps Ears at 0.8 or under, and where a room follows its words say that the room blends the ears. |
-| M13 endless descent              | Layers an octave apart fading in and out                                           | Winding Down                                              | The illusion of S18 as music.                                                                                                                                                      |
-| M14 heartbeat pace               | 60 to 70 pulses a minute (1 to 1.2 Hz)                                             | Isochronic, Band Pulse                                    | A familiar slow pace: a habit, not a finding.                                                                                                                                      |
-
 ## Where the two-ear effect survives in a mix
 
-A two-ear beat lasts only while each ear receives its own signal. Whatever
-adds the two sides turns it into a beat in the air: a mono fold; speakers,
-where the air mixes the sides; a pan off centre; a reverb, or any effect fed
-from both sides, that sums them; a width control turned down.
+A two-ear beat lasts only while each ear gets its own signal. Anything that
+adds the two sides turns it into a beat in the air: a mono fold, speakers, a
+pan off centre, a reverb or other effect that sums the sides, a width
+control turned down. No device can prevent that.
 
-**The Ears law.** With Ears `e`, each ear takes `(1 + e) / 2` of its own tone
-and `(1 - e) / 2` of the other's. The left ear carries the higher tone, on
-every device. The mid is the same at every setting, so a mono fold is a full
-beat at Beat wherever Ears stands.
+With Ears `e`, each ear takes `(1 + e) / 2` of its own tone and `(1 - e) / 2`
+of the other's. The left ear carries the higher tone. The mid is the same at
+every setting, so a mono fold is a full beat wherever Ears stands.
 
 | Ears | Side over mid | Ripple inside each ear |
 | ---- | ------------- | ---------------------- |
@@ -215,41 +143,23 @@ beat at Beat wherever Ears stands.
 | 0.8  | -1.9 dB       | 1.9 dB                 |
 | 1    | 0 dB          | none                   |
 
-At Ears 0 the two sides are identical: the beat is real pulsing in the air and
-works on speakers.
+- Binaural starts at Ears 1, Twin Bars at 0.6, Ear Shift at 1, Still Point
+  at 0. Binaural's noise bed is not narrowed by Ears.
+- Coloured Noise's Width uses the same law on two unlike noises.
+- Offset (Isochronic, Band Pulse, Winding Down) delays the right ear's pulse
+  by up to 180 degrees. At 180 with the sound on half of each period (Duty
+  0.5, or always on Winding Down), the pulse is gone in mono.
 
-- **Binaural** and **Twin Bars**: at 1 one tone, or bar, in each ear; between,
-  each ear also ripples; at 0 both in the middle. Binaural starts at Ears 1,
-  Twin Bars at 0.6. Binaural's bed of noise is not narrowed by Ears.
-- **Ear Shift**: at 1 the band is up in the left ear and down in the right,
-  and its mono fold pulses to silence at Beat; at 0 both ears carry one pulse
-  at Beat. It starts at 1.
-- **Still Point**: at 0, where it starts, sine and keys share both ears; at 1
-  the keys are in the left ear, the sine in the right, and neither ear dips
-  where they meet.
-- **Coloured Noise**, Width: the same law on two unlike noises, from one noise
-  on both sides (0) to its own on each (1). A mono fold is as loud at every
-  Width.
-- **Offset** (Isochronic, Band Pulse, Winding Down): the right ear's pulse
-  runs up to 180 degrees behind the left's. At 0 the ears pulse together;
-  between, the right ear's pulse comes after the left's; at 180 degrees each
-  ear fills the other's gap, and the pulse is gone in mono when the sound is
-  on for half of each period: Duty 0.5 on Isochronic and Band Pulse, always
-  on Winding Down, whose layers are half on and half off.
-
-Bank presets keep Ears and Width at 0.8 or under, which holds their side
-under their mid as the bank's width rule asks, and Offset at 120 degrees or
+Bank presets keep Ears and Width at 0.8 or under and Offset at 120 degrees or
 under, so a mono fold never loses the pulse. A device's own presets go to the
 ends.
 
 ### What the engine has measured
 
-Nobody has listened to any of this. The figures below are of the built
-devices at 48 kHz, each as it starts unless a setting is named. A tone was fed
-to each input, 6 Hz apart, the pair a key makes at Beat 6 and Ears 1, on six
-keys from 110 to 660 Hz, and read over four seconds once any tail had filled.
-Each figure is how far the other ear's tone stands under the ear's own at the
-worse ear, over the six keys.
+These figures are measured on the built devices at 48 kHz, not listened to.
+Two tones 6 Hz apart, one per ear, on six keys from 110 to 660 Hz, went
+through each effect. Each figure is how far the other ear's tone stands under
+the ear's own, at the worse ear.
 
 | After the pair               | The other ear's tone                       |
 | ---------------------------- | ------------------------------------------ |
@@ -265,29 +175,12 @@ worse ear, over the six keys.
 | `hall-reverb` alone (Mix 1)  | 2 to 14 dB over the ear's own              |
 | `plate-reverb` alone (Mix 1) | Over the ear's own on five keys of the six |
 
-- **`ambient-eq`, `tamer`, `noise-floor`, `tape` and `analog-delay` keep the
-  sides apart.** After them the beat is still between the ears. The echoes of
-  `analog-delay` taken alone (Mix 1, Spread 0, the key at 440 Hz) carry the
-  other ear's tone 12 dB under.
-- **The two reverbs differ in what they take in, and neither keeps a two-ear
-  beat in its tail.** `plate-reverb` adds its two inputs to one before the
-  plate: fed a sound that is all side (the left the reverse of the right) it
-  puts out no plate at all. `hall-reverb` keeps its two sides apart on the
-  way in: fed the same sound, its room alone is 6.8 dB more side than mid.
-  But the room alone holds both tones in each ear, the other ear's 2 to 14 dB
-  over the ear's own on the six keys, and so does the plate alone on five of
-  the six. That is a beat in the air. What stays between the ears is the dry
-  sound beside the tail, so Mix sets how much is left, as the table shows.
-- **How to read the figures.** A tone 12 dB under ripples the ear's own by
-  4.4 dB, which is what Ears 0.6 gives; 20 dB under is 1.7 dB.
-- **What the bank does with this.** Where the point of a preset is the beat
-  between the ears, its chain is made of effects that keep the sides apart;
-  where a room follows, its description says that the room blends the ears.
-- **A host can undo all of it.** A track panned off centre (the engine's pan
-  moves part of one side into the other), a send to a reverb shared with
-  other tracks, a width control turned down and a mono output each fold the
-  ears together, and from there on the beat is in the air. No device can
-  prevent that.
+The EQ, `tamer`, `noise-floor`, `tape` and `analog-delay` keep the sides
+apart. Neither reverb keeps a two-ear beat in its tail; only the dry part
+does, so Mix sets how much is left. A tone 12 dB under ripples the ear's own
+by 4.4 dB (what Ears 0.6 gives); 20 dB under is 1.7 dB. Where a bank preset
+is about the beat between the ears, its chain keeps the sides apart; where a
+room follows, its description says the room blends the ears.
 
 ## Cautions
 
@@ -309,49 +202,6 @@ These are the research's own cautions. A caution is not a promise.
   can take other counts there. No text recommends a pattern.
 - Above about 15 pulses a second, hard edges and high Depth sound rough
   [[24]](#sources) and tire the ear, so keep Depth moderate.
-
-## What measurement says is weak
-
-Nobody has listened to any of the nine. Each has a row, written by its checker
-from measurements, in the table
-[The beat and breath devices: what measurement says is weak](../devices.md#the-beat-and-breath-devices-what-measurement-says-is-weak)
-in devices.md. One line of each:
-
-- **Binaural.** Unproven: that the beat between the ears is heard at all,
-  since the listener makes it and only the two tones are measured. Listen
-  first, on headphones, to one key of "Six a second" and lift one earpiece:
-  the beat should stop.
-- **Isochronic.** Weak: a held key gets louder as the others die, 6.0 dB with
-  three of four keys let go. Listen first to a chord let go one key at a time
-  at a short Release.
-- **Coloured Noise.** Unproven: whether the swells feel unpaced and whether a
-  band on white noise reads as a pitch; and at the Volume it starts at, the
-  bank's held phrase reads -31.3 dBFS, 1.3 dB under the bank's floor. Listen
-  first to High cut swept down from its open end on white noise at 44.1 kHz.
-- **Breath Pacer.** Unproven: whether the swell is easy to follow and whether
-  the marks sit well in the air; and a key played again within 1.67 times
-  Release joins the breath where it stands, so it can land in a silent Rest.
-  Listen first to the default on a held chord through two breaths.
-- **Still Point.** Weak: where the sine meets a low key the tone stays down,
-  3 dB under for up to 2.2 s on D2 with pure keys at Level 0.5 and the
-  default Time and Reach, and at Level 1 it fades right out. Listen first to one low key held through a meeting at
-  Level 0.5, then at Level 1 with Time 60.
-- **Twin Bars.** Weak: a held key ducks when keys land beside it, 2.3 dB
-  within a millisecond for three more keys, and comes back as they die;
-  whether that is heard as pumping only an ear can say. Listen first, on
-  headphones, to one low key held on "Four a second" while short chords are
-  played above it.
-- **Ear Shift.** Unproven: that two ears 6 Hz apart are heard as one sound
-  beating inside the head; and a note near Low or High wavers at half of
-  Beat, 4.4 dB half an octave from the edge. Listen first, on headphones, to a
-  held chord round middle C at the defaults, each ear alone and then both.
-- **Band Pulse.** Weak: the split turns phase and nothing trims the peak, so
-  even at Depth 0 a bare square wave fed at -1 dBFS comes out 9.5 dB over its
-  own peak. Listen first to a bare bright synth fed hot, for clipping after
-  the device.
-- **Winding Down.** Unproven: that the pulse is heard to slow, or to quicken,
-  without end, and not as layers that come and go. Listen first to "Two
-  crossing" over two whole halvings, for its swell of 1.2 dB.
 
 ## Sources
 
