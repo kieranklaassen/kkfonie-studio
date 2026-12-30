@@ -6,6 +6,8 @@
   "class": "TapeEcho",
   "header": "tape_echo.h",
   "sources": [],
+  "memoryMb": 6,
+  "kkfSha256": "3fd96601ff1569f580d7c8e86f6026cd413ee165be6851f4afcfa308d2ae331c",
   "meters": [
     { "key": "time", "name": "Head time", "unit": "ms", "display": true },
     { "key": "speed", "name": "Tape speed", "display": true }

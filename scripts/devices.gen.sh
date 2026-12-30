@@ -351,8 +351,7 @@ build_generated_devices() {
     cpp/devices/tanpura/device_api.gen.cpp
   MEMORY_BYTES=4194304 EXTRA_EXPORTS=",_device_meter" build_device tape \
     cpp/devices/tape/device_api.gen.cpp
-  MEMORY_BYTES=4194304 EXTRA_EXPORTS=",_device_meter" build_device tape-echo \
-    cpp/devices/tape-echo/device_api.gen.cpp
+  node scripts/verify-kkf.mjs tape-echo "$out_dir"
   MEMORY_BYTES=25165824 EXTRA_EXPORTS=",_device_meter" build_device tape-loop \
     cpp/devices/tape-loop/device_api.gen.cpp
   MEMORY_BYTES=4194304 EXTRA_EXPORTS=",_device_note_on,_device_note_off" build_device tape-orchestra \

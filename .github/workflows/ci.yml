@@ -291,7 +291,7 @@ jobs:
           fi
 
   wasm:
-    name: WASM artefacts reproduce
+    name: Reproduce C++ WASM and verify KKF checksums
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -302,7 +302,7 @@ jobs:
           version: 4.0.15
           actions-cache-folder: emsdk-cache
 
-      - name: Rebuild every device
+      - name: Rebuild C++ devices and verify KKF binaries
         run: bash scripts/build-wasm.sh tmp/wasm-rebuild
 
       - name: Compare against the committed bytes

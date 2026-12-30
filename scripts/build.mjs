@@ -16,6 +16,7 @@ import { dirname, join, relative, sep } from 'node:path'
 import { setTimeout as pause } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
+import { verifyKkf } from './verify-kkf.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -159,6 +160,7 @@ async function scripts({ anew, from }) {
   for (const file of await readdir(wasmDir)) {
     if (file.endsWith('.wasm')) await cp(join(wasmDir, file), join(dist, 'wasm', file))
   }
+  verifyKkf(join(dist, 'wasm'))
 
   await placeAddresses()
   if (anew) await proUi()
@@ -306,8 +308,9 @@ async function sources() {
  */
 async function prepare() {
   const before = await readFile(madeOf, 'utf8').catch(() => '')
-  if (before === (await sources())) console.log('live-mix: dist/ is as its sources are')
-  else await main()
+  if (before !== (await sources())) return main()
+  verifyKkf(join(dist, 'wasm'))
+  console.log('live-mix: dist/ is as its sources are')
 }
 
 /**
